@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
-import { BOOKS, EDITIONS, HELD_ON_OLD, REREAD, catalogueText, citations, hash, legs, paragraphs } from "../scripts/rules-editions.mjs";
+import { BOOKS, EDITIONS, HELD_ON_OLD, REREAD, bornOnNew, catalogueText, citations, hash, legs, paragraphs } from "../scripts/rules-editions.mjs";
 
 /**
  * Every rule paragraph this catalogue cites has to exist in a rules document we ship.
@@ -217,8 +217,15 @@ function ledgerFaults(entry: Entry, row: Ledger["entries"][string], rereads: Rer
 
 describe("entries moved to the 2026-10-09 rules cite the paragraphs they meant (#645 ledger)", () => {
   const byId = new Map(combos.combos.map((e) => [e.id, e]));
-  // An entry walked again by hand on 10-09 (#708) took its numbers from the walk, not from the remap.
-  const onNew = combos.combos.filter((e) => e.rulesVersion === NEW && e.walkedVersion !== NEW).map((e) => e.id);
+  // An entry walked again by hand on 10-09 (#708) took its numbers from the walk, not from the remap,
+  // and one written on 10-09 from the start (#733) was never on 07-16 for the remap to move.
+  const born = bornOnNew(combos, ledger.entries);
+  const onNew = combos.combos.filter((e) => e.rulesVersion === NEW && e.walkedVersion !== NEW && !born.has(e.id)).map((e) => e.id);
+
+  it("leaves out only the entries written on 10-09 from the start, each a candidate no walk has read yet", () => {
+    const walkedOrVerified = combos.combos.filter((e) => born.has(e.id) && ((e as { status?: string }).status !== "candidate" || e.walkedVersion));
+    expect(walkedOrVerified.map((e) => e.id)).toEqual([]);
+  });
 
   it("covers exactly the entries moved to 2026-10-09 by the remap", () => {
     expect([ledger.from, ledger.to]).toEqual([OLD, NEW]);
@@ -269,7 +276,8 @@ describe("entries moved to the 2026-10-09 rules cite the paragraphs they meant (
 
 describe("reworded paragraphs re-read and held let their citations move (REREAD)", () => {
   const onNew = combos.combos.filter((e) => e.rulesVersion === NEW);
-  const remapped = onNew.filter((e) => e.walkedVersion !== NEW);
+  const born = bornOnNew(combos, ledger.entries);
+  const remapped = onNew.filter((e) => e.walkedVersion !== NEW && !born.has(e.id));
 
   it("names the two shipped texts each verdict was read on, and an issue that holds it", () => {
     const rows = [...BOOKS].flatMap((b: string) => legsOf(REREADS[b] ?? {}).map((r) => ({ b, ...r })));

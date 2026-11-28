@@ -346,6 +346,21 @@ export function citations(entry) {
 }
 
 /**
+ * The entries written on the newer rules from the start (#733): on 2026-10-09, not walked again by hand
+ * on it, with no ledger row, and named nowhere in the remap record, which lists every entry the
+ * catalogue held when the remap ran (moved, re-walked or pinned). They were read on the 10-09 text, so
+ * their numbers are 10-09 numbers, as a re-walked entry's are. An entry that was pinned and had its
+ * `rulesVersion` raised by hand is still named in the record, so it is not born here and still fails
+ * for want of a ledger row.
+ */
+export function bornOnNew(db, ledger) {
+  const [, NEW] = Object.keys(EDITIONS);
+  const record = fs.readFileSync(new URL(`docs/rules-diff/remap-${NEW}.md`, root), "utf8");
+  const named = new Set([...record.matchAll(/^- `([^`]+)`/gm)].map((m) => m[1]));
+  return new Set(db.combos.filter((e) => e.rulesVersion === NEW && e.walkedVersion !== NEW && !ledger[e.id] && !named.has(e.id)).map((e) => e.id));
+}
+
+/**
  * data/combos.json plus data/synergies.json as one text, every rule number in the 2026-07-16 numbering
  * that CLAUDE.md, docs/rules-notes and the walks are written in (#645). The readers that count the
  * catalogue's citations against those (scripts/claude-md-gap.mjs, scripts/uncited-examples.mjs) read
@@ -414,9 +429,10 @@ export function catalogueText() {
     }
     return back(e, map, "");
   };
+  const born = bornOnNew(db, ledger);
   db.combos = db.combos.map((e) => {
     if (e.rulesVersion === OLD) return e;
-    if (e.walkedVersion === NEW) return rewalked(e);
+    if (e.walkedVersion === NEW || born.has(e.id)) return rewalked(e);
     const row = ledger[e.id];
     if (!row) throw new Error(`${e.id} is on ${e.rulesVersion} with no row in the ledger`);
     const map = new Map();
