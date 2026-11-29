@@ -330,6 +330,11 @@ or Order every multiplied point unit runs through Svellsongur. The cheapest poin
 1). Ahri and an equipped Svellsongur cost E9 + 3 Power before the Beginning Phase that fires them. T3
 has six runes, so the earliest is Ahri on T3 and Svellsongur on T4, firing on T5: the baseline turn.
 Shen, Leader of the Kinkou Order (E6 + 2, M7) is dearer still.
+[2026-11-29, #777: holds on the 2026-10-09 rules. R36 = B (#706) counts v Svellsongur at v + 1
+instances, and #722 re-classed all three of these as candidate ENGINE (shen-kinkou-svellsongur-hold 5,
+nasus-svellsongur-conquer-burst 5, ivern-svellsongur-four-tags-hold 7), so on 2026-10-09 Calm/Order has
+no BURST at all. The timing argument does not turn on the count: one Svellsongur on Ahri is 2 instances
+under both, and it fires on T5 at the earliest.]
 
 **CHAIN.** The pair had none, and this line is one: several scoring events (two Conquers, four Holds,
 two triggers). The T4 ceiling in the pair is the Hold curve's 6 plus one point per hold trigger that

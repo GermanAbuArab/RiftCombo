@@ -44,6 +44,10 @@ The card text the play turns on:
 - Svellsongur: *"As this is attached to a unit, copy that unit's text to this Equipment's effect
   text for as long as this is attached to it."* On a Reveler, 434.1.c appends the copy back to the
   carrier, so that Reveler carries the trigger twice. The other Reveler carries it once.
+  [2026-11-29, #777: holds on the 2026-10-09 rules. R36 = B (#706) counts v Svellsongur at v + 1
+  instances, and for one gear that is 2, the same as 2^1: the carrier still has the trigger twice
+  (`twilight-reveler-svellsongur-stellacorn-draw`, `docs/phase0/walks/2026-11-26-r36-rewalk-4.md`).
+  Nothing below changes.]
 - Stellacorn Herder: *"When I move, draw 1."*
 - Back Off: *"[Stun] a unit. (It doesn't deal combat damage this turn.) If you played this from
   your hand, draw 1."*

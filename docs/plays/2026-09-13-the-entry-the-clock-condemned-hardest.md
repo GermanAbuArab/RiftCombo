@@ -42,6 +42,11 @@ first already appended. Three of them make **2³ = 8 instances** of Ahri's sente
 `UNL-087 Blue Sentinel` then reads *"Your hold effects for holding here trigger an additional time"*
 — K = 1, so 8 × (1 + 1) = **16**, plus the Hold's own Score, is **17 points in one Beginning Phase at
 one battlefield**.
+[2026-11-29, #777: on the 2026-10-09 rules R36 = B (#706) counts v Svellsongur at v + 1 instances, not
+2^v: three on Ahri are **4 instances**, not 8, and this split pays 1 + 4 × 2 = **9**, not 17. The entry
+now puts two gears on Ahri and one on the Sentinel, 3 instances and K = 2, for 1 + 3 × 3 = **10**
+(`svellsongur-copy-hold`, verified on 2026-10-09, `docs/phase0/walks/2026-11-26-r36-rewalk-1.md` §1). On
+2026-07-16, the version this play declares, 8 and 17 stand.]
 
 Nothing in that needs a second battlefield, an enemy garrison, a combat, or a turn after it.
 
@@ -88,6 +93,10 @@ Channel Phase. The opponent has taken the other battlefield and garrisoned it; y
 | **T4** | 6 | Hold, +1 (3). `SFD-059 Svellsongur` #1 and #2 (E6 + 2 Power). Board → 4. |
 | **T5** | 6 | Hold, +1 (4). Svellsongur #3 **and all three attaches in the same Main Phase** — E3 + 1 Power for the gear, then `[Equip] E1 + 1 Calm` three times, so E6 + 4 Power in all. Board → 2. Ahri carries 8 instances. |
 | **T6** | 4 | Beginning Phase: **Hold. 1 Score + 16 Gains = 17.** You were on 4. **Win.** |
+
+[2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) T5 leaves Ahri with 4 instances, not 8, and T6
+pays 1 Score + 8 Gains = 9 (10 with the entry's split of two gears on Ahri and one on the Sentinel), not
+17. You were on 4, so T6 still wins, at the same costs on the same turns.]
 
 **Turn 6 — and the two earlier versions of this table both said T7, for two different wrong reasons.
 That is worth the space, because the second wrong reason became a line in `CLAUDE.md`.**
@@ -138,12 +147,16 @@ battlefield. Section 2 said three turns and section 5 said two; three is right.
   killing **one** takes it to 2² = 4 and halves the burst. Sixteen printings in the pool kill a gear
   and **none carries [Reaction]**, so it must be cast a turn early — which, on this line, is the turn
   the attaches happen.
+  [2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) one gear is one instance, not a doubling:
+  killing one takes 4 to 3 and this split from 9 to 1 + 3 × 2 = 7; on the entry's two-and-one split it
+  takes 10 to 7, whichever gear goes. 7 is still past the 4 this board needs on T6.]
 - **Killing Ahri.** Everything is appended to her Rules Text, so she is the single point of failure,
   and 719.5 detaches all three Svellsongur when she leaves the board. She is Might 4 with no
   protection.
 - **Contesting your battlefield.** 469.2 defines the Hold on a battlefield you **control**, so losing
   it turns 17 points into none. This is the real cost of a one-battlefield plan and it is why the
   third board state exists.
+  [2026-11-29, #777: 10 points on 2026-10-09 at v + 1 (R36 = B, #706), not 17.]
 
 ## 5. Verdict
 
