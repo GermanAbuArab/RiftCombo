@@ -14,6 +14,11 @@ and the runes pay for three of the units drawn. A buff cannot reach a unit drawn
 and a buffed unit cannot take a second one, so each Hold buffs at most the unbuffed bodies on the
 board when it resolves. Against an opponent removing a body a turn, four instances already cover
 that. The third Svellsongur costs the three bodies that would have used the buffs.
+[2026-11-29, #777: on the 2026-10-09 rules R36 = B (#706) counts v Svellsongur at v + 1 instances, not
+2^v: three gears on Ivern are **4 instances**, 12 cards looked at and up to four buffs a Hold, not 8 and
+24 (`svellsongur-ivern-nurturer-optional-draw`, `docs/phase0/walks/2026-11-26-r36-rewalk-3.md`). Two
+gears are 3, not 4. On 2026-07-16, the version this play declares, the counts below stand, and the
+walked T6 buffs one body under both.]
 
 **Why this line.** `scripts/sequence-pick.mjs --unplayed`, re-run on 2026-10-13 at `34bd651`, reads
 771 entries, 262 with forced-ordering language, **102 in the queue and 47 of them with no play**,
@@ -57,6 +62,9 @@ The entry's arithmetic stands on R6 = A (Svellsongur copies the carrier's **curr
 Text."* The first gear copies one sentence, the second copies the two that Ivern then carries, and
 the third copies four: **2^v instances for v gears**, eight with three. Each gear doubles the count,
 so losing any one of them halves it.
+[2026-11-29, #777: on 2026-10-09 every gear copies the printed sentence, since a copy reads printed
+text, not what another gear appended (R36 = B, #706): v + 1 instances, four with three. Each gear adds
+one, so losing one takes one off.]
 
 Whether eight identical appended sentences are eight abilities or one is OQ-SVELL-CAP, which no
 paragraph of the Core Rules settles. As recorded it is about a capped trigger, and Ivern's carries
@@ -137,6 +145,9 @@ T6      7       Hold A: +1. Eight instances: 24 cards looked at, up to    5
 
 Their points: 1 on T2, 2 on T3, 3 on T4, 4 on T5. After your T6 it is 5 to 4, the contested curve
 of one Hold a turn on each side: the engine scores nothing, as the entry says.
+[2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) the T4 gear still makes two instances; on T5
+the second [Equip] makes three, not four, and the third four, not eight. T6 is four instances, 12 cards
+looked at, up to four units drawn, and still one unbuffed body, one buff. The points do not move.]
 
 **What the eight instances bought on T6 is one buff and three plays.** Ivern is buffed, the buffed
 Mouser and Lonely Poro are dead, and the only unbuffed body is the Poro from T5. At most one of the
@@ -144,6 +155,7 @@ eight buffs lands; the rest find only buffed bodies, 702.3.a: *"If a Buff is add
 be added, on a Unit that already has a Buff, it is not placed instead."* The same cap already bit on
 T5, where two instances met one unbuffed body. The units drawn wait in hand: three from T3 to T5, up
 to eight more on T6, and seven runes to play them.
+[2026-11-29, #777: four instances and up to four units on 2026-10-09 at v + 1; still one buff.]
 
 **A buff never reaches a unit the same Hold drew, unless it has [Ambush].** The Hold happens in the
 Beginning Phase. 310.1.a: *"By default, cards can be played and abilities activated only when a
@@ -164,6 +176,9 @@ and on T6 four instances meet two unbuffed bodies: **two buffs where eight insta
 four units drawn, nine runes instead of seven, and four bodies on A instead of two. Had they killed
 Mouser instead, it is three buffs. The third Svellsongur stays
 in hand, ready to replace a gear they send back (§6).
+[2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) two gears are three instances, not four, and
+they still meet two unbuffed bodies: two buffs where four instances placed one, and three units drawn,
+not four. The third gear buys one instance, not four.]
 
 **How often this happens.** The gears are the bottleneck: Ivern's look finds units and Svellsongur is
 a gear. The draw pile is **39** cards, the 40 of Tournament Rules 601.1.b less the Chosen Champion,
@@ -203,6 +218,8 @@ showdowns.) Return a gear to its owner's hand."* One Energy, at Action speed, ha
 and replaying the gear costs you E3 + 1 and its [Equip] E1 + 1, of which the rainbow pays one Power.
 `SFD-005 Detonate` (*"Kill a gear. Its controller draws 2."*) takes a gear for good for two
 resources and pays you two cards.
+[2026-11-29, #777: at v + 1 on 2026-10-09 a returned gear takes one instance off, not half: four to
+three.]
 
 ## 7. Verdict
 
@@ -217,6 +234,9 @@ six runes buy instances with nothing to do, and spent on bodies instead they lea
 with **two buffs where eight placed one**. And Ivern is the piece that breaks: Might 5 at most, at a
 battlefield by construction, and in Fury/Chaos `VEN-008 Ruthless Strike` kills him for three
 Energy and a card.
+[2026-11-29, #777: on 2026-10-09 at v + 1 (R36 = B, #706) the count is four instances, not eight; two
+gears draw three, not four, and the two-gear board still places **two buffs where four placed one**. The
+verdict stands.]
 
 ## 8. Not verified
 
@@ -246,6 +266,8 @@ of any later gear.
   no [Ambush] unit drawn the units the Hold draws cannot take its buffs, and 702.3.a leaves a buffed
   body unable to take another. Each Hold buffs at most the unbuffed bodies on the board when it
   resolves; on the walked board, one on T5 and one on T6.
+  [2026-11-29, #777: #724 re-counted the entry at four instances and up to four buffs on 2026-10-09 (R36
+  = B, #706).]
 - The entry's cost notable totals *"17 Energy and 6 Calm Power"*. The 17 Energy includes Ivern's
   E5; the Calm Power leaves out his 1. With it, the line is E17 + 7 Calm Power.
 - The entry's refutation (b) says *"a removal spell on him erases the whole investment at once"*.

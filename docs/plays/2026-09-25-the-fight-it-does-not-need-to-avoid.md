@@ -45,6 +45,12 @@ The card text the play turns on:
 - Svellsongur: *"As this is attached to a unit, copy that unit's text to this Equipment's effect text
   for as long as this is attached to it."* Three on one carrier compose to eight instances of both of
   Draven's sentences, which the entry derives from 434.1.c and R6 = A.
+  [2026-11-29, #777: on the 2026-10-09 rules R36 = B (#706) counts v Svellsongur at v + 1 instances, not
+  2^v: three on Draven are **four** instances of each sentence, not eight
+  (`draven-svellsongur-bloodless-combat-burst`, a candidate ENGINE at 5 since #722,
+  `docs/phase0/walks/2026-11-26-r36-rewalk-1.md`). Every per-instance eight below is four on 2026-10-09,
+  and the per-ability column does not move. On 2026-07-16, the version this play declares, eight
+  stands.]
 - Alpha Wildclaw: *"[Tank] (I must be assigned combat damage first.) Your units here with less Might
   than me can't be chosen by enemy spells and abilities."*
 - Wind and Ghosts: an [Action] spell that chooses a unit at a battlefield, banishes it if it has 3
@@ -61,6 +67,9 @@ not wrong. The two readings:
   opponent **8**. The burst is 8 + the Conquer = **9**.
 - **Per ability**: all eight copies are one ability, so a won combat pays **1** and a death pays the
   opponent **1**. The burst is **2**, the three Svellsongur add nothing, and the line is not a BURST.
+  [2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706), per instance a won combat pays **4**, a
+  death in combat hands the opponent **4**, and the burst is 4 + 1 = **5**, three short of 8 from zero.
+  Per ability it is still 2.]
 
 Nothing in this play settles it. What the play can do is show which conclusions survive either
 reading, and §6 is the one that does.
@@ -96,6 +105,7 @@ T7     8   3x [Equip] on Draven (E3 + 3 Calm)                  E2     +1 = 6   (
 ```
 
 Per ability, the combat pays +1 and the Conquer +1: **6 + 2 = 8, still a win on T7.**
+[2026-11-29, #777: at v + 1 on 2026-10-09 the combat pays +4: 6 + 4 + 1 = **11**, still a win on T7.]
 
 **T7, and the brute-force search agrees**: over every way to buy the five permanents across turns
 under the rune model above, with the burst turn paying E6 + 4 Power, the earliest burst is T7 with
@@ -138,6 +148,9 @@ during the next Cleanup."* A Showdown, no Combat. **Draven wins no combat, eight
 trigger never fire, and the turn scores the Conquer alone: one point instead of nine.** Same cards,
 same Energy, one spell cast one action early. Per ability it is one point instead of two, and that
 single point is still what the deck in §6 needs to reach eight, so the trap bites under both readings.
+[2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) the full line pays five, not nine, so
+equipping after the move costs three points, not seven, and the early Wind and Ghosts four, not eight.
+Per ability nothing moves.]
 
 ## 4. The fight is not the danger, and the spell is not the engine
 
@@ -161,6 +174,8 @@ assigns 13 (Draven's 6 and Wildclaw's 7), which kills any garrison of summed Mig
 
 The thresholds in this table are combat arithmetic and do not depend on the open question; only the
 point totals in its cells do.
+[2026-11-29, #777: on 2026-10-09 at v + 1 (R36 = B, #706) the per-instance cells read 5 for 9 and four
+for eight; the thresholds do not move.]
 
 466.3.a is the test in the middle row: *"A Player has won a combat if they received either the
 attacker or defender designation and are the only Player that has units remaining at this battlefield
@@ -209,6 +224,8 @@ the won combat, one for the Conquer. Six free points plus two from one combat is
 conclusion that survives the open question: the deck wins on T7 under both readings, and under the
 per-ability one it does so without the three Svellsongur doing anything. Per instance, §7's cheapest
 answer halves the payoff to five, and five on top of six is still a win.
+[2026-11-29, #777: at v + 1 on 2026-10-09 the payoff is five, not nine, and §7's answer takes it to
+four: two gears are three instances, plus the Conquer. Four on top of six is still a win.]
 
 Steel Paws is Might 0, and 142.4.b makes lethal *"a non-zero amount greater than or equal to that
 Unit’s Might"*, so one point of damage at a battlefield removes him. Protecting the free curve is a
@@ -224,6 +241,9 @@ one Energy and a Fury rune and hands you two cards. On the burst turn itself the
 `SFD-011 Angle Shot` (Fury, E2, [Reaction]), which detaches one Svellsongur after the Equips — and
 718.5.b, *"Attached cards still can be chosen or targeted by game effects while Attached"*, is why
 an attached one is still a legal choice.
+[2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) two gears are three instances, not four, so
+the burst after Detonate or Angle Shot is 3 + 1 = **4** per instance, against 5 for the full line. From
+zero the full line no longer reaches 8 on 2026-10-09 with no answer at all; from six, 4 still wins.]
 
 Against the entry as written (the burst from zero) either card beats it, and per ability the entry
 as written never reached eight in the first place. Against the deck in §6 (the burst from six)
@@ -244,6 +264,9 @@ itself is the danger.
 Ghosts is an [Action] card, so it is castable before the move, and cast there it empties the
 battlefield, 323.6 strips its Control, 344.2 opens a Showdown instead of a Combat, and nine points
 become one (two become one, per ability). The cheapest way to lose this line is to play its removal a single action too early.
+[2026-11-29, #777: on 2026-10-09 at v + 1 (R36 = B, #706) the per-instance figure is five points off one
+combat, not nine, the drawback hands the opponent four, not eight, and the early spell turns five into
+one. The entry is a candidate ENGINE since #722. §6's T7 win from six stands under all three counts.]
 
 **Priced as a game it is T7 against a T5 unopposed baseline and T9 contested** — two turns slower than
 doing nothing on the board where nothing was needed, two turns faster on the board it is for, and on

@@ -141,6 +141,11 @@ worked before it are the first six in the order at `9c11e01`. Its twelve: three 
 nasus-svellsongur-conquer-burst T6, ivern-svellsongur-four-tags-hold T8), no INFINITE, no CHAIN, and
 nine ALT_WINs, five of them paying by T4, all on The Grand Plaza. No INFINITE, BURST or CHAIN of the
 pair paid by T4, so the issue asked for a BURST or CHAIN shape (§5).
+[2026-11-29, #777: these class labels are the catalogue at the named shas, which priced Svellsongur at
+2^v. On 2026-10-09 R36 = B (#706) counts it at v + 1, and #722 re-classed shen-kinkou-svellsongur-hold
+(5), nasus-svellsongur-conquer-burst (5) and ivern-svellsongur-four-tags-hold (7) as candidate ENGINE;
+ahri-trinity-svellsongur-hold stays a candidate BURST, at 8 with three Svellsongur. The counts above are
+history at their shas and are not re-derived here.]
 
 ## 3. The two Chaos/Fury lines
 

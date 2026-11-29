@@ -42,6 +42,10 @@ The card text the play turns on:
 - Svellsongur: *"As this is attached to a unit, copy that unit's text to this Equipment's effect
   text for as long as this is attached to it."* The entry derives the composition from 434.1.c,
   477.2.c, 476.1, 479.1 and 480.3: v gears on one carrier are 2^v instances of his trigger.
+  [2026-11-29, #777: on the 2026-10-09 rules R36 = B (#706) counts v gears at **v + 1** instances, not
+  2^v: one gives 2, two give 3, three give 4 (`nasus-svellsongur-conquer-burst`, a candidate ENGINE at 5
+  since #722, `docs/phase0/walks/2026-11-26-r36-rewalk-1.md`). On 2026-07-16, the version this play
+  declares, 2^v stands.]
 
 **The open question, priced both ways.** OQ-SVELL-CAP, as recorded, is about a capped trigger:
 383.3.e.1 reads *"Such a Triggered Ability will only be performed the specified number of times
@@ -51,6 +55,8 @@ Draven play ([the fight it does not need to avoid](2026-09-25-the-fight-it-does-
 priced the stricter reading, that eight identical appended sentences are ONE ability, for every
 sentence including the uncapped one. So the two plays agree, every total here is given both ways:
 **per instance** a Conquer pays 1 + 2^v; **per ability** it pays 2 whatever v is.
+[2026-11-29, #777: at v + 1 on 2026-10-09 a Conquer pays 1 + (v + 1) per instance; per ability it is
+still 2.]
 
 ## 2. The turns as the entry is written, going first — 485.7 gives the extra rune to the player going second
 
@@ -83,6 +89,8 @@ That is **T7**, not the clock's T6. The 28 Energy and 7 Calm Power in the entry'
 are right; the clock prices 17 Energy and 4 Power, because Nasus's [Empower] 8 and the three
 [Equip]s are activated abilities on cards already in play, not printed costs. Gear bought on the
 swing turn itself instead of T6 is the same T7 and uses all twelve runes.
+[2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) the T7 Conquer pays 1 + 4 = 5, not 9, three
+short of 8 from zero.]
 
 ## 3. The order the entry forces
 
@@ -99,6 +107,8 @@ The two reorders cost different amounts, and the cheaper-looking one is the disa
 - **Empower after the move** and every one of the eight copies reads *"[Empowered][>]"* on a carrier
   that is not Empowered. The Conquer pays **1**: the Score alone, eight gears' worth of text
   inactive. Per ability it is the same 1.
+  [2026-11-29, #777: at v + 1 on 2026-10-09 the full Conquer is 5, not 9, so a late Equip costs 3 points
+  and a late Empower 4: the inactive copies are four, not eight.]
 
 The schedule in §2 empowers on T5 rather than T7 for exactly this reason: it costs nothing (Nasus
 sits at base, and 441.1.b makes the state permanent) and it moves the 8 Energy off the turn where
@@ -110,6 +120,9 @@ The entry swings from zero, so it needs 1 + 2^v ≥ 8, i.e. v = 3. **On the cont
 does not swing from zero.** Two Steel Paws cost 2 Energy on T1, one walks into empty A on T2 and
 Conquers it, and it Holds A every turn after (315.2.b.2). By the start of the T6 swing the deck has
 **5** points, so the Conquer has to pay 3, and **one Svellsongur is enough**: 1 + 2 = 3.
+[2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) the entry from zero needs 1 + (v + 1) ≥ 8, so
+v = 6, past the three copies a deck may run, which is why #722 made it ENGINE. One gear still pays 1 + 2
+= 3.]
 
 The same brute-force search, with v as a variable:
 
@@ -119,6 +132,10 @@ The same brute-force search, with v as a variable:
 | 1 | T6 | 3 / 2 | 5 + 3 = **8** / 7 |
 | 2 | T6 | 5 / 2 | 5 + 5 = **10** / 7 |
 | 3 | T7 | 9 / 2 | 6 + 9 = **15** / 8 |
+
+[2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) the per-instance column reads 2, 3, **4** and
+**5**: one gear 5 + 3 = **8**, two gears 5 + 4 = **9**, three 6 + 5 = **11**. The per-ability column
+does not move. Two gears is still the build at T6, and one gear answered still leaves 5 + 3 = 8.]
 
 **Two gears is the build**, not one: it lands on the same T6, and its spare doubling is exactly the
 insurance §6 prices — one gear answered still leaves 5 + 3 = 8. The third gear costs a whole turn
@@ -133,6 +150,8 @@ T6    11   2x Svellsongur, 2x [Equip] on Nasus   (R -> 7)      E8+4P     E3     
 
 Wind Wall's 3 Energy is the idle 3, and its 2 Calm Power fit: 11 runes pay 11 Energy and up to 11
 Power in one turn if every rune is exhausted before any is recycled.
+[2026-11-29, #777: at v + 1 on 2026-10-09 the two gears are 3 instances: the Conquer pays 1 + 3 = 4 and
+the score is 5 + 4 = **9**, still a T6 WIN.]
 
 **Per ability** the swing pays 2 whatever the gear, the score is 7 after T6, and the next Hold
 makes it 8 on **T7** — the gear did nothing and the free curve won. That is the conclusion that
@@ -157,6 +176,8 @@ So the line does not need its removal package against a small garrison, and it d
 against a garrison of 8. Every instance carries his [Deflect 2] and 809.2 sums them: 8 with §4's two
 gears (four instances), 16 with the entry's three. That keeps every targeted answer off Nasus once
 the gears are on; it does nothing for him in a damage step.
+[2026-11-29, #777: at v + 1 on 2026-10-09 the summed Deflect is 6 with two gears (three instances) and 8
+with three (four).]
 
 ## 6. Breaks to
 
@@ -182,6 +203,9 @@ controller, and the Paws' [Deflect] costs one rainbow instead of Nasus's eight �
 Equipment to that unit"*, moving one gear off Nasus (434.1.f). Two gears become one: 5 + 3 = 8,
 still a win. `SFD-005 Detonate` cannot be cast at all in time, because the gear does not exist until
 the swing turn and Detonate carries no [Action].
+[2026-11-29, #777: at v + 1 on 2026-10-09 (R36 = B, #706) a single-gear answer takes one instance off,
+not half: two gears become one, 3 instances to 2, and 5 + 3 = 8 still wins. Thermo Beam's 1 + 1 = 2 does
+not move.]
 
 ## 7. Verdict
 
@@ -194,6 +218,10 @@ that answers both gears at once.
 **The ordering to remember is the Empower, not the Equips.** Equipping late costs seven points;
 empowering late costs eight, and Empowering is the step a player is most likely to leave for the
 swing turn because it is the one that feels like setup.
+[2026-11-29, #777: on 2026-10-09 at v + 1 (R36 = B, #706) each Svellsongur adds one instance instead of
+doubling, the entry from zero pays 5, not 9, and it is a candidate ENGINE since #722. The game line
+still lands on T6, for 9 rather than 10, with Wind Wall open. On the three-gear Conquer a late Equip
+costs three points and a late Empower four.]
 
 ## 8. Not verified
 
