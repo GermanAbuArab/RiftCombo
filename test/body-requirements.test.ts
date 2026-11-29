@@ -449,6 +449,10 @@ const H_REFUSED = [
   // better for it. Its own step 1 calls that "accepting its ETB", i.e. a drawback. An EFFECT that
   // wants another friendly unit is not a requirement; a COST that wants one is (203.3).
   "last-breath-beast-below-unforgiven-unit-damage-ready",
+  // `RAD-017 Detonation Amplifier`'s "you may kill another friendly unit or gear" is an optional
+  // EFFECT, and its step 2 kills a Bomb, a GEAR token RAD-094 made, which `makesToken` (unit tokens
+  // only) does not see: Explosimian is the one unit and the line wants no second (#733).
+  "explosimian-detonation-amplifier-bomb-chain",
 ];
 
 const needsABody = (base: string) => {
