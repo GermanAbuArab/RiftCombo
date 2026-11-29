@@ -69,11 +69,11 @@ ability that applies during the process of Attaching or a Triggered ability that
 Attaching, that text exists and can be processed as it Attaches."* Then 434.1.c: *"The Top-Most card
 has all Effect Text of all cards Attached to it appended to its Rules Text."* Anivia carries the
 sentence twice, and the "I" in the copy is her. The count stands on R6 = A (ruled on issue #11). Her
+sentence has no *"each turn"* cap, so the open question OQ-SVELL-CAP does not reach it.
 [2026-11-29, #777: holds on the 2026-10-09 rules. R36 = B (#706) counts v Svellsongur at v + 1
 instances, and one gear is 2, the same as 2^1, so Anivia still carries the sentence twice and the sweep
 is still 6 (`anivia-svellsongur-double-burn`, `docs/phase0/walks/2026-11-26-r36-rewalk-3.md`). Nothing
 below changes.]
-sentence has no *"each turn"* cap, so the open question OQ-SVELL-CAP does not reach it.
 
 **Each copy fires once per combat, and only into a garrison.** 383.4.e.2.a: *"These triggers will only
 have their condition checked once per combat, despite a Unit being able to gain and lose the Attacker
