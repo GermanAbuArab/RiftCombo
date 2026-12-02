@@ -153,9 +153,9 @@
    "issue": null
   },
   "/en-us/news/rules-and-releases/riftbound-spiritforged-faq": {
-   "status": "unaccounted",
-   "read": "2026-11-27",
-   "issue": null
+   "status": "ingested",
+   "read": "2026-12-02",
+   "issue": 747
   },
   "/en-us/news/rules-and-releases/unleashed-errata-updates": {
    "status": "ingested",
