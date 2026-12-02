@@ -165,7 +165,8 @@ hand or in the Main Deck is not facedown, and keeps [Hidden] under 10-09 exactly
 
 That is an inference from 129.4 and 355.9.a.3; no 10-09 paragraph says in so many words that a card
 in hand is not facedown, and 129.3 says hand and deck cards present their back side. The second
-instrument is 422.2.a and 811.1.b, the same in both editions: the Hidden keyword is used *"any time
+instrument is 422.2.a and 811.1.b, the same in both editions (for the hand; the Main Deck is the
+108.4.c note under "Out of scope", and this entry does not read the deck): the Hidden keyword is used *"any time
 they have a Hidden card in their hand"*, and 811.1.b's hide runs *"While this card is in your hand"*.
 If a card in hand were facedown, 10-09 811.5.a would take [Hidden] off every card in every hand and the
 keyword could never be used. The rules cannot mean that, so the hand is not facedown.
@@ -177,6 +178,15 @@ Origins FAQ (2025-10-16, under the earlier rules) already kept the two apart for
 gave the card a minor erratum from "[Hidden] card" to "facedown card", because the printed words also
 reached a card with the keyword in the trash. That erratum was for clarity, not for 811.5.a, so it is
 consistent with 10-09 and is not evidence for it.
+
+10-09 811.6 opens *"A card that is Hidden gains Reaction"*, and gives that card Reaction *"while
+facedown"*, which reads at first like a facedown card with [Hidden]. This walk reads "is Hidden" as
+the state of having been hidden (422.1's act, 811.1.b's *"hide this facedown"*). It does not read it
+as 811.5's characteristic "has Hidden", the keyword, which is what 811.5.a takes off a facedown card.
+811.6.a says where the Reaction lives: *"The property is granted to the card in its facedown state"*.
+That is a property of the state, as 422.3 has it, not of the keyword. On that reading the two
+paragraphs do not collide. It is a reading, and no step of this entry turns on it: nothing here reads
+[Hidden] on, or plays, a facedown card. The entry quotes 811.6 only for its Riot source.
 
 ## The entry, step by step
 

@@ -119,16 +119,21 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     expect(core(NEW).get("811.5.a")).toBe("This is true as long as the card is not facedown. A facedown card is not a card with Hidden.");
     expect(core(NEW).get("811.5")).toBe(core(OLD).get("811.5"));
     // Facedown is a Board state, so the trash and the hand the line reads keep [Hidden]; the same in both editions.
-    for (const n of ["129.4", "355.9.a.3", "130.6"]) expect(core(NEW).get(n), n).toBe(core(OLD).get(n));
+    for (const n of ["129.4", "355.9.a.3", "130.6"]) {
+      expect(core(NEW).get(n), n).toBeDefined();
+      expect(core(NEW).get(n), n).toBe(core(OLD).get(n));
+    }
     expect(core(NEW).get("129.4")).toContain("having a card's back side presented on the Board");
     expect(core(NEW).get("422.2.a")).toContain("any time they have a Hidden card in their hand");
     expect(citersOn07("core 811.5.a")).toEqual([]);
-    const e = byId(GUERILLA) as Entry & { status: string };
+    const e = byId(GUERILLA) as Entry & { status: string; prerequisites: { notable: string[] } };
     expect([e.status, e.rulesVersion, e.walkedVersion, pinsOf(GUERILLA)]).toEqual(["verified", NEW, NEW, undefined]);
     const text = JSON.stringify(e);
     expect(text).toContain("A facedown card is not a card with Hidden.");
     expect(text).toContain("docs/phase0/walks/2026-12-03-guerilla-warfare-811-5-a.md");
-    // The 07-16 811.1.d.2 it cited is both 10-09 halves, since Ava's payload may be a spell or a permanent.
-    expect([text.includes("811.1.d.2"), text.includes("811.1.d.3")]).toEqual([true, true]);
+    // The 07-16 811.1.d.2 Ava's notable cited is both 10-09 halves, since her payload may be a spell or a permanent.
+    const ava = e.prerequisites.notable.filter((s) => s.startsWith("AVA IS THE HALF"));
+    expect(ava.length).toBe(1);
+    expect([/811\.1\.d\.2(?![.\d])/.test(ava[0]!), ava[0]!.includes("811.1.d.3")]).toEqual([true, true]);
   });
 });
