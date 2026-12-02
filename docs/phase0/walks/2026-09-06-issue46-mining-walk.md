@@ -520,6 +520,8 @@ Reveler, la otra al Stellacorn.
 (exhausta, **draw 1**). B ataca → readea A y al Stellacorn. El Stellacorn mueve otra vez
 (**draw 1**). **Un robo por ataque de Reveler**, sin coste en Energy ni en cartas.
 
+[2026-12-02, #797: this cycle gives B two readies it does not have. Only Reveler A carries the Svellsongur, so only A's attack has two instances of 'When I attack, ready another friendly unit.'; B's attack has the one printed instance and must ready A, or the loop stops. The cycle is A attacks (ready B and the Stellacorn), the Stellacorn moves (draw 1), B attacks (ready A): one draw per TWO Reveler attacks, not one per attack. The class (ENGINE) and the loop stand; the entry's `steps[5]`, `name` and `netPerIteration` are corrected.]
+
 ### Por qué NO es INFINITE
 
 El mecanismo es unbounded; **el mazo no**. Robar sin cota en Riftbound no es un recurso, es una
