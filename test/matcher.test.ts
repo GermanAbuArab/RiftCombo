@@ -41,13 +41,18 @@ describe("authored combos", () => {
     expect(power.produces).toContain("infinite-energy");
     expect(power.produces).toContain("infinite-power");
     expect(power.domains.sort()).toEqual(["mind", "order"]);
-    const kill = variants.find((v) => v.comboIds.includes("renata-mastermind-points"))!;
+    const kill = variants.find((v) => v.comboIds.includes("renata-mastermind-points") && v.comboIds.includes("lux-infinite-power"))!;
+    expect(kill).toBeDefined();
     expect(kill.comboIds).toContain("lux-infinite-energy");
-    expect(kill.comboIds).toContain("lux-infinite-power");
     expect(kill.class).toBe("INFINITE");
     // A composed variant takes its weakest member's status: lux-infinite-power went back to
     // candidate on 2026-12-02 (#810, Tournament Rules 505.2 at 2026-10-09), and so does the kill.
     expect(kill.status).toBe("candidate");
+    // The #828 hunt found one other Mind/Order power route, empyrean-retreat-infinite-power, and it
+    // entered as candidate too, so no Renata Mastermind line is verified until one is hand-walked.
+    const renata = variants.filter((v) => v.comboIds.includes("renata-mastermind-points") && v.comboIds.length > 1);
+    expect(renata.some((v) => v.comboIds.includes("empyrean-retreat-infinite-power"))).toBe(true);
+    expect(renata.filter((v) => v.status === "verified").map((v) => v.id)).toEqual([]);
   });
 
   it("never compose a variant no legend could run, so the matcher's guard cuts nothing (#64)", () => {

@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { BUDGET_MS } from "../budget.js";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { hash } from "../../scripts/rules-editions.mjs";
 import { NEW, OLD, REREADS, type Entry, type Row, byId, citersOn07, core, ledger, onNew, pinsOf } from "./shared.js";
@@ -77,5 +76,5 @@ describe("Ten reworded Core paragraphs, 411.1 to 444.2, re-read (#719)", () => {
     expect(pinsOf("dazzling-aurora-elder-dragon")).toContain(".prerequisites.notable[2] prints core 431.1.c.1 in its 2026-07-16 form");
     expect(pinsOf("teemo-strategist-swift-scout-hidden-flood")).toContain(".prerequisites.notable[2] prints core 431.1.c.1 in its 2026-07-16 form");
     expect(pinsOf("undercover-agent-karthus-empty-hand-draw")).toContain(".steps[3] prints core 422.4 in its 2026-07-16 form");
-  }, BUDGET_MS); // the first remap read (remapRows, ~2.4 s CPU alone) timed out at vitest's 5 s default at load 49 on the tower (#719)
+  });
 });

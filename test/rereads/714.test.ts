@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { BUDGET_MS } from "../budget.js";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { hash } from "../../scripts/rules-editions.mjs";
 import { NEW, OLD, REREADS, type Entry, type Row, byId, citersOn07, combos, core, ledger, ledgerFaults, onNew, pinsOf, read } from "./shared.js";
@@ -21,7 +20,7 @@ describe("204.1 to 204.3.b and 206, re-read (#714)", () => {
     expect([...held, ...moved].sort()).toEqual(["academy-ruthless-strike-cost-once-effect-twice", "katarina-pyke-dockside-additional-cost-survives"]);
     for (const id of held) expect(pinsOf(id), id).toBeDefined();
     for (const id of moved) expect(ledgerFaults(byId(id), ledger.entries[id]!), id).toEqual([]);
-  }, BUDGET_MS); // the first remap read (remapRows, ~2.4 s CPU alone) timed out at vitest's 5 s default at load 49 on the tower (#719)
+  });
 
   it("moves 204.3.a citations to 204.1.c, where 10-09 put its rule, and 204.3.b's to 204.3.a, which 10-09 gave its words (#714)", () => {
     expect(core(NEW).get("204.3.a")).toBe(core(OLD).get("204.3.b"));
@@ -76,7 +75,7 @@ describe("204.1 to 204.3.b and 206, re-read (#714)", () => {
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
       expect(pinsOf(id), id).toContain(`${path} prints core ${num} in its ${OLD} form`);
     }
-  }, BUDGET_MS);
+  });
 
   it("does not read a whole quote of 10-09 323.8 as 07-16 323.9, which is its first words (#714)", () => {
     expect(core(NEW).get("323.8")!.startsWith(core(OLD).get("323.9")!.replace(/\.$/, ""))).toBe(true);

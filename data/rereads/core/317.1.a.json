@@ -1,0 +1,7 @@
+{
+  "why": "\"At the end of the turn Game Effects\" became \"At the end of this turn and at the end of turn Game Effects\": both printed forms of the delay (Sanction's \"at end of turn\" among them) take place in the Ending Step, which still comes before 317.2.c expires 'this turn' effects, word for word in both editions. The one citer quotes it whole for that order (#721).",
+  "to": "317.1.a",
+  "from": "959374fbc68cc459",
+  "as": "fa09fb500afe2b65",
+  "by": "#721"
+}
