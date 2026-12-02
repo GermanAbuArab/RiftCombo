@@ -229,6 +229,34 @@ export const REREAD = {
       was: String.raw`determine a card[’']s cost|its printed or copied cost`,
       part: { "Effects that need to determine a card’s cost for any purpose always use its printed or copied cost, even if that cost is increased, decreased, or ignored as the card is played": "Effects that need to determine a card or token’s cost for any purpose always use its printed—or if a copy effect is applied, copied—cost, even if that cost is increased, decreased, or ignored as the card is played" },
     },
+    // "The controlling player" is "the player who controls the source": 07-16 named no other player who
+    // could activate anything. 378.1 (an uncontrolled source's owner) and 378.2 (an ability that names
+    // other activators) are new 10-09 paragraphs for cases 07-16 left unsaid. `was` keeps on 07-16 an
+    // entry that prints the 07-16 clause (#715).
+    "378": { to: "378", from: "cbe03be9992312a6", as: "2508548fb5f8b1d6", by: "#715", was: String.raw`controlling player chooses` },
+    // "the appropriate Player's Turn" is defined by the new 381.1: for a controlled source, the
+    // controller's Main Phase during an Open State. 07-16 already gave that window: 145.2 and 151.2
+    // (Units, Gear: "the controlling player's Main Phase during an Open State"), and 335 gives the Turn
+    // Player priority in no other phase; all three word for word in 10-09. 381.2 and 381.3 are the
+    // 378.1 / 378.2 cases. `part` rewrites a quote of the clause alone; `was` keeps on 07-16 an entry that
+    // paraphrases it (#715).
+    "381": {
+      to: "381", from: "ec42594d1d1c6583", as: "53c7a7120a6d0164", by: "#715", was: String.raw`Controlling Player[’']s Turn`,
+      part: { "the Controlling Player's Turn and during an Open State": "the appropriate Player's Turn and during an Open State" },
+    },
+    // The "unless" is 383.2.c.3, where #656 read 07-16 323.4: a trigger on its source leaving the board
+    // is processed before the zone change, as 07-16 did for its own death (323.4, 428.1.a.1.b,
+    // 808.1.d.2). Every other Condition is evaluated after the event, word for word (#715).
+    "383.2.c": { to: "383.2.c", from: "2ca7ab013851fa8b", as: "0ffa2fd6384ab194", by: "#715" },
+    // "and gained 1 Victory Point" is gone; 383.4.d.2.c, word for word in both editions, already
+    // triggered the Hold Effect when that point is negated or replaced, and 383.4.d keeps "when a player
+    // scores Victory Points from Holding". `was` keeps on 07-16 an entry that prints the 07-16 clause (#715).
+    "383.4.d.2.b": { to: "383.4.d.2.b", from: "b2e99b91e75e2a54", as: "ccfed4cead5fbaac", by: "#715", was: String.raw`Hold and gained 1 Victory Point` },
+    // A capital only ("deathknell" to "Deathknell"). 10-09 numbers 07-16 392 to 397 one higher, so 395
+    // is reused for 07-16 394's words (#715).
+    "395": { to: "396", from: "5528f8c8788097ac", as: "f5c110df08fa4b71", by: "#715" },
+    // No row for 383.4.b.2: 10-09 dropped "is Finalized", and whether a Targeting Effect is now put on the
+    // chain before the spell's costs are paid is R37, open on #803. Its citers stay on 07-16 (#715).
   },
   tournament: {},
 };
