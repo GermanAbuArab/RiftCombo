@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { BUDGET_MS } from "../budget.js";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { hash } from "../../scripts/rules-editions.mjs";
-import { NEW, OLD, REREADS, type Entry, type Row, byId, citersOn07, core, ledger, pinsOf, read } from "./shared.js";
+import { NEW, OLD, REREADS, type Entry, type Row, byId, citersOn07, core, ledger, pinsOf, read, strings } from "./shared.js";
 
 // The ten of #721's twelve that kept their meaning, each at its own number in 10-09.
 const SAME = ["124.2", "149.3", "158.2", "317.1.a", "328", "337.4", "753.1", "754", "755", "755.1"];
@@ -63,7 +63,8 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
   });
 
   it("moves the 5 citers the ten held alone, walkedVersion unmoved, each with its citation in the ledger (#721)", () => {
-    // The ledger keeps dotted numbers only: a bare heading like 328 has no row (scripts/lib/remap.mjs `plan`).
+    // The ledger keeps every dotted citation, and a bare section number only when its number moved
+    // (scripts/lib/remap.mjs `plan`): 328 kept its number, so it has no row and its quote is read below.
     for (const [id, ids] of Object.entries(MOVED))
       for (const e of ids.map(byId)) {
         const row = ledger.entries[e.id]!;
@@ -72,11 +73,15 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
       }
     expect(Object.values(MOVED).flat().length).toBe(5);
     // A moved quote of a whole paragraph is in its 10-09 words.
-    const text = (id: string) => JSON.stringify(byId(id));
-    expect(text("dragons-rage-discipline-reflexive-double-kill")).toContain("Move to Step 2: Execute.");
-    expect(text("dragons-rage-discipline-reflexive-double-kill")).not.toContain("Move to step 2");
-    expect(text("mel-defiant-soul-sanction-banish-cycle")).toContain("317.1.a ('At the end of this turn and at the end of turn Game Effects take place.')");
-    expect(text("jaull-fish-garen-rugged-mighty-discount")).toContain("whenever a card or ability is played.");
+    const text = (id: string) => strings(byId(id)).join("\n");
+    expect(text("dragons-rage-discipline-reflexive-double-kill")).toContain(core(NEW).get("337.4"));
+    expect(text("dragons-rage-discipline-reflexive-double-kill")).not.toContain(core(OLD).get("337.4"));
+    expect(text("mel-defiant-soul-sanction-banish-cycle")).toContain(`317.1.a ('${core(NEW).get("317.1.a")}')`);
+    expect(text("jaull-fish-garen-rugged-mighty-discount")).toContain(`328: "${core(NEW).get("328")}"`);
+    // 07-16 386-388 are 10-09 387-389. The remap moves a range's start but cannot see its end, a bare
+    // number after a dash (BARE in scripts/rules-editions.mjs), so the end was moved by hand.
+    expect([core(OLD).get("386"), core(OLD).get("388")]).toEqual([core(NEW).get("387"), core(NEW).get("389")]);
+    expect(text("dragons-rage-discipline-reflexive-double-kill").match(/\b3\d\d-3\d\d\b/g)).toEqual(["387-389", "387-389", "387-389"]);
   });
 
   it("keeps on 07-16 the 6 citers that 751.1, 763.1, other paragraphs or their own 07-16 words still pin, none by the ten (#721)", () => {
@@ -90,7 +95,9 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
     expect(pinsOf("mystic-reversal-charm-free-reaim")).toEqual(["core 751.1 deleted in 2026-10-09"]);
     expect(pinsOf("the-list-mel-defiant-soul-named-tag-banish-gate")).toEqual(["core 763.1 reworded in 2026-10-09"]);
     // Its own words say 158.2 ignores the delayed kill, the row's `was`: on 10-09 it is negated.
-    expect(new RegExp((REREADS.core!["158.2"]! as Row & { was: string }).was).test("158.2 says the delayed instruction is then ignored")).toBe(true);
+    const ignored = new RegExp((REREADS.core!["158.2"]! as Row & { was: string }).was);
+    const noxian = byId("noxian-guillotine-recurve-bow-delayed-kill") as Entry & { prerequisites: { notable: string[] }; steps: string[]; notes: string };
+    expect([noxian.prerequisites.notable[7], noxian.steps[5], noxian.notes].map((s) => ignored.test(s!))).toEqual([true, true, true]);
     expect(pinsOf("noxian-guillotine-recurve-bow-delayed-kill")).toEqual([".prerequisites.notable[7] prints core 158.2 in its 2026-07-16 form", ".steps[5] prints core 158.2 in its 2026-07-16 form", ".notes prints core 158.2 in its 2026-07-16 form"]);
   }, BUDGET_MS); // the first remap read (remapRows, ~2.4 s CPU alone) timed out at vitest's 5 s default at load 49 on the tower (#719)
 });
