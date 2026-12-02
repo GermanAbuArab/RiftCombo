@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { BUDGET_MS } from "../budget.js";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { hash } from "../../scripts/rules-editions.mjs";
 import { OLD, NEW, REREADS, type Entry, byId, ledger, pinsOf, tr } from "./shared.js";
@@ -37,5 +36,5 @@ describe("Tournament 402.1, re-read, and 505.2, left open (#716)", () => {
     expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
     expect(e.sources.some((s) => s.kind === "manual-walk" && s.quote?.includes("if that battlefield is not already Contested"))).toBe(true);
     expect(pinsOf(e.id)).toContain(".sources[2].quote quotes core 190.3.a.1 in its 2026-07-16 words");
-  }, BUDGET_MS); // the first remap read (remapRows, ~2.4 s CPU alone) timed out at vitest's 5 s default at load 49 on the tower (#719)
+  });
 });
