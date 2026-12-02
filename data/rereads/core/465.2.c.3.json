@@ -1,0 +1,8 @@
+{
+  "why": "The rule is word for word. The example's \"at least 3 damage to one\" is \"3 damage to one\", which 465.2.c.4 (467.2.c.4, same text) already required while other units remain. `was` keeps on 07-16 an entry that prints the 07-16 example outside a whole quote of the paragraph (#657).",
+  "to": "467.2.c.3",
+  "from": "a9ad2f10381c7c91",
+  "as": "d6bf419332c7334a",
+  "by": "#657",
+  "was": "at least 3 damage to one"
+}

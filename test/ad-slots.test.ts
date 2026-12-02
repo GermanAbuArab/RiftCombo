@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
+import { loadCatalogue } from "../src/load.js";
 import { AD_LABEL, adSlot } from "../src/render/ad.js";
 import { isAdPath } from "../src/render/ad-loader.js";
 import { comboSections, type ComboContext, comboPage } from "../src/render/combo.js";
@@ -25,7 +26,7 @@ import { AD_STYLES, appShell, withoutAdStyles } from "../scripts/web-seo.mjs";
 const root = new URL("..", import.meta.url).pathname;
 const data = (f: string) => stripInternalDeep(JSON.parse(readFileSync(join(root, "data", f), "utf8")));
 const cardsFile = JSON.parse(readFileSync(join(root, "data", "cards.json"), "utf8")) as { resultsUpdatedAt: string; cards: object[] };
-const combos = (data("combos.json") as { combos: Combo[] }).combos;
+const combos = (stripInternalDeep(loadCatalogue()) as { combos: Combo[] }).combos;
 const plays = (loadPlays(root) as Play[]).map((p) => ({ ...p, file: `docs/plays/${p.slug}.md` }));
 const input: SiteInput = {
   combos,

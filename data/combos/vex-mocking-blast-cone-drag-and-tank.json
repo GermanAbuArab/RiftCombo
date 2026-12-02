@@ -1,0 +1,66 @@
+{
+  "id": "vex-mocking-blast-cone-drag-and-tank",
+  "name": "Blast Cone drags an enemy onto your battlefield and stuns it — they attack on your turn, and Vex arrives as the wall",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-055",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E5 P1 M5. '[Shield] [Tank] When you [Stun] an enemy unit at a battlefield, you may move me to that battlefield.' The move is by EFFECT, so 421.3.a's exhaust cost never applies to it."
+    },
+    {
+      "card": "UNL-133",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Chaos gear, E4 P1. 'When you play this, you may move an enemy unit. When you move an enemy unit, you may exhaust this to [Stun] it.' The play trigger supplies ONE enemy move; the stun half is a Triggered Ability that repeats only if some other card moves an enemy unit later."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Calm + Chaos, so three legend names (103.2.b.2): Unforgiven (OGN-259), Blade Dancer (SFD-195), Gloomist (UNL-193).",
+      "An enemy unit somewhere it can be moved from, and a battlefield of yours to drag it onto.",
+      "Vex already on the board; her trigger relocates her rather than deploying her."
+    ],
+    "notable": [
+      "DRAGGING AN ENEMY ONTO YOUR OWN BATTLEFIELD MAKES THEM THE ATTACKER ON YOUR TURN. 190.3.a and 190.3.a.1 key Contested on the moved unit's CONTROLLER — 'a Unit controlled by a Player who does not currently Control that Battlefield Moves or otherwise becomes present there' — and 466.2.c.1 makes the Attacker 'the player whose unit(s) applied the Contested status'. It says nothing about who caused the move. So one enemy body walks into your garrison and is designated the Attacker in your own Main Phase.",
+      "AND IT ARRIVES STUNNED. The Cone's second sentence exhausts it to stun the unit it just moved, so 424.1.b keeps that Might out of 467.2.c's attacking assignment while your whole garrison assigns into it. Vex then free-moves in on the stun trigger — and at YOUR battlefield she is a defender, so 814.1.c's [Shield] is live: she stands at 6, with 815.1.c.2 making every other body of yours an invalid assignment until she has lethal.",
+      "THE HONEST BOUND, WHICH THE CARD FACE HIDES. The Cone's two sentences are not one engine. 'When you play this, you may move an enemy unit' fires once, on the turn it lands. 'When you move an enemy unit, you may exhaust this to [Stun] it' is a Triggered Ability, so 383.3.c lets it fire on either player's turn and 416.3.a readies the gear each of your Awakenings — but it needs SOME OTHER card to move an enemy unit before it has anything to stun. On its own, the Cone is one drag plus one stun for 4 Energy and 1 Chaos Power, and thereafter a stun waiting for a mover.",
+      "449.2's invalid-destination list does not bite in a Duel: 449.2.a opens 'In Modes of Play with more than two players' and 449.2.b 'In Modes of Play with teammates', while 487.1 puts two players on the table. So a battlefield with a Staged Combat is a legal destination here.",
+      "The stun is rented, not bought: 424.1.a.2 clears it 'during step 3d of the end of turn cleanup', and 424.1.c keeps the body's full Might as the bar for killing it. What you are buying is one combat in which their unit is outnumbered and mute.",
+      "The gear's exhaust is inside a Triggered Ability, which is why 381 ('All Activated Abilities can only be activated on the appropriate Player's Turn and during an Open State', with 381.1: 'If the source of the Activated Ability is controlled by a player, that is the controller's Main Phase during an Open State') does not confine it — the contrast card is OGN-023 Unlicensed Armory, whose identical-looking exhaust sits in an Activated ability and is your-turn-only."
+    ]
+  },
+  "steps": [
+    "Have Vex, Mocking on the board and 4 Energy plus 1 Chaos Power available.",
+    "Play Blast Cone. Its play trigger moves an enemy unit onto a battlefield you control.",
+    "190.3.a.1 applies Contested for that unit's controller, so 466.2.c.1 designates THEM the Attacker on your turn.",
+    "The Cone's second trigger fires on that move: exhaust it to stun the unit it just moved.",
+    "Vex's trigger fires on the stun: move her to that battlefield for free (421.3.a). As a defender she is 6 Might (814.1.c) with [Tank].",
+    "Combat: 424.1.b silences the stunned attacker, 815.1.c.2 forces their assignment onto Vex, and your garrison assigns freely into a body that answers with nothing."
+  ],
+  "terminatesIn": "engine — one enemy body dragged into your garrison, stunned and outnumbered, with a 6-Might [Tank] in front of it; the drag is once per Cone, the stun repeats only behind another enemy-mover. Nothing here scores.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #169 — matrix families rows 6-18, second pass (docs/phase0/walks/2026-09-07-families-rows-6-18.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "190.3.a: 'Contested is a temporary status applied to a Battlefield when a Unit controlled by a Player who does not currently Control that Battlefield Moves or otherwise becomes present there.' 466.2.c.1: 'The Attacker is the player whose unit(s) applied the Contested status to the Battlefield.' 424.1.b: 'A Stunned Unit does not contribute its might to damage in the combat damage step.' 424.1.a.2: 'Stunned Units lose the Stunned status during step 3d of the end of turn cleanup.' 814.1.c: 'While I am a defender, I have +X [M].' 815.1.c.2: 'Units without Tank are invalid assignments until all units with Tank have lethal damage assigned to them.' 449.2.a: 'In Modes of Play with more than two players, Battlefields with Staged Combats or Combats in Progress are Invalid Destinations...' 381: 'All Activated Abilities can only be activated on the appropriate Player's Turn and during an Open State.' 381.1: 'If the source of the Activated Ability is controlled by a player, that is the controller's Main Phase during an Open State.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #169, second pass over matrix row 8. Card text verbatim from data/corpus_flat.txt; 103.2.b.2, 190.3.a, 190.3.a.1, 381, 383.3.c, 416.3.a, 421.3.a, 424.1.a.2, 424.1.b, 424.1.c, 449.2.a, 449.2.b, 466.2.c.1, 467.2.c, 487.1, 814.1.c, 815.1.c.2 opened in the Core Rules file. Both cards legal in both formats. Card set UNL-055 + UNL-133 is not an existing uses[] set. No unruled reading. The third notable is the entry's own shortfall stated up front: the Cone reads like a repeatable stun engine and is a one-shot drag plus a stun that needs a partner this entry does not name."
+}

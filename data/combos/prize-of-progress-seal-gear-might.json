@@ -1,0 +1,70 @@
+{
+  "id": "prize-of-progress-seal-gear-might",
+  "name": "Prize of Progress — your Power base was already paying it",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-075",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E4 P1 M3. 'When you use an activated ability of a gear, give me +1 Might this turn.' It counts ACTIVATIONS, not gear, so three activations of one gear would be three — except that an exhaust cost allows only one a turn per copy."
+    },
+    {
+      "card": "OGN-120",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Mind gear, E0 P1. 'exhaust: [Reaction] — Add 1 Mind.' A Seal is played for no Energy and is the Mind deck's Power base; every activation is one it was going to make anyway."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both mono-Mind (103.2.b.1), so any Mind legend runs the pair.",
+      "The Seals must be ready — 315.1.b readies them every Awaken."
+    ],
+    "notable": [
+      "THE POINT IS THAT THE TRIGGERS ARE ALREADY BEING PAID FOR. A Seal of Insight costs E0 and 1 Power to play and exists to add Mind Power; a Mind deck taps them regardless of what else is on the board. Prize of Progress collects +1 Might from each of those activations at no additional cost, so three Seals put it at M3 + 3 = M6 on any turn you use your Power base — and 709 makes M6 [Mighty], which it was not at M3.",
+      "The honest ceiling, and it is small. Each Seal's ability carries its own exhaust, so it is one activation per copy per turn (315.1.b readies them at the next Awaken); 103.3.b caps the Seals at three. Every other gear in the deck adds its own activation, and the matrix counted 62 'partners' for this trigger only because the cause regex is a bare exhaust symbol — most of those are gear you would never activate on the same turn. The real number is however many gear abilities your turn actually uses.",
+      "The bonus is 'this turn', so it is a combat and defence number, not a permanent one, and it is a continuous modifier rather than a 702 buff — 702.3 never caps it and it stacks with a real buff.",
+      "What it does NOT do: nothing in mono-Mind converts Might into points (#97 measured that only OGN-034's excess-damage threshold does, and that is Fury), so this is a body that defends better on the turns you spend Power, and no more. The entry claims exactly that.",
+      "SFD-075 appears in no catalogued entry, and neither does the pairing; the Seal is in the deck of nearly every Mind list already, which is what makes the marginal cost of the trigger zero."
+    ]
+  },
+  "steps": [
+    "Play the Seals of Insight (E0 + 1 Power each) as your ordinary Mind Power base.",
+    "Play Prize of Progress (E4 + 1 Power).",
+    "On any turn you tap a Seal for Mind Power, its activated ability fires Prize of Progress: +1 Might this turn.",
+    "Three Seals tapped is +3, putting it at M6 — over 709's threshold of 5, so it is [Mighty] for that turn.",
+    "315.1.b readies the Seals at the next Awaken and the cycle repeats for free."
+  ],
+  "terminatesIn": "engine only — +1 Might per gear activation you were making anyway, so about +3 on a turn that uses three Seals, and it lasts only that turn. Nothing here scores.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06, issue #161 — the CAUSE/TRIGGER matrix, family slice rows 40-47 (docs/phase0/walks/2026-09-06-finisher-feeders.md §18)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "315.1.b: '1. The Turn Player readies all Game Objects they control that are able to be readied.' 709: 'A Unit \"becomes Mighty\" at the moment its Might changes from being less than 5 to being 5 or greater.' 702.3: 'There can only be one Buff on a Unit at a time.'"
+    },
+    {
+      "title": "Issue #161 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/161",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-finisher-feeders.md §18), issue #161, from the CAUSE/TRIGGER matrix row 43. Card set checked first (SFD-075 + OGN-120: no exact match; SFD-075 appears in NO catalogued entry). Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.1, 103.3.b, 315.1.b, 702.3, 709. The manager's warning that this row's 62 'partners' are a noise count from a bare-exhaust cause regex is correct and is stated in the entry's own notable rather than hidden — the real partner count is the number of gear activations a turn actually makes. Trap check: no attack; no [Repeat]; no [Temporary]; no token; no recall; the Might bonus is a continuous modifier, not a 702 buff; 167 is not touched, since the Power the Seals add is spent in the phase it is added."
+}

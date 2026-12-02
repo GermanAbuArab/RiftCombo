@@ -23,7 +23,7 @@ import { clip, renderDocument } from "./layout.js";
  * The audit register speaks its own language, and the player is not expected to know it (#72). The
  * notes stay verbatim — they are the record this catalogue stands on and their precision is worth more
  * than their prose — so the four terms are translated beside them instead of being edited out of
- * `data/combos.json`.
+ * `data/combos/`.
  */
 export const AUDIT_KEY = "REFUTE = a refutation pass, with its date and verdict · WOUNDED = the pass found a flaw and the entry was rewritten · BUDGETED = the pass checked the recycle-and-draw ledger · lens = the hunt that proposed it.";
 

@@ -44,7 +44,7 @@ const plain = (para) =>
  * An id is an address for the play page to link, not a phrase for an index to print, so the lede
  * swaps each backticked id the catalogue knows for that entry's name; an id the catalogue does not
  * know is left as written, because a wrong name is worse than a raw one. `nameOf` is supplied by
- * `build-web.mjs` from `data/combos.json`; the default resolves nothing, which keeps this module
+ * `build-web.mjs` from the combo catalogue; the default resolves nothing, which keeps this module
  * free of the catalogue and the tests honest about which half they exercise.
  */
 const nameIds = (para, nameOf) => para.replace(/`([a-z0-9]+(?:-[a-z0-9]+)*)`/g, (m, id) => nameOf(id) ?? m);

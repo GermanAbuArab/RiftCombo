@@ -1,0 +1,12 @@
+{
+  "why": "\"calculations\" is \"instructions\", Ignored as 359.3.e.6 defines it; both worked examples (Baited Hook looks but cannot choose; Strike Down's instructions on the null Might are ignored) are word for word. `part` rewrites a quote of the first sentence, in either quote mark the citers print around null; `was` keeps on 07-16 an entry that prints the 07-16 clause (#717).",
+  "to": "359.3.e.12",
+  "from": "be6f18816895b7bc",
+  "as": "c82a1a6fe4fbe78d",
+  "by": "#717",
+  "was": "calculations based on it",
+  "part": {
+    "that check returns `null` and all calculations based on it are ignored": "that check returns `null` and all instructions based on it are Ignored",
+    "that check returns “null” and all calculations based on it are ignored": "that check returns “null” and all instructions based on it are Ignored"
+  }
+}

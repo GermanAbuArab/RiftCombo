@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { loadCatalogue } from "../src/load.js";
 import { BUDGET_MS } from "./budget.js";
 
 /**
@@ -281,7 +282,7 @@ describe("the allocator's ordering constraint", () => {
 
 /**
  * POWER INCOME (#501), pinned against REAL card text through `--price`, because the line it rests on
- * declares no Seal in `data/combos.json` and the clock could not see one until this.
+ * declares no Seal in `data/combos/` and the clock could not see one until this.
  *
  * The cards are the ones PR #500 walked for `tryndamere-brambleback-conquer` - OGN-040 Seal of Rage,
  * three UNL-029 Red Brambleback (E4 + 1), two OGN-034 Tryndamere (E7 + 2) - with SFD-004 Bushwhack
@@ -736,7 +737,7 @@ describe("anyBodies: which unit a body is (#517)", () => {
     const lines = m![4]!.trim().split("\n");
     expect(lines.length).toBe(Number(m![3]));
     // A second instrument: the identities read off the rows themselves, for the rows that carry bodies.
-    const combos = JSON.parse(readFileSync("data/combos.json", "utf8")).combos as { id: string; anyBodies?: { count: number } }[];
+    const combos = loadCatalogue().combos as { id: string; anyBodies?: { count: number } }[];
     const withBodies = new Set(combos.filter((c) => c.anyBodies?.count).map((c) => c.id));
     const doms = new Set<string>();
     for (const line of out.split("\n")) {
@@ -873,7 +874,7 @@ describe("[Hidden], the copy limit and a legend's [Add] (#528)", () => {
     expect(Number(m![1])).toBeGreaterThan(0);
     expect(m![3]!.trim().split("\n")).toHaveLength(Number(m![1]));
     // A second instrument: a named row holds more bodies than three copies of anything can supply.
-    const combos = JSON.parse(readFileSync("data/combos.json", "utf8")).combos as { id: string; anyBodies?: { count: number } }[];
+    const combos = loadCatalogue().combos as { id: string; anyBodies?: { count: number } }[];
     const named = [...m![3]!.matchAll(/^#   (\S+):/gm)].map((x) => x[1]!);
     for (const id of named) expect(combos.find((c) => c.id === id)?.anyBodies?.count, id).toBeGreaterThan(3);
   });
@@ -1353,7 +1354,7 @@ describe("an ability that lives only in effect (#548)", () => {
     const cards = data.cards.map((c) => (c.base === base ? rewrite(c) : c));
     mkdirSync(join(dir, "data"), { recursive: true });
     writeFileSync(join(dir, "data", "cards.json"), JSON.stringify({ ...data, cards }));
-    for (const f of ["combos.json", "legality.json"]) symlinkSync(resolve("data", f), join(dir, "data", f));
+    for (const f of ["combos", "legality.json"]) symlinkSync(resolve("data", f), join(dir, "data", f));
   };
   const moveToEffect = (c: Card): Card => ({ ...c, text: "", effect: [c.text, c.effect].filter(Boolean).join(" ") });
 

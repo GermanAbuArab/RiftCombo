@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { loadCatalogue } from "../src/load.js";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { EDITIONS } from "../scripts/rules-editions.mjs";
 
@@ -167,9 +168,7 @@ export function appearsIn(text: string, keys: FileKey[], edition = "2026-07-16")
 }
 
 type Combo = { id: string; rulesVersion: string; sources?: { title?: string; quote?: string }[] };
-const combos = (
-  JSON.parse(readFileSync(new URL("data/combos.json", root), "utf8")) as { combos: Combo[] }
-).combos;
+const combos: Combo[] = loadCatalogue().combos;
 
 const checks: { id: string; keys: FileKey[]; text: string; edition: string }[] = [];
 let inScope = 0;

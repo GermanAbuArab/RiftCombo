@@ -1,0 +1,86 @@
+{
+  "id": "confront-vi-stormbringer",
+  "name": "Confront makes Vi enter ready, Stormbringer throws her Might at a battlefield and walks her in",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-129",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Body spell, E2, [Action]. 'Units you play this turn enter ready. Draw 1.' It overrides 143.4 for the turn, which is the only reason Vi can act the turn she lands."
+    },
+    {
+      "card": "OGN-036",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Fury unit, E2 P1 M3, [Ganking]. 'Recycle 1 from your trash: Give me +1 Might this turn.' She is both the damage Stormbringer throws and the body that walks in behind it."
+    },
+    {
+      "card": "OGN-250",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Fury/Body spell, E6 P2. 'Choose a friendly unit in your base. Deal damage equal to its Might to all enemy units at a battlefield, then move your unit there.' The unit must be IN YOUR BASE when it is chosen, which is what forces the order."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal",
+    "ability-points"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Fury and Body: OGN-249 Relentless Storm (Volibear), whose 'When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted' fires off the pumped Vi."
+    ],
+    "notable": [
+      "THE WIPE IS WHAT MAKES THE CONQUER FREE, AND #58's FINDING IS EXACTLY THIS SHAPE. Stormbringer kills the garrison BEFORE it moves Vi in, so when she arrives there are no opposing units: 323.8 stages no Combat, a Showdown opens instead (323.7, 323.11) and 348.2.a establishes Control with 348.2.a.1 calling it a Conquer. No attack designation, no damage step, no risk.",
+      "VI HAS TO BE IN YOUR BASE WHEN STORMBRINGER IS CAST. 'Choose a friendly unit in your base' - so Confront first, Vi second, pump third, Stormbringer fourth. Move her early and the spell has nothing to choose.",
+      "SHE ARRIVES READY. Stormbringer's 'move your unit there' is an effect move and 421.3.a puts the exhaust cost only on the Standard Move, so she keeps her ready state and can [Ganking] to the second battlefield for a second point (472 caps per battlefield, not per turn).",
+      "THE MIGHT IS THE TRASH AND IT EXPIRES. 'Give me +1 Might this turn' - so the damage Stormbringer throws is however much trash you spend, and 417.3 stops when the trash is empty. 185 rules out spending a token.",
+      "Bill: 2 + 2 + 6 Energy and 3 Power in one turn, which is a full late-game turn and not a curve play."
+    ]
+  },
+  "steps": [
+    "Play Confront (2 Energy): units you play this turn enter ready, and draw 1.",
+    "Play Vi (2 Energy + 1 Power) to your base; Confront makes her enter ready instead of exhausted (143.4).",
+    "Activate 'Recycle 1 from your trash: Give me +1 Might this turn' as often as the trash allows.",
+    "Play Stormbringer (6 Energy + 2 Power) choosing Vi in your base: it deals her whole Might to every enemy unit at a battlefield, then moves her there.",
+    "With the garrison gone there is nothing to fight: a Showdown opens and Control is established (348.2.a), which is a Conquer (348.2.a.1) and Scores.",
+    "She is still ready, so [Ganking] Standard Move to the second battlefield and conquer that too."
+  ],
+  "netPerIteration": "one battlefield wiped and two points, for 10 Energy and 3 Power plus one card of trash per point of damage",
+  "terminatesIn": "a single very large turn - a wipe plus two points; not a loop",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Zachary Mango, \"Volibear Relentless Storm Deck Tech\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=lIJi0j1jJkE&t=876",
+      "date": "2026-01-04",
+      "quote": "[14:36] you just hold your VI into your hand. You play your VI. you have 10 or you have eight mana or you have 10 mana, you play your VI, you recycle a bunch of stuff and then you stormbringer your VI. It guarantee wipes anything that any deck could put in there assuming you have the cards in your yard and you will have them at in the late game.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md), issue #62 section 2.6. OGN-249 Relentless Storm had no entry. #62's table describes this row as a 'three-card combo, double conquer win'; the source it cites talks about a board WIPE and never mentions two battlefields, so the second conquer is the walk's, and it is legal for a reason the catalogue already established in #58 - a battlefield whose garrison is gone is taken with no Combat and no Attacker designation. The order is the part that is easy to get wrong and it is written into the steps: Stormbringer chooses a unit IN YOUR BASE. Card text verbatim from data/corpus_flat.txt. Trap check: no attack trigger is used, so 383.4.e/463 cannot bite; no [Repeat]; no [Temporary]; no token recycled (185); no recall. Depends on no unruled reading."
+}

@@ -1,0 +1,67 @@
+{
+  "id": "rengar-trophy-hunter-poppy-ambush-verb-attack",
+  "name": "822.1.d - Rengar is Riot's own example of [Ambush] as a VERB, and it widens the destination without widening the speed",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-120",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E5 P1 M6. '[Ambush] (You may play me as a [Reaction] to a battlefield where you have units.) I can [Ambush] to a battlefield where there are enemy units (even if you don't have units there).' The second sentence is the verb use 822.1.d exists for, and Riot's own worked example quotes it."
+    },
+    {
+      "card": "UNL-178",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E6 P1 M5. 'You may spend 3 XP as an additional cost to play me. If you do, I cost :rb_energy_3: less. [Ambush] (You may play me as a [Reaction] to a battlefield where you have units.) [Tank] (I must be assigned combat damage first.)' She is the body that can only arrive AFTER Rengar, and she is what keeps him alive."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Rengar is mono-Body and Poppy mono-Order, so 103.2.b.1 needs a Body/Order legend and the census gives five names: The Boss (OGN-269), Might of Demacia - Starter (OGS-023), Grand Duelist (SFD-205), Keeper of the Hammer (UNL-203), Matriarch of War (VEN-153).",
+      "Neither card is Signature (checked against data/cards.json), so 103.3.d.2 narrows nothing, and neither appears in data/legality.json in any format."
+    ],
+    "notable": [
+      "822.1.d WAS CITED BY NOTHING AND ITS WORKED EXAMPLE IS THIS CARD BY NAME: 'Ambush can also appear as a verb on a card. In such a case, the verb is taken to mean \"play with the permissions of the Ambush keyword.\"' Riot then writes it out - 'Rengar, Trophy Hunter reads in part \"I can [Ambush] to a battlefield where there are enemy units, even if you don't have units there.\" This ability expands the normal permissions of the Ambush keyword to include battlefields where there are enemy units.'",
+      "THE VERB WIDENS THE DESTINATION AND NOT THE SPEED, AND THAT IS THE READING THE CATALOGUE WAS MISSING. 822.1.b is TWO clauses joined by 'and': 'I may be played to a battlefield where you control Units' and 'I have [Reaction] as long as I'm being played to a battlefield where you control Units.' Rengar's own text lifts the first at a battlefield where you control nothing; the SECOND carries its own condition, which is unmet there. So his signature play is a Main Phase play, not a Reaction. UNL-166 Stalking Wolf loses the Reaction half for exactly the same reason, which this project had explained from card text alone.",
+      "THE COUNTED SET, WITH ITS MEMBERS. Measured 2026-09-07 over data/corpus_flat.txt: fourteen cards print [Ambush] and exactly TWO use it as a verb - UNL-120 Rengar, Trophy Hunter and UNL-166 Stalking Wolf. 822.1.d's SECOND worked example, a card reading 'Opponents can only [Ambush] at any time they could play cards with [Action]', has no counterpart in the pool, so the restricting half of the rule is dead letter today. 822.2 adds that 'Multiple instances of Ambush are redundant.'",
+      "HE ATTACKS WITHOUT MOVING, WHICH IS WHAT THE WIDENED DESTINATION BUYS. 190.3.a.1 applies Contested status to units 'moving to or being played to' a battlefield, and 466.2.c.1 makes the Attacker 'the player whose unit(s) applied the Contested status', so Rengar is the Attacker with no Standard Move: 144.2's exhaust is the Move's price alone and never comes up, and 143.4's entering exhausted costs nothing, since neither 466.2.c.3 nor 467.2.b filters by state. 323.8 then stages the Combat at the next Cleanup and 323.12 opens it. He is the pool's third card that attacks without moving, beside SFD-093 Dauntless Vanguard and OGN-161 Deadbloom Predator - and the only one that reaches a battlefield where you control nothing.",
+      "WHAT POPPY ADDS, AND WHY SHE CAN ONLY COME SECOND. Once Rengar is standing there, 822.1.b's ordinary condition is satisfied - you control units at that battlefield - so every [Ambush] body in the deck can now arrive at [Reaction] speed inside the combat he opened (813.1.c.1), and 466.2.c.3.a hands it the Attacker designation at the following Cleanup. Poppy is the one to send: 815.1.b is short for 'I must be assigned lethal damage before any other unit with the same controller as me that does not have [Tank] during the Combat Damage step', and 815.1.c.2 makes Rengar an INVALID assignment until she has lethal. Her Might 5 is the toll and his Might 6 is what survives to hold the ground.",
+      "WHAT IT COSTS AND WHAT DOES NOT IMPROVE IT. Rengar is 5 Energy + 1 Power, Poppy 6 Energy + 1 Power or 3 Energy + 1 Power if you spend 3 XP - and 730.2 makes that a real reduction of your XP, so any [Level N] rung you were standing on goes Inactive (824.1.d). 815.2: 'Multiple instances of Tank are redundant', so a second Tank grant on Poppy buys nothing, and 815.1.c.2 means a SECOND Tank body would only widen the set the defender may choose from.",
+      "THE POINT IS NOT AUTOMATIC. 468.5 establishes Control only for a player who did not already control the battlefield, and 468.3.a needs you to be the only player with units remaining after the damage step; 467.2.c assigns each side its summed Might. Eleven attacking Might against their garrison is what has to be enough - the line manufactures the attack, not the win."
+    ]
+  },
+  "steps": [
+    "In your Main Phase, play Rengar, Trophy Hunter (5 Energy + 1 Body Power) directly to a battlefield the opponent occupies and you do not control. 822.1.d makes the verb 'play with the permissions of the Ambush keyword', and his own sentence widens those permissions to that battlefield.",
+    "Note the speed: 822.1.b's Reaction clause is conditioned on 'a battlefield where you control Units', which is false there, so this play is Main Phase only.",
+    "190.3.a.1 applies Contested status because he was PLAYED to the battlefield; 466.2.c.1 makes you the Attacker with no move, so no exhaust is paid and 143.4 costs nothing.",
+    "323.8 stages the Combat at the next Cleanup and 323.12 opens it.",
+    "Inside the Showdown, play Poppy with ordinary [Ambush] at [Reaction] speed (813.1.c.1) - legal now, because Rengar is a unit you control there. 466.2.c.3.a gives her the Attacker designation at the following Cleanup, so she is in this damage step.",
+    "467.2.c assigns the defender's summed Might; 815.1.c.2 forbids assigning any of it to Rengar until Poppy has taken lethal five."
+  ],
+  "terminatesIn": "engine - an attack opened at a battlefield where you had no presence, with a Tank absorbing the first five damage; the Conquer follows only if the garrison dies (468.3.a, 468.5), and nothing here scores by itself",
+  "netPerIteration": "one combat manufactured at a battlefield you do not control, for two cards and no Standard Move",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #191 - uncited Core Rules sub-rules 500-899 (docs/phase0/walks/2026-09-07-uncited-subrules-500-899.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "822.1.d: 'Ambush can also appear as a verb on a card. In such a case, the verb is taken to mean \"play with the permissions of the Ambush keyword.\"' 822.1.b: 'It is functionally short for \"I may be played to a battlefield where you control Units\" and \"I have [Reaction] as long as I'm being played to a battlefield where you control Units.\"' 822.2: 'Multiple instances of Ambush are redundant.' 815.1.b: 'It is functionally short for \"I must be assigned lethal damage before any other unit with the same controller as me that does not have [Tank] during the Combat Damage step.\"' 815.1.c.2: 'If more than one unit with Tank is present with the same controller in Combat, damage may be assigned to any of them. Units without Tank are invalid assignments until all units with Tank have lethal damage assigned to them.' 815.2: 'Multiple instances of Tank are redundant.' 143.4: 'Units enter the Board exhausted.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #191, session rc-walk-fc, batch 2. 822.1.d was uncited by data/combos.json and data/synergies.json before this entry even though its worked example names UNL-120 by name. The load-bearing new reading is that 822.1.b is two separately conditioned clauses, so the verb widens WHERE and never WHEN - it generalises the note the catalogue already carried for UNL-166 Stalking Wolf. Card text verbatim from data/corpus_flat.txt. No unruled reading."
+}

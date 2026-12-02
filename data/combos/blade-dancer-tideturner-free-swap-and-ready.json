@@ -1,0 +1,67 @@
+{
+  "id": "blade-dancer-tideturner-free-swap-and-ready",
+  "name": "Tideturner is Riot's own worked example for the 811.1.d.2 escape — a free swap across the board, and Blade Dancer readies what it moved",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-195",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Calm/Chaos legend. 'When you choose a friendly unit, you may exhaust me and pay :rb_rune_rainbow: to ready it. When you conquer, you may pay :rb_energy_1: to ready me.'"
+    },
+    {
+      "card": "OGN-199",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E2 M2, [Hidden]. 'When you play me, you may choose a unit you control at another location. Move me to its location and it to my original location.'"
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "The legend IS Blade Dancer (SFD-195, second printing SFD-246) — she is in the list as the legend, so this is a one-legend line by construction, and the Calm/Chaos identity is hers.",
+      "1 rainbow Power for her trigger's base cost, and a friendly unit somewhere worth relocating."
+    ],
+    "notable": [
+      "THE RULES BOOK NAMES THIS CARD, AND THE QUOTE IS THE REASON THE SWAP IS NOT CONFINED. 811.1.d.2 confines a hidden card's play-effect targets to the battlefield it was hidden at 'unless the ability explicitly restricts targeting in a way that makes this impossible', and Riot's own example under it reads: 'Tideturner is a unit with Hidden and \"When you play me, you may choose a unit you control at another location. Move me to its location and it to my original location.\" Because its play effect has a targeting restriction that can never be fulfilled by a unit at its battlefield, its target may be chosen freely from among the available options.' So the swap reaches the whole board — the one hidden play effect in the pool that does.",
+      "TWO UNITS MOVE AND NEITHER PAYS. 420.3.a puts the exhaust cost on the Standard Move alone ('The Cost is Exhausting one or more Units'), and this is an effect move, so a big body walks to the front and a small one walks home with nothing exhausted and no [Ganking] needed (810.1.c.3).",
+      "AND BLADE DANCER READIES THE ONE THAT WAS CHOSEN. Her trigger watches 'when you choose a friendly unit', which the Tideturner's play effect does; 204.3.a makes the cost written at the start of a Triggered Ability's effect its BASE cost, so exhausting her and paying 1 rainbow is what finalizes the trigger onto the Chain, not something you decide on resolution. The readied unit is the swapped one — so it arrives at its new location with its exhaust available.",
+      "WHAT THE READY IS WORTH DEPENDS ON WHOSE TURN IT IS, AND THE ENTRY IS EXPLICIT. On your own turn it is a Standard Move (144.2) or an exhaust-cost ability. Inside a Closed State it is worth nothing unless the readied unit's ability carries [Action] or [Reaction] — 144.1.b forbids the move and 381 confines Activated Abilities to 'the Controlling Player's Turn and during an Open State'. So play the Tideturner from face down on YOUR turn for this line; the free-on-their-turn option is a different, weaker use.",
+      "Her second sentence is the refill: 'When you conquer, you may pay :rb_energy_1: to ready me', so a conquer buys a second choose-and-ready in the same turn — and 470 plus 485.4 cap a Duel at two conquers, so at most three of her triggers a turn (one from the Awakening, two from conquers).",
+      "The Tideturner's arrival applies Contested (190.3.a.1) if it lands where you do not already control, which makes you the Attacker (464.2.c.1); the unit swapped OUT leaves that battlefield, which by 323.6 can cost you control of it if it was the only body there. Swap into a fight, not out of one you are holding.",
+      "355.5.b IS WHY THE CHOICE CANNOT BE ANSWERED AT THE MOMENT OF PLAY (upgrade 2026-09-12, #187 batch 7). 355.5.b exempts a permanent`s own Triggered Abilities from the Make Relevant Choices step - *\"The target will be chosen when the ability triggers\"* - so the body is already on the board when its own ETB chooses, and an opponent reacting to the card BEING PLAYED is acting before the choice exists. Their real window is after finalization, when 337.1 has already locked it."
+    ]
+  },
+  "steps": [
+    "Run Blade Dancer as the legend. Hide Tideturner at a battlefield you control for 1 rainbow (811.1.b).",
+    "On your own turn, play Tideturner from face down for 0 Energy.",
+    "Its play effect chooses a unit you control at another location — unconfined, per 811.1.d.2's own worked example — and swaps the two.",
+    "Blade Dancer's trigger fires on that choice: exhaust her and pay 1 rainbow to finalize it (204.3.a, 383.3.b.1).",
+    "Ready the swapped unit. It is now at its new location with its exhaust available for a Standard Move (144.2) or an exhaust-cost ability.",
+    "If you conquer this turn, pay 1 Energy to ready Blade Dancer and do it again on the next choose."
+  ],
+  "terminatesIn": "engine — one free board-wide swap and one ready per choose, up to three times a turn (Awakening plus two conquers, 470 + 485.4); nothing here scores",
+  "netPerIteration": "-1 rainbow, two units relocated with nothing exhausted, one of them readied",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #169 — matrix families rows 6-18, second pass (docs/phase0/walks/2026-09-07-families-rows-6-18.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16",
+      "quote": "811.1.d.2 and its Tideturner example: 'Because its play effect has a targeting restriction that can never be fulfilled by a unit at its battlefield, its target may be chosen freely from among the available options.' 420.3.a: 'The Cost is Exhausting one or more Units.' 810.1.c.3: 'It does not give additional abilities or activations of Movement, only new options for the Standard Move.' 204.3.a: 'When Costs within Instructions appear as the first part of the effect in triggered abilities, the cost is taken to be the base cost of the triggered ability. It must be paid to finalize the triggered ability.' 381: 'All Activated Abilities can only be activated on the Controlling Player's Turn and during an Open State.' 144.1.b: 'This action cannot be performed during a Closed State.' 470: 'A player may only Score, from either method, once per Battlefield per turn.'"
+    }
+  ],
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #169, second pass over matrix row 12 (trigger card SFD-195 Blade Dancer, 9 partners, 3 entries before this walk). Card text verbatim from data/corpus_flat.txt; 144.1.b, 144.2, 190.3.a.1, 204.3.a, 323.6, 381, 383.3.b.1, 420.3.a, 464.2.c.1, 470, 485.4, 810.1.c.3, 811.1.b, 811.1.d.2 opened in the Core Rules file. Both cards legal in both formats; neither is a Signature card. Card set SFD-195 + OGN-199 is not an existing uses[] set. No unruled reading. Five of Blade Dancer's nine matrix partners are false positives and are refused in the walk document, not here: UNL-139 Bone Skewer and VEN-104 / VEN-114 choose a card in a hand or a trash rather than a friendly unit on the board, and VEN-106 Wind and Ghosts removes the chosen unit before the ready could land."
+}

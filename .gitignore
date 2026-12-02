@@ -21,3 +21,8 @@ strix_runs/
 security_runs/
 .gstack/
 out/
+
+# The one-file combo catalogue web/main.ts imports, assembled from data/combos/ (#807)
+build/generated/
+# The remap report, rebuilt from the data by scripts/remap-rules.mjs on every run (#807)
+docs/rules-diff/remap-2026-10-09.md

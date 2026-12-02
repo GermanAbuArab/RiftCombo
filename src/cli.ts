@@ -18,7 +18,7 @@ const maxMissing = Number(flag("--max-missing") ?? 2);
 const cards = loadCardIndex();
 const { combos, features } = loadCombos();
 const errors = validateCombos(combos, features, cards);
-if (errors.length) { console.error("combos.json invalid:\n  " + errors.join("\n  ")); process.exit(1); }
+if (errors.length) { console.error("data/combos/ invalid:\n  " + errors.join("\n  ")); process.exit(1); }
 const variants = generateVariants(combos, cards);
 
 const input = existsSync(target) ? readFileSync(target, "utf8") : target;

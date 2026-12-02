@@ -1,0 +1,84 @@
+{
+  "id": "faefolk-star-spring-drag",
+  "name": "The Faefolk drags an enemy unit onto your battlefield, and Star Spring sends the Faefolk home to do it again",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-112",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Body unit, E2 M1. 'When I move to a battlefield, you may move an enemy unit to that battlefield.' 2 Energy for a body that decides where the opponent's units stand."
+    },
+    {
+      "card": "UNL-215",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BOARD",
+      "note": "Colorless battlefield. 'The first time a player plays a non-token unit here each turn, they may move another unit they control here to its base.' The free return trip that makes the drag repeatable."
+    },
+    {
+      "card": "UNL-002",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Fury unit, E2 M1, [Ambush], [Assault 2]. The cheap non-token body you play at the Spring to fire its trigger - any would do, and this one is the source's and also attacks for 3."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Fury and Body: UNL-183 Pridestalker (Rengar), which the source plays; Star Spring is Colorless."
+    ],
+    "notable": [
+      "THE DRAGGED UNIT MAKES ITS OWN CONTROLLER THE ATTACKER, ON YOUR TURN. 190.3.a and 190.3.a.1 apply Contested according to the moved unit's CONTROLLER, not according to who caused the move, so an enemy body you pull onto your battlefield contests it for them and 466.2.c.1 makes them the Attacker. 466.2.d.1 then puts the Defender's triggers on the Combat Chain last, which by 340.1 resolves them first. That is the whole point of the card and it is #58's finding applied to a different pair.",
+      "THE BATTLEFIELD IS RANDOM AND CANNOT BE DOUBLED UP: random 1 of 3 in Duel (487.5) and Skirmish (489.5), chosen in Match (488.5); 103.5.c and Tournament Rules 402.1 forbid a second copy by name.",
+      "'The first time a player plays a non-token unit here each turn' IS THE THROTTLE. Once a turn, and the unit played must be a real card - 185 makes a token ineligible, so a token generator cannot substitute for Inferna.",
+      "THE RETURN IS A MOVE, NOT A RECALL. Star Spring says 'move another unit they control here to its base', so 448.1 applies and any 'when I move' text on the returning unit still fires; 458 never comes into it.",
+      "Different pair from faefolk-challenger-forced-attacker, which uses the same UNL-112 with UNL-105 to buy one forced attack. This one buys a forced attack EVERY turn, because Star Spring pays the Faefolk's way home for free."
+    ]
+  },
+  "steps": [
+    "Star Spring is your battlefield and you control it. The Faefolk is in your base, ready.",
+    "Standard Move the Faefolk to Star Spring (144.4.a, cost is the exhaust). Its trigger: move an enemy unit to that battlefield.",
+    "That enemy unit applies Contested for ITS controller (190.3.a.1), so the Combat that stages makes them the Attacker on your turn (466.2.c.1).",
+    "Play Inferna at Star Spring with [Ambush] (2 Energy): it is the first non-token unit played there this turn, so Star Spring lets you move another unit you control there back to its base - the Faefolk.",
+    "Next turn the Faefolk is ready again (315.1.b) and the whole thing repeats."
+  ],
+  "netPerIteration": "one enemy unit dragged onto your battlefield per turn, for 2 Energy and the Faefolk's exhaust; the Faefolk goes home free",
+  "terminatesIn": "engine only - one forced reposition a turn, throttled by Star Spring's once-per-turn clause",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Hazmatt (Riftbound), \"Guide to Rengar in the Unleashed Meta [hazmatt.gg]\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=aePfGcia5fY&t=1679",
+      "date": "2026-06-02",
+      "quote": "[27:59] when you have Starspring out, Starspring is absolutely one of my favorite battlefields for this deck because you have Starspring out, you know, like I was telling you, you play Fa[e]folk turn one, and then on turn two, you move into the Starspring and you pull the opponent's unit in, and then you play Inferna, trigger Starspring, drop the Fa[e]folk back, and then you can use it again the next turn. And pretty much just continuously do this over and over and over again",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md), issue #62 section 2.6. The catalogue already had UNL-112 in faefolk-challenger-forced-attacker; what is new here is that Star Spring turns a one-shot into a per-turn engine by paying the return trip. The rule that makes the drag worth anything - Contested keys on the moved unit's controller, so THEY become the Attacker on YOUR turn - was established by the #58 walk and is applied, not re-derived. Card text verbatim from data/corpus_flat.txt. Trap check: no [Repeat]; no [Temporary]; no token is played at the Spring (185 would make it ineligible anyway); the return is a move and not a recall; 143.4 means Inferna arrives exhausted, which does not matter since it is played for the trigger. Depends on no unruled reading."
+}

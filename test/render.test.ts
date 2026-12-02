@@ -2,6 +2,7 @@ import { existsSync, mkdtempSync, readdirSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { loadCatalogue } from "../src/load.js";
 import { BUDGET_MS } from "./budget.js";
 import { authoredWords, comboPage, CURRENT_RULES_VERSION, rulesLine, rulesNotice, THIN_WORDS, type ComboContext } from "../src/render/combo.js";
 import { AD_LOADER_SCRIPT, isAdPath } from "../src/render/ad-loader.js";
@@ -27,7 +28,7 @@ import { appShell, ORIGIN as SEO_ORIGIN, SLUG_SHAPE, pageFileProblem, sitemapEnt
 const root = new URL("..", import.meta.url).pathname;
 const data = (f: string) => stripInternalDeep(JSON.parse(readFileSync(join(root, "data", f), "utf8")));
 const cardsFile = JSON.parse(readFileSync(join(root, "data", "cards.json"), "utf8")) as { resultsUpdatedAt: string; cards: object[] };
-const combos = (data("combos.json") as { combos: Combo[] }).combos;
+const combos = (stripInternalDeep(loadCatalogue()) as { combos: Combo[] }).combos;
 const plays = (loadPlays(root) as Play[]).map((p) => ({ ...p, file: `docs/plays/${p.slug}.md` }));
 const input: SiteInput = {
   combos,
@@ -346,7 +347,7 @@ describe("the build writes a file for every sitemap URL (#286)", () => {
   it("refuses a combo id or play slug outside the slug shape (#557)", () => {
     const out = mkdtempSync(join(tmpdir(), "render-"));
     for (const id of ["../x", "a/b", "A-B", "", "a--b", "-a", "a.b", "a b"]) {
-      expect(() => writePages(out, [{ file: `combos/${id}.html`, html: "", sources: ["data/combos.json"] }]), JSON.stringify(id)).toThrow(/data\/combos\.json/);
+      expect(() => writePages(out, [{ file: `combos/${id}.html`, html: "", sources: ["data/combos"] }]), JSON.stringify(id)).toThrow(/data\/combos/);
     }
     expect(() => writePages(out, [{ file: "../escape.html", html: "" }])).toThrow(/outside/);
     expect(() => writePages(out, [{ file: "plays/ok-slug.txt", html: "" }])).toThrow(/outside/);
@@ -355,8 +356,8 @@ describe("the build writes a file for every sitemap URL (#286)", () => {
 
   it("writes nothing when a later page is bad (#557)", () => {
     const out = mkdtempSync(join(tmpdir(), "render-"));
-    const batch = [{ file: "combos/good-one.html", html: "x" }, { file: "combos/../bad.html", html: "x", sources: ["data/combos.json"] }];
-    expect(() => writePages(out, batch)).toThrow(/data\/combos\.json/);
+    const batch = [{ file: "combos/good-one.html", html: "x" }, { file: "combos/../bad.html", html: "x", sources: ["data/combos"] }];
+    expect(() => writePages(out, batch)).toThrow(/data\/combos/);
     expect(readdirSync(out)).toEqual([]);
   });
 

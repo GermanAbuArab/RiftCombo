@@ -14,7 +14,8 @@
 // Rank: most forced-ordering hits, then most steps. First committed for #231 (2026-09-25); the
 // instrument was written for #200 on 2026-09-14 and read 771 entries / 262 / 102 then.
 import { readFileSync, readdirSync } from "node:fs";
-const db = JSON.parse(readFileSync("data/combos.json", "utf8")).combos;
+import { loadCombos } from "./lib/combos.mjs";
+const db = loadCombos(process.cwd()).combos;
 const cards = JSON.parse(readFileSync("data/cards.json", "utf8")).cards;
 const dom = new Map(), isLeg = new Map();
 for (const c of cards) if (!dom.has(c.base)) { dom.set(c.base, c.domains); isLeg.set(c.base, c.type.includes("legend")); }

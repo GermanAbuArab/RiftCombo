@@ -1,0 +1,71 @@
+{
+  "id": "svellsongur-ribbon-dancer-fiora-mass-ready",
+  "name": "Ribbon Dancer × three Svellsongur under Fiora — four units over the Mighty line in one move",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-038",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E3 M3. 'When I move to a battlefield, give another friendly unit +1 Might this turn.' Each instance chooses its own target."
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm gear, E3 P1, M+0, [Equip] 1 Energy + 1 Calm Power. Three on the Dancer give 3 + 1 = 4 instances (R36 = B, #706)."
+    },
+    {
+      "card": "SFD-180",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Order unit, E3 M3. 'When a unit you control becomes [Mighty], you may pay 1 Order Power to ready it.'"
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm (Ribbon Dancer, Svellsongur) and Order (Fiora) — OGN-261 Radiant Dawn, SFD-247 Emperor of the Sands, UNL-195 / UNL-233 Green Father, VEN-147 Eye of Twilight."
+    ],
+    "notable": [
+      "709 IS AN EVENT AND THE +1 IS EXACTLY THE RIGHT SIZE FOR IT. 708 makes a unit Mighty at 5+ Might and 709 says it 'becomes Mighty at the moment its Might changes from being less than 5 to being 5 or greater' — with the worked example 'A Unit with Might 4 that gets +1 becomes Mighty.' Ribbon Dancer's +1 is that example, four times over, each instance choosing a different friendly unit.",
+      "SO THE ENGINE IS CAPPED BY YOUR BOARD, NOT BY THE GEAR. Only a body sitting at exactly 4 Might converts a +1 into a ready; a 3-Might body needs two instances aimed at it and a 5-Might body is already Mighty, which 709's own example spells out ('A Unit with Might 5 that gets +1 does not become Mighty, because it was already Mighty'). Four instances therefore ready at most four units, and in practice as many 4-Might bodies as you have. The entry declares the mechanism, not a promised number.",
+      "IT IS A CONTINUOUS MODIFIER, NOT A BUFF. 'Give another friendly unit +1 Might this turn' places no 702 buff counter, so 702.3's one-per-unit cap never applies and two instances aimed at the same 3-Might body stack to 5 — the same distinction CLAUDE.md draws for Lee Sin, Centered and Soul Shepherd. It also means nothing here feeds a 'spend a buff' cost (OGN-146 Wallop, SFD-101 Fae Dragon): those need a real buff, and this is not one.",
+      "The readies are the product: 1 Order Power each, on units that have already acted this turn. That is a second Standard Move (144.2 charges the exhaust), a second activation of any exhaust ability, or a defender readied mid-turn. Four Order Power is twice #44's free floor of 2 a turn, so the honest ceiling is two or three readies unless a Power engine is behind it.",
+      "The Dancer must MOVE to a battlefield each turn to fire, and 'another friendly unit' excludes herself. She is a 3-Might body at M+0 from the gears (137.3), and 137.3.a detaches all three when she dies.",
+      "Cost, counted whole: Ribbon Dancer 3 Energy, Fiora 3 Energy, each Svellsongur 3 Energy + 1 Calm Power to play PLUS 1 Energy + 1 Calm Power to [Equip]. 18 Energy and 6 Calm Power, then 1 Order Power per ready."
+    ]
+  },
+  "steps": [
+    "Play Fiora, Worthy (3 Energy) and Ribbon Dancer (3 Energy).",
+    "Attach Svellsongur A, B and C to the Dancer: each copies only her printed text in the copy layer (479.1.d, 479.1.b.1), never the Effect Text another Svellsongur appended (479.1.c, 479.3.c), and 478.2 applies each copy once, so in any attach order (482.3) 2, then 3, then 4 instances of 'When I move to a battlefield, give another friendly unit +1 Might this turn' (435.1.c; R36 = B; R6 = A as R36 narrows it).",
+    "Main Phase: standard-move the Dancer to a battlefield (144.1.a, 144.2, 144.4.a).",
+    "Resolve the four instances one at a time, aiming each at a different friendly unit sitting at exactly 4 Might. Each crosses the line and 709 fires 'becomes Mighty'.",
+    "Fiora's trigger goes up for each: pay 1 Order Power to ready that unit. Every readied body can now move again, defend, or pay a second exhaust cost.",
+    "Repeat next turn once the Dancer is home and readied at Awaken (315.1.b)."
+  ],
+  "netPerIteration": "up to 4 friendly units readied per move, one Order Power each, capped by how many sit at exactly 4 Might",
+  "terminatesIn": "engine — a mass untap; it scores nothing by itself",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rules svellsongur-copy and fiora-buff-ready (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #725 - the R36 re-walk 4/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "notes": "AUTHORED 2026-09-06 from issue #160. SFD-038 was an uncatalogued partner of svellsongur-copy AND of fiora-buff-ready (98 partners, 4 entries) — the two richest rules in the file meeting on one card. Card text verbatim from data/corpus_flat.txt; 137.3, 137.3.a, 144.1.a, 144.2, 144.4.a, 315.1.b, 435.1.c, 478.2, 479.1.b.1, 479.1.c, 479.1.d, 479.3.c, 481.1, 482.3, 702.3, 708 and 709 opened in the Core Rules file. Stands on R6 = A and R9; no new reading. The rule fiora-buff-ready states in its own why — 'whether a given buff crosses that line depends on the unit's printed Might, so this lists the Might sources, not a promise' — is honoured rather than glossed: the entry's ceiling is the number of 4-Might bodies you control, and it says so. [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on the Dancer give four instances of her move trigger, not eight: up to four friendly units at exactly 4 Might pushed over the Mighty line and readied a move, at up to 4 Order Power. The engine was already capped by the board and says so, and it still works at four, so the class stays ENGINE. Moved to the 2026-10-09 rules: every number it cites kept its words, and the walk re-read each on that text. R6 = A stands as R36 narrows it.]"
+}

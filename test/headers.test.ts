@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
+import { loadCatalogue } from "../src/load.js";
 import { deckCountLine } from "../src/deck.js";
 // @ts-expect-error -- plain .mjs script, no types
 import { rewritten } from "../scripts/qa-serve.mjs";
@@ -475,7 +476,7 @@ describe("the CSP per surface (#290)", () => {
   const data = (f: string) => stripInternalDeep(JSON.parse(readFileSync(join(root, "data", f), "utf8")));
   const cardsFile = JSON.parse(readFileSync(join(root, "data", "cards.json"), "utf8")) as { resultsUpdatedAt: string; cards: object[] };
   const input: SiteInput = {
-    combos: (data("combos.json") as { combos: SiteInput["combos"] }).combos,
+    combos: (stripInternalDeep(loadCatalogue()) as { combos: SiteInput["combos"] }).combos,
     cards: cardsFile.cards.map(slimCard),
     legality: (data("legality.json") as { entries: SiteInput["legality"] }).entries,
     features: (data("features.json") as { features: SiteInput["features"] }).features,

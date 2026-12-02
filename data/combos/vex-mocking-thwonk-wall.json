@@ -1,0 +1,59 @@
+{
+  "id": "vex-mocking-thwonk-wall",
+  "name": "Vex, Mocking × Thwonk! — a Tank that teleports into the combat as it opens",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-055",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Calm unit, E5 P1 M5, [Shield], [Tank]. 'When you [Stun] an enemy unit at a battlefield, you may move me to that battlefield.'"
+    },
+    {
+      "card": "SFD-040",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Calm spell, E2, [Action]. '[Repeat] 2 Energy. Stun an attacking unit.'"
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "MONO-CALM. Every legend with Calm in its pair can run both cards (103.2.b.3) — Blind Monk, Wuju Bladesman, Grandmaster at Arms, Wuju Master, Unforgiven, Blade Dancer, Gloomist, Rogue Assassin, Nine-Tailed Fox, Fire Below the Mountain, Bashful Bloom, Curator of the Sands, Radiant Dawn, Emperor of the Sands, Green Father, Eye of Twilight."
+    ],
+    "notable": [
+      "HER MOVE IS AN EFFECT MOVE, WHICH IS WHY IT WORKS ON THE OPPONENT'S TURN. 144.1.b forbids the Standard Move during a Closed State and 144.2 charges it the unit's exhaust; Vex's relocation is neither — 421.2.a covers moves 'when instructed to do so by Game Effects', and 421.3.a puts the exhaust cost only on the Standard Move. So an exhausted Vex, on the opponent's turn, still arrives.",
+      "AND SHE ARRIVES IN TIME TO BE A DEFENDER. 323.2.a: 'If there are Units present at the Battlefield the Combat is taking place at, but do not have a designation, they gain the same designation as their Controller now', and 319.6 runs a Cleanup after any Game Object enters or leaves the Board — so a body that lands mid-combat is designated before 467.2 resolves damage. That is the same window #150 recorded for a hidden Keeper of Masks, used here on purpose.",
+      "WHAT SHE IS WORTH ONCE SHE LANDS: [Tank] is 815.1.b, 'I must be assigned lethal damage before any other unit with the same controller as me that does not have [Tank]', and 467.2.c.3 forces lethal in full onto one unit before any goes to the next. At 5 Might plus [Shield]'s +1 while defending (814.1.c) she eats 6 damage off the top of the attack, and every point spent on her is a point not spent on the garrison she just joined.",
+      "Thwonk! is the partner rather than the cheaper OGN-050 Rune Prison because of when it can be cast: 806.1.b gives [Action] permission 'to be played or activated during Showdowns, even when it is not the Controlling player's turn', and Thwonk! reads 'Stun an ATTACKING unit' — a clause that only has a referent on the opponent's turn. Rune Prison stuns anything but is worth nothing to Vex defensively, because the stun and the move both have to happen while the attack is live.",
+      "Two stuns per cast, not more: 820.1.b gives exactly one extra execution, and 820.2.a lets the second choice differ. So 4 Energy blanks two attackers (424.1.b: 'A Stunned Unit does not contribute its might to damage in the combat damage step') and moves Vex once — the second stun does not move her again to anywhere useful.",
+      "The stun does NOT make the attackers easier to kill. 424.1.c: 'A Stunned Unit must still have damage applied to it equal to, or greater than, its full might' — #61's correction, and the reason this entry is a defensive one rather than a removal one. What it removes is their damage, not their bodies.",
+      "424.1.a.1 forbids stunning an already-stunned unit and 424.1.a.2 clears the stun at the end-of-turn cleanup, so this is a per-combat answer and never a lock — the whole stun lens yields ENGINE for that reason."
+    ]
+  },
+  "steps": [
+    "Have Vex, Mocking on the board (5 Energy + 1 Calm Power) — anywhere, including your base — and hold Thwonk! with 4 Energy available.",
+    "The opponent attacks one of your battlefields. Inside the Combat Showdown (806.1.b), cast Thwonk! for 2 Energy and pay the [Repeat] for 2 more.",
+    "Each execution stuns one attacking unit: 424.1.b takes its Might out of the combat damage step entirely.",
+    "Vex's trigger fires on the stun. Move her to that battlefield — an effect move (421.2.a), so her exhausted state and the Closed State do not stop it.",
+    "319.6's Cleanup runs and 323.2.a designates her a Defender before damage resolves. [Tank] (815.1.b) then forces the attackers to assign lethal to her first, at 5 + 1 = 6 (814.1.c).",
+    "Repeat next combat; 424.1.a.2 has cleared the stuns by then."
+  ],
+  "terminatesIn": "engine — two attackers blanked and a 6-Might Tank inserted into the combat, three times a game",
+  "sources": [
+    {
+      "title": "Two-card pair walk, cause/trigger matrix rows 6-15 (docs/phase0/walks/2026-09-06-proven-rule-instances.md §24)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-06 from rc-walk153b's cause/trigger matrix, trigger card UNL-055 Vex, Mocking (21 candidate partners; the Radiant Dawn pair belongs to rc-walk153b and is not touched here). Card text verbatim from data/corpus_flat.txt; 103.2.b.3, 144.1.b, 144.2, 319.6, 323.2.a, 421.2.a, 421.3.a, 424.1.a.1, 424.1.a.2, 424.1.b, 424.1.c, 467.2, 467.2.c.3, 806.1.b, 814.1.c, 815.1.b, 820.1.b and 820.2.a opened in the Core Rules file. Both cards checked against data/legality.json: legal in both formats. No unruled reading. #61's correction is applied rather than re-derived — a stun removes the defender's damage, not its durability — which is why this is filed as a defensive engine and not as removal."
+}

@@ -15,6 +15,7 @@ import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BUDGET_MS } from "../budget.js";
 import { renderSite, type SiteInput } from "../../src/render/site.js";
+import { loadCatalogue } from "../../src/load.js";
 // @ts-expect-error plain .mjs shared with scripts/build-web.mjs.
 import { slimCard } from "../../scripts/web-card-fields.mjs";
 // @ts-expect-error same.
@@ -140,7 +141,7 @@ describe("check 3: no pre-rendered page references the Data API (#585)", () => {
   const data = (f: string) => stripInternalDeep(JSON.parse(file(`data/${f}`)));
   const cardsFile = JSON.parse(cardsJson) as { resultsUpdatedAt: string; cards: object[] };
   const input: SiteInput = {
-    combos: (data("combos.json") as { combos: SiteInput["combos"] }).combos,
+    combos: (stripInternalDeep(loadCatalogue()) as { combos: SiteInput["combos"] }).combos,
     cards: cardsFile.cards.map(slimCard),
     legality: (data("legality.json") as { entries: SiteInput["legality"] }).entries,
     features: (data("features.json") as { features: SiteInput["features"] }).features,

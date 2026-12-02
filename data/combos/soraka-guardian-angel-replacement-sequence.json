@@ -1,0 +1,81 @@
+{
+  "id": "soraka-guardian-angel-replacement-sequence",
+  "name": "373.2: a Replacement Effect is applied ONCE per sequence, to any number of qualifying events - so stacking Guardian Angel on Soraka is a choice of which half of the board to save",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-173",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E4 P1 M4. 'I must be assigned combat damage last. If another unit you control here would die, if it has less Might than me, instead heal it, exhaust it, and recall it.' Riot names her in both 370.4's and 373.2's worked examples."
+    },
+    {
+      "card": "SFD-051",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Calm Equipment, E2, Might Bonus +1. '[Equip] :rb_rune_calm: ... [Effect] If I would die, kill Guardian Angel instead. Heal me, exhaust me, and recall me.' 136.2.d makes 'me' in appended Effect Text the CARRIER, so attached to Soraka it is a second replacement on the same body."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "token-body-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Soraka is mono-Order and Guardian Angel is mono-Calm, so the identity is Calm/Order and 103.2.b.2 needs a legend covering both. Measured over data/cards.json those are OGN-261 / OGN-306 Radiant Dawn, SFD-197 / SFD-247 Emperor of the Sands, UNL-195 / UNL-233 Green Father and VEN-147 / VEN-193 Eye of Twilight.",
+      "Neither is a Signature card (checked against data/cards.json), so 103.3.d.2 imposes no legend, and neither is banned or restricted in either format.",
+      "Guardian Angel's Might Bonus is +1, which raises Soraka to 5 and therefore raises her save threshold from 'less than 4' to 'less than 5' (137.3, 479.4.d) - a real upside the ordering question is separate from."
+    ],
+    "notable": [
+      "THE RULE, AND RIOT WORKS THIS EXACT PAIR. 373.2: 'When applying Replacement Effects to events that occur simultaneously, each Replacement Effect may only be applied in one sequence, to any number of events that are qualified to be replaced.' So Soraka's save is not once per body and not once per game - it is ONCE PER SEQUENCE, covering every qualifying event in that one application. 373 through 375 are cited by no entry and no synergy rule in this project.",
+      "AND STACKING A SECOND REPLACEMENT ON HER TURNS THAT INTO A FORK. Riot's example at 373.2, with Soraka dying beside two Recruits at her battlefield and two at your base while carrying a Guardian Angel: 'If Soraka's Replacement Effect is applied first, it saves the Recruits at the same battlefield as her but not the Recruits in base. If the Replacement Effect appended by Guardian Angel then saves Soraka, she cannot apply her Replacement Effect to the Recruits in base as her Replacement Effect has already been applied to an event simultaneous with it dying. If the Replacement Effect appended by Guardian Angel is applied first, it saves Soraka and recalls her - then when Soraka's Replacement Effect is applied, it can only save the Recruits in base.' Two orders, two different halves of the board saved, and 373 gives the choice to their common controller.",
+      "SO THE ORDER IS A REAL DECISION AND IT IS YOURS. 373: 'each event is treated separately and individually for the purposes of Replacement Effects, and Replacement Effects with the same controller are applied in the order of their controller's choosing.' Guardian-Angel-first keeps Soraka (and her +1 threshold) and saves the BASE; Soraka-first saves the GARRISON and lets her die. Count the bodies in each place before choosing - that is the whole play, and it is invisible if you only read 370.4.",
+      "WHY GUARDIAN-ANGEL-FIRST IS USUALLY RIGHT ANYWAY. Soraka recalled is Soraka alive for the next wipe, and 103.3.b only gives you three; the garrison she would have saved is recalled to base by 457 regardless of which order you choose, so the position is lost either way (323.5 strips the battlefield at the next Cleanup). What differs is which set of bodies survives and whether the replacement engine survives with them.",
+      "136.2.d IS WHY GUARDIAN ANGEL SAVES THE CARRIER AND NOT ITSELF: 'Effect Text may refer to \"this\" or to the name of the Attached game object that appended the Effect Text. Doing so refers to the Attached game object and not the Top-Most Card.' Its text says 'kill Guardian Angel instead. Heal me' - the Angel by name is what dies, and 'me' is Soraka. That is also why it is a genuine second replacement on her rather than a duplicate of her own.",
+      "373.1.a ORDERS THE SAVES AGAINST THE DEATHS: 'When executing Replacement Effects, the Game Actions that comprise their instructions are performed before any simultaneous unmodified events.' The healing, exhausting and recalling happen before the unsaved bodies finish dying - which matters for anything watching a death, since the saved bodies never generate one at all.",
+      "AND 373.1 SETTLES THE CROSS-TABLE CASE: 'If multiple applied Replacement Effects with different controllers would execute simultaneously, they execute in turn order.' Your choice is only over your own; an opponent's save resolves against yours by turn order, not by choice."
+    ]
+  },
+  "steps": [
+    "Play SFD-173 Soraka, Wanderer (4 Energy + 1 Power) and attach SFD-051 Guardian Angel (2 Energy, [Equip] one Calm rune) to her. Her Might is now 5 (137.3, 479.4.d), so her save covers friendly units there under 5 rather than under 4.",
+    "The opponent wipes the board. Soraka, the garrison at her battlefield and any bodies at your base die simultaneously.",
+    "373 gives you the order, because both replacements are yours. Count the qualifying bodies at her battlefield against those at your base.",
+    "Guardian-Angel-first: it kills the Angel instead, and heals, exhausts and recalls SORAKA. Her own replacement then applies once (373.2) and can only reach the bodies at your base.",
+    "Soraka-first: her replacement applies once and saves the qualifying bodies at her battlefield; the Angel then saves her, but her effect is spent and the base bodies die.",
+    "Either way 373.1.a performs the saves before the unsaved bodies finish dying, and 457 puts every saved body at your base, exhausted, with 315.1.b readying them at your next Awakening.",
+    "Three copies of each (103.3.b): the Angel is consumed on each use, and Soraka survives only on the Angel-first line."
+  ],
+  "netPerIteration": "one wipe answered on one of two halves of the board, with the choice of which half, and Soraka kept on the line that takes the base",
+  "terminatesIn": "engine only - nothing here scores. Each Guardian Angel is consumed when it fires, three copies of each card (103.3.b), and the battlefield is lost under 323.5 whichever order you pick",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 373.2",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "When applying Replacement Effects to events that occur simultaneously, each Replacement Effect may only be applied in one sequence, to any number of events that are qualified to be replaced."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 373.2 worked example",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "If Soraka’s Replacement Effect is applied first, it saves the Recruits at the same battlefield as her but not the Recruits in base. If the Replacement Effect appended by Guardian Angel then saves Soraka, she cannot apply her Replacement Effect to the Recruits in base as her Replacement Effect has already been applied to an event simultaneous with it dying. If the Replacement Effect appended by Guardian Angel is applied first, it saves Soraka and recalls her - then when Soraka’s Replacement Effect is applied, it can only save the Recruits in base."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 373.1.a",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "When executing Replacement Effects, the Game Actions that comprise their instructions are performed before any simultaneous unmodified events."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #187, sub-rule lane 100-499). 373, 373.1, 373.1.a, 373.2 and 373.2.a are cited by no entry and no synergy rule in this project, and 373.2's worked example names SFD-173 Soraka, Wanderer and SFD-051 Guardian Angel together. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.2, 103.3.b, 103.3.d.2, 136.2.d, 137.3, 315.1.b, 323.5, 370.4, 373, 373.1, 373.1.a, 373.2, 457, 479.4.d. THIS IS THE LIMIT THAT 370.4 ALONE DOES NOT STATE, and it refines my own soraka-wanderer-vanguard-armory-simultaneous-save from the same night: 370.4 says the replacement reaches simultaneous deaths, 373.2 says it reaches them ONCE PER SEQUENCE - so a second replacement on the same body is a fork between two halves of the board, not a doubling. That entry was patched with a notable citing 373.2 before it was merged. Distinct from soraka-fiora-loop-shield and from tianna-guardian-angel-forge-god-lock, neither of which cites 373. Trap check: the ordering choice is yours only because both replacements share a controller (373); across controllers 373.1 uses turn order; the Angel is consumed on use; the battlefield is lost either way; no unruled reading."
+}

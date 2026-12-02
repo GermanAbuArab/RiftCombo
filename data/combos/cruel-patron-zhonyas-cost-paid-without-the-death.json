@@ -1,0 +1,87 @@
+{
+  "id": "cruel-patron-zhonyas-cost-paid-without-the-death",
+  "name": "357.2.a: a cost replaced by a Replacement Effect is STILL CONSIDERED PAID - so Cruel Patron's kill buys a 6-Might body without anything dying, and Riot works this exact pair",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-208",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Order unit, E4 M6. 'As an additional cost to play me, kill a friendly unit.' Four Energy for six Might is the pool's steepest body-per-Energy rate, and the additional cost is the whole price."
+    },
+    {
+      "card": "OGN-077",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm gear, E2. '[Hidden] (Hide now for :rb_rune_rainbow: to react with later for :rb_energy_0:.) If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it. (Send it to base. This isn't a move.)' A Replacement Effect (369.1 names it), and Riot's worked example at 357.2.a pairs it with Cruel Patron by name."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Cruel Patron is mono-Order and Zhonya's Hourglass is mono-Calm, so the identity is Calm/Order and 103.2.b.2 needs a legend covering both. Measured over data/cards.json those are OGN-261 / OGN-306 Radiant Dawn, SFD-197 / SFD-247 Emperor of the Sands, UNL-195 / UNL-233 Green Father and VEN-147 / VEN-193 Eye of Twilight.",
+      "Neither is a Signature card (checked against data/cards.json), and neither appears in data/legality.json in any format - checked 2026-09-09, no ban and no restriction.",
+      "The Hourglass must already be on the board when Cruel Patron's cost is paid; its [Hidden] mode makes that 0 Energy from the turn after the hide (811.1.b), and it needs a friendly unit to nominate as the one being killed."
+    ],
+    "notable": [
+      "THE RULE, AND IT READS AGAINST INTUITION. 357.2.a: 'Costs that are replaced with other events by replacement effects are still considered paid.' Riot's worked example is these two cards by name: 'A player plays Cruel Patron, which says \"As an additional cost to play me, kill a friendly unit.\" They also control Zhonya's Hourglass ... They choose to kill a friendly unit during step 3, but as they pay the cost in step 4, Zhonya's Hourglass replaces that unit's death. The cost is considered paid, and the player can continue playing Cruel Patron.' 357.1.a, 357.2, 357.2.a and 357.3 are cited by no entry and no synergy rule in this project.",
+      "AND 370.1.a.1 SAYS THE KILL GENUINELY DID NOT HAPPEN, WHICH IS WHAT MAKES THE PAIR STRANGE AND WORTH WRITING DOWN. 'Modifying or replacing an event is the same as modifying or replacing that Game Action or change in state that generated that event', with 'A unit's death being replaced by Zhonya's Hourglass is the same as the kill action that caused that death not occurring.' So no kill occurred - and the cost is still paid. Both paragraphs are uncited and they have to be read together or the interaction looks like a mistake.",
+      "WHAT THAT BUYS, WITH THE QUANTITIES DECLARED. Cruel Patron is 4 Energy for a Might 6 body; the Hourglass is 2 Energy, or 0 from face down (811.1.b plays a hidden card 'ignoring its base cost'). The nominated unit is healed, exhausted and recalled instead of dying, so the board goes from N bodies to N+1 with a Might 6 addition, for 4 Energy and one Hourglass. Without the Hourglass the same play is N bodies to N, since one dies to pay for the other.",
+      "THE COSTS ARE PAID IN ANY ORDER, WHICH MATTERS ON CARDS WITH TWO. 357.2: 'In addition, pay any non-standard Cost summed in step 3 in any order', with Riot's example of a card whose cost is 'kill a friendly unit and discard a unit' - either first. And 357.3 is the limit: you may not pay costs that 'will deterministically result in illegal choices or actions later in this process unless they have no choice', which is why you cannot nominate the very unit a later part of the same card needs.",
+      "THE PRICE IS THE HOURGLASS AND THE POSITION. It kills itself doing this, so each copy is one use and 103.3.b caps it at three. And 457 makes the save a Recall to the BASE without a Move, so the rescued body leaves whatever battlefield it was holding - 323.5 strips that battlefield at the next Cleanup if it was your last unit there - and 460.1 leaves it exhausted until 315.1.b readies it at your next Awakening.",
+      "AND THE COMPANION TRAP, WHICH IS THE SAME MECHANISM CUTTING THE OTHER WAY. A COST that is replaced is still paid (357.2.a), but an EFFECT that references the kill action is not: 359.3.e.14.b makes an 'if you do' rider fail when the game action it names was replaced, and 808.1.d.1 removes a Deathknell from a body that never reaches the Trash. Cruel Patron works here precisely because its additional cost is a COST and it has no rider - SFD-163 Deathgrip, whose 'If you do' is Riot's own contrast case, would give nothing.",
+      "429.1.a.1 IS WHY THE KILL WAS A KILL INSTRUCTION IN THE FIRST PLACE: 'Active Kill is when the action is taken when instructed by a game effect or as a cost for a card or ability.' That is what puts it in front of the Hourglass's replacement at all - a body dying to lethal damage (429.1.a.2) is a Passive Kill and is a different event.",
+      "203.2 IS THE GENERAL STATEMENT AND THIS ENTRY STOOD ONLY ON THE WORKED EXAMPLE (citation upgrade 2026-09-12, #187 batch 17). 357.2.a is the paragraph whose Example names Cruel Patron and Zhonya`s Hourglass by name, but the rule itself is one sentence higher in the book and carries no card: 203.2, \"The Cost is still considered paid even if the associated game action is replaced.\" Cite the general rule beside the example, because the example is what makes this entry legible and the rule is what makes it true of every cost in the pool, not only this pair. Its neighbour 203.3 is the other half and is already the citation this catalogue uses for a cost that cannot be paid at all."
+    ]
+  },
+  "steps": [
+    "Hide OGN-077 Zhonya's Hourglass face down at a battlefield you control for one rainbow (811.1.b), or play it from hand for 2 Energy. From the turn after the hide it is 0 Energy.",
+    "With the Hourglass on the board and at least one friendly unit standing, play OGN-208 Cruel Patron (4 Energy).",
+    "At step 3 of playing, nominate the friendly unit for the additional cost. 357.3 forbids a nomination that would deterministically make a later choice illegal.",
+    "At step 4, pay the costs (357.2 allows non-standard costs in any order). The kill is an Active Kill under 429.1.a.1, because it is taken as a COST.",
+    "The Hourglass replaces the death: it kills itself instead and heals, exhausts and recalls the nominated unit. 370.1.a.1 means the kill action did not occur at all.",
+    "357.2.a: the cost is still considered paid, so Cruel Patron resolves. You have a Might 6 body AND the unit you nominated, at your base and exhausted (457, 460.1); 315.1.b readies it at your next Awakening.",
+    "Do not try this with a card whose effect carries an 'if you do' rider on the same kill - 359.3.e.14.b withholds it - and expect no Deathknell from the saved body (808.1.d.1).",
+    "Three copies of each (103.3.b); each Hourglass is consumed by the save."
+  ],
+  "netPerIteration": "a Might 6 body added for 4 Energy with no body lost, at the price of one Zhonya's Hourglass and one turn of the rescued unit's position",
+  "terminatesIn": "engine only - nothing here scores. Three Cruel Patron and three Hourglass (103.3.b), each Hourglass consumed on use, and the rescued body is recalled to base so any battlefield it held is stripped at the next Cleanup (323.5)",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 357.2.a",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Costs that are replaced with other events by replacement effects are still considered paid."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 357.2.a worked example",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "A player plays Cruel Patron, which says \"As an additional cost to play me, kill a friendly unit.\" They also control Zhonya’s Hourglass, which says “If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it.” They choose to kill a friendly unit during step 3, but as they pay the cost in step 4, Zhonya’s Hourglass replaces that unit’s death. The cost is considered paid, and the player can continue playing Cruel Patron."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 370.1.a.1 worked example",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Zhonya’s Hourglass reads in part “If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it.” A unit’s death being replaced by Zhonya’s Hourglass is the same as the kill action that caused that death not occurring."
+    },
+    {
+      "title": "Hand walk 2026-09-09 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-09"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-09 (issue #187, sub-rule lane 100-499; from the filtered probe). 357.1.a, 357.2, 357.2.a, 357.3, 370.1, 370.1.a and 370.1.a.1 are cited by no entry and no synergy rule in this project, and 357.2.a's worked example names OGN-208 Cruel Patron and OGN-077 Zhonya's Hourglass together. Card text verbatim from data/corpus_flat.txt. Legality checked against data/legality.json on 2026-09-09: neither card appears in any format's ban or restriction list. Citations opened: 103.2.b.2, 103.3.b, 103.3.d.2, 315.1.b, 323.5, 357.2, 357.2.a, 357.3, 359.3.e.14.b, 369.1, 370.1.a.1, 429.1.a.1, 429.1.a.2, 457, 460.1, 808.1.d.1, 811.1.b. REPORT TO THE MANAGER: 357.2.a and 370.1.a.1 have to be carried TOGETHER or the interaction reads as a contradiction - the kill action genuinely did not occur (370.1.a.1) and the cost is nonetheless considered paid (357.2.a). The general form is the sharpest version yet of a split this lane has now met three times: a COST that is replaced is still paid, while an EFFECT that references the replaced game action is not (359.3.e.14.b) and a Deathknell on the saved body is removed (808.1.d.1). Distinct from wraith-of-echoes-cruel-patron-sacrifice-body, the only other entry using OGN-208, which spends the body deliberately, and from whiteflame-last-stand-zhonyas-double-might. Trap check: the Hourglass is consumed; the rescued body is recalled to base and the entry prices the lost position; a card with an 'if you do' rider gains nothing; no unruled reading.",
+  "anyBodies": {
+    "count": 1,
+    "note": "With the Hourglass on the board and at least one friendly unit standing, play OGN-208 Cruel Patron (4 Energy)"
+  }
+}

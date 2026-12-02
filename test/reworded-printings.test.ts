@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { loadCatalogue } from "../src/load.js";
 
 /**
  * Riot re-worded old printings in the live gallery with no errata page (#663, read from the gallery
@@ -45,7 +46,7 @@ const flat = (s: string) => s.replace(/\s+/g, " ");
 type Use = { card: string; note?: string };
 type Entry = { id: string; uses?: Use[] };
 const catalogue: { file: string; entries: Entry[] }[] = [
-  { file: "data/combos.json", entries: JSON.parse(readFileSync("data/combos.json", "utf8")).combos },
+  { file: "data/combos/", entries: loadCatalogue().combos },
   { file: "data/synergies.json", entries: JSON.parse(readFileSync("data/synergies.json", "utf8")).synergies },
 ];
 

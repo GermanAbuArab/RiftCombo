@@ -1,0 +1,71 @@
+{
+  "id": "kinkou-temple-lillia-bird-tank-wall",
+  "name": "Kinkou Temple doubles the bill for a Tank wall — four 1-Might Birds absorb four damage, four 2-Might ones absorb eight",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-159",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BATTLEFIELD",
+      "state": "no Control needed",
+      "note": "Colorless battlefield. 'Units here with [Tank] have +1 :rb_might:.' No 'you' in the sentence, so 190.6.d never blanks it and it is live from turn one — the fourth battlefield found to survive that check. It is also the only card in the pool that keys on [Tank] at all, which is why it sat uncatalogued: nothing prints Tank widely except the card below."
+    },
+    {
+      "card": "UNL-058",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BOARD",
+      "note": "Calm unit, E5 M4. 'When you play a token unit, give me +1 :rb_might: this turn. Your token units have [Tank]. (They must be assigned combat damage first.)' The Tank grant is a static over every token you own, so it is what turns the Temple's clause from dead letter into a wall. Her own +1 is 'this turn' and per token PLAYED, so she is M8 on the turn the four Birds land and M4 afterwards."
+    },
+    {
+      "card": "UNL-044",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Calm spell, E4 P2. '[Reaction] (Play any time, even before spells and abilities resolve.) Choose one — • Counter a spell. • Play four 1 :rb_might: Bird unit tokens with [Deflect]. (Opponents must pay :rb_rune_rainbow: to choose them with a spell or ability.)' The only card in the pool that plays four token units at [Reaction] speed, which is what lets the wall appear inside the combat that is already open (813.1.c.1)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "board-protection"
+  ],
+  "prerequisites": {
+    "easy": [
+      "The line is mono-Calm (Lillia and Flurry of Feathers; Kinkou Temple is Colorless), so 103.2.b.3 admits any legend with Calm in its pair: OGN-255/OGN-303 Nine-Tailed Fox, OGN-257/OGN-304 Blind Monk, OGN-259/OGN-305 Unforgiven, OGN-261/OGN-306 Radiant Dawn, SFD-189/SFD-244 Fire Below the Mountain, SFD-193/SFD-245 Grandmaster at Arms, SFD-195/SFD-246 Blade Dancer, SFD-197/SFD-247 Emperor of the Sands, UNL-189/UNL-230 Bashful Bloom, UNL-191/UNL-231 Wuju Master, UNL-193/UNL-232 Gloomist, UNL-195/UNL-233 Green Father, VEN-139/VEN-189 Rogue Assassin, VEN-145/VEN-192 Curator of the Sands, VEN-147/VEN-193 Eye of Twilight, OGS-019 Wuju Bladesman - Starter (restricted in 2v2)."
+    ],
+    "notable": [
+      "THE ARITHMETIC, AND WHY THE +1 IS WORTH DOUBLE ITS SIZE. 815.1.c.2: 'If more than one unit with Tank is present with the same controller in Combat, damage may be assigned to any of them. Units without Tank are invalid assignments until all units with Tank have lethal damage assigned to them.' 815.1.c.1 forces lethal onto one before moving to the next, and 467.2.c.4 forbids assigning more than the minimum needed. Four 1-Might Birds are therefore exactly 4 damage and the project has already measured that; at Kinkou Temple they are 2 Might each and the bill is 8. The +1 per body doubles the wall because the wall is priced in DAMAGE, not in Might.",
+      "AND LILLIA IS BEHIND THEM. She has no Tank herself, so 815.1.c.2 makes her an invalid assignment until all four Birds have lethal. Clearing the whole garrison on the turn the Birds land is 8 + 8 = 16 (her M4 plus +4 from four tokens played this turn); on later turns it is 8 + 4 = 12.",
+      "THE [DEFLECT] ON THE BIRDS TAXES THE OTHER ROUTE. 809.1.c / 809.1.d charge for targeting or choosing, so removing the wall with spells instead of damage costs 1 rainbow Power per Bird — four Power to answer a wall that cost E4 + 2 Power.",
+      "LILLIA IS ANTI-SYNERGIC WITH THE GRAND PLAZA FAMILY and this entry does not touch it. Her Tank grant makes every other body of yours an invalid damage assignment (815.1.c.2), which is the opposite of what a seven-body Plaza line needs — the project recorded that on the Plaza side and it is restated here so the two are never combined.",
+      "IT DOES NOT SCORE AND IT IS NOT A LOCK. The Birds are ordinary units; 472 and 315.2.b.2 apply to the battlefield exactly as they would without them. What this buys is that a garrison at Kinkou Temple costs twice as much to remove.",
+      "KINKOU TEMPLE IS NOT GUARANTEED TO BE ON THE TABLE: 487.4.a puts one of your three into a Duel, 487.5 picks it at random, 488.5 lets you choose in 1v1 Match play, and 103.5.c forbids a second copy of the name."
+    ]
+  },
+  "steps": [
+    "Bring Kinkou Temple as one of your three battlefields. It needs no Control: there is no 'you' in its text.",
+    "Play Lillia, Protector of Dreams (E5) and garrison Kinkou Temple with her. Her 'Your token units have [Tank]' is a static and needs nothing further.",
+    "When the opponent attacks, play Flurry of Feathers (E4 + 2 Power) inside the Combat's Closed State — 813.1.c.1 lets a [Reaction] card be played there — and choose the second mode: four 1-Might Bird tokens with [Deflect].",
+    "The Birds are tokens, so Lillia's static gives each of them [Tank], and Kinkou Temple's static gives each Tank unit here +1 Might. They stand at 2.",
+    "815.1.c.2 makes every non-Tank body of yours an invalid damage assignment until all four Birds have lethal damage; 815.1.c.1 and 467.2.c.4 make that exactly 2 each. The attacker needs 8 summed Might to get through the Birds and another 8 that turn to reach Lillia."
+  ],
+  "terminatesIn": "engine only — a garrison that costs 8 damage to clear before the attacker may touch anything else, and 4 rainbow Power to answer with spells instead; three castings of Flurry of Feathers a game (103.3.b), and nothing here scores",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "815.1.c.2. If more than one unit with Tank is present with the same controller in Combat, damage may be assigned to any of them. Units without Tank are invalid assignments until all units with Tank have lethal damage assigned to them."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-cards.md), issue #171",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #171. Card text verbatim from data/corpus_flat.txt. VEN-159 Kinkou Temple is the only card in the pool that keys on [Tank] other than the cards that grant it, which is checked by grepping the corpus for the bracketed keyword and reading every row. The four-Birds-absorb-four measurement is the project's own, from the Lillia refusal on the Plaza side; this entry is the constructive half of it and restates the Plaza incompatibility so the two are never merged. Trap check: the wall is priced in DAMAGE (143.2.b needs nonzero damage equalling or exceeding Might, 467.2.c.4 forbids over-assigning), which is the same discipline that refused Black Flame Altar on a 0-Might Reflection earlier in this walk; the Birds are tokens, so 185 / 186.1 / 417.1 apply and none of them is ever recycled or counted as a card; no attack is claimed on your side; exactly one battlefield is named, so 487.4.a is respected."
+}

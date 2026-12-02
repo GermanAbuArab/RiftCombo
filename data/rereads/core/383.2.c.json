@@ -1,0 +1,7 @@
+{
+  "why": "The \"unless\" is 383.2.c.3, where #656 read 07-16 323.4: a trigger on its source leaving the board is processed before the zone change, as 07-16 did for its own death (323.4, 428.1.a.1.b, 808.1.d.2). Every other Condition is evaluated after the event, word for word (#715).",
+  "to": "383.2.c",
+  "from": "2ca7ab013851fa8b",
+  "as": "0ffa2fd6384ab194",
+  "by": "#715"
+}

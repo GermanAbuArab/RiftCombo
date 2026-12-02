@@ -1,0 +1,59 @@
+{
+  "id": "solari-shrine-leona-determined",
+  "name": "Solari Shrine × Leona, Determined — the attack that stuns is the attack that kills",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-072",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Calm gear, E3. 'When you kill a stunned enemy unit, you may exhaust this to draw 1.'"
+    },
+    {
+      "card": "OGN-238",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E4 P1 M4, [Shield]. 'When I attack, stun an enemy unit here.' Free, repeatable, and on your own turn."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm (the Shrine) and Order (Leona) — Radiant Dawn, Emperor of the Sands, Green Father, Eye of Twilight."
+    ],
+    "notable": [
+      "THE SHRINE NEEDS TWO EVENTS AND LEONA SUPPLIES BOTH IN ONE ATTACK. 'When you kill a stunned enemy unit' is a kill of a unit that is already stunned; Leona's attack trigger stuns a defender at the battlefield she is attacking (383.4.e places it at the Attacker designation), and the combat damage step then kills that same defender. 429.1 defines Killing as 'the action of a Permanent going to the trash from the board', which combat damage performs.",
+      "WHY THE STUN DOES NOT MAKE THE KILL HARDER OR EASIER. 424.1.c: 'A Stunned Unit must still have damage applied to it equal to, or greater than, its full might' — #61's correction, so the stun changes nothing about the damage needed. What it changes is 424.1.b: the stunned defender contributes no Might to the damage coming back, so your attackers survive to make the kill. The two clauses pull in opposite directions and only the second one matters here.",
+      "AIM THE DAMAGE AT THE STUNNED BODY, because 467.2.c.3 forces lethal in full onto one unit before any goes to the next: if the garrison has other defenders you may be obliged to overkill the stunned one first anyway, which is what you want, or the assignment may never reach it, which is what kills the entry's payoff. Against a garrison of one, it always connects.",
+      "It is a draw a turn, capped by the Shrine's own exhaust and free otherwise — no Energy, no Power, and 315.1.b readies the gear every Awaken. Leona costs nothing per attack either, so the recurring price of the pair is zero.",
+      "Leona is a 4-Might body with [Shield] (814.1.c, +1 while defending) walking into a garrison; she is the fragile half, and losing her ends the engine. The Shrine survives her, which is why it is the payoff rather than the engine in the roles.",
+      "424.1.a.1 forbids stunning an already-stunned unit and 424.1.a.2 clears stuns at the end-of-turn cleanup, so each combat gets one stun and the same defender is a legal target again next turn.",
+      "Sibling: solari-chief-facebreaker-shrine-kill already runs the Shrine with OGN-225 Solari Chief, whose play trigger kills an ALREADY-stunned unit outright — that row buys the kill with a card, this one buys it with a combat that was happening anyway."
+    ]
+  },
+  "steps": [
+    "Play Solari Shrine (3 Energy) and Leona, Determined (4 Energy + 1 Order Power).",
+    "Move Leona to an occupied enemy battlefield. She gains the Attacker designation (466.2.c.1, 466.2.c.3) — an empty one gives none (807.1.d, 463).",
+    "Her attack trigger stuns an enemy unit there (383.4.e). 424.1.b removes that unit's Might from the combat damage step.",
+    "Combat damage resolves. Assign lethal to the stunned defender (467.2.c.3 forces it in full onto one unit at a time): it dies, which is a kill under 429.1.",
+    "The Shrine's trigger fires: exhaust it to draw 1. It readies at your next Awaken (315.1.b) and Leona attacks again."
+  ],
+  "netPerIteration": "+1 card per combat in which a stunned defender dies, at no Energy and no Power",
+  "terminatesIn": "engine — a free draw a turn off an attack you were making anyway",
+  "sources": [
+    {
+      "title": "Two-card pair walk, cause/trigger matrix rows 6-15 (docs/phase0/walks/2026-09-06-proven-rule-instances.md §24)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-06 from rc-walk153b's cause/trigger matrix, trigger card OGN-072 Solari Shrine (22 candidate partners, none refused by rule). Card text verbatim from data/corpus_flat.txt; 315.1.b, 383.4.e, 424.1.a.1, 424.1.a.2, 424.1.b, 424.1.c, 429.1, 463, 466.2.c.1, 466.2.c.3, 467.2.c.3, 807.1.d and 814.1.c opened in the Core Rules file. Both cards checked against data/legality.json: legal in both formats. No unruled reading. Leona, Determined was chosen over the spell stuns in the list (OGN-050 Rune Prison, SFD-040 Thwonk!, UNL-134 Existential Dread) because the Shrine needs a KILL as well as a stun, and she is the only partner that supplies the stun for free on the same attack that supplies the damage."
+}

@@ -1,0 +1,75 @@
+{
+  "id": "ava-achiever-hostile-takeover-conquer",
+  "name": "Ava Achiever x Hostile Takeover — a seven-resource spell for 1 Power, and the garrison walks off",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-107",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E5 M4. 'When I attack, you may pay 1 Mind Power to play a card with [Hidden] from your hand, ignoring its cost.' 356.1.b.1 zeroes both cost components; 419.3.a makes the play a Limited Action so the timing of the played card does not gate it."
+    },
+    {
+      "card": "SFD-202",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Mind/Order spell, E5 P2, [Hidden] — the most expensive [Hidden] card in the pool at 7 resources. 'Take control of an enemy unit at a battlefield. Ready it. (Start a combat if other enemies are there. Otherwise, conquer.) Lose control of that unit and recall it at end of turn.'"
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "SFD-202 Hostile Takeover is a SIGNATURE card tagged Renata Glasc, so 103.2.d.2 forces a Renata Glasc legend that also covers mind + order: SFD-201 Chem-Baroness — the only one. Domain-legal legends without the Renata Glasc tag cannot run the list. (Rebuilt from the census by test/legend-lines.test.ts, 2026-09-07; an earlier line named legends that cannot hold a Renata Glasc Signature card.)",
+      "Ava at the enemy battlefield you are attacking, one Hostile Takeover in hand, 1 Mind Power available during the combat."
+    ],
+    "notable": [
+      "THE GARRISON MUST BE EXACTLY ONE UNIT. Hostile Takeover's own reminder splits on it: 'Start a combat if other enemies are there. Otherwise, conquer.' With 2+ enemy units at the battlefield you steal one and still have to fight the rest. That is a condition on the opponent's board, not on yours, and it is the entry's real fragility.",
+      "WHY IT IS PLAYED FROM HAND, NOT FROM HIDDEN. 811.1.d.2 makes a hidden spell's targets \"chosen from among options at that battlefield\", and 811.1.b only lets you hide at a battlefield YOU control — so from Hidden this could only steal an enemy unit standing on your own battlefield, where taking it conquers nothing because you already hold it. Ava's from-hand play is governed by 811.3 instead: \"no restrictions on targeting\".",
+      "HOW THE POINT ACTUALLY LANDS. With the lone defender now yours, the opponent has no units at the battlefield, so 466.3.a gives you the combat (\"the only Player that has units remaining at this battlefield during this step\") and 466.5 plus 466.5.d establish Control, which \"results in a Conquer if that player has not yet scored this Battlefield this turn\". The showdown route says the same thing at 348.2.a / 348.2.a.1 — that pair is why R20 was retired rather than ruled.",
+      "THE RECALL DOES NOT UNDO IT. 'Lose control of that unit and recall it at end of turn' happens after the conquer, and 456/458 confirm a recall is not a move and changes no state. The point stays.",
+      "ONE POINT PER BATTLEFIELD PER TURN. 470: 'A player may only Score, from either method, once per Battlefield per turn.' Three Avas are not three points on the same battlefield, and a Duel puts two battlefields on the table (485.4), so scoring caps at 2 a turn. THAT is why this is ENGINE and not CHAIN.",
+      "AT SEVEN POINTS IT STOPS BEING A FINISHER. 471.1.b.1: a Conquer at one point from the Victory Score gives the final point only 'If the player has Scored every Battlefield this turn'; otherwise you draw a card instead of scoring.",
+      "A REAL COMBAT IS REQUIRED for Ava's trigger at all (461, 383.4.e): entering an empty enemy battlefield is not an attack.",
+      "323.2.b IS THE DEFENSIVE USE OF THIS CARD AND IT IS NOT IN THIS ENTRY (upgrade 2026-09-12, #187 batch 28; 323.2.b is cited by NOTHING while 323.2 and 323.2.a carry 66 each). *\"If there are Units present at the Battlefield the Combat is taking place at, but have the OPPOSITE designation of their controller, they lose that designation, and gain the same designation as their controller now.\"* So a unit whose CONTROL changes mid-combat flips from Attacker to Defender at the next Cleanup. Swept: four cards take control of an enemy unit and three of them RECALL it, so **`SFD-202 Hostile Takeover` is the only one that leaves the body standing where 323.2.b can reach it**. The defensive line this catalogue does not have: the card is [Hidden], so the tail of 811.1.b hands it [Reaction] from the following turn at 0 Energy, and 811.1.d.2 confines its target to the battlefield it was hidden at — **which is a battlefield you control, which is exactly where the opponent attacks you**. Steal their largest Attacker mid-combat, 323.2.b flips it at the next Cleanup, and 465.2.c then sums its Might ON YOUR SIDE INSTEAD OF THEIRS: **a swing of twice its Might for zero Energy.** This entry uses the card offensively and cites 464.2.c.3 rather than 323.2.b; the legend is forced either way, since SFD-202 is a Signature card tagged Renata Glasc."
+    ]
+  },
+  "steps": [
+    "Ava Achiever attacks battlefield Y, garrisoned by exactly one enemy unit (461: a Combat needs units of two opposing players).",
+    "464.2.c.3 gives Ava the Attacker designation; 383.4.e puts her attack trigger on the chain.",
+    "Pay 1 Mind Power; play Hostile Takeover from hand for 0 (356.1.b.1) as a Limited Action (419.3.a).",
+    "Take control of the lone defender and ready it. Y now has no enemy units.",
+    "466.3.a: you are the only player with units there, so you won the combat. 466.5 + 466.5.d establish Control, which is a Conquer — the point, plus every 'When I conquer' you control there.",
+    "At end of turn the stolen unit is recalled to its owner's base; the point is already scored (456, 458)."
+  ],
+  "netPerIteration": "one Conquer (1 point, subject to 470 and 471.1.b.1) plus a ready enemy body for the turn, for 1 Mind Power and a card",
+  "terminatesIn": "engine only — 470 caps scoring at once per battlefield per turn and a Duel has two battlefields (485.4), so the ceiling is 2 points a turn and this never becomes a chain",
+  "sources": [
+    {
+      "title": "Hunt lens [Hidden]/[Ambush] — issue #40 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/40",
+      "date": "2026-09-05",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Hand walk 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-05",
+      "quote": "466.3.a: 'A Player has won a combat if they received either the attacker or defender designation and are the only Player that has units remaining at this battlefield during this step.' With the lone defender stolen, that is you, and 466.5.d turns establishing Control into a Conquer."
+    }
+  ],
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md), issue #40 candidate 4. Card text verbatim from data/corpus_flat.txt. The conquer path was walked through 466.3.a / 466.5 / 466.5.d rather than taken from the card's reminder text, and 348.2.a.1 confirms the showdown route reaches the same place — the pair that got R20 retired on 2026-09-04. Class held at ENGINE deliberately: 470 and the two-battlefield Duel board (485.4) cap scoring at 2 a turn, so this cannot be CHAIN. Distinct from ava-achiever-temporal-breach-trove-golem, which shares Ava but converts her trigger into Gold rather than into a conquer."
+}

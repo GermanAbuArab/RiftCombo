@@ -1,0 +1,66 @@
+{
+  "id": "glowstone-hot-potato-sweep",
+  "name": "Glowstone is a liability until you give it away — and the player it kills five units for is whoever controls it at the end of their turn",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-133",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Order gear, E2. '[Empower] :rb_rune_rainbow::rb_rune_rainbow: (…Empower me. Use only if not Empowered.) Disempower this, :rb_exhaust:: Choose a player. They gain control of this and recall it. (Send it to their base.) At the end of your turn, kill this and deal 5 to all units you control.' The last sentence has no controller named other than 'you', and 191.2 establishes the Controller — which the activated ability then CHANGES. So the delayed sweep follows the card."
+    },
+    {
+      "card": "VEN-062",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "BOARD",
+      "note": "Mind gear, E2. 'This enters exhausted. :rb_exhaust:: Empower another gear. (It becomes Empowered if it's not already.)' 442.1 makes Empowering 'the act of rendering one or more Game Objects Empowered', so an ability that Empowers something performs the act DIRECTLY and never pays that object's printed [Empower] cost — the Formula hands Glowstone its Empowered state for one exhaust instead of two rainbow Power. 827.1.c.3 governs determining a card's Empower cost and therefore has nothing to say about a route that never determines one."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Glowstone is mono-Order and Hextech Formula is mono-Mind, so 103.2.b.2 fixes the identity at exactly Mind/Order: SFD-201/SFD-249 Chem-Baroness, UNL-199/UNL-235 Deceiver, OGN-265/OGN-308 Herald of the Arcane, OGS-021 Lady of Luminosity. Dropping the Formula and paying the two rainbow yourself makes it mono-Order and opens the legend list to all seventeen with Order in the pair."
+    ],
+    "notable": [
+      "THE CARD IS A HOT POTATO AND THAT IS THE DESIGN, NOT A DRAWBACK TO PLAY AROUND. Its last sentence is unconditional: at the end of ITS CONTROLLER'S turn it kills itself and deals 5 to all units that controller has. Left alone it sweeps YOUR board at the end of your own turn. The activated ability is the only exit, and it is the whole card.",
+      "THE HANDOFF IS NOT A TARGET, SO [DEFLECT] NEVER CHARGES. 'Choose a player' — 809.1.c prices spells and abilities that choose a PERMANENT, and a player is not one; nothing in the pool taxes choosing a player.",
+      "AND THE SWEEP IS NOT A TARGET EITHER: 'deal 5 to all units you control' selects programmatically, which 355.10.d excludes from being a target ('programmatically selected based on its characteristics rather than chosen'), so no Deflect Value is paid on any of the five and every [Deflect] body they own dies exactly as cheaply as the rest.",
+      "FIVE IS A REAL SWEEP. 143.2.b kills on 'nonzero damage marked on it equalling or exceeding its Might', so this clears every body of 5 Might or less that the opponent controls ANYWHERE — the clause says 'all units you control', not 'here', so it reaches their base as well as both battlefields.",
+      "IT COSTS TWO POWER AND A TURN OF PATIENCE. You must Empower it before you can Disempower it (the ability's cost is 'Disempower this', and 442.1.b makes Empowering possible only once per object), and the damage lands at the end of THEIR turn — after they have attacked with the units it is about to kill. It is a sweeper, not an answer to a specific threat.",
+      "442.2 IS WHY THE FORMULA'S HELP IS PERMANENT AND ONE-SHOT AT ONCE: 'Empowered' is a state of a Game Object on the board, so the Formula's exhaust buys it once and the Disempower immediately spends it. Each Glowstone needs its own Empower, and the Formula readies every Awaken (315.1.b), so one Formula services one Glowstone a turn.",
+      "IT IS ALSO ONE OF THE POOL'S NINE DISEMPOWERERS, and the project's list of them is short by two. Swept: VEN-035 Sanction, VEN-037 Tomb-Raider Barbara, VEN-054 Questionable Tome, VEN-082 Profiteer, VEN-087 Hextech Disc, VEN-099 Tornado Warrior, VEN-127 Lacerate, VEN-133 Glowstone, plus the legends that read the event. The recorded set named neither Lacerate nor Glowstone, both of which are Order."
+    ]
+  },
+  "steps": [
+    "Play Glowstone (E2). From this moment it is a liability: at the end of your turn it would kill itself and deal 5 to all units YOU control.",
+    "Empower it before that happens — either by paying its printed [Empower] of two rainbow Power, or by exhausting Hextech Formula, which performs the act directly under 442.1 and never determines the printed cost.",
+    "Activate the ability: pay 'Disempower this' and its exhaust, and choose the opponent. They gain control of it and it is recalled to their base (457: a Recall relocates a Permanent from anywhere to its Base, and 458 makes it not a Move).",
+    "Your turn ends with the Glowstone on their side, so its delayed clause does nothing to you.",
+    "At the end of THEIR turn the clause reads its new controller: the Glowstone kills itself and deals 5 to all units they control, anywhere on the board. 143.2.b kills every one of them at 5 Might or less, and 355.10.d means no [Deflect] Value is paid on any of it.",
+    "Repeat with the second and third copy; 103.3.b caps it at three."
+  ],
+  "netPerIteration": "every enemy unit of 5 Might or less, anywhere, for E2 plus one Empower — three times a game",
+  "terminatesIn": "engine only — three sweeps a game (103.3.b), each landing at the end of the opponent's turn; it scores nothing and the Glowstone destroys itself each time",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "355.10.d. It is programmatically selected based on its characteristics rather than chosen by the spell or ability's controller."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-order.md), issue #180",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #180 — the first entry to use VEN-133. Card text verbatim from data/corpus_flat.txt. The load-bearing reading is that the delayed clause follows the card rather than its original controller, which stands on 191.2 (playing establishes the Controller) plus the ability's own 'They gain control of this' — the card is worded as a hot potato and is unplayable on any other reading, which is the R28 argument. Trap check: 442.1 and 442.2 are cited so the Formula's help is priced as one-per-Glowstone rather than assumed repeatable, and 442.1.b so the Empower is not claimed twice; 355.10.d and 809.1.c are cited so neither half of the card is imagined to pay a Deflect tax; 457 and 458 are cited for the recall; the sweep's reach is stated as 'anywhere' because the clause says 'all units you control' and not 'here'. The disempowerer sweep in the last notable corrects a counted set the project had recorded short by two."
+}

@@ -15,6 +15,8 @@ import { fileURLToPath } from "node:url";
 import { siteConfig } from "./site-config.mjs";
 import { slimCard } from "./web-card-fields.mjs";
 import { loadPlays } from "./web-plays.mjs";
+import { assembleCombos } from "./assemble-combos.mjs";
+import { loadCombos } from "./lib/combos.mjs";
 import { stripInternalDeep, stripProsePlugin } from "./web-combo-prose.mjs";
 import { ADSENSE_PUBLISHER_ID, appShell, publisherId, sitemapEntries, withoutAdStyles, writePages, writeSeo } from "./web-seo.mjs";
 
@@ -40,7 +42,8 @@ writeFileSync(join(OUT, "data", "cards.json"), JSON.stringify(slim));
 // manager" punch-list rendered under an h1 beside the Riot disclaimer) and republished on 2026-09-20
 // after every one was edited for a reader. `test/plays-reader.test.ts` pins that standard, so the
 // next play written for a colleague fails the suite instead of reaching /data/plays.json.
-const comboNames = new Map(JSON.parse(readFileSync(join(ROOT, "data", "combos.json"), "utf8")).combos.map((e) => [e.id, e.name]));
+const catalogue = loadCombos(ROOT);
+const comboNames = new Map(catalogue.combos.map((e) => [e.id, e.name]));
 const plays = loadPlays(ROOT, (id) => comboNames.get(id) ?? null);
 writeFileSync(join(OUT, "data", "plays.json"), JSON.stringify({ plays }));
 // 404.html is served by Vercel for any address that matches nothing, so it carries no script: it has
@@ -81,7 +84,7 @@ const prerenderStart = performance.now();
 const readData = (f) => stripInternalDeep(JSON.parse(readFileSync(join(ROOT, "data", f), "utf8")));
 const { renderSite } = await tsImport("../src/render/site.ts", import.meta.url);
 const pages = renderSite({
-  combos: readData("combos.json").combos,
+  combos: stripInternalDeep(catalogue).combos,
   cards: slim.cards,
   legality: readData("legality.json").entries,
   features: readData("features.json").features,
@@ -102,15 +105,17 @@ const prerenderMs = Math.round(performance.now() - prerenderStart);
 const site = siteConfig(ROOT);
 
 // The combo catalogue is IMPORTED by web/main.ts, not fetched, so esbuild inlines all of it into
-// app.js. This plugin is the only point at which the browser's copy can differ from the audited file,
+// app.js. The file it imports is build/generated/combos.json, which assembleCombos writes here from the
+// one file per entry in data/combos/ (#807). This plugin is the only point at which the browser's copy can differ from the audited file,
 // and it exists because `web/main.ts` renders every entry's `notes` in a panel titled "How this entry
 // was audited" — which was showing sentences addressed to another agent ("NOTE FOR THE MANAGER…",
 // "at rc-manager5's direction after this lane raised it…"). 127 of 771 entries, 140 sentences,
 // measured 2026-09-19 and live on the site that day. Filtering in the render path would have hidden
 // the panel and still shipped the bytes; this way they are never in the bundle.
-// `data/combos.json` is untouched on purpose: the audit trail is real provenance for us, and the
+// data/combos/ is untouched on purpose: the audit trail is real provenance for us, and the
 // reader is the one who should not get it. The plays above had the same defect and were edited
 // at the source instead, because a play is written FOR the reader and an audit note is not.
+assembleCombos(ROOT);
 const stripComboProse = stripProsePlugin(ROOT, readFileSync);
 
 const options = {

@@ -59,7 +59,8 @@ function wdiff(a, b) {
 }
 
 // Citers: every git-tracked text file except the rules texts and the card data, and inside
-// data/combos.json and data/synergies.json the entry id (with its status) instead of the file.
+// data/synergies.json and the combo catalogue the entry id (with its status) instead of the file. The
+// catalogue is one file per entry in data/combos/ since #807, and data/combos.json at an earlier <rev>.
 const git = (...a) => execFileSync("git", a, { encoding: "utf8", maxBuffer: 1 << 28 });
 const files = (rev ? git("ls-tree", "-r", "-z", "--name-only", rev) : git("ls-files", "-z"))
   .split("\0")
@@ -74,6 +75,9 @@ for (const f of files) {
     const key = f === "data/combos.json" ? "combos" : "synergies";
     for (const e of d[key]) for (const m of JSON.stringify(e).matchAll(REF)) add(m[0], key === "combos" ? `combo:${e.id}[${e.status}]` : `synergy:${e.id}`);
     for (const m of JSON.stringify({ ...d, [key]: undefined }).matchAll(REF)) add(m[0], `${f} (top-level note)`);
+  } else if (f.startsWith("data/combos/")) {
+    const d = JSON.parse(txt);
+    for (const m of JSON.stringify(d).matchAll(REF)) add(m[0], f === "data/combos/_notes.json" ? `${f} (top-level note)` : `combo:${d.id}[${d.status}]`);
   } else for (const m of txt.matchAll(REF)) add(m[0], f);
 }
 

@@ -1,0 +1,68 @@
+{
+  "id": "solari-shrine-kennen-hidden-defensive-draw",
+  "name": "811.1.b grants [Reaction] to every hidden card, so Kennen stuns the attacker for free on the opponent's turn — and the Shrine draws there",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-072",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BASE",
+      "note": "Calm gear, E3. 'When you kill a stunned enemy unit, you may exhaust this to draw 1.' The exhaust sits inside a TRIGGERED ability, so 381 does not reach it and 383.3.c lets it fire on either player's turn."
+    },
+    {
+      "card": "VEN-135",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E3 M2, [Hidden]. 'When you play me or I attack, you may pay :rb_energy_2: to [Stun] a unit. While there's a stunned enemy unit here, I have +2 :rb_might:.' Hidden a turn earlier for 1 rainbow; played from face down he costs 0 Energy."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Calm + Order, so four legend names (103.1.b.2): Radiant Dawn (OGN-261), Emperor of the Sands (SFD-197), Green Father (UNL-195), Eye of Twilight (VEN-147).",
+      "A battlefield you control to hide him at (811.1.b), one turn before you want him.",
+      "2 Energy off runes held ready, for the trigger's base cost on the opponent's turn."
+    ],
+    "notable": [
+      "THE TAIL OF 811.1.b IS THE WHOLE ENTRY. The keyword is functionally short for '...you may pay [A] to hide this facedown at a battlefield you control that doesn't already have a facedown card hidden there for as long as you control that battlefield. **Beginning on the next turn, this gains [Reaction]** and you may play this, ignoring its base cost.' So a hidden card — unit, gear or spell alike — is a [Reaction] card once it is face down, and 813.1.c.1 makes that 'This can be played during Closed States on any player's turn.' A 3-Energy body therefore enters the board mid-combat on the opponent's turn for zero Energy.",
+      "AND THE TARGETING RESTRICTION IS THE FEATURE, NOT THE COST. 811.1.d.2 confines a hidden card's choices to the battlefield it was hidden at, and 811.1.b says you hide 'at a battlefield you control' — so Kennen's play trigger can only stun a unit standing at YOUR battlefield. On the opponent's turn that is exactly their attacker. This is the mirror of the walk's refuse-bucket C, which kills a hidden removal on the ATTACKING side for the same reason: the battlefield you attack is by definition not one you control.",
+      "THE 2 ENERGY IS A BASE COST PAID BEFORE THE TRIGGER IS ON THE CHAIN. 383.3.b makes a cost written right after a Triggered Ability's opening 'you may' the ability's base cost and 383.3.b.1 requires it 'in order to finalize the Triggered Ability to the Chain'. With 167 emptying the pool at the start of each player's Main Phase and 415.3.a readying your runes only in your own Awakening, that is two runes deliberately held ready and tapped at 164.2.a's Reaction speed.",
+      "HE PAYS HIS OWN WAY IN THE COMBAT. 'While there's a stunned enemy unit here, I have +2 [M]' — his own stun makes him a 4-Might defender, which 465.2.b sums into the defending assignment, while 423.1.b keeps the stunned attacker's Might out of theirs. Kill it, and the Shrine's trigger fires; 383.3.c lets a Triggered Ability go on the Chain 'during Closed States or Open States on any [player's] turn', so you draw on the opponent's turn — something 381 would forbid if the same words sat in an Activated ability.",
+      "On your own turn the same card is a repeatable stun rather than an ambush: 'when you play me or I attack' fires again on every attack he makes, and being played normally puts no 811.1.d.2 restriction on the target at all. Two different uses of one card, and the entry prices the defensive one.",
+      "Priced whole: 1 rainbow to hide, one turn earlier; 0 Energy to play from face down; 2 Energy for the stun; 3 Energy once for the Shrine. Three copies of Kennen (103.2.b), but 811.1.b allows only one facedown card per battlefield, so at most two are hidden at a time in a Duel (485.4).",
+      "204.3.a IS THE FIRST AND CLEANER SOURCE FOR THIS, AND IT CARRIES THE WORKED EXAMPLE: \"When Costs within Instructions appear as the first part of the effect in triggered abilities, the cost is taken to be the base cost of the triggered ability. It must be paid to finalize the triggered ability\", with Riot's example being Overzealous Fan - \"When I defend, you may kill me to move an attacking unit to its base\" - and the note that \"in order to finalize the ability to the chain, its controller must kill Overzealous Fan\". 383.3.b says the same thing later in the book. The companion is 204.3.b: a cost appearing in a SPELL, in an ACTIVATED ability, or in a LATER part of a trigger's effect is paid on resolution instead, which is the 205 \"pay X. If you do, Y\" family and the reason the two look alike on the card and behave differently on the chain."
+    ]
+  },
+  "steps": [
+    "Play Solari Shrine (3 Energy). On an earlier turn, pay 1 rainbow to hide Kennen face down at a battlefield you control (811.1.b).",
+    "On the opponent's turn they attack that battlefield; the Combat Showdown opens and their units are designated Attackers (464.2.c.3).",
+    "Play Kennen from face down for 0 Energy — 811.1.b has granted him [Reaction] and 813.1.c.1 admits him to the Closed State.",
+    "His play trigger fires; tap two ready runes and pay the 2 Energy to finalize it (383.3.b.1). 811.1.d.2 confines the target to that battlefield, which is where their attacker is standing: stun it.",
+    "Kennen is now a 4-Might defender by his own static; 423.1.b silences the stunned attacker and 465.2.b sums your defence against it.",
+    "The stunned attacker dies in the damage step; the Shrine's trigger fires there (383.3.c) — exhaust it and draw 1, on the opponent's turn."
+  ],
+  "terminatesIn": "engine — a free 2-Might body, a stun on the attacker and a card drawn, all inside the opponent's combat, for 1 rainbow banked a turn earlier and 2 Energy; nothing here scores",
+  "netPerIteration": "+1 card, +1 body at 4 effective Might, one attacker silenced and killed, for 2 Energy and one hide",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #169 — matrix families rows 6-18, second pass (docs/phase0/walks/2026-09-07-families-rows-6-18.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16",
+      "quote": "811.1.b: '...you may pay [A] to hide this facedown at a battlefield you control that doesn't already have a facedown card hidden there for as long as you control that battlefield. Beginning on the next turn, this gains [Reaction] and you may play this, ignoring its base cost.' 813.1.c.1: 'On Cards: \"This can be played during Closed States on any player's turn.\"' 811.1.d.2: 'If a hidden spell or a play effect of a hidden permanent chooses any targets, those targets must be chosen from among options at that battlefield, unless the ability explicitly restricts targeting in a way that makes this impossible.' 383.3.b.1: 'The cost must be paid in order to finalize the Triggered Ability to the Chain.' 383.3.c: 'Triggered Abilities can be put on the Chain during Closed States or Open States on any player's turn.' 381: 'All Activated Abilities can only be activated on the Controlling Player's Turn and during an Open State.' 423.1.b: 'A Stunned Unit does not contribute its might to damage in the combat damage step.'"
+    }
+  ],
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #169, second pass over matrix row 9. Card text verbatim from data/corpus_flat.txt; 103.1.b.2, 103.2.b, 164.2.a, 167, 381, 383.3.b, 383.3.b.1, 383.3.c, 415.3.a, 423.1.b, 464.2.c.3, 465.2.b, 485.4, 806.1.b, 811.1.b, 811.1.d.2, 813.1.c.1 opened in the Core Rules file. Both cards legal in both formats. Card set OGN-072 + VEN-135 is not an existing uses[] set. No unruled reading. The [Reaction] grant in 811.1.b's own tail is the reusable finding: several entries in the catalogue treat a hidden play as a your-turn action, and the keyword says otherwise for every hidden card in the pool."
+}

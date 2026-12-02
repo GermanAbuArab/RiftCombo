@@ -52,7 +52,7 @@ describe("the note under the 2v2 toggle", () => {
 
   /**
    * The note is a claim about the catalogue, so it has to stay true of it: every BURST and CHAIN in
-   * data/combos.json is authored to reach 8, and none of them carries a format.
+   * data/combos/ is authored to reach 8, and none of them carries a format.
    */
   it("matches a catalogue that still declares no format on any line", () => {
     const { combos } = loadCombos();

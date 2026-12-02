@@ -1,0 +1,65 @@
+{
+  "id": "vicious-snapjaws-scorchclaw-xp-faucet-no-sink",
+  "name": "A [Level] rung wants a faucet and NO sink — and Domain Identity is a PAIR, which is what gives the pool's death-to-XP faucet its one outlet",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-129",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E5 M5. 'When another friendly unit dies, gain 1 XP.' The pool's only death-to-XP faucet. In zero entries before this walk."
+    },
+    {
+      "card": "UNL-016",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E3 P1 M3. '[Hunt 2] (When I conquer or hold, gain 2 XP.) [Level 3][>] I have +1 :rb_might: and enter ready.' Swept: the ONLY card printing [Level anything in Fury or Chaos. In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Chaos + Fury, so five legend names (103.2.b.2): Loose Cannon (OGN-251), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Bloodharbor Ripper (UNL-185), Master of Shadows (VEN-143).",
+      "A deck with NO XP sink in it at all — see the second notable; this is a deckbuilding constraint, not a board one."
+    ],
+    "notable": [
+      "DOMAIN IDENTITY IS A PAIR, AND THAT IS THE WHOLE REASON THIS PAIRING EXISTS. 103.2.b is a subset test against the legend's TWO domains, so a claim of the form 'domain X has no outlet for this' is not well formed. Swept over the corpus for `[Level`: mono-Chaos prints no [Level] card at all, and `UNL-016 Scorchclaw` is the ONLY one in Fury — so under any of the five Fury/Chaos legends, `UNL-129 Vicious Snapjaws` has exactly one outlet in the pool, and this is it.",
+      "A [LEVEL] RUNG IS A THRESHOLD YOU HOLD, NOT A PRICE YOU PAY. 824.1.d: 'The Dependent Ability will be Inactive as soon as the controlling player has less than [N] XP', and 730.2: 'To Spend XP, reduce the value of XP marked on the Player spending it.' The XP is never consumed by the rung — it is consumed by YOU, and the moment it drops below 3 the +1 Might and the enter-ready go out. So the correct build for this pair runs a faucet and NOTHING that spends.",
+      "WHICH MAKES ONE CARD IN THE SAME DOMAIN THE ANTI-SYNERGY, AND IT IS EASY TO PLAY BY ACCIDENT. `UNL-126 Megatusk` (Chaos, 'Spend 3 XP: Give your units here [Ganking] this turn') is the obvious thing to do with a growing XP pile, and using it once takes you from 3 to 0 and switches Scorchclaw's rung off — 824.1.d, not a cost on Scorchclaw's side at all. Every XP sink in the pool has this shape against every [Level] static.",
+      "THE FAUCET RATE, MEASURED. 823.1.c.1: '[Hunt] is functionally short for \"When I Conquer or Hold, my controller gains X XP.\"' 315.2.b.2 Holds EVERY battlefield you control and 487.4 puts two on a Duel table, so Scorchclaw's own [Hunt 2] is up to 4 XP a turn by himself; the Snapjaws adds 1 per friendly death, which combat supplies for free. Three XP arrives on the first scoring turn and never has to leave.",
+      "AND THE PAYOFF IS HONESTLY SMALL. '+1 :rb_might:' is permanent while the rung is Active; 'enter ready' is a PLAY-TIME property and not a ready (416.1 marks a Game Object already on the Board), so it is worth one free arrival per copy of Scorchclaw played while you already hold 3 XP, and nothing at all to the copy already standing. The entry is an ENGINE ceiling and says so: nothing in the pool converts XP into points.",
+      "'When another friendly unit dies' IS NOT A [DEATHKNELL]. 808.1.c makes a Deathknell functionally short for 'When I die', and `OGN-236 Karthus, Eternal` doubles only those — so no trigger multiplier in the pool touches the Snapjaws. His rate is one XP per death, flat."
+    ]
+  },
+  "steps": [
+    "Play Scorchclaw (3 Energy + 1 Fury Power) and Vicious Snapjaws (5 Energy).",
+    "Take a battlefield, or hold one: [Hunt 2] pays 2 XP per scoring event (823.1.c.1), and 315.2.b.2 Holds every battlefield you control each Beginning Phase.",
+    "Every friendly unit that dies — combat losses included — pays 1 more XP through the Snapjaws.",
+    "At 3 XP Scorchclaw's [Level 3] rung goes Active: +1 Might, and any further copy of him enters ready.",
+    "Spend nothing. 824.1.d switches the rung off the instant you drop below 3, and 730.2 is what a sink does to you."
+  ],
+  "terminatesIn": "engine — XP accumulates without bound and buys exactly one thing in this identity, Scorchclaw's rung; nothing in the pool converts XP to points, so it never becomes a finisher",
+  "netPerIteration": "1 XP per friendly death plus 2 per scoring event, against a threshold of 3 that is paid once and then held forever",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "824.1.d: 'The Dependent Ability will be Inactive as soon as the controlling player has less than [N] XP.' 730.2: 'To Spend XP, reduce the value of XP marked on the Player spending it.' 823.1.c.1: 'Hunt is functionally short for: \"When I Conquer or Hold, my controller gains X XP.\"' 416.1 (Readying marks a Game Object already on the board). 808.1.c: 'It is functionally short for \"When I die, [Effect].\"' 103.2.b (a card is legal only inside an identity that contains all of its domains)."
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. UNL-129 Vicious Snapjaws and UNL-016 Scorchclaw were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b, 103.2.b.2, 315.2.b.2, 416.1, 487.4, 730.2, 808.1.c, 823.1.c.1, 824.1.d opened in the Core Rules file. The '[Level in Fury or Chaos' claim was swept over the whole corpus and returns exactly one row, UNL-016. NOTE FOR THE MANAGER, not changed by this session: CLAUDE.md records 'Chaos prints no [Level] static at all, so UNL-129 Vicious Snapjaws - the pool's only death-to-XP faucet - has no outlet in identity.' The first half is correct; the conclusion is scoped to mono-Chaos, and 103.2.b makes an identity a PAIR, so under a Fury/Chaos legend the faucet has exactly one outlet — this entry."
+}

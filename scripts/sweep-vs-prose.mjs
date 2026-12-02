@@ -45,12 +45,13 @@
  * it. ASSERT THE COUNT, NOT THE MATCH.
  */
 import fs from "fs";
+import { loadCombos } from "./lib/combos.mjs";
 
 const args = process.argv.slice(2);
 const strict = args.includes("--strict");
 const selftest = args.includes("--selftest");
 
-const db = JSON.parse(fs.readFileSync("data/combos.json", "utf8"));
+const db = loadCombos(process.cwd());
 const raw = JSON.parse(fs.readFileSync("data/cards.json", "utf8"));
 const cards = raw.cards || raw;
 const byBase = new Map(cards.map((c) => [c.base, c]));

@@ -1,0 +1,96 @@
+{
+  "id": "blood-rose-insightful-investigator-cost-at-resolution",
+  "name": "204.1.c against 204.3.a: WHERE a 'pay X to do Y' sits inside a trigger decides finalization or resolution - so the 2 XP Insightful Investigator asks for CAN be funded by triggers of the same event, and Riot names the card",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-135",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Chaos unit, E3 M3. 'When you play me, choose an opponent. They reveal their hand. You may pay 2 XP to choose a card from their hand. If you do, they discard that card and draw 1.' The cost sits in the THIRD sentence of the trigger's effect, not the first, which is the whole of why it is paid at resolution. Riot's worked example at 204.3.a is this card by name."
+    },
+    {
+      "card": "UNL-109",
+      "quantity": 3,
+      "role": "resource",
+      "zone": "BASE",
+      "note": "Body gear, E1. 'When you play a unit, you may pay :rb_energy_1: to gain 1 XP. Spend 3 XP, :rb_exhaust:: Ready a unit.' The XP clause carries NO exhaust, so three copies are three separate triggers on one unit play (383.3.d orders them); only the second ability, the ready, costs the exhaust."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "strip-opponent-hand"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Insightful Investigator is mono-Chaos and Blood Rose is mono-Body, so 103.2.b.2 needs a legend covering both. Measured over data/cards.json on 2026-09-12 there are exactly THREE Body/Chaos legend names: Bounty Hunter, Battle Mistress and Voidreaver.",
+      "Neither is a Signature card (checked against data/cards.json), and neither appears in data/legality.json in any format - checked 2026-09-12, and data/legality.json's only non-banned row is the Wuju Bladesman starter legend, restricted in 2v2, which is Calm/Body and not a legend this line can use.",
+      "Blood Rose has to be on the board before the Investigator is played, because its trigger watches that play. It is E1 and a gear, so 149.1 has it enter ready and it can be cast the turn before for one Energy.",
+      "The opponent has to hold a card. The reveal happens whether or not you pay, so the information is free and only the removal costs XP."
+    ],
+    "notable": [
+      "THE RULE, AND IT IS A REFINEMENT TO A STANDING CLAIM OF THIS PROJECT, NOT A NEW ONE. This catalogue says repeatedly that a cost written at the start of a Triggered Ability's effect is the ability's BASE cost, paid at finalization - true, and 204.1.c is the cleanest source, with its own worked example: 'Overzealous Fan is a unit that reads “When I defend, you may kill me to move an attacking unit to its base.” In order to finalize the ability to the chain, its controller must kill Overzealous Fan.' What the project has been missing is the OTHER half, 204.3.a: 'When Costs within Instructions appear in spells, activated abilities, or in later parts of triggered abilities, the cost must be paid to get the effect during resolution of the spell or ability.' 204.1.c is cited 32 times through 204.3; 204.3.a's 'later parts' clause has never been used. The test is POSITION INSIDE THE SENTENCE, exactly as 383.2.a.1's word-order test is for a condition.",
+      "AND RIOT SPELLS OUT THE CONSEQUENCE ON THIS CARD. 204.3.a's third worked example: 'Insightful Investigator is a unit that reads “When you play me, choose an opponent. They reveal their hand. You may pay 2 XP to choose a card from their hand. If you do, they discard that card and draw 1.” As the ability resolves, its controller may pay 2 XP as a cost, and chooses a card from that player’s hand as the effect.' So the XP does not have to exist when the trigger is placed - only when it resolves.",
+      "WHICH IS WHY THE SAME EVENT CAN PAY FOR IT, AND THAT IS THE CONSTRUCTIVE HALF. This project records three times, from three different rules, that a resource produced by another trigger of the same event can NEVER fund a 383.3.b / 204.1.c base cost, because 383.3.b.1 demands payment at finalization and 312.2.c hands out no priority in between. 204.3.a is the exception that proves the shape: with three Blood Rose on the board, playing the Investigator puts FOUR triggers on the Chain at once (383.3.d lets you order them). Place the Investigator's FIRST so 340.1 resolves it LAST; the three Blood Rose triggers resolve first for 1 Energy each, and the Investigator then pays 2 of the 3 XP they just produced. Nothing had to be banked.",
+      "THE ARITHMETIC, WITH THE QUANTITIES DECLARED. Three Blood Rose at E1 each is a one-off 3 Energy of setup. The turn you play Insightful Investigator: E3 for the body, 3 Energy into the three Blood Rose triggers, 2 XP spent, 1 XP left over and a 3 Might body on the board. Six Energy strips their chosen card. It is SURGICAL removal and not card advantage - 'they discard that card and draw 1' leaves their hand the same size - so this takes the one card that beats you, and the reveal tells you which it is before you decide to pay.",
+      "THE BLOOD ROSE HALF IS A FAUCET BECAUSE THE COST HAS NO EXHAUST. The XP clause is 'When you play a unit, you may pay 1 Energy to gain 1 XP' - no exhaust anywhere in it - so three copies all fire on one unit play, and every unit you play afterwards is another 1 XP per copy per Energy. The exhaust is on the SECOND ability ('Spend 3 XP, exhaust: Ready a unit'), which 416.3.a refunds only at your own Awakening, so the ready is once a turn and the XP is not.",
+      "THE ANTI-SYNERGY, AND IT IS THE ONE THAT CATCHES XP DECKS. 730.2: 'To Spend XP, reduce the value of XP marked on the Player spending it.' And 824.1.d: 'The Dependent Ability will be Inactive as soon as the controlling player has less than [N] XP.' So paying the Investigator's 2 XP switches off every [Level N] rung you were standing on. This line wants a faucet and NO [Level] statics - it is a SINK deck, and the Blood Rose entries that pair it with Wuju Master's rungs are built on the opposite premise. See wuju-master-blood-rose-level and gardens-becoming-wuju-xp-faucet, which want the XP held; this entry wants it spent.",
+      "WHAT THIS PAIRING ADDS OVER THE ONE ALREADY IN THE CATALOGUE. mindsplitter-insightful-investigator-hand-attack runs the Investigator with OGN-192 Mindsplitter for a second look at the same hand; it does not touch where the 2 XP comes from, which is the only question 204.3.a answers. The two compose - Mindsplitter takes a card without XP, the Investigator takes one with it - and neither is a prerequisite of the other."
+    ]
+  },
+  "steps": [
+    "Play UNL-109 Blood Rose for 1 Energy on an earlier turn; 103.3.b allows three and each is its own trigger source.",
+    "On the turn you want their card, play UNL-135 Insightful Investigator for 3 Energy.",
+    "That one play meets four Trigger Conditions at once: each Blood Rose's 'When you play a unit' and the Investigator's own 'When you play me'. 383.3.d gives you the order.",
+    "Place the Investigator's trigger FIRST and the three Blood Rose triggers after it, so 340.1 ('The newest Finalized Chain Item resolves') runs the Blood Rose triggers first.",
+    "Each Blood Rose trigger asks for 1 Energy at FINALIZATION - its cost is the first part of its effect, so 204.1.c and 383.3.b.1 apply to it. Pay all three: 3 Energy, 3 XP.",
+    "The Investigator's trigger now resolves. Choose the opponent; they reveal their hand; that much is free.",
+    "204.3.a: the 2 XP is a Cost within an Instruction in a LATER part of the trigger, so it is paid HERE, at resolution, out of the XP the earlier triggers just produced. Riot's worked example for this paragraph is this card.",
+    "Choose a card from their hand. They discard it and draw 1. Their hand size is unchanged and the card you feared is in the trash.",
+    "You are left with 1 XP and a 3 Might body, for 6 Energy in total. Spend no more XP if you are running any [Level] rung - 824.1.d switches it off the instant you drop below the threshold.",
+    "Three copies of each (103.3.b). Nothing here loops inside a turn and nothing here scores."
+  ],
+  "netPerIteration": "one named card taken out of the opponent's hand for 6 Energy and 2 XP, with the 2 XP funded by triggers of the same event - which a base cost could not be",
+  "terminatesIn": "engine only - nothing here scores. One Investigator play is one strip; the Blood Rose faucet pays 1 XP per copy per unit played and its ready ability is capped at once a turn by its own exhaust (416.3.a)",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 204.1.c and its worked example",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect. It must be paid to finalize the triggered ability. See rule 204.3. Costs within Instructions for more information. Example: Overzealous Fan is a unit that reads “When I defend, you may kill me to move an attacking unit to its base.” In order to finalize the ability to the chain, its controller must kill Overzealous Fan."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 204.3.a",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "When Costs within Instructions appear in spells, activated abilities, or in later parts of triggered abilities, the cost must be paid to get the effect during resolution of the spell or ability."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 204.3.a third worked example",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Example: Insightful Investigator is a unit that reads “When you play me, choose an opponent. They reveal their hand. You may pay 2 XP to choose a card from their hand. If you do, they discard that card and draw 1.” As the ability resolves, its controller may pay 2 XP as a cost, and chooses a card from that player’s hand as the effect."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 730.2 and 824.1.d",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "To Spend XP, reduce the value of XP marked on the Player spending it. … The Dependent Ability will be Inactive as soon as the controlling player has less than [N] XP."
+    },
+    {
+      "title": "Card text, data/corpus_flat.txt (built from Riot's gallery content API by scripts/build-cards.mjs)",
+      "kind": "riot",
+      "date": "2026-09-12",
+      "quote": "UNL-109 | Blood Rose | Gear | Body | E1 | When you play a unit, you may pay :rb_energy_1: to gain 1 XP. Spend 3 XP, :rb_exhaust:: Ready a unit."
+    },
+    {
+      "title": "Hand walk 2026-09-12 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md), batch 17",
+      "kind": "manual-walk",
+      "date": "2026-09-12"
+    }
+  ]
+}

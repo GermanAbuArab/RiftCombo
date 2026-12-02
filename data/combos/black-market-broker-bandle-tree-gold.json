@@ -1,0 +1,91 @@
+{
+  "id": "black-market-broker-bandle-tree-gold",
+  "name": "Black Market Broker x Bandle Tree with Renata Glasc, Industrialist — two flips a turn, six ready Gold",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-121",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Chaos unit, E3 M3. 'When you play a card from face down, play a Gold gear token exhausted.' 811.1.c.3 makes \"from facedown\" and \"from Hidden\" the same event word for word. Three Brokers are three separate permanents with three separate triggered abilities: grepping \"redundant\" in the Core Rules returns exactly seven clauses (805.4, 810.2, 811.4, 815.2, 816.2, 822.2, 826.5), all keyword-scoped to one object, so there is no redundancy rule between them."
+    },
+    {
+      "card": "SFD-171",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Order UNIT (not a legend), E4 P1 M4. 'Your tokens enter ready.' R25 = A (ruled 2026-09-04) on this exact wording: Renata beats a token-maker's printed 'exhausted'. Without her, 187.5 makes the Gold's ability an EXHAUST cost, so it is next-Awaken Power (315.1.b)."
+    },
+    {
+      "card": "OGN-278",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BATTLEFIELD",
+      "note": "Colorless battlefield. 'You may hide an additional card here.' The only card in the pool that raises 811.1.b's one-facedown-per-battlefield cap, and it does so by rule 002 (card text supersedes rules text). Two slots once you control it."
+    },
+    {
+      "card": "SFD-154",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Order spell, E3, [Hidden]. 'Play a 2 Might Sand Soldier unit token. Then do this: You may pay 1 Order Power to ready it.' Flipped from hidden it costs 0 (811.1.b), 811.1.d.3 sends the token to the battlefield it was hidden at, and Renata makes it enter ready so the ready clause is never paid. Any card with [Hidden] feeds the Brokers; Guards! is the one that pays a body on top."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "legends": [
+    "VEN-155"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend is Heart of the Tempest (VEN-155) — the only Order/Chaos legend in the pool, confirmed again on 2026-09-05 by listing every Legend row in the corpus.",
+      "Cards with [Hidden] in hand to feed the slots. Order/Chaos has 15 legal names (16 print [Hidden]; OGN-168 Fight or Flight is banned in constructed and 2v2)."
+    ],
+    "notable": [
+      "Battlefield entries: a player provides three battlefields and only one is used (485.4.a) — randomly in Duel (485.5) and Skirmish (487.5), chosen in Match (486.5) — and 103.4.c plus Tournament Rules 402.1 forbid bringing two of the same name, so there is no way to raise the odds. Bandle Tree and The Grand Plaza are both yours, so this entry and spiderling-swarm-grand-plaza cannot share a board.",
+      "A battlefield you provide starts UNCONTROLLED (190.1) and 190.6.d switches its text off while it has no Controller: \"If the battlefield has no Controller, 'you' refers to no one, and all such instructions are ignored.\" Walking a body there and establishing Control (466.5) is part of this entry's cost, and 811.1.b only lets you hide at a battlefield you control. Until you control the Tree there is no first slot either, let alone the additional one.",
+      "323.7 IS THE REAL PRICE OF HIDING. A Cleanup step 5 reads \"Remove all Hidden cards from all Battlefields that are not controlled by the same player and place them in their owner's Trash\", and 466.5.c repeats it the instant somebody establishes Control. Losing the battlefield does not put the hidden card on hold — it TRASHES it. Lose the Bandle Tree and both facedown cards go to the trash, so the engine does not merely stall — it eats two cards.",
+      "THE SCARCE RESOURCE IS THE CARD, NOT THE SLOT. Every flip consumes one card with [Hidden]; 811.1.b's \"Beginning on the next turn\" caps flips at the number of slots you control, and there are only two battlefields on the table in a Duel (485.4). The engine runs while [Hidden] cards last — it is not perpetual, and that is why it is not INFINITE.",
+      "THE FLIP CAN LAND ON THE OPPONENT'S TURN. 811.1.b opens the window \"beginning on the next turn\" and 811.6 gives the facedown card [Reaction], so you do not have to wait for your own turn. With Renata the Gold enters ready either way, so this just moves the Power a turn earlier, into the opponent's window.",
+      "419.4.a is the fine print: a trigger on playing a card fires \"when the act of playing the card has been completed by the resolution of the card\", and 419.4.a.1 kills it outright if the flipped card is countered. No Gold from a countered flip.",
+      "Neighbouring values, written out: 1 Broker nets 0 per turn (2 Gold for 2 hides — the engine only pays for itself), 2 Brokers net +2, 3 Brokers net +4, and 3 Brokers on 3 slots (the enemy battlefield conquered too) net +6."
+    ]
+  },
+  "steps": [
+    "Establish Control of the Bandle Tree; only then does 'You may hide an additional card here' do anything (190.6.d), giving 2 slots there.",
+    "In an Open State on your turn, hide two cards with [Hidden] at the Tree: 1 rainbow Power each (811.1.b), −2 Power.",
+    "From the next turn on (yours or the opponent's — 811.6 gives the facedown card [Reaction]), play both, ignoring their base cost.",
+    "Each flip is 'a card played from face down' (811.1.c.3): 2 flips × 3 Brokers = 6 Gold gear tokens.",
+    "Renata Glasc, Industrialist makes the six enter ready (R25 = A), and 187.5 makes each one 'Kill this, exhaust: [Add] 1 rainbow Power' on demand.",
+    "Re-hide two cards: −2 Power. Net +4 Gold banked per turn, and the Gold is gear, so 167's Rune Pool wipe never touches it."
+  ],
+  "netPerIteration": "+4 Gold gear tokens (4 rainbow Power, banked) per turn with 3 Brokers and 2 slots, plus whatever the two flipped cards do",
+  "terminatesIn": "engine only — 811.1.b's \"Beginning on the next turn\" caps flips at one per slot per turn, and each flip burns a card with [Hidden]; a two-domain deck has 15 such names, so the engine runs for a stack of turns and then stops",
+  "sources": [
+    {
+      "title": "Hunt lens [Hidden]/[Ambush] — issue #40 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/40",
+      "date": "2026-09-05",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Hand walk 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-05",
+      "quote": "The scarce resource of this lens is the card with [Hidden] in hand, not the slot: every flip consumes one, and Order/Chaos has 15 legal names once OGN-168 Fight or Flight is removed as banned."
+    }
+  ],
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md), issue #40 candidate 1. Card text verbatim from data/corpus_flat.txt. REWRITTEN from the #40 candidate in three places: (1) the ceiling is the [Hidden] card count, not the slot count — #40 wrote the cycle as a perpetual steady state and it is not; (2) the flip can be taken on the opponent's turn (811.1.b + 811.6), which #40 never says; (3) Bandle Tree and The Grand Plaza exclude each other by 485.4.a, so this entry and spiderling-swarm-grand-plaza are alternatives. Stands on R25 = A only, already ruled. Distinct from treasure-hunter-industrialist-gold and yeti-brambleback-renata-gold, which share Renata but make their Gold off a move and off a conquer respectively."
+}

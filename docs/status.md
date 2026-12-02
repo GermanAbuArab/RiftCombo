@@ -51,7 +51,7 @@ git-tracked file under `web/` whose name matches `/\.(ts|html|css|svg|webmanifes
   **Withheld on 2026-09-19** (15 of 15 carried text addressed to another agent — a "For the manager"
   punch-list rendered beside the Riot disclaimer) and **republished on 2026-09-20** after all sixteen
   were edited for a reader; `test/plays-reader.test.ts` pins that standard, and the index shows the
-  subject entry's name rather than its id (`scripts/web-plays.mjs`, resolved from `combos.json`).
+  subject entry's name rather than its id (`scripts/web-plays.mjs`, resolved from the catalogue).
 - **Guide** (`#/guide`) — what the classes mean (INFINITE, BURST, CHAIN, ALT WIN, ENGINE) and how to
   read an entry.
 - **Sources** (`#/sources`) — where each thing comes from: Riot's gallery API, the Rules Hub, the Core
@@ -63,13 +63,13 @@ git-tracked file under `web/` whose name matches `/\.(ts|html|css|svg|webmanifes
 
 | What | Value | Command |
 |---|---:|---|
-| Entries in the catalogue | **771** | `node -pe 'require("./data/combos.json").combos.length'` |
-| Unverified | **0** | `node -pe 'require("./data/combos.json").combos.filter(e=>e.status!=="verified").length'` |
-| By class | INFINITE 14 · BURST 23 · CHAIN 19 · ALT_WIN 27 · ENGINE 688 | `node -pe 'const a=require("./data/combos.json").combos,b={};for(const e of a)b[e.class]=(b[e.class]||0)+1;JSON.stringify(b)'` |
-| Entries by card count (`uses.length`) | 1:26 · 2:468 · 3:194 · 4:53 · 5:17 · 6:5 · 8:2 · 11:1 | `node -pe 'const a=require("./data/combos.json").combos,b={};for(const e of a)b[e.uses.length]=(b[e.uses.length]\|\|0)+1;Object.keys(b).map(Number).sort((x,y)=>x-y).map(k=>k+":"+b[k]).join(" · ")'` |
-| Entries declaring `anyBodies` | **84** | `node -pe 'require("./data/combos.json").combos.filter(e=>e.anyBodies).length'` |
-| Distinct cards used by some entry | **897** | `node -pe 'const a=require("./data/combos.json").combos,s=new Set();for(const e of a)for(const u of e.uses)s.add(u.card);s.size'` |
-| Sources cited | **2281** | `node -pe 'require("./data/combos.json").combos.reduce((n,e)=>n+(e.sources\|\|[]).length,0)'` |
+| Entries in the catalogue | **771** | `ls data/combos \| grep -vc '^_'` |
+| Unverified | **0** | `jq -s 'map(select(.status!="verified"))\|length' data/combos/[!_]*.json` |
+| By class | INFINITE 14 · BURST 23 · CHAIN 19 · ALT_WIN 27 · ENGINE 688 | `jq -sc 'group_by(.class)\|map({(.[0].class):length})\|add' data/combos/[!_]*.json` |
+| Entries by card count (`uses.length`) | 1:26 · 2:468 · 3:194 · 4:53 · 5:17 · 6:5 · 8:2 · 11:1 | `jq -sr 'group_by(.uses\|length)\|map("\(.[0].uses\|length):\(length)")\|join(" · ")' data/combos/[!_]*.json` |
+| Entries declaring `anyBodies` | **84** | `jq -s 'map(select(.anyBodies))\|length' data/combos/[!_]*.json` |
+| Distinct cards used by some entry | **897** | `jq -s '[.[].uses[].card]\|unique\|length' data/combos/[!_]*.json` |
+| Sources cited | **2281** | `jq -s 'map(.sources\|length)\|add' data/combos/[!_]*.json` |
 | Synergy rules | **222** | `node -pe 'require("./data/synergies.json").synergies.length'` |
 | Anchor–partner pairs produced | **6455** (5545 before Radiance, #664) | `npm run synergies \| tail -1` |
 | Printings in the pool | **1408** (1189 before Radiance, #664) | `node -pe 'require("./data/cards.json").cards.length'` |
@@ -116,8 +116,8 @@ cache. Nothing else runs on a server. Its header notes it was ported from a Clou
 `web/worker.ts`; **that file no longer exists** — it was removed in `b241bc6`, "Move hosting from
 Cloudflare Workers to Vercel".
 
-**`data/` — four authored files, the rest generated or downloaded.** Authored: `combos.json` (the
-catalogue, every entry by hand with its sources), `synergies.json` (220 pattern rules: the rule is
+**`data/` — four authored files, the rest generated or downloaded.** Authored: `combos/` (the
+catalogue, one file per entry since #807, every entry by hand with its sources), `synergies.json` (220 pattern rules: the rule is
 hand-verified, the instances are found by a text predicate over the pool), `legality.src.json` (the
 ban list transcribed from Riot's Rules Hub by name, resolved to codes at build time) and
 `signature.src.json` (#103: the 51 Signature cards, resolved from two independent mirrors that Riot's
@@ -244,7 +244,7 @@ closed all of #23. `tasks/todo.md` is session scratch, not the backlog.
    agent ("no X exists in the pool") is not accepted without walking it: the first hunt said there
    were no infinites and was wrong.
 
-One owner of `data/combos.json` at a time, because all sessions share one working tree **and one
+One owner of an entry's file in `data/combos/` at a time (the whole `data/combos.json` until #807 split it), because all sessions share one working tree **and one
 index**: commits are made with `git commit --only <paths>`, never from the staging area.
 
 **Rules readings are numbered R1–R33 and recorded on issue #11**, which is the durable register of
@@ -254,7 +254,7 @@ ruling never promotes an entry by itself: `verified` still requires a person to 
 **Synergies are a different thing and live in a different file.** `data/synergies.json` is *verified
 rule, text-matched instances*: an anchor card plus a predicate over the pool, with `basis.rules` (Core
 Rules paragraphs), `basis.readings` (R-numbers) and `basis.combos` (the entries it was extracted
-from). It is kept apart from `combos.json` deliberately, because the value of `combos.json` is that
+from). It is kept apart from the catalogue deliberately, because the value of the catalogue is that
 every row was walked by hand, and a text-matched row in there would destroy that invariant. The UI
 says so in its own words and never presents a pair as a combo.
 

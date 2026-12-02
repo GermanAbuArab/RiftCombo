@@ -1,0 +1,65 @@
+{
+  "id": "risen-altar-ambessa-empower-power-rebate",
+  "name": "Risen Altar takes a POWER off an [Empower] cost, and 441.2 makes the discount permanent after one payment",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-163",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BATTLEFIELD",
+      "state": "controlled",
+      "note": "Colorless battlefield. '[Empower] costs of your units here cost :rb_energy_1: or :rb_rune_rainbow: less.' It says 'YOUR units', so 190.6.d does blank it while the battlefield is uncontrolled (190.1) — unlike Sandswept Tomb, Frozen Fortress, Dragon Roost, Forbidding Waste and Kinkou Temple, this one has to be taken. The 'or' is a component choice in the player's hands, exactly like Ezreal, Prodigy's, which is what makes it worth more than an Energy."
+    },
+    {
+      "card": "VEN-136",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Order unit, E5 M5. '[Empower] :rb_energy_1::rb_rune_order::rb_rune_order: (…Empower me. Use only if not Empowered.) [Empowered][>] I have [Assault 2]. (+2 :rb_might: while I'm an attacker.) [Empowered][>] When I attack, kill an enemy unit here with less Might than me.' Her Empower cost is the heaviest in POWER among units — one Energy and two domain runes — which is exactly the shape the Altar reduces best: the rebate is a whole Order rune, not one Energy."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Ambessa, Respected and Feared is mono-Order and Risen Altar is Colorless, so 103.1.b.3 admits any legend with Order in its pair: SFD-201/SFD-249 Chem-Baroness, UNL-199/UNL-235 Deceiver, SFD-197/SFD-247 Emperor of the Sands, VEN-147/VEN-193 Eye of Twilight, SFD-205/SFD-251 Grand Duelist, UNL-195/UNL-233 Green Father, OGN-253/OGN-302 Hand of Noxus, VEN-155/VEN-197 Heart of the Tempest, OGN-265/OGN-308 Herald of the Arcane, UNL-203/UNL-237 Keeper of the Hammer, OGS-021 Lady of Luminosity, VEN-153/VEN-196 Matriarch of War, UNL-187/UNL-229 Piltover Enforcer, OGN-261/OGN-306 Radiant Dawn, OGN-269/OGN-310 The Boss, SFD-187/SFD-243 Void Burrower, OGS-023 Might of Demacia - Starter. She is NOT a Signature card (cards.json: signature false), so this is a domain line and not a one-legend one."
+    ],
+    "notable": [
+      "A 'ONE RAINBOW LESS' DISCOUNT REMOVES A DOMAIN POWER OR IT IS DEAD LETTER. No card in the pool prints a rainbow Power COST — the rainbow icon appears only as a Deflect payment and as an [Add] output — so under rule 002 the Altar's rainbow component has to reach a domain rune. On Ambessa that turns E1 + 2 Order Power into E1 + 1 Order Power; taking the Energy instead would leave E0 + 2 Order and 356.6 floors nothing further.",
+      "IT IS ONE DISCOUNT PER BODY, FOREVER, AND THAT IS 441 NOT A DRAWBACK. 441.1.b: 'An Empowered Game Object can not be Empowered', and 441.2 makes Empowered a permanent state of the object. So the Altar pays once per unit — but it pays on every Empower unit the deck ever plays, and what it buys never wears off. Three copies of Ambessa is three rebates.",
+      "SHE HAS TO BE STANDING AT RISEN ALTAR WHEN YOU PAY, AND NOWHERE AFTER. 'Your units HERE' is read when the cost is determined; 441.2 then keeps her Empowered wherever she goes, so the battlefield is a toll booth and not a leash.",
+      "WHAT THE EMPOWER BUYS IS REMOVAL, WHICH IS WHY THE CLASS IS repeatable-removal: 'When I attack, kill an enemy unit here with less Might than me' fires on every attack, and [Assault 2] raises the Might the comparison uses while she is the attacker — an Empowered Ambessa attacks at 7 and kills anything below that at her battlefield. 383.4.e and 464.2.c.3 require a real Attacker designation, so this needs an enemy garrison; an empty battlefield is not an attack.",
+      "THE ALTAR SAYS 'UNITS', SO GEAR IS OUT. VEN-045 Helm of Suppression, VEN-054 Questionable Tome, VEN-062 Hextech Formula and VEN-018 Rage Amplifier all carry [Empower] costs and none of them is discounted here. Count units only.",
+      "RISEN ALTAR IS NOT GUARANTEED TO BE ON THE TABLE, and unlike the five 'no you' battlefields of this walk it also has to be CONQUERED before it does anything: 485.4.a, 485.5, 486.5, 103.4.c, plus 190.1 and 466.5."
+    ]
+  },
+  "steps": [
+    "Take Risen Altar and hold it. 190.1 makes a battlefield you provide uncontrolled at setup and 190.6.d ignores 'your units here' until somebody controls it.",
+    "Play Ambessa, Respected and Feared (E5) and walk her to Risen Altar.",
+    "Pay her [Empower] cost while she stands there. The printed cost is 1 Energy + 2 Order Power; the Altar's component discount removes one rainbow, which under rule 002 has to come off a domain rune, so you pay 1 Energy + 1 Order Power.",
+    "441.1 performs the act and 441.2 makes Empowered a permanent state: [Assault 2] and 'When I attack, kill an enemy unit here with less Might than me' are hers for the rest of the game, wherever she stands.",
+    "Attack a garrisoned battlefield. 190.3.a.1 applies Contested, 323.9 stages the Combat and 464.2.c.1 makes you the Attacker; her trigger kills an enemy unit there with less Might than her 7."
+  ],
+  "netPerIteration": "one Order Power saved per Empower unit, once each, permanently",
+  "terminatesIn": "engine only — one rebate per unit (441.1.b allows no second Empower) and one kill per attack thereafter; nothing here scores and 103.2.b caps the named payoff at three copies",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16",
+      "quote": "441.1.b. An Empowered Game Object can not be Empowered."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-cards.md), issue #171",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #171 — the first entry to use either card. Card text verbatim from data/corpus_flat.txt; the 'heaviest Empower cost in Power among units' claim was checked by extracting every [Empower] cost string in the corpus and sorting them, and Ambessa's one-Energy-two-runes is one of three unit [Empower] costs with two DOMAIN runes (with VEN-086 Gangplank, Naval at two Body runes and no Energy, and VEN-114 Kharox at E6 + two Chaos), corrected by the #181 cross-audit on 2026-09-07 - Ambessa is the only one of the three that pairs a domain-rune pair with a single Energy, and Gangplank is outright lighter. The rainbow-removes-a-domain-Power reading is the project's own R28-shaped argument (rule 002: a discount that cannot apply is dead letter), already recorded for the #85 walk. Trap check: 190.6.d is cited for what it DOES do here — this battlefield says 'your' and therefore has to be conquered, unlike the five found earlier in this walk; the attack half is stated with 383.4.e / 464.2.c.1 and needs a real garrison; 441.1.b is cited so the rebate is not counted twice; gear is excluded explicitly; exactly one battlefield is named, so 485.4.a is respected."
+}

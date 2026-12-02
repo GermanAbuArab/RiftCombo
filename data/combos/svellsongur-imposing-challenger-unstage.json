@@ -1,0 +1,64 @@
+{
+  "id": "svellsongur-imposing-challenger-unstage",
+  "name": "Imposing Challenger × three Svellsongur — scatter the garrison before the Combat can open",
+  "class": "ENGINE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "UNL-105",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E5 M5. 'When I move, you may move an enemy unit here with less Might than me to a different battlefield.' Might 5, so it catches anything at 4 or less."
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm gear, E3 P1, M+0, [Equip] 1 Energy + 1 Calm Power. Three on the Challenger give 3 + 1 = 4 instances (R36 = B, #706), each an independent may."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm and Body — OGN-257 Blind Monk, OGS-019 Wuju Bladesman, SFD-193 Grandmaster at Arms, UNL-191 Wuju Master."
+    ],
+    "notable": [
+      "IT IS A TRIGGERED ABILITY, WHICH IS THE ONLY KIND THAT REACHES THE PRE-OPEN WINDOW. #58 found the rule: 323.9 — 'If Units of two opposing players are no longer present at a Battlefield that has a Combat Staged before it has opened, the Combat will cease being Staged.' While the move trigger sits on the Chain the state is Neutral Closed (310.2), and 323.12 needs a Neutral OPEN State to begin the Combat — so the four instances resolve BEFORE the Combat can open. Empty the garrison there and the Combat un-stages itself, leaving only the Showdown: 348.2.a gives Control and 348.2.a.1 says outright 'This results in a Conquer'. No damage, no Attacker designation, no combat at all.",
+      "AND THAT IS WHY IT MUST BE THE MOVE TRIGGER AND NOT A SPELL. 155 bars a spell without [Action] or [Reaction] from a Showdown, and after a plain move with no trigger the very next Cleanup stages the Combat (323.8) and opens it (323.12) with no gap. The Challenger carries his own window in.",
+      "THE CAP IS 'LESS MIGHT THAN ME', AND HE IS 5. Svellsongur is M+0 (137.3), so he stays at 5 and each instance catches only a defender at 4 Might or less. Against a garrison of bigger bodies this does nothing, and no card in a Calm/Body shell reduces enemy Might — UNL-066 Moonlight Affliction is Mind and 103.2.b keeps it out. That is the honest boundary of this entry: it beats wide, small garrisons and loses to tall ones.",
+      "'To a different battlefield' means they land somewhere, not at their base — 449.2's destination rules apply and in a Duel there are only two battlefields (487.4), so they go to the other one. If that is a battlefield you control, 190.3.a.1 keys Contested on the MOVED unit's controller and 466.2.c.1 makes THEM the Attacker there on your own turn, which is the trick faefolk-challenger-forced-attacker is built on and the reason the Challenger is already catalogued beside UNL-112.",
+      "Against svellsongur-faefolk-mass-evacuation, the other four-instance evacuator in this walk: the Faefolk DRAGS enemies to where it moved and needs a second body to walk in afterwards; the Challenger PUSHES them off the battlefield he is entering and takes it himself in the same Cleanup. Different rule (323.5 there, 323.9 here) and a different number of cards.",
+      "Cost, counted whole: the Challenger 5 Energy, each Svellsongur 3 Energy + 1 Calm Power to play PLUS 1 Energy + 1 Calm Power to [Equip]. 17 Energy and 6 Calm Power, then nothing per use.",
+      "THE THIRD LEG OF THE EVACUATION FAMILY, ADDED BESIDE 323.5 AND 323.9 (#204, from #187 batch 18). This entry already cites 323.5 for Control being stripped and 323.9 for a staged Combat un-staging. The Contested STATUS itself is a third thing and 190.3.b.1 is the paragraph for it, cited by nothing in 766 entries: 'If a player who applied Contested status to a Battlefield controls no Units there and there is no ongoing Showdown or Combat at that Battlefield, then Contested status is removed in the following Cleanup.' With 323.10, which removes Contested from the battlefield's side, the pair states it from both directions. The boundary worth carrying beside it is 190.3.d - 'At this time Game Effects cannot reference this status' - so Contested is real, it decides whether a Combat or a Non-Combat Showdown occurs, and no card in the pool can see it."
+    ]
+  },
+  "steps": [
+    "Play Imposing Challenger (5 Energy) and attach Svellsongur A, B and C to him in any order: 2, then 3, then 4 instances of his move trigger.",
+    "Main Phase: move him to the enemy-held battlefield. 190.3.a.1 applies Contested and the Combat is Staged, but it has not opened.",
+    "The four move triggers go on the Chain. While they sit there the state is Neutral Closed (310.2) and 323.12 cannot begin the Combat.",
+    "Resolve them one at a time, each moving one enemy unit with Might 4 or less to a different battlefield. Clear a garrison of up to four.",
+    "323.9: with no units of two opposing players present and the Combat not yet opened, it ceases being Staged. Only the Showdown remains.",
+    "348.2.a establishes your Control at its close and 348.2.a.1 makes it a Conquer — worth the point, with no damage dealt and no Attacker ever designated."
+  ],
+  "terminatesIn": "engine — a bloodless Conquer against a garrison of up to four bodies of 4 Might or less",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #724 - the R36 re-walk 3/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "AUTHORED 2026-09-06 from issue #160. UNL-105 is catalogued once (faefolk-challenger-forced-attacker) and was an uncatalogued partner of svellsongur-copy. Card text verbatim from data/corpus_flat.txt; 137.3, 155, 190.3.a.1, 310.2, 323.8, 323.9, 323.12, 348.2.a, 348.2.a.1, 449.2, 466.2.c.1, 478.2, 487.4 and 103.2.b opened in the Core Rules file. Stands on R6 = A and R9; no new reading. It applies #58's third evacuation route — the 323.9 un-stage, which needs a TRIGGERED ability to hold the window open — rather than re-deriving it, and states its own boundary (Might 5 catches only 4-or-less) instead of leaving it implied. [2026-11-27, #724 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on the Challenger give four instances of his printed move trigger, not eight: he pushes up to four enemy units of 4 Might or less, so the un-stage clears a garrison of four or fewer (was eight). The line still works, so the class stays ENGINE. Back to candidate rather than verified because the re-count reads the 2026-10-09 layers while the entry cannot move to that edition yet: it cites 190.3.a.1 (#713), whose re-read on the 2026-10-09 text is open, so it keeps its rules pin until it closes.] [2026-12-02, #713: the re-read of 190.3.a.1 found the same rule, so #713 no longer pins this entry, and the remap moved it to the 2026-10-09 rules. It stays a candidate here: going back to verified on the R36 walk is a change of its own.]"
+}

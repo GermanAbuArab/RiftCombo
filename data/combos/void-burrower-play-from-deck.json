@@ -1,0 +1,77 @@
+{
+  "id": "void-burrower-play-from-deck",
+  "name": "Void Burrower plays off the top — the only route around the draw bottleneck, priced honestly",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-187",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Fury/Order legend. 'When you conquer, you may exhaust me to reveal the top 2 cards of your Main Deck. You may banish one, then play it. Recycle the rest.' It says only 'play it', with none of 356.1.b's 'ignoring' language, so 357.1 applies and the costs are paid."
+    },
+    {
+      "card": "SFD-164",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "DECK",
+      "note": "Order spell, E5 P1. 'I cost 2 Energy less to play from anywhere other than your hand. Kill a unit at a battlefield.' From banishment that is 3 Energy + 1 Power, against the 6 Energy + 1 Power OGS-012 Blast of Power charges for the identical effect in the same domain."
+    },
+    {
+      "card": "SFD-010",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "DECK",
+      "note": "Fury unit, E3 M3, tag The Void. Same 'cost 2 less from anywhere other than your hand' clause, so it lands for 1 Energy. It is the half of the pair issue #47 missed, and it doubles the hit rate."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "The legend must be SFD-187 Void Burrower. Drag Under is Order and Void Drone is Fury, which is exactly its identity."
+    ],
+    "notable": [
+      "THE COSTS ARE PAID, AND 357.1 IS THE CITATION: 'In total, pay the combined Energy cost (if any) and Power cost (if any).' Nothing on Void Burrower matches 356.1.b's 'ignoring' wording, so the discount comes entirely from the two cards' own printed clause.",
+      "THE ODDS, STATED INSTEAD OF GLOSSED. 103.3 sets the Main Deck floor at 40 cards. With 6 of the 40 printed for this, one activation reveals two cards and hits with probability 1 - (34x33)/(40x39) = 28%. This entry promises a discounted play 28% of the time, not a kill on demand.",
+      "WHAT THE OTHER 72% BUYS IS NOT NOTHING. 'Recycle the rest' plus 417.1.a ('Main Deck cards are Recycled to the Main Deck') and 417.5 (bottom of the deck) means every activation filters two cards off the top for free - which, in a shell whose whole problem is the draw bottleneck, is paid every single turn whether or not the discount lands.",
+      "ONE ACTIVATION PER TURN. The exhaust is returned only by 416.3.a in your own Awakening, and the trigger needs a conquer, which 468.5.d caps at one per battlefield per turn.",
+      "UNL-029 Red Brambleback ('Your conquer effects for conquering here trigger an additional time') is Fury and does cross into this identity, but the additional instance has no second exhaust to pay, so it adds nothing here. The same is true of every other exhaust-paying conquer trigger among the legends.",
+      "It is the only card in the pool that plays a Main Deck card from outside your hand on a repeatable trigger, which is why it is worth an entry at 28%: nothing else in Fury/Order sidesteps the draw at all."
+    ]
+  },
+  "steps": [
+    "Conquer a battlefield (468.5.d, or through combat).",
+    "Exhaust Void Burrower: reveal the top 2 cards of your Main Deck.",
+    "If one of them is Drag Under, banish it and play it for 3 Energy + 1 Power - kill any unit at a battlefield. If it is Void Drone, banish it and play it for 1 Energy.",
+    "Recycle the rest to the bottom of the Main Deck (417.1.a, 417.5). On the 72% of activations that miss, that is two cards of free filtering.",
+    "416.3.a readies the legend in your next Awakening, for the next conquer."
+  ],
+  "netPerIteration": "one card played from outside your hand per conquer, at 2 Energy off when it is one of the six; two cards filtered off the top every time",
+  "terminatesIn": "engine only - one discounted play per conquer at a 28% hit rate, plus two cards of deck filtering per activation",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Legend lens — issue #47 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/47",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-legend-lens-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-legend-lens-candidates.md), issue #47 candidate 6, rewritten. Issue #47 named only Drag Under and worried the entry would be a pure lottery; SFD-010 Void Drone carries the identical printed clause on the Fury side, which doubles the copies that can be hit, and the recycle half of the ability pays out on every activation. The 28% is computed from 103.3's 40-card floor and is stated in the entry rather than hidden. Trap check: no [Repeat]; no [Temporary]; the conquer is the trigger and needs no Attacker designation of its own; no rune recycled for Power; no Energy carried across a Main Phase boundary (167). Card text verbatim from data/corpus_flat.txt. Depends on no unruled reading."
+}

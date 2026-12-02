@@ -1,0 +1,78 @@
+{
+  "id": "guttural-roar-tools-of-empire-brutal-hunter",
+  "name": "Two cards print '+2, or +4 if Empowered' - one reads the target and one reads itself, and one body satisfies both",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-070",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E3 P1 M4. '[Empower] :rb_energy_3: ... [Empowered][>] I have +2 :rb_might: and [Ganking].' Empowered he is a 6 Might body that moves battlefield to battlefield - and he is the body the other two cards are looking for."
+    },
+    {
+      "card": "VEN-077",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Body gear, E4. '[Empower] :rb_energy_2: ... :rb_exhaust:: Give a unit +2 :rb_might: this turn. If THIS is [Empowered], give that unit +4 :rb_might: this turn instead.' The condition is on the GEAR, not on the target."
+    },
+    {
+      "card": "VEN-072",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Body spell, E2. '[Action] ... Give a unit +2 :rb_might: this turn. If IT'S [Empowered], give it +4 :rb_might: this turn instead.' Same template, and the condition is on the TARGET."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "All cards are mono-Body, so 103.2.b.3 admits any legend with Body in its pair: SFD-203/SFD-250 Battle Mistress, OGN-257/OGN-304 Blind Monk, OGN-267/OGN-309 Bounty Hunter, VEN-141/VEN-190 Butcher of the Sands, VEN-149/VEN-194 Defender of Tomorrow, SFD-205/SFD-251 Grand Duelist, SFD-193/SFD-245 Grandmaster at Arms, UNL-203/UNL-237 Keeper of the Hammer, VEN-153/VEN-196 Matriarch of War, OGS-023 Might of Demacia - Starter, UNL-183/UNL-227 Pridestalker, SFD-183/SFD-241 Purifier, OGN-249/OGN-300 Relentless Storm, OGN-269/OGN-310 The Boss, UNL-201/UNL-236 Voidreaver, OGS-019 Wuju Bladesman - Starter, UNL-191/UNL-231 Wuju Master.",
+      "None of the three is banned or restricted in either format, and none is a Signature card.",
+      "Three separate Empower payments, each made once and never again: 442.1.b, 'An Empowered Game Object can not be Empowered', with 442.2 making the state permanent."
+    ],
+    "notable": [
+      "THE TEMPLATE IS SHARED AND THE REFERENT IS NOT, WHICH IS THE ENTRY. Tools of Empire reads 'If THIS is [Empowered]' - 053.2 makes 'this' the gear itself - so its doubling is bought once, on the gear, and applies to every target forever. Guttural Roar reads 'If IT'S [Empowered]', where 'it' is the unit just chosen, so its doubling has to be bought on the BODY. Two cards, one wording, opposite objects; a reader who Empowers the gear and expects the spell to double as well has paid for the wrong thing.",
+      "AND ONE BODY SATISFIES BOTH SIDES AT ONCE. Brutal Hunter Empowered is a 6 Might body with [Ganking]. Point an Empowered Tools of Empire at him for +4, and a Guttural Roar at him for another +4 because HE is Empowered: 6 + 4 + 4 = 14 Might for the turn, off a 3 Energy + 1 Power body. Without the Empowers the same two cards give 4 + 2 + 2 = 8.",
+      "442.2 IS WHY THE SPEND IS A PURCHASE AND NOT A COST. '\"Empowered\" is a state for Game Objects on the board that other game effects and abilities can reference', and 442.1.b forbids re-Empowering. So the three payments - 3 Energy for the Hunter, 2 Energy for the gear, and nothing further - are made once and every activation afterwards is at the doubled rate.",
+      "THE GEAR IS FREE EVERY TURN, AND THE PHASE ORDER IS WHY. Its cost is ':rb_exhaust:' and nothing else, and 416.3.a readies all non-spell Game Objects a player controls during their Awakening Phase - which 315.1 places BEFORE the Beginning Phase and 316, the Main Phase. So +4 Might a turn costs zero resources after the 4 Energy that put the gear down. 149.1 has gear enter ready, so it is live the turn it lands.",
+      "AND [GANKING] IS THE OTHER HALF OF WHAT THE EMPOWER BUYS. 144.4.c.1: 'Units with Ganking may use their Standard Move to Move from Battlefield to Battlefield.' 810.1.c.3 is the limit - 'It does not give additional abilities or activations of Movement, only new options for the Standard Move' - so it is not an extra move, it is the one move reaching a battlefield the base-and-back walk of 144.4 cannot.",
+      "WHERE THE 14 GOES. 467.2.c reads Might at assignment and 467.2.c.4 caps each assignment at minimum lethal, so a 14 Might attacker into a small garrison is mostly excess damage (R28 = A) with no payoff in this domain - the Might is for winning combats and for surviving them, not for feeding anything. Both pumps say 'this turn' and expire at cleanup.",
+      "WHAT IT IS NOT. Nothing here scores; 471 defines Scoring as Conquer or Hold and none of the three touches either."
+    ]
+  },
+  "steps": [
+    "Play Brutal Hunter (3 Energy + 1 Power) and Empower him for 3 Energy. 442.2 makes it permanent: he is a 6 Might body with [Ganking] from now on.",
+    "Play Tools of Empire (4 Energy) and Empower it for 2 Energy. Its doubling is on the GEAR, so every future activation is +4.",
+    "Each turn, exhaust the Tools for +4 Might on any unit - free, because 416.3.a readies it every Awakening.",
+    "When you want the big number, add Guttural Roar (2 Energy) targeting the Hunter: he is Empowered, so it is +4 rather than +2. 6 + 4 + 4 = 14 for the turn.",
+    "Its [Action] permission (806.1.c.1) means the Roar can be held until the garrison is known and played inside the combat."
+  ],
+  "netPerIteration": "+4 Might a turn from the gear for no resources, and +8 on an Empowered body when the spell is added",
+  "terminatesIn": "engine only - one free +4 a turn from the gear plus three Guttural Roars by 103.3.b; every Empower is a one-time purchase (442.1.b) and both pumps expire at cleanup; nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-body.md, batch 2)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #186, batch 2). The first entry to use VEN-070 Brutal Hunter, VEN-072 Guttural Roar or VEN-077 Tools of Empire. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 053.2, 103.2.b.3, 103.3.b, 143.4, 144.4, 144.4.c.1, 315.1, 316, 416.3.a, 442.1.b, 442.2, 467.2.c, 467.2.c.4, 471, 806.1.c.1, 810.1.c.3. The entry exists for the referent split: the two cards share a wording and differ in what 'Empowered' is being asked about, which 053.2 settles ('Gear and spells say \"this\"'). The excess-damage half is stated as a NON-payoff, since Body prints no card that reads it. Ban check: none of the three is banned or restricted; none is a Signature card. No unruled reading."
+}

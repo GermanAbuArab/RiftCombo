@@ -105,7 +105,7 @@ describe("synergy rules", () => {
     expect(errors[0]).toMatch(/reviewedSet \(now [0-9a-f]{8}\)/);
   });
 
-  it("refuses a key no interface declares, at every level (#202 class, from combos.json)", () => {
+  it("refuses a key no interface declares, at every level (#202 class, from the combo catalogue)", () => {
     // combos[].notable proved this on the other file: seven values at the wrong level, byte-identical
     // to the right level, in no interface, read by nothing, invisible for days. 220 rules here are
     // authored by hand as JSON and read through the same unchecked cast.

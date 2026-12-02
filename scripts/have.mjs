@@ -5,8 +5,8 @@
 //   2. Which entries use these cards at all?
 //
 //   node .scratch/have.mjs OGN-066 UNL-087
-import { readFileSync } from "node:fs";
-const db = JSON.parse(readFileSync("data/combos.json", "utf8"));
+import { loadCombos } from "./lib/combos.mjs";
+const db = loadCombos(process.cwd());
 // Split on whitespace as well as on argv, because `have.mjs "OGN-066 UNL-087"` (one quoted word) used
 // to answer "in no entry" for a card that is in twenty — a SILENT false negative in the one tool whose
 // job is to stop a lane walking a line twice. Reported by rc-walk-mid, 2026-09-12; same argument-passing

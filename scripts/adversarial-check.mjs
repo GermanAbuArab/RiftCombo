@@ -174,6 +174,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve, sep } from "node:path";
 import { parseAsOf, inForce } from "./legality-asof.mjs";
+import { loadCombos } from "./lib/combos.mjs";
 
 const { asOf: LEGALITY_AS_OF, rest: args } = parseAsOf(process.argv.slice(2));
 const strict = args.includes("--strict");
@@ -222,7 +223,7 @@ const FUEL_E = "infinite-energy";
 const FUEL_P = "infinite-power";
 
 const cards = JSON.parse(readFileSync("data/cards.json", "utf8")).cards;
-const db = JSON.parse(readFileSync("data/combos.json", "utf8"));
+const db = loadCombos(process.cwd());
 const byBase = new Map();
 for (const c of cards) if (!byBase.has(c.base)) byBase.set(c.base, c);
 // `entries[].bases` is an ARRAY - a scalar read of it matched nothing once and reported a clean.
@@ -2952,7 +2953,7 @@ if (args.includes("--equip-costs")) {
 // --price BASE:QTY,BASE:QTY prices a card set that is not an entry, through the same costsOfSet and
 // deployTurn every row uses, with no bodies, no fold and no ignition (#501). It exists so a hand walk
 // can be pinned against REAL card text - the Seal of Rage line PR #500 walked declares no Seal in
-// `data/combos.json` - and so a control is the same command with one card removed.
+// `data/combos/` - and so a control is the same command with one card removed.
 if (args.includes("--price")) {
   const spec = args[args.indexOf("--price") + 1] || "";
   const set = {};

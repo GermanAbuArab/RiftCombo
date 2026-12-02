@@ -1,0 +1,87 @@
+{
+  "id": "petal-pixie-keeper-of-masks-might-wall",
+  "name": "Keeper of Masks is three [Temporary] bodies in one card — Petal Pixie's battlefield costs 12 damage to clear",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-076",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E2 M2. 'I have +1 Might for each of your units with [Temporary] at my battlefield.' It counts the KEYWORD, never the size of the body carrying it — which is why two 0 Might Reflections are worth as much to her as the Keeper they copy. 816.3 is what lets her read it: 'Temporary, and whether or not a permanent has Temporary, is a characteristic of the permanent and may be checked or referenced by other Game Effects.'"
+    },
+    {
+      "card": "UNL-081",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Mind unit, E2 M1. '[Hidden] [Temporary] When you play me, play two Reflection unit tokens here. Then do this: They become copies of me.' One card, three [Temporary] bodies at one battlefield. The Reflections copy his Rules Text (477.1.b.1.a lists it) so they carry [Temporary]; they stay at 0 Might because Might is not on that list and 477.1.a.1 walls its assignment off in a separate layer (R27). No recursion: UNL-T06 prints 'I don't get that card's play effects', and the tokens are played as Reflections BEFORE the copy effect resolves."
+    },
+    {
+      "card": "UNL-189",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Calm/Mind legend. '4 Energy, exhaust: Play a ready 3 Might Sprite unit token with [Temporary]. This ability costs 1 Energy less for each friendly unit with [Temporary].' This is the REPEATING half — an exhaust ability readied every Awakening (415.3.a), so one [Temporary] body every turn forever, at 4 Energy falling to 1 while a Keeper's three bodies are out. Without her the line is a three-card trick (103.2.b), not an engine."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "temporary-body-engine"
+  ],
+  "legends": [
+    "UNL-189"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Bashful Bloom (UNL-189) IS the legend, and Petal Pixie and Keeper of Masks are both mono-Mind, inside her Calm/Mind identity (103.1.b.3).",
+      "Petal Pixie has to be standing AT a battlefield you control. At your base her referent returns null (359.3.f.2.a) and she is a plain 2 Might body."
+    ],
+    "notable": [
+      "THE ARITHMETIC IS DAMAGE TO CLEAR, NOT MIGHT, AND 143.2.a IS WHY. 'If a Unit ever has nonzero damage marked on it equalling or exceeding its Might, it is Killed' — so a 0 Might Reflection is not free, it costs the attacker 1. With 465.2.c.3 forcing lethal in full onto one unit at a time and 465.2.c.4 capping each at the minimum, the attacker's bill is the sum of those minimums. Bare: Petal Pixie M2, summed defending Might 2, clear for 2. One Keeper (E2): Pixie M5 + Keeper M1 + two Reflections M0, summed Might 6, clear for 8. Keeper then the legend's Sprite (E2 + E1): Pixie M6 + Keeper M1 + 2x M0 + Sprite M3, summed Might 10, clear for 12. Ceiling with three Keepers then the Sprite (E6 + E0): Pixie M12 + 3x M1 + 6x M0 + Sprite M3, summed Might 18, clear for 24.",
+      "PLAY THE KEEPERS BEFORE THE LEGEND'S ABILITY. Bashful Bloom's discount counts friendly units with [Temporary] at the moment she is activated, so three bodies take her from 4 Energy to 1 and nine take her to 0. 356.4.e scopes a minimum to the discount that states one, and she states none. Same reading leblanc-bashful-bloom-trevor-plaza already runs.",
+      "466.3.a IS THE WIN CONDITION AND IT ONLY NEEDS ONE SURVIVOR: a player wins the combat if they 'are the only Player that has units remaining at this battlefield during this step'. 465.2.b sums the Might of all Defending Units and does not filter by state, so 143.4 ('Units enter the Board exhausted') costs this line nothing — the bodies defend the turn they arrive.",
+      "THE WALL NEVER HOLDS, AND THAT IS THE POINT. 816.1.b kills every [Temporary] body 'at the start of this permanent's controller's Beginning Phase, before scoring', so the whole garrison survives the opponent's entire turn and then vanishes before the Scoring Step (315.2.b.2). Petal Pixie is not [Temporary]: she stays, at M2, and the Hold happens as normal (469.2). The exposure to declare is the mirror of it — if Petal Pixie dies in combat and only [Temporary] bodies survive, they all die at your Beginning Phase and 323.6 strips your control before scoring, so you Hold nothing.",
+      "THE [HIDDEN] ROUTE PUTS THE WALL UP INSIDE THE OPPONENT'S ATTACK, FOR 0 ENERGY. 811.1.b: hide the Keeper for 1 rainbow Power at a battlefield you control, and 'Beginning on the next turn, this gains [Reaction] and you may play this, ignoring its base cost'; 811.6 and 813.1.c.1 let a Reaction card be played in any Closed State on any player's turn. 811.1.d.1 forces him to that battlefield and 811.1.d.3 forces the two Reflections there too ('If a hidden spell or a play effect of a hidden permanent causes you to play a unit, you must choose to play that unit at that battlefield'). The three bodies still fight: 319.6 makes a Cleanup outstanding after Game Objects enter the Board, and 323.2.a hands them the Defender designation there — 464.2.c.3.a says the same from the other side — all before 465.2 resolves damage 'when the Showdown closes'. Same window keeper-of-masks-flurry-plaza-window uses.",
+      "THREE COSTS OF THAT ROUTE. Only ONE card may be hidden per battlefield (811.1.b, 'that doesn't already have a facedown card hidden there'), so at most one of the three Keepers arrives this way and the other two pay 2 Energy each. The rainbow Power is spent a turn early. And 323.7 — 'Remove all Hidden cards from all Battlefields that are not controlled by the same player and place them in their owner's Trash' — trashes it if that battlefield changes hands first.",
+      "IT CANNOT ATTACK. Petal Pixie's bonus reads 'at my battlefield', so moving her leaves the count behind; the Keeper and its Reflections enter exhausted (143.4) and cannot pay 144.2 that turn, and 144.4.c keeps a Standard Move off battlefield-to-battlefield without [Ganking]. This is a defensive engine and nothing in it scores.",
+      "DO NOT ADD UNL-090 LeBlanc, Everywhere at Once. With the [Temporary] trigger switched off (R10 = A) the bodies accumulate and Petal Pixie grows permanently — but that is leblanc-bashful-bloom-trevor-plaza's engine, which already names Petal Pixie as a rider. The two entries are kept apart on purpose.",
+      "709 fires once: Petal Pixie 'becomes Mighty' crossing 2 to 5, and its own worked example says 'A Unit with Might 5 that gets +1 does not become Mighty, because it was already Mighty' — a second Keeper does not re-fire it.",
+      "Overlap declared: UNL-081 is already in gutter-palace-keeper-time-warp, leblanc-temporary-plaza and keeper-of-masks-flurry-plaza-window, all ALT_WINs that count BODIES for The Grand Plaza or a hand size. This entry is the first to spend him on MIGHT. UNL-189 is already the legend of leblanc-bashful-bloom-trevor-plaza and keeper-of-masks-flurry-plaza-window. UNL-076 appears in no entry's uses.",
+      "WHERE THE TOKEN'S [Temporary] COMES FROM, ADDED BESIDE 816.1 RATHER THAN INSTEAD OF IT (#204, from #187 batch 18). This entry sources the keyword to the 816.1 block, which is correct and says what [Temporary] DOES. What it does not say is that the effect which created the token may attach it; that is 184.2's sibling, 184.3 - 'The effect may grant temporary abilities or modifications to the token' - cited by nothing in 766 entries. It matters here because the grant is the PAYOFF rather than a drawback, so the paragraph licensing it is load-bearing. 816.1 stays exactly where it is."
+    ]
+  },
+  "steps": [
+    "Petal Pixie stands at a battlefield you control (E2, and 355.2.a makes a battlefield you control a valid play location for her).",
+    "Every turn from then on: activate Bashful Bloom — 4 Energy, exhaust — for a ready 3 Might Sprite with [Temporary]. Her ability names no location, so 355.2.a puts it at that same battlefield. Petal Pixie is M3 and the garrison costs 6 to clear.",
+    "On the turn it matters, play Keeper of Masks at that battlefield FIRST: 2 Energy, or 0 if he was hidden there (811.1.b) and is being played as a [Reaction] inside the opponent's own attack (813.1.c.1). His trigger plays two Reflection tokens 'here' (359.3.f.2) and they become copies of him, so three [Temporary] bodies land at once.",
+    "Petal Pixie is now M5. Then activate Bashful Bloom, whose ability now costs 1 Energy: the Sprite takes her to M6 and the garrison to 10 summed Might, 12 damage to clear.",
+    "At the start of your next Beginning Phase every [Temporary] body dies before scoring (816.1.b). Petal Pixie is back to M2, still there, and still Holds. Go to step 2."
+  ],
+  "netPerIteration": "one 3 Might [Temporary] Sprite per turn for 4 Energy (1 while a Keeper is out), each worth +1 Might on Petal Pixie; a Keeper is a further +3 Might and three bodies for 2 Energy",
+  "terminatesIn": "engine — the wall dies at the start of your own Beginning Phase before scoring (816.1.b) and the legend rebuilds one body of it every turn; the Keeper half is capped at 3 copies (103.2.b), of which at most one may come from Hidden per battlefield (811.1.b). Nothing here scores.",
+  "sources": [
+    {
+      "title": "Combo hunt: uncatalogued mind units — issue #150 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/150",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-mind-units-lens.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06",
+      "quote": "477.1.b.1.a: 'Copyable traits are: Name, Super Type, Type, Tags, Cost, Domain, Rules Text.' 477.1.a.1: 'Assignment of Might is dealt with in this layer.' 143.2.a: 'If a Unit ever has nonzero damage marked on it equalling or exceeding its Might, it is Killed.'"
+    }
+  ],
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-mind-units-lens.md), issue #150 candidate 1. VERIFIED as ENGINE and REWRITTEN: the issue's line was Petal Pixie plus one Keeper of Masks, which is a three-copy TRICK (103.2.b), not an engine — nothing in it repeats. The repeating half the walk supplied is the legend itself, UNL-189 Bashful Bloom, whose exhaust ability is readied every Awakening (415.3.a) and whose own discount ('1 Energy less for each friendly unit with [Temporary]') is paid by the Keeper's three bodies, so the Sprite costs 1 Energy on a Keeper turn and 0 with three Keepers out. The second correction is the arithmetic: the issue measured the wall in Might, and what an attacker actually has to find is DAMAGE — 143.2.a needs nonzero damage to kill, so each 0 Might Reflection costs 1, and 465.2.c.3 plus 465.2.c.4 make the bill the sum of the minimums. Keeper plus Sprite is 12 to clear, not 10. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.1.b.3, 103.2.b, 143.2.a, 143.4, 144.2, 144.4.c, 185, 186.1, 187.6, 315.2.b.2, 319.6, 323.2.a, 323.6, 323.7, 355.2.a, 356.4.e, 359.3.f.1, 359.3.f.2, 359.3.f.2.a, 415.3.a, 439.2.b.1, 464.2.c.3.a, 465.2.b, 465.2.c.3, 465.2.c.4, 466.3.a, 469.2, 477.1.a.1, 477.1.b.1.a, 477.1.c, 709, 811.1.b, 811.1.d.1, 811.1.d.3, 811.6, 813.1.c.1, 816.1.b, 816.1.c, 816.3. Ban check: none of the four lines in data/corpus_flat.txt carries a [BANNED marker; all four are signature: false in data/cards.json, so 103.2.d never arises. Trap check: no attack is declared anywhere and no 'when I attack' text is used, so the empty-battlefield trap does not arise; the [Temporary]-never-Holds trap is the entry's own mechanism and is stated in both directions; no [Repeat] (429.3 / R21); no Gold (R25); no recall (455 / 456); no rune recycled for Power; no Energy carried across a phase (167); 186.1 means the Reflections cease to exist on death, so nothing recycles them and no Deathknell rides along. Depends on no unruled reading — R27 and R10 are both already ruled."
+}

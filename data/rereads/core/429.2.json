@@ -1,0 +1,8 @@
+{
+  "why": "430.2 keeps this sentence as its last clause; what it adds, \"finalize immediately when they are played, even when handling tasks or during the resolution of spells and abilities\", is what deleted 429.2.a and 429.3.a said, not a new effect (#653).",
+  "to": "430.2",
+  "from": "65bd79ec84bdc03b",
+  "as": "608d155a83574bb9",
+  "by": "#653",
+  "was": "resources resolve"
+}

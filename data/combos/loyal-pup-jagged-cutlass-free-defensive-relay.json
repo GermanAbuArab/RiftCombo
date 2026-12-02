@@ -1,0 +1,66 @@
+{
+  "id": "loyal-pup-jagged-cutlass-free-defensive-relay",
+  "name": "The cheapest free relocation in the pool — no stun, no cost, every defence, and the Cutlass stops them moving it away",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-126",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E3 M3. 'When you defend at a battlefield, you may move me there.' No cost, no condition beyond defending. In zero entries before this walk."
+    },
+    {
+      "card": "VEN-073",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "ATTACHED",
+      "note": "Body gear, E3, Might Bonus +2, [Equip] :rb_rune_body:. '[Effect] I can't be moved by enemy spells and abilities.' In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Body + Chaos, so three legend names (103.2.b.2): Bounty Hunter (OGN-267), Battle Mistress (SFD-203), Voidreaver (UNL-201).",
+      "1 Body Power for the [Equip], paid once; after that the relay is free every turn."
+    ],
+    "notable": [
+      "IT IS THE SAME MECHANISM AS THE VEX RELAY AND IT COSTS NOTHING TO ARM. `UNL-055 Vex, Mocking` relocates on a stun you have to supply; the Loyal Pup relocates on 'when you defend at a battlefield', which the opponent supplies by attacking. 421.3.a puts the exhaust cost on the Standard Move alone, so the effect move is free and needs no [Ganking] (810.1.c.3), and there is no Energy, no Power and no card in the trigger at all.",
+      "AND HE ARRIVES IN TIME TO FIGHT. 466.2.c.3.a defers the designation of a body that becomes present after the Attacker/Defender step to 'the Cleanup phase following the action that caused it to become present'; 319.8 makes a Cleanup Outstanding 'After a Move is completed' and 323.2.a hands out the designation there. So a Pup sitting at your base joins whichever battlefield is attacked, in that combat's damage step, every turn.",
+      "THE CUTLASS ANSWERS THE OBVIOUS COUNTERPLAY, AND THE WORDING IS EXACT. 'I can't be moved by enemy spells and abilities' is a prohibition, and 054.1 makes a card that forbids beat a card that permits — so the whole enemy-mover family (`OGN-043 Charm`, `UNL-202 Void Assault`, `UNL-101 Call to Battle`, `UNL-133 Blast Cone`) cannot drag him off the point. It says ENEMY, so it never interferes with the Pup's own relay or with any mover of yours.",
+      "435.1.d makes him a 5-Might defender (Might Bonus +2), which is the difference between a body that absorbs an attack and a body that dies to it — and 435.1.c is what appends the Cutlass's own protection clause to him in the first place.",
+      "The relay is per combat, not per turn: 'when you defend at a battlefield' fires each time you are the Defender somewhere, so on a board with two battlefields under attack he goes to whichever one you choose, one per trigger. He cannot be in both.",
+      "The counterplay the Cutlass does NOT answer is removal: 355.10.d's programmatic effects and any single-target kill still work, and 818.1's [Equip] has to be paid again if the Pup dies and a second one arrives."
+    ]
+  },
+  "steps": [
+    "Play Loyal Pup (3 Energy) and leave him at your base.",
+    "Play Jagged Cutlass (3 Energy) and [Equip] it to him for 1 Body Power (818.1). He is 5 Might (435.1.d) and cannot be moved by enemy spells or abilities (435.1.c, 054.1).",
+    "On the opponent's turn they attack a battlefield you hold; you are the Defender there (466.2.c.2).",
+    "The Pup's trigger fires: move him to that battlefield, free (421.3.a).",
+    "The Cleanup that follows the move designates him a Defender (466.2.c.3.a, 319.8, 323.2.a), so he fights in that damage step at 5 Might.",
+    "Repeat every combat; nothing is exhausted and nothing is spent."
+  ],
+  "terminatesIn": "engine — a 5-Might defender delivered to whichever battlefield is attacked, every combat, for no ongoing cost; nothing here scores",
+  "netPerIteration": "one 5-Might body relocated into the defence for free, and immune to enemy movement",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Body / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "421.3.a: 'The Cost is Exhausting one or more Units.' 810.1.c.3: 'It does not give additional abilities or activations of Movement, only new options for the Standard Move.' 466.2.c.3.a: '...it will gain the Attacker or Defender designation during the Cleanup phase following the action that caused it to become present...' 319.8: 'After a Move is completed'. 323.2.a: 'If there are Units present at the Battlefield the Combat is taking place at, but do not have a designation, they gain the same designation as their Controller now'. 054.1: 'Cards that forbid actions or effects, as a broad method of determination, supersede cards that allow or permit that same action or effect.' 435.1.c and 435.1.d (Effect Text and Might Bonus are appended to the carrier). 466.2.c.2: 'The Defender is the player who did not apply the Contested status to the Battlefield.' 818.1: 'Equip is an Activated Ability keyword.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173. SFD-126 Loyal Pup and VEN-073 Jagged Cutlass were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 054.1, 103.2.b.2, 319.8, 323.2.a, 355.10.d, 421.3.a, 435.1.c, 435.1.d, 466.2.c.2, 466.2.c.3.a, 810.1.c.3, 818.1 opened in the Core Rules file. Both cards legal in both formats; neither is Signature. No unruled reading. The comparison with the Vex, Mocking relay is the reason the entry is worth having: the same relocation for no enabler at all, at a third of the Energy, on a smaller body — and the Cutlass is what makes the smaller body hold."
+}

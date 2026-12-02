@@ -7,7 +7,7 @@ restringidas en el formato que elijas, dibujado como un mapa de piezas, combos y
 **Live:** https://riftcombo.app · **Estado del proyecto:** [`docs/status.md`](docs/status.md)
 
 Riftbound no tiene una base pública de combos. Este repositorio es una: cada entrada de
-`data/combos.json` está escrita a mano contra el texto de carta de Riot y las Core Rules, con sus
+`data/combos/` está escrita a mano contra el texto de carta de Riot y las Core Rules, con sus
 fuentes adjuntas. Las **245 entradas de hoy son `verified`**: alguien caminó el loop paso a paso y
 dejó el documento de la caminata en [`docs/phase0/walks/`](docs/phase0/walks/README.md).
 
@@ -102,7 +102,7 @@ prenderlo en el branch). Lee `NEON_AUTH_URL`, `NEON_DATA_API_URL`, `NEON_PROJECT
 | `data/cards.json` | cada printing, con el texto de reglas y el `effect` de Equipment que la mayoría de los mirrors pierde | API de galería de Riot, vía `scripts/build-cards.mjs` |
 | `data/errata.json` | overlay fechado de find/replace; el build **falla** si un find-string deja de matchear | anuncios de errata de Riot |
 | `data/legality.src.json` | lista de bans por formato | Rules Hub de Riot, transcrita a mano |
-| `data/combos.json` | el catálogo, autorado | ver las `sources` de cada entrada |
+| `data/combos/` | el catálogo, autorado, un archivo por entrada | ver las `sources` de cada entrada |
 | `data/synergies.json` | 96 reglas de patrón: regla verificada a mano, instancias por texto | ver `basis` de cada regla |
 | `docs/status.md` | **el estado del proyecto** | medido |
 | `docs/phase0/walks/` | las 62 caminatas a mano, con su índice | — |

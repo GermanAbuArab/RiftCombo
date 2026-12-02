@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Combo } from "../src/types.js";
+import { loadCatalogue } from "../src/load.js";
 
 /**
  * AN ENTRY THAT ARGUES THE CONSEQUENCE OWES THE MECHANISM, and this is the third instance of that
@@ -33,7 +34,7 @@ import type { Combo } from "../src/types.js";
  * Denominators re-measured here, not inherited: 766 live entries, 29 printings whose text says
  * reveal, 38 entries using one, 26 of those citing 431.1.c, 0 owed.
  */
-const combos = JSON.parse(readFileSync("data/combos.json", "utf8")).combos as Combo[];
+const combos: Combo[] = loadCatalogue().combos;
 const cards = JSON.parse(readFileSync("data/cards.json", "utf8")).cards as { base: string; text: string | null; effect: string | null }[];
 const textOf = new Map(cards.map((c) => [c.base, `${c.text ?? ""} ${c.effect ?? ""}`]));
 

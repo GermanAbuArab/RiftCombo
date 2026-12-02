@@ -1,0 +1,8 @@
+{
+  "why": "10-09 splits 07-16's \"ignored\": an illegal target or unavailable information is Ignored, any other impossible instruction is Negated, and only an Ignored one switches off the instructions linked to it (359.3.e.14.a). Its one citer names it in a list and leans on neither half (#717).",
+  "to": "359.3.e.6",
+  "from": "72d71c50907126af",
+  "as": "5dfc5d1b8428729b",
+  "by": "#717",
+  "was": "or other circumstances, are ignored"
+}

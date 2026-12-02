@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { loadCatalogue } from "../src/load.js";
 
 /**
  * THE PROSE OF `data/combos.json` AND `data/synergies.json` WAS UNGUARDED, AND 290 DISTINCT
@@ -155,7 +156,7 @@ function proseStrings(): { paths: number; strings: string[] } {
       for (const [k, v] of Object.entries(node)) walk(v, path ? `${path}.${k}` : k);
     }
   };
-  for (const f of ["data/combos.json", "data/synergies.json"]) walk(JSON.parse(readFileSync(f, "utf8")), "");
+  for (const d of [loadCatalogue(), JSON.parse(readFileSync("data/synergies.json", "utf8"))]) walk(d, "");
   return { paths: seen.size, strings };
 }
 
@@ -230,7 +231,7 @@ describe("quoted passages in the catalogue's own prose", () => {
       if (Array.isArray(node)) { for (const v of node) collect(v, `${path}[]`); return; }
       if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) collect(v, path ? `${path}.${k}` : k);
     };
-    for (const f of ["data/combos.json", "data/synergies.json"]) collect(JSON.parse(readFileSync(f, "utf8")), "");
+    for (const d of [loadCatalogue(), JSON.parse(readFileSync("data/synergies.json", "utf8"))]) collect(d, "");
     expect([...EXCLUDED.keys()].filter((k) => !seenPaths.has(k))).toEqual([]);
   });
 

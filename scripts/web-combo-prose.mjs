@@ -10,12 +10,13 @@
 // pulled for on the same day, in a second corpus nobody had looked at, and it is LIVE — `combos.json`
 // is byte-identical to master, so a player can read it on the site today.
 //
-// WHY AT BUILD TIME AND NOT AT RENDER. `web/main.ts` imports `../data/combos.json` directly, so
-// esbuild INLINES the whole file into app.js. Filtering in the render path would hide the panel and
+// WHY AT BUILD TIME AND NOT AT RENDER. `web/main.ts` imports the catalogue directly (since #807 the
+// copy scripts/assemble-combos.mjs writes to build/generated/combos.json), so esbuild INLINES the
+// whole file into app.js. Filtering in the render path would hide the panel and
 // still ship the bytes — exactly the failure the plays fix had to avoid, where hiding the nav left
 // the text readable at /data/plays.json. Stripping here means the sentences are never in the bundle.
 //
-// WHY NOT EDIT `data/combos.json`. That file is the audited record and the audit trail is worth
+// WHY NOT EDIT `data/combos/`. That catalogue is the audited record and the audit trail is worth
 // keeping in full for us: "this lane had priced the line and then declined it" is real provenance
 // about how a verdict was reached. The reader is the one who should not get it. Same shape as
 // PUBLISH_PLAYS: the source stays whole, the payload is what changes.
@@ -106,14 +107,19 @@ export function stripInternalDeep(node) {
  * sourcemap: no node_modules JSON is pulled in at all), so it was latent rather than live, but the
  * failure would have been silent and ugly: `stripInternalDeep` drops empty strings out of arrays,
  * so it can quietly MUTATE third-party data it was never meant to read.
+ *
+ * The anchor is two directories since #807: data/, and build/generated/, where scripts/assemble-combos.mjs
+ * writes the one-file catalogue web/main.ts imports. Anchored on data/ alone, the catalogue would have
+ * shipped unstripped.
  */
 export function stripProsePlugin(root, readFileSync) {
-  const dataDir = `${root}/data/`.replace(/\\/g, "/");
+  const dirs = ["data", "build/generated"].map((d) => `${root}/${d}/`.replace(/\\/g, "/"));
   return {
     name: "strip-combo-prose",
     setup(b) {
       b.onLoad({ filter: /\.json$/ }, (args) => {
-        if (!args.path.replace(/\\/g, "/").startsWith(dataDir)) return null;
+        const path = args.path.replace(/\\/g, "/");
+        if (!dirs.some((d) => path.startsWith(d))) return null;
         return {
           contents: JSON.stringify(stripInternalDeep(JSON.parse(readFileSync(args.path, "utf8")))),
           loader: "json",

@@ -168,7 +168,7 @@ function newsChange({ slug, title, publishedAt }) {
         "- verify: `npm run build:data` exits 0",
         "- verify: every card the article names appears in the changed file (`git grep -n '<card name>' data/legality.src.json data/errata.json`)",
         "",
-        "Follow-up the thinker owes: a re-read of the verified `data/combos.json` entries that name the changed cards, filed `later` once this lands.",
+        "Follow-up the thinker owes: a re-read of the verified `data/combos/` entries that name the changed cards, filed `later` once this lands.",
       ]
     : [
         ...head,

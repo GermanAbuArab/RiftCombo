@@ -1,0 +1,74 @@
+{
+  "id": "legion-quartermaster-cloth-armor-bounce-value",
+  "name": "An additional cost that returns a gear to hand is a discount when the gear re-attaches for free on the way back",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-044",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Calm unit, E3 M4. 'As an additional cost to play me, return a friendly gear to its owner's hand.' Four Might for three Energy, which is above rate - the gear is what pays the difference."
+    },
+    {
+      "card": "SFD-064",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Mind Equipment, E1, M+0. '[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.) [Equip] :rb_rune_mind: ... [Effect] [Shield 2].' The gear that costs nothing to put back, because [Quick-Draw] re-attaches it on the play."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Calm + Mind: Legion Quartermaster is mono-Calm and Cloth Armor mono-Mind (103.2.b.3), so 103.2.b.2 needs a legend covering both - OGN-255/OGN-303 Nine-Tailed Fox, SFD-189/SFD-244 Fire Below the Mountain, UNL-189/UNL-230 Bashful Bloom or VEN-145/VEN-192 Curator of the Sands.",
+      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "A friendly gear on the board. The Quartermaster's additional cost is NOT optional - 203.3 means a board with no gear cannot pay it, and the card cannot be played at all."
+    ],
+    "notable": [
+      "THE COST IS MANDATORY, WHICH IS THE FIRST THING TO GET RIGHT. The clause reads 'As an additional cost to play me, return a friendly gear' with no 'you may', so 203.3 applies: 'If the game action associated with a Cost is impossible for any reason such that a player cannot perform it, then they cannot pay the Cost and they will not execute the linked Effect.' With no gear on the board the Quartermaster is uncastable - which is a real deckbuilding constraint and not a drawback you can decline.",
+      "AND [QUICK-DRAW] IS WHY THE COST IS NEARLY FREE. 819.1.d makes Quick-Draw functionally short for '[Reaction]' plus 'When you play this, attach it to a Unit you control' - so replaying Cloth Armor costs 1 Energy and NO [Equip] cost is ever determined, because the attach happens on the play rather than through 818.1's Activated Ability. The gear goes to hand and comes back attached, to a unit of your choosing, at [Reaction] speed. Net cost of the Quartermaster's additional cost: one Energy and a card that was already in play.",
+      "WHICH ALSO MAKES IT A FREE RE-ASSIGNMENT. 435.1.f detaches an Equipment from its current carrier when it attaches to a new one, and 435.1.g makes attaching to the CURRENT carrier a no-op - so the ordinary way to move an Equipment is to pay its [Equip] again. This route moves it for the price of replaying the card, and it moves it at Reaction speed, which an [Equip] cannot do (381 confines an Activated Ability to your turn in an Open State unless it carries [Action] or [Reaction]).",
+      "THE OTHER THING THE BOUNCE SAVES. 719.5: 'When a Top-Most Card changes zones from a board zone to a non-board zone, all Attached cards Detach from it, remaining in their current zones' - so an Equipment on a body that is about to die is lost to nothing but time; returning it to hand first is a way to keep it. And 323.6's Cleanup recalls unattached gear at battlefields to base, which the hand does not.",
+      "WHAT THE BODY IS WORTH. 4 Might for 3 Energy is above the domain's rate - compare OGN-049 Playful Phantom at 5 Energy for 5 Might, or SFD-037 Navori Scout at 4 for 4 with [Deflect]. The extra Might is exactly what the mandatory cost is paying for, which is why the pairing has to make that cost cheap rather than merely survivable.",
+      "WHAT IT IS NOT. Nothing here scores; 471 defines Scoring as Conquer or Hold. And this is a value pairing, not a loop: the Quartermaster is three copies (103.3.b) and each one bounces a gear once."
+    ]
+  },
+  "steps": [
+    "Have Cloth Armor attached to a unit - it got there for free on the play, since [Quick-Draw] (819.1.d) attaches on play rather than through an [Equip] cost.",
+    "Play Legion Quartermaster (3 Energy). Its additional cost is mandatory (203.3), so return Cloth Armor to your hand to pay it.",
+    "You have a 4 Might body for 3 Energy and a 1-Energy gear in hand.",
+    "Replay Cloth Armor (1 Energy) - at [Reaction] speed if you like - and attach it to whichever unit now needs the [Shield 2], with no [Equip] cost paid.",
+    "Use the same route to move the Armor off a body that is about to die: 719.5 would otherwise leave it detached on the board."
+  ],
+  "netPerIteration": "a 4 Might body for 3 Energy, with the mandatory cost refunded for 1 Energy and the Equipment re-placed on a unit of your choice",
+  "terminatesIn": "engine only - three Quartermasters by 103.3.b, one bounce each; nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-calm-mind-order.md, batch 8)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #188). The first entry to use SFD-044 Legion Quartermaster. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.2, 103.2.b.3, 103.3.b, 203.3, 323.6, 381, 435.1.f, 435.1.g, 471, 719.5, 818.1, 819.1.d. The mandatory-cost reading is stated first because a reader who assumes 'you may' will build a list in which the card is sometimes uncastable; 203.3 is the paragraph. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Have Cloth Armor attached to a unit - it got there for free on the play, since [Quick-Draw] (819.1.d) attaches on play rather than through an [Equip] cost"
+  }
+}

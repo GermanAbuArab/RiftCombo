@@ -1,0 +1,67 @@
+{
+  "id": "seal-of-rage-baccai-reaper-finalization-power",
+  "name": "204.1.c makes the Reaper's Fury a FINALIZATION cost, and 312.2.c leaves no window to find it — so a 0-Energy Seal is the whole answer",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-040",
+      "quantity": 1,
+      "role": "resource",
+      "zone": "BASE",
+      "note": "Fury gear, E0 P1. ':rb_exhaust:: [Reaction] - [Add] :rb_rune_fury:. (Abilities that add resources can't be reacted to.)' Zero Energy, so it costs a deck slot and one Power once, and repays a Power every turn. In zero entries before this walk."
+    },
+    {
+      "card": "VEN-009",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E3 P1 M4. 'When I attack, you may pay :rb_rune_fury: to give me [Assault 2] this turn.' The cost sits at the start of the trigger's effect, which is what makes it a base cost. In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mono-Fury, so any of the sixteen legend names carrying Fury holds it (103.2.b.1): Daughter of the Void (OGN-247), Relentless Storm (OGN-249), Loose Cannon (OGN-251), Hand of Noxus (OGN-253), Dark Child - Starter (OGS-017), Mechanized Menace (SFD-181), Purifier (SFD-183), Glorious Executioner (SFD-185), Void Burrower (SFD-187), Virtuoso (UNL-181), Pridestalker (UNL-183), Bloodharbor Ripper (UNL-185), Piltover Enforcer (UNL-187), Rogue Assassin (VEN-139), Butcher of the Sands (VEN-141), Master of Shadows (VEN-143).",
+      "The Seal played a turn early, since its ability costs its own exhaust and 416.3.a only readies it in your Awakening."
+    ],
+    "notable": [
+      "THE FURY IS A BASE COST, NOT A DECISION YOU MAKE LATER, AND 204.1.c IS THE CLEAN CITATION: 'On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect. It must be paid to finalize the triggered ability', with Overzealous Fan as its worked example. So the Reaper's Power has to exist at the instant the attack trigger is placed (466.2.c.3), not when it resolves.",
+      "AND THERE IS NO WINDOW TO GO AND GET IT. 312.2.c: 'When the turn is in a Closed State, all pending chain items finish being finalized, and they control the next item on the Chain' — nobody receives priority between the trigger being placed and being finalized. A player who plans to 'tap for it in response' has misread the card; the Power must already be in the Rune Pool when the attack is declared.",
+      "WHICH IS EXACTLY WHAT A 0-ENERGY POWER SOURCE IS FOR. The Seal costs no Energy at all, so it takes a deck slot and one Fury Power once and returns one every turn thereafter (416.3.a: 'A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn'). Against a Reaper that wants one Fury every combat, that is a one-card answer that never competes with the turn's Energy.",
+      "THE SEAL'S [REACTION] IS THE HALF THAT MATTERS ELSEWHERE. 381 confines Activated Abilities to 'the appropriate Player's Turn and during an Open State' unless the ability carries [Action] or [Reaction]; 813.1.c.2 spells the exception out — 'On Activated Abilities: \"This can be activated during Closed States on any player's turn.\"' So the same Seal banks Fury Power for off-turn [Reaction] cards, which is a second job the Reaper does not need and a deck does.",
+      "AND THE PRINTED REMINDER IS 430.2. 'Triggered and activated abilities that Add resources finalize immediately when they are played, even when handling tasks or during the resolution of spells and abilities, and resolve as soon as they are finalized', with 430.2.a: 'Priority and Focus will not pass from Add abilities being finalized or resolving. Any ongoing Task or step in the FEPR process is paused while they are being finalized and while they are resolving.' That is why the card says 'Abilities that add resources can't be reacted to' — the Power is in your pool before anyone can respond to the activation.",
+      "167 IS THE ONLY CLOCK ON IT, AND IT DOES NOT BITE HERE: the Rune Pool empties at the START of your Main Phase and at the END of your turn, and the attack happens inside the Main Phase — so a Seal tapped before you move keeps its Power live through the combat.",
+      "THE ARITHMETIC IS SMALL AND SAYS SO: Might 4 becomes 6 while attacking (807.1.c, and 807.2 sums it with any other grant). It is a per-turn rider paid for by a card that costs no Energy, not a scaling engine."
+    ]
+  },
+  "steps": [
+    "Play Seal of Rage (0 Energy + 1 Fury Power). It is live from your next Awakening (416.3.a).",
+    "Play Baccai Reaper (3 Energy + 1 Fury Power).",
+    "On a later turn, in your Main Phase and BEFORE declaring the attack, exhaust the Seal: [Add] one Fury Power (430.2, resolved immediately and unreactable).",
+    "Move the Reaper in (144.2, 144.4). 466.2.c.3 designates him the Attacker and places his trigger.",
+    "204.1.c requires the Fury Power to finalize that trigger, and 312.2.c gives nobody a window in between — the Power you banked in step 3 pays it.",
+    "He fights at Might 6 (807.1.c). 416.3.a readies the Seal at your next Awakening and the whole thing repeats."
+  ],
+  "terminatesIn": "engine — one Fury Power a turn from a 0-Energy card, and a 6-Might attacker every turn instead of a 4-Might one; nothing here scores",
+  "netPerIteration": "one Fury Power generated and spent per turn, for +2 Might while attacking and no Energy at all",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "204.1.c: 'On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect. It must be paid to finalize the triggered ability.' 312.2.c: 'When the turn is in a Closed State, all pending chain items finish being finalized, and they control the next item on the Chain.' 430.2: 'Triggered and activated abilities that Add resources finalize immediately when they are played, even when handling tasks or during the resolution of spells and abilities, and resolve as soon as they are finalized.' 430.2.a: 'Priority and Focus will not pass from Add abilities being finalized or resolving. Any ongoing Task or step in the FEPR process is paused while they are being finalized and while they are resolving.' 381: 'All Activated Abilities can only be activated on the appropriate Player's Turn and during an Open State.' 813.1.c.2: 'On Activated Abilities: \"This can be activated during Closed States on any player's turn.\"' 416.3.a: 'A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn.' 377.1: 'Activated Abilities are recognized by the presence of a \":\" in the text of the card, preceded by a cost and succeeded by an effect.' 807.1.c: 'It is functionally short for \"While I am an attacker, I have +X [M].\"' 807.2: 'the Assault Value of all granted Assault keywords is summed.' 144.2: 'Exhausting the Unit is the Cost for this action.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. OGN-040 Seal of Rage and VEN-009 Baccai Reaper were both in ZERO entries. Seal of Rage has TWO base codes (OGN-040 and SFD-222, same name and type), which CardIndex.equivalents already bridges. Card text verbatim from data/corpus_flat.txt; 103.2.b.1, 144.2, 144.4, 167, 204.1.c, 312.2.c, 377.1, 381, 416.3.a, 430.2, 430.2.a, 466.2.c.3, 807.1.c, 807.2, 813.1.c.2 opened in the Core Rules file. 204.1.c is used here in preference to 383.3.b, which says the same thing later — the catalogue's own note is that 204.1.c is the cleaner source and carries its own worked example. No unruled reading."
+}

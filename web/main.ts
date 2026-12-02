@@ -1,4 +1,4 @@
-import combosJson from "../data/combos.json" with { type: "json" };
+import combosJson from "../build/generated/combos.json" with { type: "json" };
 import featuresJson from "../data/features.json" with { type: "json" };
 import legalityJson from "../data/legality.json" with { type: "json" };
 import synergiesJson from "../data/synergies.json" with { type: "json" };

@@ -1,0 +1,80 @@
+{
+  "id": "dune-surfer-ignore-tank-one-way",
+  "name": "The pool's one answer to a [Tank] wall is one-way by rule - 767 says only the player the ability names ignores it, and only while assigning combat damage",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-004",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E3 M3. 'You ignore [Tank] while assigning combat damage here.' In ZERO entries before this one, and the pool's only card that answers a Tank wall. Riot's worked examples at 766 and 767 are this sentence with [Backline] in place of [Tank]."
+    },
+    {
+      "card": "OGN-004",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Fury spell, E1. '[Action] (Play on your turn or in showdowns.) Give a unit [Assault 3] this turn.' The summed Might that the wall was rationing; 807.2 sums it with any printed [Assault]."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Fury, so 103.2.b.3 admits them under any legend with Fury among its two domains - measured over data/cards.json those include OGN-249 / OGN-300 Relentless Storm (fury/body), OGN-251 / OGN-301 Loose Cannon (fury/chaos), OGN-253 / OGN-302 Hand of Noxus (fury/order), SFD-183 / SFD-241 Purifier (fury/body), SFD-185 / SFD-242 Glorious Executioner (fury/chaos), SFD-187 / SFD-243 Void Burrower (fury/order), UNL-183 / UNL-227 Pridestalker (fury/body), UNL-185 / UNL-228 Bloodharbor Ripper (fury/chaos), UNL-187 / UNL-229 Piltover Enforcer (fury/order), VEN-141 / VEN-190 Butcher of the Sands (fury/body) and VEN-143 / VEN-191 Master of Shadows (fury/chaos).",
+      "Neither card is a Signature card (checked against data/cards.json), so 103.3.d.2 imposes no legend, and neither is banned or restricted in either format.",
+      "Dune Surfer's clause says 'here', so he must be present at the battlefield whose combat you are assigning damage in - i.e. he attacks alongside, or he stands there when you defend."
+    ],
+    "notable": [
+      "WHAT A [TANK] WALL ACTUALLY DOES, AND WHY IT IS WORTH A CARD TO ANSWER. 815.1.c.2: 'Units without Tank are invalid assignments until all units with Tank have lethal damage assigned to them.' It is an ORDERING constraint, not absorption - but ordering is fatal when your summed Might is smaller than the wall. OGN-158 Volibear, Imposing defends at 13 (M10 plus [Shield 3], 814.1.c), so an attack of 12 assigns everything to him, kills nothing, and never legally reaches the Might 2 support behind him. Dune Surfer deletes that constraint for you and the same 12 kills six small bodies instead.",
+      "764-767 IS THE BLOCK AND ITS TWO WORKED EXAMPLES ARE THIS SENTENCE. 766: 'Any abilities ignored in this way are treated as inactive for the purposes of the game action or procedure', with the example 'A unit reads \"You ignore Backline while assigning combat damage here.\" ... The unit's controller can assign damage to any units with Backline as if they didn't have it.' Dune Surfer prints the same sentence with [Tank]. Neither 764, 765, 766 nor 767 is cited by any entry or synergy rule in this project.",
+      "AND 767 MAKES IT ONE-WAY, WHICH IS THE HALF THAT IS EASY TO MISS. 'Ignored abilities are only treated as inactive for the specific game action or procedure described, and only by the players directed by the ability', with the example 'Any other player assigning combat damage at the same location as that unit will not be able to ignore Backline.' So Dune Surfer standing at a battlefield does NOT switch off YOUR OWN Tank bodies for the opponent - the same board keeps walling them while it stops walling you. The card is a key, not a dispel.",
+      "AND ONLY DURING THE DAMAGE STEP. 767's 'the specific game action or procedure described' scopes it to assigning combat damage, so [Tank] is fully in force for everything else - it never was a targeting restriction anyway (809.1.c prices [Deflect], SFD-105's 'can't be chosen' is the prohibition; [Tank] is neither), so the practical content is exactly the 467.2.c.6 ordering and nothing more.",
+      "IT ANSWERS THE CATALOGUE'S OWN TANK-WALL FAMILY. lillia-flurry-of-feathers-tank-wall, lillia-vanguard-armory-renewing-tank-wall and kinkou-temple-lillia-bird-tank-wall all build a garrison of 1-Might [Tank] tokens whose whole value is 815.1.c.2. One Dune Surfer at that battlefield and the tokens are ordinary bodies again - and because he is Fury and Lillia is Calm, 103.2.b keeps them on opposite sides of the table, which is the honest reason this is a matchup card rather than a mirror-breaker.",
+      "467.2.c.4 IS STILL IN FORCE AND CAPS WHAT IGNORING BUYS. 'A player may not assign more damage to a unit than the minimum needed to kill it', so ignoring Tank changes WHICH bodies receive lethal, never how much total damage you have. Cleave is in uses[] because the constraint the wall really imposes is on total summed Might: 807.2 sums the granted [Assault 3] onto whatever the body prints, and 807.1.d.1 keeps it for as long as the Attacker designation lasts.",
+      "467.2.c.10 IS THE OTHER WAY THROUGH, AND IT IS NOT THIS CARD. 'If a unit cannot be dealt damage, then no amount of damage can be considered lethal. Such a unit is exempt from any considerations of mandatory assignment.' A Tank whose damage is entirely prevented (438.4) stops being a mandatory assignment at all - so a full Prevent switches a wall off from the other side. Recorded here because the two mechanisms read alike and are different: Dune Surfer removes the keyword's effect for you, a Prevent removes the body from the ordering for everyone."
+    ]
+  },
+  "steps": [
+    "Play VEN-004 Dune Surfer (3 Energy) and your attackers; 143.4 has them enter exhausted, so they attack from the following turn.",
+    "Standard-move Dune Surfer and the attackers to the enemy battlefield together (144.3 makes simultaneous Standard Moves one action to a shared destination). His clause says 'here', so he must be among them.",
+    "Contested applies (190.3.a.1), the Combat stages (323.8) and opens (323.12), and 466.2.c.3 designates the attackers. In the opened Combat Showdown play OGN-004 Cleave (1 Energy, [Action], 806.1.b) on your largest body: 807.2 sums the granted [Assault 3] with anything printed.",
+    "In the damage step, 766 treats every instance of [Tank] in the enemy garrison as inactive for YOUR assignment. 815.1.c.2 no longer makes their other bodies invalid, so you assign minimum lethal (467.2.c.4) to whichever units you actually want dead.",
+    "767 keeps the asymmetry: any Tank of your own at that battlefield still walls the opponent's assignment normally, because the ability names you and not them.",
+    "The Surfer stays, so every later combat at that battlefield is assigned the same way. Three copies (103.3.b) cover both Duel battlefields and survive removal."
+  ],
+  "netPerIteration": "the enemy garrison's assignment order stops being theirs to set, for as long as the Surfer stands there, and your own Tanks keep working against them",
+  "terminatesIn": "engine only - nothing here scores. It is bounded by the Surfer's presence at that battlefield and by 467.2.c.4, which never lets ignoring Tank produce more total damage than your summed Might",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 766 worked example",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "A unit reads \"You ignore Backline while assigning combat damage here.\" While assigning combat damage in the combat damage step with this unit present, any instances of Backline on enemy units is treated as inactive. The unit's controller can assign damage to any units with Backline as if they didn't have it."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 767",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Ignored abilities are only treated as inactive for the specific game action or procedure described, and only by the players directed by the ability."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 467.2.c.10",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "If a unit cannot be dealt damage, then no amount of damage can be considered lethal. Such a unit is exempt from any considerations of mandatory assignment."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #187, uncited-rules-blocks slice: 764-767 Ignoring Effects). Rules 764, 765, 766 and 767 are cited by no entry and no synergy rule in this project, and VEN-004 Dune Surfer was in ZERO entries. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b, 103.2.b.3, 103.3.b, 103.3.d.2, 143.4, 144.3, 190.3.a.1, 323.8, 323.12, 466.2.c.3, 467.2.c.4, 467.2.c.10, 766, 767, 806.1.b, 807.1.d.1, 807.2, 809.1.c, 814.1.c, 815.1.c.2. REPORT TO THE MANAGER: 767 makes every 'ignore' card in the pool ONE-WAY and SCOPED - only the named player, only for the named game action - which matters for VEN-061 Decree of Insight and VEN-158 Heisho as well as this card, and CLAUDE.md currently derives the Decree's scoping from the card's own wording rather than from 767. Trap check: 467.2.c.4's minimum-lethal cap is unchanged, so ignoring Tank redistributes damage and never creates it; the Surfer must be at that battlefield ('here'); Lillia's Tank-wall entries are Calm and cannot share a legend with him (103.2.b); no unruled reading."
+}
