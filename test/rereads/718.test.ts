@@ -125,7 +125,8 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     }
     expect(core(NEW).get("129.4")).toContain("having a card's back side presented on the Board");
     expect(core(NEW).get("422.2.a")).toContain("any time they have a Hidden card in their hand");
-    expect(citersOn07("core 811.5.a")).toEqual([]);
+    // #865 put the Warden-Saboteur entry back on 07-16 with an 811.5.a citation; the no-row record holds it.
+    expect(citersOn07("core 811.5.a")).toEqual(["warden-saboteur-hidden-lock"]);
     const e = byId(GUERILLA) as Entry & { status: string; prerequisites: { notable: string[] } };
     expect([e.status, e.rulesVersion, e.walkedVersion, pinsOf(GUERILLA)]).toEqual(["verified", NEW, NEW, undefined]);
     const text = JSON.stringify(e);
