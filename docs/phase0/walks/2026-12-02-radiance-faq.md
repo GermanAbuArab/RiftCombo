@@ -242,11 +242,17 @@ predicates were run over the 748 verified entries' `uses[].card` text on `da97a7
 |---|---|---|---|
 | Q11 exhaust triggers before move triggers | an exhaust trigger ("when I become exhausted" and variants) | 7 | 0 |
 | Q12–Q15 applied move costs | "must pay … to move" | 2 | 1 (`mageseeker-investigator-mass-move-tax`, holds, Q12) |
-| Q4 Energy and Power before the kill | a kill as an additional cost | 6 | 13 |
+| Q4 Energy and Power before the kill | a kill as an additional cost | 9 | 15 |
 | Q4 trash-banish payers | "banish … from your trash …:" | 2 | 0 |
 | Q16 a forced move | "they / opponent must move" | 1 | 0 |
 
-The 13 kill-cost entries are the two Atakhan entries (Q4) and eleven others:
+The kill-cost row's first predicate, `kill (a|another) friendly unit as an additional cost` or "as
+an additional cost … kill" in one sentence, gave 6 bases and 13 entries. It missed Commander Ledros
+("kill any number of friendly units"), Zaun Punk and Shimmering Swimmer (a friendly gear). The PR
+#785 review found Ledros. The row now counts `kill[^.]*as an additional cost|as an additional cost[^.]*kill`,
+which matches 9 bases. Shimmering Swimmer and Dune Devourer are in no verified entry.
+
+The 15 kill-cost entries are the two Atakhan entries (Q4) and thirteen others:
 
 - Sacrifice: `lux-infinite-energy`, `lady-luminosity-loop-comet`, `unsung-hero-sacrifice-double-draw`.
 - Heedless Resurrection: `heedless-resurrection-removal-blank`, `undercover-agent-heedless-chompers`,
@@ -255,12 +261,18 @@ The 13 kill-cost entries are the two Atakhan entries (Q4) and eleven others:
 - Stalking Wolf: `stalking-wolf-bird-ambush`, `poro-herder-stalking-wolf-poro-fodder`.
 - Cruel Patron: `wraith-of-echoes-cruel-patron-sacrifice-body`,
   `cruel-patron-zhonyas-cost-paid-without-the-death`.
+- Commander Ledros: `ledros-bird-power-discount`.
+- Zaun Punk: `salvage-zaun-punk-gear-kill-reaches-attached-equipment`.
 
 The FAQ's order would break a line that paid a card's Energy or Power with something its own kill
 produces. None does. `lux-infinite-energy` (step 4) and `lady-luminosity-loop-comet` (step 6) exhaust
 every ready rune for floating Energy before Sacrifice's kill lets Ekko's Deathknell ready them. So
-Sacrifice is paid before the kill, and the readied runes pay the next card. The others spend what the
-death produces (draws, a Deathknell's discard-and-draw, a returned unit) only after the card is paid.
+Sacrifice is paid before the kill, and the readied runes pay the next card. `ledros-bird-power-discount`
+(step 4) takes the Power off with the number of bodies chosen for the kill, and the cost is set
+before it is paid. The Birds from the Dredgers' Deathknells arrive at step 5, after Ledros is paid,
+and wait for the next Ledros. The other entries spend what the death produces (draws, a
+Deathknell's discard-and-draw, a returned unit, Zaun Punk's kill of an enemy gear) only after the
+card is paid.
 
 ## Verdicts, one line per entry
 
