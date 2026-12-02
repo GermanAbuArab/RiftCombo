@@ -169,6 +169,14 @@
    "alreadyReprinted": ["VEN-SP2"]
   },
   {
+   "name": "Unforgiven",
+   "effective": "2025-10-28",
+   "source": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata",
+   "find": "Move a friendly unit to or from your base.",
+   "replace": "Move a friendly unit to or from its base.",
+   "alreadyReprinted": ["OGN-305", "OGN-305*"]
+  },
+  {
    "name": "Targon's Peak",
    "effective": "2025-10-28",
    "source": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata",

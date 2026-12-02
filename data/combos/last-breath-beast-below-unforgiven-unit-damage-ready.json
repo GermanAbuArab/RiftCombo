@@ -23,7 +23,7 @@
       "quantity": 1,
       "role": "legend",
       "zone": "LEGEND",
-      "note": "Calm/Chaos legend. ':rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from your base.' Forced by 103.3.d.2, and the repositioning that a re-readied 8-Might body wants."
+      "note": "Calm/Chaos legend. ':rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from its base.' Forced by 103.3.d.2, and the repositioning that a re-readied 8-Might body wants."
     }
   ],
   "needs": [],
@@ -41,7 +41,7 @@
       "THE MIGHT IS READ AT EXECUTION. 359.3.f.2: 'Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect', whose worked examples are exactly this shape (Yasuo, Remorseful resolving on 'his current Might of 5' after a Stupefy). So a pump added in response raises the shot, and a shrink lowers it — and if the chosen body leaves the board the referent returns null (359.3.f.2.a).",
       "EIGHT IS THE CEILING IN THIS IDENTITY, and it is worth naming why: Beast Below at Might 8 is the the body chosen here for its cost, not the biggest mono-Chaos prints (UNL-147 Baron Nashor is Might 12 at E10 + 3 Power), so this is an 8-damage [Action]-speed shot for 3 Energy + 2 Power on a turn the body has already attacked. It kills anything in the pool short of a buffed 9.",
       "AND THE BEAST'S OWN ETB IS A DRAWBACK YOU MUST PLAN FOR: 'return another friendly unit and an enemy unit to their owners' hands' is not optional. A bounce to hand is not a Recall (457 sends a Recall to the BASE), so your own body leaves the board entirely and has to be paid for again — play the Beast when the friendly you are giving back is one whose ETB you want to re-buy.",
-      "THE LEGEND IS THE FOLLOW-UP, NOT DECORATION: 2 Energy and its own exhaust move a friendly unit to or from your base, which is how an 8-Might body that has just been readied gets out of a losing combat or into the next one. 381 confines it to your own turn in an Open State."
+      "THE LEGEND IS THE FOLLOW-UP, NOT DECORATION: 2 Energy and its own exhaust move a friendly unit to or from its base, which is how an 8-Might body that has just been readied gets out of a losing combat or into the next one. 381 confines it to your own turn in an Open State."
     ]
   },
   "steps": [
@@ -49,7 +49,7 @@
     "On a later turn, attack with it (144.2, 144.4): it fights at Might 8 and is now exhausted.",
     "Play Last Breath (3 Energy + 2 Power) at [Action] speed, choosing the Beast: it is readied (416.1), then deals 8 to an enemy unit at a battlefield.",
     "359.3.f.2 reads its Might on execution, so any pump you added in the same window is counted.",
-    "With the exhaust back, use it — a second Standard Move, or 2 Energy on Unforgiven to move it to or from your base."
+    "With the exhaust back, use it — a second Standard Move, or 2 Energy on Unforgiven to move it to or from its base."
   ],
   "terminatesIn": "engine — 8 damage at [Action] speed plus a refunded exhaust per Last Breath, three a game (103.3.b); nothing here scores",
   "netPerIteration": "one enemy unit up to 8 Might killed, and the shooter readied, for 3 Energy + 2 Power",

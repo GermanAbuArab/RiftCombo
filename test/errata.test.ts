@@ -96,4 +96,14 @@ describe("applyErrata / alreadyReprinted (#136)", () => {
     expect(sona.alreadyReprinted).toEqual(["VEN-SP2"]);
     expect(burrower.alreadyReprinted).toEqual(["SFD-243"]);
   });
+
+  it("builds every Unforgiven printing with the 2025-10-28 errata's 'its base' (#794)", () => {
+    const cards = JSON.parse(readFileSync(new URL("../data/cards.json", import.meta.url), "utf8")).cards;
+    const unforgiven = cards.filter((c: any) => /^OGN-(259|305)/.test(c.code));
+    expect(unforgiven.map((c: any) => c.code).sort()).toEqual(["OGN-259", "OGN-305", "OGN-305*"]);
+    for (const c of unforgiven) expect(c.text, c.code).toContain("Move a friendly unit to or from its base.");
+    expect(cards.find((c: any) => c.code === "OGN-259").errata).toEqual([
+      { effective: "2025-10-28", source: "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata" },
+    ]);
+  });
 });

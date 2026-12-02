@@ -11,8 +11,8 @@ import { loadCatalogue } from "../src/load.js";
  * `old` is the retired span and `now` the span that replaced it, whitespace collapsed, as quotes
  * flatten the card's line breaks. A retired span that a current card still prints is banned in every
  * string of an entry that uses `code` and none of those cards, and elsewhere only in strings tied to
- * `code` (a `uses` row of that card, or a string naming its code or its name): `OGN-305` Unforgiven,
- * the showcase printing, still reads "to or from its base" (docs/data-anomalies.md).
+ * `code` (a `uses` row of that card, or a string naming its code or its name). `OGN-259` Unforgiven
+ * left this list in #794: its "your base" is Riot's pre-errata text, overlaid in data/errata.json.
  */
 const REWORDED = [
   {
@@ -22,7 +22,6 @@ const REWORDED = [
   },
   { code: "OGN-123", old: "deal 12 to ALL units", now: "deal 12 to all units" },
   { code: "OGN-158", old: "(Bases are not battlefield.)", now: "(Bases are not battlefields.)" },
-  { code: "OGN-259", old: "to or from its base", now: "Move a friendly unit to or from your base" },
   { code: "OGN-264", old: "You can hide cards ignoring costs", now: "You can hide ignoring costs" },
   {
     code: "OGS-001",
