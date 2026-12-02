@@ -21,7 +21,7 @@ import { describe, expect, it } from "vitest";
  * #202 sanctions lowercasing a capital to splice a quotation mid-sentence, and capitalising a
  * mid-sentence word when a quotation begins at it. So the comparison starts at index 1.
  *
- * THE HAYSTACK IS THREE FILES AND `data/combos.json` IS DELIBERATELY NOT ONE OF THEM. rc-manager7
+ * THE HAYSTACK IS FIVE FILES AND `data/combos.json` IS DELIBERATELY NOT ONE OF THEM. rc-manager7
  * recorded that as a decision and rc-gap2 re-measured why: 20 walk passages that currently fail
  * would go green the day the catalogue entered a haystack, because a propagated misquote would
  * validate itself. The more widely a misquote spreads the more sources appear to confirm it, so the
@@ -34,9 +34,13 @@ import { describe, expect, it } from "vitest";
  * reported a defect that was not there. Right file, wrong sentence — the shape `CLAUDE.md` already
  * records from the garrison-column case.
  */
+// Both rules editions: an entry numbered on 2026-10-09 quotes its words, and 10-09 recased some of
+// 07-16's ("that Battlefield", "that Unit’s" in 190.3.a.1), which against 07-16 alone reads as emphasis (#717).
 const SOURCES = [
   "data/Riftbound-Core-Rules-2026-07-16.txt",
   "data/Riftbound-Tournament-Rules-2026-07-16.txt",
+  "data/Riftbound-Core-Rules-2026-10-09.txt",
+  "data/Riftbound-Tournament-Rules-2026-10-09.txt",
   "data/corpus_flat.txt",
 ];
 const MIN = 25;
