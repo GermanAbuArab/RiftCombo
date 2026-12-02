@@ -45,7 +45,11 @@ describe("warden-saboteur-hidden-lock re-walked against 10-09 Core 811.5.a: a ne
     expect(core(NEW).get("355.17")).not.toBe(core(OLD).get("355.17"));
     expect(core(NEW).get("355.17")).toContain("must be followed if possible");
     expect(core(NEW).get("355.17.b")).toContain("will fail to finalize");
-    for (const n of ["355.17.a", "355.17.b"]) expect(core(OLD).get(n), n).toBeUndefined();
+    expect(core(NEW).get("355.17.a")).toContain("There are two competing mandatory requirements here: playing Dune Drake to Targon’s Peak");
+    for (const n of ["355.17.a", "355.17.b", "811.1.d.5"]) expect(core(OLD).get(n), n).toBeUndefined();
+    // The restriction reading's words, in both editions; the mandatory-requirement reading's "must" sibling, new in 10-09.
+    for (const v of [OLD, NEW]) expect(core(v).get("811.1.d"), v).toContain("restricted to the battlefield where it was hidden");
+    expect(core(NEW).get("811.1.d.5")).toContain("you must choose to play that unit at that battlefield");
     expect(read(WALK)).toContain("The Warden half is walked on 07-16 only.");
   });
 

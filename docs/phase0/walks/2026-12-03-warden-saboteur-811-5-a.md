@@ -211,10 +211,14 @@ circumstances"). What decides the Warden half on 10-09 is which kind 811.1.d.1 i
 - As a mandatory requirement, the Warden half stops nothing. 811.1.d.1's wording is "must be played
   to that battlefield", and 355.17.a's own example names "playing Dune Drake to Targon's Peak", the
   battlefield Here to Help was played from facedown at, as one of "two competing mandatory
-  requirements". The example does not name the paragraph that puts the Drake there, so that it is the
-  hidden-location constraint is an inference. A mandatory requirement is followed only "if possible".
-  The Warden makes it impossible, so the unit would be played to base, for the [0] 422.3's example
-  gives it, and would reach their battlefield a turn late, like any unit played to base.
+  requirements". The example names no paragraph. The one that puts the Drake at Targon's Peak is, on
+  its words, 10-09 811.1.d.5: *"If a hidden spell or a play effect of a hidden permanent causes you to
+  play a unit, you must choose to play that unit at that battlefield."* That is a "must" paragraph
+  under the same 811.1.d as 811.1.d.1. The rules never class 811.1.d.1 itself, so reading it as a
+  mandatory requirement too is an analogy. A mandatory requirement is followed only "if possible".
+  The Warden makes it impossible, so the unit would be played to base at no cost (422.3's example:
+  "can be Played for [0]"), and would reach their battlefield a turn late, like any unit played to
+  base.
 
 This walk does not choose between them. The Warden half is walked on 07-16 only. The question is
 posted on #865 with the Saboteur's.
