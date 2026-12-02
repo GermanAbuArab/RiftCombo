@@ -1,7 +1,7 @@
 {
  "source": "https://content.publishing.riotgames.com/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_gallery_cards",
- "resultsUpdatedAt": "2026-11-27T21:53:54.593574269Z",
- "built": "2026-11-27T21:54:10.436Z",
+ "resultsUpdatedAt": "2026-12-02T19:36:02.100649898Z",
+ "built": "2026-12-02T19:36:07.691Z",
  "count": 1408,
  "cards": [
   {
@@ -8975,7 +8975,7 @@
    "power": null,
    "might": null,
    "mightBonus": null,
-   "text": ":rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from your base.",
+   "text": ":rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from its base.",
    "effect": null,
    "tags": [
     "Yasuo"
@@ -8983,6 +8983,12 @@
    "orientation": "portrait",
    "artist": "TSWCK逍",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/33e3d5596de0f560087d40414d62b8245d1dbb0d-744x1039.png?accountingTag=RB",
+   "errata": [
+    {
+     "effective": "2025-10-28",
+     "source": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata"
+    }
+   ],
    "signature": false
   },
   {

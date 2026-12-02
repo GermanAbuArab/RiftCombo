@@ -1,4 +1,4 @@
-# Riftbound card corpus — 1103 distinct cards (1408 printings incl. alt-art), Riot gallery API data as of 2026-11-27T21:53:54.593574269Z, errata applied.
+# Riftbound card corpus — 1103 distinct cards (1408 printings incl. alt-art), Riot gallery API data as of 2026-12-02T19:36:02.100649898Z, errata applied.
 # Columns: code | name | type | domains | cost | text   (cost: E=Energy, P=Power, M=Might, M+=Equipment Might bonus)
 # Icons: :rb_energy_N: = N Energy; :rb_rune_<domain>: = 1 Power of that domain; :rb_rune_rainbow: = 1 Power of any domain; :rb_exhaust: = exhaust; :rb_might: = Might.
 # Equipment: the [Effect] clause is the text granted to the unit it is attached to ("I" = that unit).
@@ -269,7 +269,7 @@ OGN-255 | Nine-Tailed Fox | Legend | Calm/Mind | - | When an enemy unit attacks 
 OGN-256 | Fox-Fire | Spell | Calm/Mind | E3 | [Hidden] (Hide now for :rb_rune_rainbow: to react with later for :rb_energy_0:.) [Action] (Play on your turn or in showdowns.) Kill any number of units at a battlefield with total Might 4 or less. [Tags: Ahri]
 OGN-257 | Blind Monk | Legend | Calm/Body | - | :rb_energy_1:, :rb_exhaust:: Buff a friendly unit. (If it doesn't have a buff, it gets a +1 :rb_might: buff.) [Tags: Lee Sin]
 OGN-258 | Dragon's Rage | Spell | Calm/Body | E4 P1 | Move an enemy unit. Then do this: Choose another enemy unit at its destination. They deal damage equal to their Mights to each other. [Tags: Lee Sin]
-OGN-259 | Unforgiven | Legend | Calm/Chaos | - | :rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from your base. [Tags: Yasuo]
+OGN-259 | Unforgiven | Legend | Calm/Chaos | - | :rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from its base. [Tags: Yasuo]
 OGN-260 | Last Breath | Spell | Calm/Chaos | E3 P2 | [Action] (Play on your turn or in showdowns.) Ready a friendly unit. It deals damage equal to its Might to an enemy unit at a battlefield. [Tags: Yasuo]
 OGN-261 | Radiant Dawn | Legend | Calm/Order | - | When you stun one or more enemy units, buff a friendly unit. (If it doesn't have a buff, it gets a +1 :rb_might: buff.) [Tags: Leona]
 OGN-262 | Zenith Blade | Spell | Calm/Order | E3 P2 | [Action] (Play on your turn or in showdowns.) Stun an enemy unit at a battlefield. You may move a friendly unit to that enemy unit's battlefield. (A stunned unit doesn't deal combat damage this turn.) [Tags: Leona]

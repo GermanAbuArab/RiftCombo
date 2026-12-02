@@ -23,7 +23,7 @@
       "quantity": 3,
       "role": "enabler",
       "zone": "HAND",
-      "note": "Chaos spell, E2 + 1 Chaos Power. '[Action] (Play on your turn or in showdowns.) Move a friendly unit and ready it.' One copy per Ivern, because it moves ONE unit. This is the Chaos answer to what SFD-079 Bard, Mercurial does in Mind: 449 and 420.2.b make an effect move a route separate from the Standard Move, so 144.4's base-to-battlefield restriction does not bind it and 420.3.a's exhaust cost - which sits on the Standard Move alone - is not charged, which is why it can move an Ivern that is ALREADY EXHAUSTED from walking into the first battlefield. Note its move carries NO destination clause, unlike OGN-259 Unforgiven's 'to or from your base'."
+      "note": "Chaos spell, E2 + 1 Chaos Power. '[Action] (Play on your turn or in showdowns.) Move a friendly unit and ready it.' One copy per Ivern, because it moves ONE unit. This is the Chaos answer to what SFD-079 Bard, Mercurial does in Mind: 449 and 420.2.b make an effect move a route separate from the Standard Move, so 144.4's base-to-battlefield restriction does not bind it and 420.3.a's exhaust cost - which sits on the Standard Move alone - is not charged, which is why it can move an Ivern that is ALREADY EXHAUSTED from walking into the first battlefield. Note its move carries NO destination clause, unlike OGN-259 Unforgiven's 'to or from its base'."
     }
   ],
   "needs": [],

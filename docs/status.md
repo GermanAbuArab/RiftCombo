@@ -74,7 +74,7 @@ git-tracked file under `web/` whose name matches `/\.(ts|html|css|svg|webmanifes
 | Anchor–partner pairs produced | **6455** (5545 before Radiance, #664) | `npm run synergies \| tail -1` |
 | Printings in the pool | **1408** (1189 before Radiance, #664) | `node -pe 'require("./data/cards.json").cards.length'` |
 | Flat corpus lines | **1116** | `wc -l < data/corpus_flat.txt` |
-| Errata replacements | **56** | `node -pe 'require("./data/errata.json").entries.length'` |
+| Errata replacements | **57** | `node -pe 'require("./data/errata.json").entries.length'` |
 | Legality rows (ban/restricted) | **21** | `node -pe 'require("./data/legality.json").entries.length'` |
 | Hand walks archived | **108** | `ls docs/phase0/walks/*.md \| grep -v README \| wc -l` |
 | Run plays | **16** | `ls docs/plays/*.md \| wc -l` |
