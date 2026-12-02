@@ -122,6 +122,9 @@ bracket, and the trash half (186.1) is kept:
 - `mechanized-menace-breakneck-mech-token-keywords`, `notes`: the citations keep the tokens out of card counts and out
   of the trash; "or recycled" is gone.
 
+- `trevor-shadow-watcher-scheduled-death-ready`, fourth notable: "can never be recycled or reanimated" loses "recycled"; the
+  Sprite still never reaches the trash (186.1). Added to #799 by the Mac thinker after this re-walk's sweep found it.
+
 None of these changes a step, a class or a status. The entries whose token claim is about the trash only
 (`magma-wurm-assembly-rig-walk-in`, `heedless-resurrection-removal-blank`, `undercover-agent-heedless-chompers`,
 `trevor-altar-of-memories-beginning-draw`, `retreat-sprite-mother-rebuy`) are right under 186.1 and are not touched.
