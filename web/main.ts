@@ -13,7 +13,7 @@ import type { Card, Combo, Deck, Domain, Feature, Format, LegalityEntry, Synergy
 import { gate, initAccount } from "./account.js";
 import { initDecks } from "./decks.js";
 import { loadPlays, playsAbout } from "./plays.js";
-import { comboSections } from "../src/render/combo.js";
+import { comboSections, CURRENT_RULES_VERSION } from "../src/render/combo.js";
 import { accountsEnabled } from "./neon.js";
 import type { SavedDeck } from "../src/saved.js";
 import { esc } from "../src/html.js";
@@ -27,6 +27,11 @@ const combos = (combosJson as { combos: Combo[] }).combos;
 const features = (featuresJson as { features: Feature[] }).features;
 const { entries: legality, retrieved: legalityRetrieved } = legalityJson as { entries: LegalityEntry[]; retrieved: string };
 const synergies = (synergiesJson as unknown as { synergies: Synergy[] }).synergies;
+// The synergy rule chips are paragraph numbers in synergies.json's edition, which trails the site's
+// until #847 moves it: say which, or a reader looks them up in the current Core and lands elsewhere (#849).
+const synergyEdition = synergiesJson.rulesVersion;
+const synergyEditionNote = synergyEdition < CURRENT_RULES_VERSION // ISO dates, as rulesNotice compares them
+  ? `<p class="quiet plan-note">Rule numbers follow the Core Rules of ${esc(synergyEdition)}.</p>` : "";
 const combosById = new Map(combos.map((c) => [c.id, c]));
 // Cards a verified combo already uses. A suggestion carrying one has a hand-walked line behind it,
 // which is a different kind of evidence from "the predicate caught its text".
@@ -710,6 +715,7 @@ function gapRow(g: SynergyGap): string {
       <p class="syn-why">${esc(s.why)}</p>
       <p class="gap-wide">${g.partnersAvailable} card${g.partnersAvailable === 1 ? "" : "s"} in the pool fit this rule inside ${esc(pairLabel(asPair(cards.domainsOf(deck!.legend!))))}.</p>
       <p class="syn-basis"><span class="syn-lab">Core Rules</span>${rules}${readings ? `<span class="syn-lab">Readings</span>${readings}` : ""}</p>
+      ${synergyEditionNote}
     </div>
   </details>`;
 }
@@ -736,6 +742,7 @@ function synergyRow(h: SynergyHit): string {
       <p class="syn-why">${esc(s.why)}</p>
       ${from}
       <p class="syn-basis"><span class="syn-lab">Core Rules</span>${rules}${readings ? `<span class="syn-lab">Readings</span>${readings}` : ""}</p>
+      ${synergyEditionNote}
     </div>
   </details>`;
 }
