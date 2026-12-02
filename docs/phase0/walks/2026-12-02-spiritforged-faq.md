@@ -26,9 +26,11 @@ is fixed in its own issue (the re-scope of 2026-12-02 on #747).
 
 The re-read was split across four reading passes over disjoint entry lists (the Svellsongur, Aphelios and Cleave
 entries; the scoring and control entries; the Might, cost and recycle entries; the play-from-deck, reflexive and errata
-entries). The CHANGES and the findings below were checked again by hand against the files named. No answer differs from
-either Core edition: each one agrees with the Core, is Riot's current card text, or (Q18) stands where the Core is silent.
-So no verdict is SUPERSEDED.
+entries). The CHANGES and the findings below were checked again by hand against the files named. One answer differs from
+an edition: Q17's count of v + 1 instances agrees with 2026-10-09 (R36 = B) and differs from the repo's 2^v reading of
+2026-07-16 once one unit carries two Svellsongur (Q17 below). Every other answer agrees with the Core, is Riot's current
+card text, or (Q18) stands where the Core is silent. No census entry pinned to 2026-07-16 puts two Svellsongur on one
+unit, so no verdict is SUPERSEDED.
 
 ## What was counted
 
@@ -329,8 +331,8 @@ destination of their type(s)" (line 491). Both editions: 185.2.e "Tokens inherit
 AGREES.
 
 Reaches:
-- `rumble-forerunner-mech-recursion`: CHANGES. Step 3: "His trigger: recycle another friendly UNIT CARD - never a token (185, 417.1, 417.3) - and play the Forerunner from the trash with its Energy cost reduced by that card's Might." against FAQ line 488: "Yes, he can." and FAQ line 492: "It then vanishes, as tokens do any time they leave the board, but it still counts as “the unit you recycled” and Rumble can check its Might." A Mech token is legal recycle fuel and its Might sets the discount, so the Deathknell tokens do feed the recursion. Three places break:
-- `rumble-scrapper-hotheaded-mech-stack`: CHANGES. Step 5: "When you conquer, Rumble, Hotheaded offers its recursion. Recycle a real CARD — never a token (185, 417.1, 417.3) — and play a Mech from your trash with its Energy cost reduced by that card's current Might, the Scrapper's +1 included." against FAQ line 488: "Yes, he can." and FAQ line 492: "It then vanishes, as tokens do any time they leave the board, but it still counts as “the unit you recycled” and Rumble can check its Might." A Scrapper Mech token (3 + 1 = 4 Might, 5 attacking) is valid fuel, and its Might sets the discount. Other places that break:
+- `rumble-forerunner-mech-recursion`: CHANGES. Step 3: "His trigger: recycle another friendly UNIT CARD - never a token (185, 417.1, 417.3) - and play the Forerunner from the trash with its Energy cost reduced by that card's Might." against FAQ line 488: "Yes, he can." and FAQ line 492: "It then vanishes, as tokens do any time they leave the board, but it still counts as “the unit you recycled” and Rumble can check its Might." A Mech token is legal recycle fuel and its Might sets the discount, so the Deathknell tokens do feed the recursion. The steps that break are listed under "The three CHANGES" below.
+- `rumble-scrapper-hotheaded-mech-stack`: CHANGES. Step 5: "When you conquer, Rumble, Hotheaded offers its recursion. Recycle a real CARD — never a token (185, 417.1, 417.3) — and play a Mech from your trash with its Energy cost reduced by that card's current Might, the Scrapper's +1 included." against FAQ line 488: "Yes, he can." and FAQ line 492: "It then vanishes, as tokens do any time they leave the board, but it still counts as “the unit you recycled” and Rumble can check its Might." A Scrapper Mech token (3 + 1 = 4 Might, 5 attacking) is valid fuel, and its Might sets the discount. The steps that break are listed under "The three CHANGES" below.
 
 ### Q17. What Svellsongur copies (line 498)
 Cards: `SFD-059 Svellsongur`, `OGN-004 Cleave`.
@@ -340,7 +342,11 @@ Cards: `SFD-059 Svellsongur`, `OGN-004 Cleave`.
 
 C10 479.1.b.1: "The copyable traits of a Game Object are all of the printed—or if a copy effect is applied, copied—traits
 of that Game Object." C07 477.1.b.1.b: "Copy effects will copy the copyable traits of a Game Object." This is R36 = B
-(#706): v Svellsongur give v + 1 instances. AGREES.
+(#706): v Svellsongur give v + 1 instances. AGREES with 2026-10-09. On 2026-07-16 the repo reads 2^v (the R36 bullet in
+`docs/rules-notes/rules-findings.md`, and OQ-SVELL-CAP in `docs/rules-notes/rules-pairs.md`), so with two or more
+Svellsongur on one unit the answer DIFFERS from that edition, which is newer and outranks it for an entry pinned there.
+The 9 census entries pinned to 2026-07-16 that use Svellsongur each declare one copy, and one Svellsongur gives 2
+instances under both readings, so none of them is SUPERSEDED.
 
 Reaches:
 - `twilight-reveler-svellsongur-stellacorn-draw`: CHANGES. step 6 "B attacks: ready A and the Stellacorn again", but the one Svellsongur is on A (step 1), so B has one instance of "When I attack, ready another friendly unit" and readies one unit
