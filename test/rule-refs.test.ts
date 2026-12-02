@@ -619,11 +619,12 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     for (const id of ["356.1.a", "356.2.a.1"]) expect(core(NEW).get(id), id).toBe(core(OLD).get(id));
     expect(core(OLD).get("356.1.a")).toContain("replace the card’s Base Costs");
     expect(core(OLD).get("356.2.a.1")).toContain(`Example: A unit has the passive ability "As an additional cost to play me, kill a friendly unit."`);
-    // Each citer is held by another paragraph (359.3.f.2, 811.1.d.2).
-    for (const id of ["academy-ruthless-strike-cost-once-effect-twice", "katarina-pyke-dockside-additional-cost-survives"]) {
-      const e = combos.combos.find((x) => x.id === id)!;
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-    }
+    // #714 moved neither citer: each was held by another paragraph. 811.1.d.2 still holds katarina;
+    // #717 re-read 359.3.f.2, academy's other pin, and moved it.
+    const katarina = combos.combos.find((x) => x.id === "katarina-pyke-dockside-additional-cost-survives")!;
+    expect([katarina.rulesVersion, katarina.id in ledger.entries]).toEqual([OLD, false]);
+    const academy = onNew.find((x) => x.id === "academy-ruthless-strike-cost-once-effect-twice")!;
+    expect([academy.rulesVersion, ledger.entries[academy.id]?.refs["359.3.f.2"]?.[0]]).toEqual([NEW, "core"]);
   });
 
   it("moves 204.3.a citations to 204.1.c, where 10-09 put its rule, and 204.3.b's to 204.3.a, which 10-09 gave its words (#714)", () => {
@@ -789,6 +790,54 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
     expect(record).toContain("- `karthus-machine-evangel-renata-plaza` [verified]: .sources[2].quote quotes core 190.3.a.1 in its 2026-07-16 words");
   });
+
+  it("re-reads thirteen of the fourteen 351 to 359 paragraphs as 07-16 meant them, each row hashed on both texts (#717)", () => {
+    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
+    const rows = Object.entries(REREADS.core!).filter(([, r]) => r.by === "#717");
+    expect(rows.map(([id]) => id)).toEqual(["351.2", "356.4.c.1", "358.3", "358.5", "359.3.e.6", "359.3.e.9", "359.3.e.9.a", "359.3.e.11", "359.3.e.12", "359.3.e.14.a", "359.3.e.14.b", "359.3.e.16", "359.3.f.2"]);
+    for (const [id, r] of rows) expect([r.to, r.from, r.as], id).toEqual([id, hash(core(OLD).get(id)!), hash(core(NEW).get(id)!)]);
+    // The card goes to the trash after its effects either way: 359.3.d says so in both books.
+    expect(core(OLD).get("351.2")!.replace("when Played", "after resolving")).toBe(core(NEW).get("351.2"));
+    expect(core(NEW).get("359.3.d")).toBe(core(OLD).get("359.3.d"));
+    // A null check switches off what is built on it; 10-09 names that Ignored, and its examples are the same.
+    expect(core(OLD).get("359.3.e.12")!.replace("all calculations based on it are ignored", "all instructions based on it are Ignored")).toBe(core(NEW).get("359.3.e.12"));
+    // The clause 10-09 adds lets an effect say otherwise; the examples change only hidden to facedown.
+    expect(core(OLD).get("359.3.f.2")!.replace("execution of the instruction.", "execution of the instruction, unless specified otherwise by the effect.").replace("from hidden", "from facedown")).toBe(core(NEW).get("359.3.f.2"));
+  });
+
+  it("puts the moved quotes of 359.3.f.2 and 359.3.e.14 in their 10-09 words (#717)", () => {
+    const f2 = combos.combos.filter((e) => JSON.stringify(e).includes("will be checked on execution of the instruction"));
+    const tenNine = (e: Entry) => JSON.stringify(e).includes("checked on execution of the instruction, unless specified otherwise by the effect");
+    // morgana quotes a non-Riot source verbatim, which keeps it and its 07-16 words on 07-16.
+    expect(f2.filter((e) => e.rulesVersion === NEW).filter((e) => !tenNine(e)).map((e) => e.id)).toEqual([]);
+    expect(f2.filter((e) => e.rulesVersion === NEW).length).toBe(11);
+    expect(f2.filter((e) => e.rulesVersion === OLD).map((e) => [e.id, tenNine(e)])).toEqual([["morgana-apothecary-hextech-ray-doubling-ladder", false]]);
+    const blade = JSON.stringify(onNew.find((e) => e.id === "hidden-blade-tactical-retreat-linked-instruction-draw")!);
+    for (const id of ["359.3.e.14.a", "359.3.e.14.b"]) {
+      for (const [was, now] of Object.entries((REREADS.core![id]! as Row & { part: Record<string, string> }).part)) expect([blade.includes(was), blade.includes(now)], id).toEqual([false, true]);
+    }
+  });
+
+  it("leaves 358.3.a with no row while R38 is open (#815), and its three citers on 07-16 (#717)", () => {
+    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
+    expect("358.3.a" in REREADS.core!).toBe(false);
+    // 10-09 drops the skipped-as-impossible sentence and the Here to Help example, and new 355.17 reads such a play anew.
+    expect(core(OLD).get("358.3.a")).toContain("On resolution, that game action will be skipped as it is an impossible instruction.");
+    expect(core(NEW).get("358.3.a")).not.toContain("impossible instruction");
+    expect(core(NEW).get("358.3.a")).toContain("the move instruction will be negated");
+    for (const id of ["here-to-help-warden-fizzle-still-played", "rell-magnetic-recurve-bow-per-attack", "karthus-glasc-mixologist-double-reanimate"]) {
+      const e = combos.combos.find((x) => x.id === id)!;
+      expect([e.rulesVersion, e.id in ledger.entries, JSON.stringify(e).includes("358.3.a")], id).toEqual([OLD, false, true]);
+    }
+  });
+
+  it("keeps on 07-16 an entry whose own words print 359.3.e.11 in its 07-16 form, the row's `was` (#717)", () => {
+    const e = combos.combos.find((x) => x.id === "undercover-agent-karthus-empty-hand-draw")! as Entry & { name: string };
+    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
+    expect(new RegExp((REREADS.core!["359.3.e.11"]! as Row & { was: string }).was).test(e.name)).toBe(true);
+    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
+    expect(record).toContain("- `undercover-agent-karthus-empty-hand-draw` [verified]: core 422.4 reworded in 2026-10-09; .name prints core 359.3.e.11 in its 2026-07-16 form");
+  });
 });
 
 describe("a slash shorthand cites its members too (#652)", () => {
@@ -844,10 +893,16 @@ describe("a slash shorthand cites its members too (#652)", () => {
     expect(dotted({ id: "x", notes: "435.1.f/g/h. 355.2/355.2.a, 369.3/370 and 164.2.a/or 164.2.b." } as Entry)).toEqual([]);
   });
 
-  it("pins zed-clone-eye-recruits on reworded 359.3.f.2, which it cited only as 359.3.f.1/f.2 (#701)", () => {
+  it("reads zed-clone-eye-recruits' 359.3.f.2, once cited only as 359.3.f.1/f.2 (#701), and lifts its pin when #717 re-reads it", () => {
+    const entry = combos.combos.find((e) => e.id === "zed-clone-eye-recruits")!;
+    expect(JSON.stringify(entry)).toContain("359.3.f.1 and 359.3.f.2 read 'here' at execution");
+    expect((citations(entry) as { kind: string; tok: string }[]).some((c) => c.kind === "ref" && c.tok === "359.3.f.2")).toBe(true);
+    // 359.3.f.2 has a row now, so only 420.1 holds the entry on 07-16.
+    expect("359.3.f.2" in REREADS.core!).toBe(true);
     const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
     const row = record.split("\n## Pinned entries")[1]!.split("\n").find((l) => l.startsWith("- `zed-clone-eye-recruits`"));
-    expect(row).toContain("core 359.3.f.2 reworded in 2026-10-09");
+    expect(row).toBe("- `zed-clone-eye-recruits` [verified]: 420.1 is in both books, its sentence names neither, and the two readings move differently");
+    expect(entry.rulesVersion).toBe(OLD);
   });
 
   it("goes back to 07-16 with its head in the catalogue text the notes readers count", () => {
@@ -984,14 +1039,15 @@ describe("the nine Svellsongur BURSTs re-walked at v + 1 under R36 = B (#722)", 
 describe("the four Svellsongur ALT_WINs and one INFINITE re-walked at v + 1 under R36 = B (#723)", () => {
   type Walked = Entry & { status: string; class: string; notes?: string; sources: { kind: string; title: string }[] };
   const WALK = "docs/phase0/walks/2026-11-26-r36-rewalk-2.md";
-  // Where docs/phase0/walks/2026-11-26-r36-rewalk-2.md put each one. Four stay on 2026-07-16, each on
+  // Where docs/phase0/walks/2026-11-26-r36-rewalk-2.md put each one. Four stayed on 2026-07-16, each on
   // the open re-read issues of the paragraphs it cites; a verified one keeps the walk it was promoted on.
-  // desert-call moved when #716 re-read Tournament Rules 402.1, its last pin, and stays walked on 07-16.
+  // desert-call moved when #716 re-read Tournament Rules 402.1, its last pin, and stays walked on 07-16;
+  // corina and noxian-drummer moved when #717 re-read 359.3.f.2, theirs, and corina stays walked on 07-16.
   const BATCH: Record<string, { status: string; class: string; on?: string; pins: string[] }> = {
-    "corina-svellsongur-plaza": { status: "verified", class: "ALT_WIN", pins: ["#713", "#716", "#717"] },
+    "corina-svellsongur-plaza": { status: "verified", class: "ALT_WIN", on: NEW, pins: ["#713", "#716", "#717"] },
     "reveler-svellsongur-jhin-infinite-power": { status: "verified", class: "INFINITE", pins: ["#713", "#716", "#718"] },
     "desert-call-vi-sand-soldier-plaza": { status: "verified", class: "ALT_WIN", on: NEW, pins: ["#715", "#716"] },
-    "noxian-drummer-eye-svellsongur-plaza": { status: "candidate", class: "ALT_WIN", pins: ["#713", "#715", "#716", "#717"] },
+    "noxian-drummer-eye-svellsongur-plaza": { status: "candidate", class: "ALT_WIN", on: NEW, pins: ["#713", "#715", "#716", "#717"] },
     "svellsongur-trevor-leblanc-plaza": { status: "candidate", class: "ALT_WIN", pins: ["#713", "#715", "#716", "#654"] },
   };
   const batch = Object.keys(BATCH).map((id) => (combos.combos as Walked[]).find((e) => e.id === id));
@@ -1060,7 +1116,8 @@ describe("the eleven Svellsongur ENGINEs re-walked at v + 1 under R36 = B (#724)
     "svellsongur-ava-achiever-hidden-flood": { status: "candidate", on: OLD, pins: ["#718"] },
     // The #713 re-read of 190.3.a.1 moved the three it alone pinned; a candidate stays one (#713).
     "svellsongur-corrupt-enforcer-trash-fill": { status: "candidate", on: NEW, pins: [] },
-    "svellsongur-fae-porter-relay": { status: "candidate", on: OLD, pins: ["#717"] },
+    // The #717 re-read of 359.3.f.2 moved it; a candidate stays one (#717).
+    "svellsongur-fae-porter-relay": { status: "candidate", on: NEW, pins: ["#717"] },
     "svellsongur-faefolk-mass-evacuation": { status: "candidate", on: NEW, pins: [] },
     "svellsongur-imposing-challenger-unstage": { status: "candidate", on: NEW, pins: [] },
     "svellsongur-ivern-nurturer-optional-draw": { status: "candidate", on: OLD, pins: ["#719", "#718"] },
@@ -1128,14 +1185,15 @@ describe("the last twelve Svellsongur ENGINEs re-walked at v + 1 under R36 = B (
     "svellsongur-rumble-scrapper-mechs": { status: "verified", on: NEW, pins: [] },
     "svellsongur-traveling-merchant-discard": { status: "verified", on: NEW, pins: [] },
     "twilight-reveler-svellsongur-stellacorn-draw": { status: "verified", on: OLD, pins: ["#719"] },
-    "yasuo-remorseful-svellsongur-nasus-conquer": { status: "verified", on: OLD, pins: ["#717"] },
+    // The #717 re-read of 359.3.f.2 moved these three; the verified one stays walked on the rules of its walk (#717).
+    "yasuo-remorseful-svellsongur-nasus-conquer": { status: "verified", on: NEW, walked: OLD, pins: ["#717"] },
     // The #715 re-read of 381 moved it; it stays walked on the rules of its walk (#715).
     "yasuo-stellacorn-svellsongur-draw": { status: "verified", on: NEW, walked: OLD, pins: [] },
-    "svellsongur-kato-the-arm-keyword-spread": { status: "candidate", on: OLD, pins: ["#717"] },
+    "svellsongur-kato-the-arm-keyword-spread": { status: "candidate", on: NEW, pins: ["#717"] },
     "svellsongur-teemo-strategist-defend-burst": { status: "candidate", on: OLD, pins: ["#719", "#718"] },
     // The #713 re-read of 190.3.a.1 moved the one it alone pinned; a candidate stays one (#713).
     "svellsongur-treasure-hunter-gold": { status: "candidate", on: NEW, pins: [] },
-    "svellsongur-yasuo-remorseful-sweep": { status: "candidate", on: OLD, pins: ["#717"] },
+    "svellsongur-yasuo-remorseful-sweep": { status: "candidate", on: NEW, pins: ["#717"] },
   };
   const batch = Object.keys(BATCH).map((id) => (combos.combos as Walked[]).find((e) => e.id === id));
   const strings = (n: unknown): string[] => (typeof n === "string" ? [n] : n && typeof n === "object" ? Object.values(n).flatMap(strings) : []);

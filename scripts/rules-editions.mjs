@@ -257,6 +257,86 @@ export const REREAD = {
     "395": { to: "396", from: "5528f8c8788097ac", as: "f5c110df08fa4b71", by: "#715" },
     // No row for 383.4.b.2: 10-09 dropped "is Finalized", and whether a Targeting Effect is now put on the
     // chain before the spell's costs are paid is R37, open on #803. Its citers stay on 07-16 (#715).
+    // "when Played" is "after resolving", what 359.3.d said in both editions word for word: "execute the
+    // game effect of the spell ... and then place the card in the Trash of the owning player". `was` keeps
+    // on 07-16 an entry that prints the 07-16 clause (#717).
+    "351.2": { to: "351.2", from: "f95ea8d3d10c5229", as: "73ae1df814d3cc2c", by: "#717", was: String.raw`trash when Played` },
+    // "and apply only to that component": every citer's discount is printed for one component and spent
+    // on it, Ezreal, Prodigy and Marai Spire on an optional additional cost, Eager Apprentice and Sky
+    // Splitter on a spell's Energy cost; 356.4.c applies such a discount as its component is added, word
+    // for word in both editions (#717).
+    "356.4.c.1": { to: "356.4.c.1", from: "9e8ae777069537b1", as: "36288248413e1eb8", by: "#717" },
+    // A second example only, a permanent played to another player's base (#717).
+    "358.3": { to: "358.3", from: "13b75b9c3364d5d3", as: "b218599ce5548614", by: "#717" },
+    // "any effects that those actions caused to occur are treated as having never happened": an undone
+    // action leaves nothing behind, which "undone" said; no citer plays a card whose check fails after a
+    // cost triggered something. `was` keeps on 07-16 an entry that prints the 07-16 clause (#717).
+    "358.5": { to: "358.5", from: "0731ce46ba3680c0", as: "5d838ce3c99e1e3e", by: "#717", was: String.raw`are undone and the action is cancelled` },
+    // 10-09 splits 07-16's "ignored": an illegal target or unavailable information is Ignored, any other
+    // impossible instruction is Negated, and only an Ignored one switches off the instructions linked to
+    // it (359.3.e.14.a). Its one citer names it in a list and leans on neither half (#717).
+    "359.3.e.6": { to: "359.3.e.6", from: "72d71c50907126af", as: "5dfc5d1b8428729b", by: "#717", was: String.raw`or other circumstances, are ignored` },
+    // A capital only ("mistargeting" to "Mistargeting") (#717).
+    "359.3.e.9": { to: "359.3.e.9", from: "d5ea40e35cab0d75", as: "2ba706e942dcf39b", by: "#717" },
+    // A move between a base and a battlefield stays on The Board, one zone of Locations (106, 107, 421.1,
+    // word for word), so the moved body is still "in the zone specified" and the killed one has still
+    // left it; the Volibear, Flash, Repulse and Heedless Resurrection example is word for word. "or from"
+    // is a target chosen outside the board, which no citer has. `part` rewrites a quote of the rule
+    // without its example; `was` keeps on 07-16 an entry that prints the 07-16 clause (#717).
+    "359.3.e.9.a": {
+      to: "359.3.e.9.a", from: "01b6936f449a6640", as: "fe804bf7cb19b7c9", by: "#717", was: String.raw`mistargeted choices, but not`,
+      part: { "it will include any mistargeted choices, but not any targets that have changed to a non-board zone": "it will include any mistargeted choices in the zone specified implicitly or explicitly by the instruction that targeted them, but not any targets that have changed to or from a non-board zone" },
+    },
+    // "ignored otherwise" is "negated otherwise": the part that cannot be followed is Negated (359.3.e.6),
+    // and the example still ends "They'll still draw 2." `was` keeps on 07-16 an entry that says the
+    // instruction is ignored next to the number (#717).
+    "359.3.e.11": {
+      to: "359.3.e.11", from: "4917a080c1882b83", as: "95544102d75db9e8", by: "#717", was: String.raw`ignored otherwise|ignores? (?:it|the discard)`,
+      part: { "followed as much as possible and ignored otherwise": "followed as much as possible and negated otherwise", "the instruction to discard 2 will be ignored": "the instruction to discard 2 will be negated" },
+    },
+    // "calculations" is "instructions", Ignored as 359.3.e.6 defines it; both worked examples (Baited Hook
+    // looks but cannot choose; Strike Down's instructions on the null Might are ignored) are word for
+    // word. `part` rewrites a quote of the first sentence, in either quote mark the citers print around
+    // null; `was` keeps on 07-16 an entry that prints the 07-16 clause (#717).
+    "359.3.e.12": {
+      to: "359.3.e.12", from: "be6f18816895b7bc", as: "c82a1a6fe4fbe78d", by: "#717", was: String.raw`calculations based on it`,
+      part: { "that check returns `null` and all calculations based on it are ignored": "that check returns `null` and all instructions based on it are Ignored", "that check returns “null” and all calculations based on it are ignored": "that check returns “null” and all instructions based on it are Ignored" },
+    },
+    // "or been negated": a later linked instruction still executes after a replaced or impossible earlier
+    // one, which 07-16 359.3.e.14.b said of a replaced one; an Ignored one (a mistarget) still switches it
+    // off, and the Hidden Blade example is word for word. The per-target sentence is a multi-target case
+    // no citer has. `was` keeps on 07-16 an entry that prints the 07-16 clause (#717).
+    "359.3.e.14.a": {
+      to: "359.3.e.14.a", from: "09f9d5dd2501fe5f", as: "de5f0524eb479855", by: "#717", was: String.raw`ignored for any reason`,
+      part: { "In order for a later linked instruction to execute, its earlier linked instruction must have executed. If the earlier linked instruction is ignored for any reason, the later linked instruction will also be ignored": "In order for a later linked instruction to execute, its earlier linked instruction must have executed or been negated. If the earlier linked instruction is Ignored, the later linked instruction will also be Ignored. If any individual target of an earlier linked instruction is ignored, it will also be ignored by any later linked instruction" },
+    },
+    // "replaced" is "Negated", which its new second sentence defines as replaced or skipped, or impossible
+    // for any reason but being Ignored; the Hidden Blade and Deathgrip examples keep their answers, and
+    // the Ride the Wind one is a move, which no citer makes. `was` keeps on 07-16 an entry that prints
+    // the 07-16 clause (#717).
+    "359.3.e.14.b": {
+      to: "359.3.e.14.b", from: "3efee9496d53f4c7", as: "815710fd86b73bff", by: "#717", was: String.raw`is replaced, this will not affect|replaced by some other event`,
+      part: {
+        "If the Game Action performed in an earlier linked instruction is replaced, this will not affect the later linked instruction, unless the later linked instruction directly references the Game Action being performed": "If the Game Action performed in an earlier linked instruction is Negated, this will not affect the later linked instruction, unless the later linked instruction directly references the Game Action being performed. An instruction is Negated if the event its execution generates is replaced or skipped, or if the game action can’t be performed because of a reason other than it being Ignored",
+        "so it will execute even if the kill action of the earlier linked action is replaced by some other event": "so it will execute even if the kill action of the earlier linked action is negated",
+      },
+    },
+    // A capital ("thrill of the Hunt") and a Hostile Takeover example of the same rule (#717).
+    "359.3.e.16": {
+      to: "359.3.e.16", from: "3c75ee6b135dc0dd", as: "dd4294339237c4b0", by: "#717", was: String.raw`like thrill of the Hunt`,
+      part: { "such as via an effect like thrill of the Hunt": "such as via an effect like Thrill of the Hunt" },
+    },
+    // ", unless specified otherwise by the effect" is 002 (card text supersedes rules text, both editions
+    // word for word), and no citer's card says otherwise; "from hidden" is "from facedown" in the example,
+    // whose move and Stupefy answers are word for word. `part` rewrites a quote of the first sentence (#717).
+    "359.3.f.2": {
+      to: "359.3.f.2", from: "99223771767313ee", as: "8016ceb9ac1c3809", by: "#717",
+      part: { "Information referenced in an instruction in this way will be checked on execution of the instruction": "Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect" },
+    },
+    // No row for 358.3.a: 10-09 deleted "On resolution, that game action will be skipped as it is an
+    // impossible instruction" and its Here to Help into Mageseeker Warden example, and new 355.17 and
+    // 355.17.b read that play as a requirement followed if possible against a restriction. Which outcome
+    // holds is R38, open on #815; its three citers stay on 07-16, and two re-cite the example (#816) (#717).
   },
   tournament: {
     // "must register a Main Deck" became "must use a Main Deck": the composition (40 cards with the
