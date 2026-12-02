@@ -1,4 +1,22 @@
 {
   "by": "#716",
-  "why": "No row for 505.2: 10-09 deleted it and its number now holds a longer rule (each iteration's actions \"performed on the same set of cards\", every step said \"with certainty, not just the outcome\", and 505.2.a's fully deterministic loops with an example of a recycle-and-draw loop that is not one). The meaning changed; its 14 citers stay on 07-16 until each loop is re-walked (#716)."
+  "why": "10-09 rewrote 505.2: each iteration's actions \"performed on the same set of cards\", every step said \"with certainty\", \"not just the outcome\", and 505.2.a's fully deterministic loops with an example of a recycle-and-draw loop that is not one. #716 kept its 14 citers on 07-16 until each loop was re-walked on the 10-09 text; the three walks found 13 to hold, and `ids` lists them: docs/phase0/walks/2026-12-02-505-2-recycle-draw.md (#810, 5 of 6), docs/phase0/walks/2026-12-02-505-2-new-token.md (#811, 2 of 2) and docs/phase0/walks/2026-12-02-505-2-fixed-cards.md (#812, 6 of 6). lux-infinite-power fails it (Yordle draws 1 of a randomly ordered {Forge, Retreat} and the next step plays Retreat, the shape of 505.2.a.2's Illegal Loop), went to candidate and stays on 07-16 (#820).",
+  "to": "505.2",
+  "from": "b8dbd4ddc6fb3fb3",
+  "as": "4f7836c9771b72de",
+  "ids": [
+    "garen-fiora-malzahar-facebreaker-recruits",
+    "gemdragon-henge-vi-blind-fury",
+    "jayce-mesmerize-renata",
+    "jhin-fiora-facebreaker-recall",
+    "jhin-virtuoso-ekko-malzahar-vi",
+    "lady-luminosity-loop-comet",
+    "lux-infinite-energy",
+    "pursuer-herald-recruits",
+    "renata-bubble-bot-ready",
+    "renata-mastermind-points",
+    "reveler-svellsongur-jhin-infinite-power",
+    "threshold-reveler-infinite-energy",
+    "twilight-reveler-eye-facebreaker-recruits"
+  ]
 }
