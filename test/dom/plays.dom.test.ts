@@ -251,6 +251,9 @@ describe("which entry a play is about", () => {
     // The subject of the #553 Calm/Order play, which names its own entry first and the Svellsongur
     // BURSTs after it.
     "ahri-alluring-power-nexus-hold-curve-turn-four",
+    // The subject of the #712 Body/Mind play, which names its own entry first and the pair's BURSTs and
+    // CHAINs after it.
+    "two-sentries-trinity-force-turn-two-hold-curve-turn-four",
   ];
 
   it("points each play at the one line it is about, and half of them at none", async () => {
@@ -298,6 +301,9 @@ describe("which entry a play is about", () => {
     ]);
     expect(at("ahri-alluring-power-nexus-hold-curve-turn-four")).toEqual([
       "2026-11-16-ahri-lands-on-turn-three-and-a-power-nexus-pays-the-eighth-point-so-calm-order-wins-turn-four-unopposed-and-turn-five-when-they-take-b",
+    ]);
+    expect(at("two-sentries-trinity-force-turn-two-hold-curve-turn-four")).toEqual([
+      "2026-12-02-one-trinity-force-on-turn-two-puts-the-body-hold-curve-at-eight-on-turn-four-and-body-mind-wins-turn-five-when-they-kill-the-carrier",
     ]);
     expect(at("bottled-constellation-time-warp")).toEqual(["2026-09-13-the-setup-nobody-prices"]);
     expect(at("shen-sentinel-time-warp-chain")).toEqual(["2026-09-13-the-elegance-is-the-slowness"]);

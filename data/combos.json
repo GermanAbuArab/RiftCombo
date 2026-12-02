@@ -59850,6 +59850,73 @@
       "notes": "SYNTHESIZED 2026-11-16 for #553, the seventh slice of shape 2 (identity-first) of #200: Calm/Order had twelve finishers (nine ALT_WINs, five of them Plaza lines by T4, and three BURSTs at T6/T6/T8) and no CHAIN, and the slice asked for a BURST or CHAIN shape. This CHAIN is the pair's first, and the first Calm/Order finisher by T4 outside The Grand Plaza. CANDIDATE, not verified: walked once as a game, going first, against Calm/Order Radiant Dawn, where it wins on T5 (the baseline turn) against the free curve's T7 on the same board, and on T4 when their T3 attack goes into the hidden Block. Mono-Calm plus a colourless battlefield, so it is legal in all five Calm legend pairs, each with a T5 baseline, and it beats the clock in all five."
     },
     {
+      "id": "two-sentries-trinity-force-turn-two-hold-curve-turn-four",
+      "name": "Two Determined Sentry on the Body Hold curve, with one Trinity Force equipped on turn two, for eight at the turn-four Beginning Phase",
+      "class": "CHAIN",
+      "status": "candidate",
+      "uses": [
+        {
+          "card": "UNL-111",
+          "quantity": 2,
+          "role": "enabler",
+          "zone": "BATTLEFIELD",
+          "note": "Body unit, E1, M1. 'I can't move to base.' The only Body or Mind unit at Energy 1: both are played to base on T1 for the two runes, enter exhausted (143.4), are readied at the T2 Awaken (315.1.b) and walk onto the two empty battlefields for two Conquers (471.1). Playing one to base is not a move, so its drawback costs the curve nothing."
+        },
+        {
+          "card": "SFD-115",
+          "quantity": 1,
+          "role": "payoff",
+          "zone": "ATTACHED",
+          "state": "attached to the Sentry at battlefield A from T2 on",
+          "note": "Body gear, E4, Might Bonus +2. '[Equip] :rb_rune_body: (:rb_rune_body:: Attach this to a unit you control.) [Effect] When I hold, score 1 point. [Tags: Equipment]' Played on T2 with all four runes; a non-unit gear enters ready at base (359.2.d), and its Equip is paid with one of those exhausted runes, a Body one, recycled (164.2.b, 164.2.b.1). Attached, its Effect Text is appended to the Sentry's Rules Text (136.2.c, 719.1), so the Sentry holds A with a Hold Effect of a unit present there (383.4.d, 383.4.d.2.a) on T3 and on T4. Each point is a 194.1.c gain, not a 471 Score (R2 = A), so 472 does not cap it."
+        }
+      ],
+      "needs": [],
+      "produces": [
+        "ability-points"
+      ],
+      "prerequisites": {
+        "easy": [
+          "Legend's Domain Identity includes Body (103.2.b.3): Determined Sentry and Trinity Force are mono-Body. Synthesized for Body/Mind (#712), the eighth legend pair of the identity-first pass (Hold baseline T5, because UNL-111 Determined Sentry is one of the pool's two Energy-1 units), and walked with VEN-149 Defender of Tomorrow, VEN-088 Jayce, Hammer in Hand as Chosen Champion (never played), and a third Determined Sentry, a second Trinity Force and UNL-087 Blue Sentinel beside the line.",
+          "A Body rune among the four on the board on T2, for the Equip (164.2.b.1).",
+          "Both battlefields yours at the T3 and T4 Beginning Phases, with the Trinity Force carrier at A when each starts (383.4.d.2.a)."
+        ],
+        "notable": [
+          "THE ARITHMETIC: 2 (T2 Conquers, 471.1) + 2 (T3 Holds, 471.2) + 1 (Trinity Force on T3) + 2 (T4 Holds) + 1 (Trinity Force on T4) = 8 at the T4 Beginning Phase. 473.1.a.1 frees non-Conquer points from the Final Point rule; you win at the Cleanup (474). Equipped on T3 instead it is 7 on T4 and the baseline T5, so the T2 Equip is the whole line.",
+          "WALKED: against the Calm/Order Radiant Dawn deck of slices 6 and 7, going first, it wins on T5. The T2 Trinity Force takes all four runes, so B holds one Might-1 Sentry, and their Daring Poro (3 attacking) takes it on their T2. A Blue Sentinel on T3 at A makes the carrier's T4 trigger fire twice (R1 = A), so T4 would be Hold A (5) + 2 (7), and Conquering B back with the third Sentry is the eighth point (473.1.b.1: holding one battlefield and conquering the other is scoring every battlefield). Their T3 Ramhound and Sunlit Guardian (six) into A kill the carrier instead (467.2.c.3) and die to A's nine, so T4 is Hold A (5) and, with a second Trinity Force on the Sentinel and the first re-equipped to the third Sentry, the Conquer of B (6); their T4 retakes B, and T5 is Hold A (7) plus the Sentinel's Trinity Force twice (9). If they do not attack, the line wins on T4. On that board the free Hold curve with the same cards holds one battlefield after their T2 and does not reach 8 inside the walk.",
+          "BREAKS TO, priced against the target (the carrier is a Sentry, M3 with the Trinity Force and no [Deflect], so no surcharge; the Blue Sentinel has none either): a 2-Energy unit with [Assault] played on their T1 takes the naked battlefield on their T2 for free, which the walk pays; OGN-213 Hidden Blade (Order, E2 P1, 'Kill a unit at a battlefield'), UNL-159 Soul Harvest (Order, E2 P1, '3 :rb_might: or less', which reaches M3) and OGN-229 Vengeance (Order, E4 P2) kill the carrier on their T2, and with B taken the same turn A has no unit and is lost at the next cleanup (190.4.c), so T3 scores nothing; OGN-043 Charm (Calm, E1 P1) and UNL-038 Skyward Strike (E2 P1) move it off A on their T2 or T3 and its next trigger is gone; SFD-060 Tianna Crownguard (Calm, E7 P2) at a battlefield stops every point.; the gear itself dies to OGN-224 Salvage (Order, E2 P1, an [Action] on their own turn) or SFD-032 Disarming Rake (Calm, E3 P1, a unit that may kill a gear when played), both in their identity and both affordable on their T2, which leaves the carrier an M1 Sentry with no trigger and the line on the T5 Hold curve; outside it SFD-005 Detonate, VEN-003 Brittle Steel, OGN-022 Thermo Beam (Fury) and SFD-077 Rocket Barrage (Mind) do the same; and OGN-133 Flurry of Blades (Body, E1, a [Reaction] dealing 1 to all units at battlefields), from a Body opponent on your T2 after both Conquers and before the Equip, kills both M1 Sentries, so neither battlefield is held on T3. Not breaks: SFD-162 Blood Money (2 Might or less) cannot reach M3; OGN-045 Defy counters spells and the Trinity Force is a gear played on your own turn with nothing open. UNL-106 Repulse (Body, E1 P1, in the line's identity) counters any of the spells above that chooses only the carrier, and T3 has exactly one Energy spare for it.",
+          "TURN CLOCK: npm run adversarial -- --turns prices the entry's card set; see the play's Not verified section for what it prints and why the T4 rests on the arithmetic above. None of the open clock gaps touches the entry: no [Hidden] card (#541), no effect-only anchor (#548), no targeted spell (#552); no [Repeat] (#187), Quick-Draw (#487) or 709 effect (#539); both T2 Conquers are on battlefields not yet scored that turn (#551).",
+          "HOW OFTEN: going first with no mulligan, two Determined Sentry among the first 5 cards and a Trinity Force among the first 6, three of each in a 39-card draw pile: 1.154% exactly (1.16% of 2,000,000 simulated deals, seed 712); with a 7 Body / 5 Mind Rune Deck and a Body rune among the first four channelled, 1.142%.",
+          "SHAPES SEARCHED, BURST AND CHAIN: Body/Mind's two BURSTs, blue-sentinel-trinity-force-hold and veteran-poro-weaponmaster-trinity-sentinel-hold, clock T6; its CHAINs clock T6 (power-nexus-atlas-sentinel-time-warp, power-nexus-sentinel-renata-time-warp-chain, power-nexus-sentinel-three-time-warps, sentinel-trinity-time-warp-chain) or print no real turn because their fuel is missing (bottled-constellation-time-warp, swain-double-conquer). A Blue Sentinel plus a Trinity Force on the Hold curve (E8 + 2 Power) fits only by T3, which is 8 at the T4 Beginning Phase too, but no sooner and dearer than this line; the Sentinel is what keeps the walk's T4 alive when B falls, so it is in the walk, not in the entry."
+        ]
+      },
+      "steps": [
+        "T1: both Determined Sentry to base (E1 + E1). T2: each walks onto an empty battlefield, A and B, and Conquers it (144.4.a, 471.1): 2 points.",
+        "T2, after the Conquers: Trinity Force (E4, all four runes) enters ready at base (359.2.d); one of those runes, a Body one, is recycled for the Equip, and it attaches to the Sentry at A (818.1.b, 435.5). Three runes stay on the board.",
+        "T3 Beginning Phase: Hold A and B (471.2): 4. The Sentry at A holds, and the appended 'When I hold, score 1 point' fires: 5.",
+        "T4 Beginning Phase: Hold A and B: 7. The Trinity Force point: 8, and you win at the Cleanup (474)."
+      ],
+      "terminatesIn": "8 points in the T4 Beginning Phase unopposed",
+      "sources": [
+        {
+          "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+          "kind": "riot",
+          "date": "2026-10-09",
+          "accessed": "2026-12-02",
+          "quote": "359.2.d: 'If it is a Non-Unit Gear, it enters the Board Ready at the player's Base.' 719.1: 'The Effect Text of all cards Attached to this card are appended to the Rules Text of this card for as long as they remain Attached.' 383.4.d.2.a: 'The Hold Abilities of Units are put on the Chain as Pending Items after the Unit these effects correspond to are present at a Battlefield when a player maintains control of it and Gains 1 Victory Point during their Beginning Phase from Holding.' 194.1.c: 'Spells, Triggered Abilities and Activated Abilities that instruct them to gain one or more points.' 473.1.a.1: 'Notably, points Gained from sources that are not Conquer are not beholden to these restrictions.'"
+        },
+        {
+          "title": "Play 2026-12-02 (docs/plays/2026-12-02-one-trinity-force-on-turn-two-puts-the-body-hold-curve-at-eight-on-turn-four-and-body-mind-wins-turn-five-when-they-kill-the-carrier.md), issue #712",
+          "kind": "manual-walk",
+          "date": "2026-12-02",
+          "quote": ""
+        }
+      ],
+      "rulesVersion": "2026-10-09",
+      "walkedVersion": "",
+      "notes": "SYNTHESIZED 2026-12-02 for #712, the eighth slice of shape 2 (identity-first) of #200: Body/Mind had fifteen finishers and none paying by T4 on the clock (its two BURSTs and four priced CHAINs clock T6). This CHAIN is the pair's first by T4, and it is mono-Body, so it is legal in all five Body legend pairs, each with a T5 baseline. CANDIDATE, not verified: walked once as a game, going first, against Calm/Order Radiant Dawn, where it wins on T5 (the baseline turn) when their T3 attack kills the carrier and on T4 when it does not, against the free curve's T6 at the earliest on the same board."
+    },
+    {
       "id": "evelynn-in-control-blue-sentinel-hold",
       "name": "Evelynn, In Control × Blue Sentinel — multiplied Hold points over a facedown card",
       "class": "BURST",
