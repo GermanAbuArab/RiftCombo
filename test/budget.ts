@@ -20,3 +20,11 @@ export function budgetMs(baseMs: number, load: readonly number[], cores: number)
 
 /** Sampled once per importing module: once per vitest worker file, and once in the config process. */
 export const BUDGET_MS = budgetMs(60_000, os.loadavg(), os.cpus().length);
+
+/**
+ * The default budget of every test that names none, scaled the same way (#834). The base is vitest's
+ * own 5 s default, so an idle machine keeps that tripwire for a test whose cost grew; at load 53 on 12
+ * cores a test that costs about a second of CPU passed 5 s of wall time and timed out while its cost
+ * had not grown. A test that needs more names its own budget, as before.
+ */
+export const TEST_BUDGET_MS = budgetMs(5_000, os.loadavg(), os.cpus().length);
