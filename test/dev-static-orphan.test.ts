@@ -1,7 +1,7 @@
 import { spawn } from "node:child_process";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { BUDGET_MS } from "./budget.js";
+import { BUDGET_MS, TEST_BUDGET_MS } from "./budget.js";
 
 // A teardown that kills `vercel dev` by its port never reached scripts/dev-static.mjs: the child was reparented
 // to pid 1 and kept serving from a removed worktree (four orphans measured 2026-11-27, #780). It now exits on
@@ -19,7 +19,7 @@ const alive = (pid: number) => {
 };
 
 describe("dev-static exits when its parent dies (#780)", () => {
-  it("is gone within 5 s of a SIGKILL to its parent", async () => {
+  it("is gone within 5 s, scaled by load, of a SIGKILL to its parent", async () => {
     const parent = spawn(process.execPath, ["-e", PARENT, DEV_STATIC], { stdio: ["ignore", "pipe", "inherit"] });
     let pid = 0;
     try {
@@ -29,7 +29,8 @@ describe("dev-static exits when its parent dies (#780)", () => {
       await new Promise((ok) => setTimeout(ok, 500));
       expect(alive(pid)).toBe(true);
       parent.kill("SIGKILL");
-      const deadline = Date.now() + 5_000;
+      // dev-static polls its ppid once a second, so a flat 5 s missed at load 36 to 59 on 12 cores (#834).
+      const deadline = Date.now() + TEST_BUDGET_MS;
       while (alive(pid) && Date.now() < deadline) await new Promise((ok) => setTimeout(ok, 100));
       expect(alive(pid)).toBe(false);
     } finally {

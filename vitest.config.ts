@@ -1,5 +1,5 @@
 import { configDefaults, defineConfig } from "vitest/config";
-import { BUDGET_MS } from "./test/budget.js";
+import { BUDGET_MS, TEST_BUDGET_MS } from "./test/budget.js";
 
 /**
  * THE ONLY REASON THIS FILE EXISTS: vitest's default include glob matches every `.test.ts` at any
@@ -30,6 +30,11 @@ export default defineConfig({
     // at once when run alone. A hook whose cost is the point of it gets a budget, not a retry. The
     // budget is 60 s scaled by the machine's load (#765, test/budget.ts), as every slow test's is.
     hookTimeout: BUDGET_MS,
+    // The same reason for every test that names no budget, added 2026-12-02 (#834). vitest's fixed 5 s
+    // default timed out tests that cost about a second at load 53 on 12 cores (rule-refs.test.ts:576,
+    // 3967 ms alone and over 5 s beside four workers). The budget is that 5 s scaled by load, so an idle
+    // machine keeps the 5 s tripwire.
+    testTimeout: TEST_BUDGET_MS,
     // A THIRD reason, added 2026-10-04 (#244). On the 12-core Windows tower vitest's default runs 11
     // forks, and a fork that loads the catalogue peaks at 400-900 MB, so the default measured 5.7 GB of
     // node at its peak; with other sessions holding the rest of the 32 GB that twice ended in "Worker
