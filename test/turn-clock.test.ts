@@ -197,7 +197,7 @@ describe("the allocator's ordering constraint", () => {
     });
     expect(st).toContain("# all pass");
     expect(st).not.toContain("FAIL");
-  });
+  }, BUDGET_MS); // spawns scripts/adversarial-check.mjs, so BUDGET_MS, as every spawning test in this file (#848): a fresh node loads the catalogue, so its wall time is the machine's load, not the test's cost (a ~2 s Premonitions case timed out at 10.6 s on the Mac at load 26-29 on 14 cores); a test that spawns nothing keeps the default budget
 
   /**
    * The engine-output discount is a RESTRICTION as well as a discount — a post-ignition card may not
@@ -270,7 +270,7 @@ describe("the allocator's ordering constraint", () => {
     const st = execFileSync("node", ["scripts/adversarial-check.mjs", "--selftest-bodies"], { encoding: "utf8" });
     expect(st).toContain("# all pass");
     expect(st).not.toContain("FAIL");
-  });
+  }, BUDGET_MS);
 
   it("still has a non-empty linked population, so 'it moves nothing' cannot go vacuous", () => {
     const m = out.match(/ordering \(\[Equip\] after its own gear[^)]*\): (\d+) of (\d+) rows carry a linked cost/);
@@ -304,7 +304,7 @@ describe("the allocator's ordering constraint", () => {
  * spell whenever it was cheapest (T1) rather than with the last unit, so with Comedy the no-Seal
  * control also read T6 and the pair proved nothing. #506 pins it below.
  */
-describe("power income (#501)", () => {
+describe("power income (#501)", { timeout: BUDGET_MS }, () => {
   const price = (set: string) => {
     const s = execFileSync("node", ["scripts/adversarial-check.mjs", "--price", set], { encoding: "utf8" });
     const m = s.match(/all T(\d+|Infinity), last unit T(\d+|Infinity), unitLast \w+, pays T(\d+|Infinity)/);
@@ -382,23 +382,23 @@ describe("readying (#506)", () => {
 
   it("pays the Seal of Rage + Upstage Comedy Tryndamere line on T6, as walked", () => {
     expect(pays("OGN-040:1,UNL-029:3,OGN-034:2,UNL-009:1")).toBe(6);
-  });
+  }, BUDGET_MS);
 
   it("pays the same cards without the Seal on T7 (the control)", () => {
     expect(pays("UNL-029:3,OGN-034:2,UNL-009:1")).toBe(7);
-  });
+  }, BUDGET_MS);
 
   it("pays the Seal line without Comedy on T6 too, through the third Brambleback's [Accelerate] (#510)", () => {
     expect(pays("OGN-040:1,UNL-029:3,OGN-034:2")).toBe(6);
-  });
+  }, BUDGET_MS);
 
   it("pays Seal + three Tryndameres + Comedy on T6, as walked: no unit has Accelerate", () => {
     expect(pays("OGN-040:1,OGN-034:3,UNL-009:1")).toBe(6);
-  });
+  }, BUDGET_MS);
 
   it("pays the same three Tryndameres without Comedy on T7, so the readier is what moved it", () => {
     expect(pays("OGN-040:1,OGN-034:3")).toBe(7);
-  });
+  }, BUDGET_MS);
 
   it("still finds rows that hold a readier, so 'it moved no finisher' cannot go vacuous", () => {
     const m = out.match(/readying \([^)]*\): (\d+) of (\d+) rows hold a readier/);
@@ -445,11 +445,11 @@ describe("[Accelerate] (#510)", () => {
 
   it("pays two Red Bramblebacks + Tryndamere on T5, the last Brambleback Accelerated, as walked", () => {
     expect(pays("UNL-029:2,OGN-034:1")).toBe(5);
-  });
+  }, BUDGET_MS);
 
   it("pays one Red Brambleback on T3, because T2 has no rune for Accelerate (the control)", () => {
     expect(pays("UNL-029:1")).toBe(3);
-  });
+  }, BUDGET_MS);
 
   it("prints its predicate and finds units and rows that carry it, so 'it moved nothing' cannot go vacuous", () => {
     const m = out.match(/# accelerate \((.*)\): (\d+) units carry it; (\d+) of (\d+) rows hold one/);
@@ -530,27 +530,27 @@ describe("readying runes (#513)", () => {
 
   it("pays Acceleration Gate + Moonlight Affliction on T3, as walked: four readied runes are four Energy", () => {
     expect(price("VEN-150:1,UNL-066:1").all).toBe(3);
-  });
+  }, BUDGET_MS);
 
   it("pays Acceleration Gate + Cataclysmic Duel on T4, not T3: the Gate readies up to 4, not every rune (the control)", () => {
     expect(price("VEN-150:1,VEN-090:1").all).toBe(4);
-  });
+  }, BUDGET_MS);
 
   it("pays Acceleration Gate + Mountain Drake all T4 and pays T5: the 4 readies are shared by units and runes", () => {
     expect(price("VEN-150:1,OGN-142:1")).toEqual({ all: 4, pays: 5 });
-  });
+  }, BUDGET_MS);
 
   it("pays three Acceleration Gates + Moonlight Affliction on T3, as walked: each recycle shrinks only the Gates after it", () => {
     expect(price("VEN-150:3,UNL-066:1").all).toBe(3);
-  });
+  }, BUDGET_MS);
 
   it("pays Acceleration Gate alone on T2, not T1: the runes it readies cannot pay its own cost", () => {
     expect(price("VEN-150:1").all).toBe(2);
-  });
+  }, BUDGET_MS);
 
   it("pays Acceleration Gate + two Premonitions on T4: a readied rune returns no Power", () => {
     expect(price("VEN-150:1,SFD-087:2").all).toBe(4);
-  });
+  }, BUDGET_MS);
 
   it("prints its predicate and every member, each modelled or refused with a reason", () => {
     const m = out.match(/# readying runes \((.*)\): (\d+) cards say it; modelled (\d+): (.*); refused (\d+): (.*); unclassified (\d+); (\d+) of (\d+) rows hold a modelled one/);
@@ -635,7 +635,7 @@ describe("readying runes (#513)", () => {
  * 6, whatever its two triggers would return. T6: 12 runes, the Drake (pool 3 + 4). A clock that counted
  * the Drake's own triggers toward its own cost would say T5 (10 + 4 + 4 = 18 of 17).
  */
-describe("conditional rune readiers (#523)", () => {
+describe("conditional rune readiers (#523)", { timeout: BUDGET_MS }, () => {
   const price = (set: string) => {
     const s = execFileSync("node", ["scripts/adversarial-check.mjs", "--price", set], { encoding: "utf8" });
     const m = s.match(/all T(\d+|Infinity)/);
@@ -714,21 +714,21 @@ describe("anyBodies: which unit a body is (#517)", () => {
 
   it("pays Chemtech Enforcer + Punch First + one body on T2, the body a Legion Rearguard Accelerated, as walked", () => {
     expect(price("OGN-003:1,SFD-097:1", 1)).toEqual({ pays: 2, bodies: "OGN-010" });
-  });
+  }, BUDGET_MS);
 
   it("pays two Determined Sentries + one body on T2, the body a Nilah Accelerated, as walked", () => {
     expect(price("UNL-111:2", 1)).toEqual({ pays: 2, bodies: "UNL-115" });
-  });
+  }, BUDGET_MS);
 
   it("pays Cleave + Onslaught + one body on T2 with the cheap Determined Sentry (the control)", () => {
     expect(price("OGN-004:1,VEN-081:1", 1)).toEqual({ pays: 2, bodies: "UNL-111" });
-  });
+  }, BUDGET_MS);
 
   it.each(["1e0", "01", "9", "-1", ""])("refuses --bodies %j", (n) => {
     const r = spawnSync("node", ["scripts/adversarial-check.mjs", "--price", "OGN-004:1", "--bodies", n], { encoding: "utf8" });
     expect(r.status).toBe(2);
     expect(r.stderr).toContain("# --price: bad --bodies");
-  });
+  }, BUDGET_MS);
 
   it("prints the candidates of every identity a row with bodies is priced in", () => {
     const m = out.match(/# body candidates \(anyBodies, #517[^)]*\): (\d+) of (\d+) rows carry bodies, in (\d+) identities\n((?:#   .*\n)*)/);
@@ -787,34 +787,34 @@ describe("[Hidden], the copy limit and a legend's [Add] (#528)", () => {
     const r = price("OGN-057:1,OGN-048:1,OGN-047:1");
     expect(r.pays).toBe(2);
     expect(r.line).toContain("hidden OGN-057x1");
-  });
+  }, BUDGET_MS);
 
   it("pays Block + Meditation on T2, not T1: a hidden card waits for the next turn (the control)", () => {
     expect(price("OGN-057:1,OGN-048:1").pays).toBe(2);
-  });
+  }, BUDGET_MS);
 
   it("prices four bodies with two Flurries at all T3: three Sentries at most, the fourth a dearer Body unit", () => {
     const r = price("OGN-133:2", "--bodies", "4");
     expect(r.all).toBe(3);
     const bodies = r.line.match(/bodies (\S+) of \[/)![1]!.split("+");
     expect(bodies.filter((b) => b === "UNL-111")).toHaveLength(3);
-  });
+  }, BUDGET_MS);
 
   it("prices three bodies with two Flurries at all T2, three Sentries (the control)", () => {
     const r = price("OGN-133:2", "--bodies", "3");
     expect(r.all).toBe(2);
     expect(r.line).toContain("bodies UNL-111+UNL-111+UNL-111 of [");
-  });
+  }, BUDGET_MS);
 
   it.each(["VEN-141", "VEN-190"])("pays %s Butcher of the Sands + Volibear on T6, as walked: the [Add] pays E2 of the unit", (b) => {
     const r = price(`${b}:1,OGN-158:1`);
     expect(r.pays).toBe(6);
     expect(r.line).toContain(`legend ${b} [Add] E2 for units at 2 Power`);
-  });
+  }, BUDGET_MS);
 
   it("pays Volibear alone on T7 (the control)", () => {
     expect(price("OGN-158:1").pays).toBe(7);
-  });
+  }, BUDGET_MS);
 
   // #528's security scan: the splits are the product of (copies + 1) over the [Hidden] cards, and this
   // legal Mind/Chaos set (1,024 splits) took 20s before the split guard; six such cards took minutes.
@@ -866,7 +866,7 @@ describe("[Hidden], the copy limit and a legend's [Add] (#528)", () => {
     const r = spawnSync("node", ["scripts/adversarial-check.mjs", "--price", "OGN-133:2", "--bodies", "4"],
       { encoding: "utf8", env: { ...process.env, RC_MIXES: "0" } });
     expect(r.stdout).toMatch(/all T2, .*bodies UNL-111\+UNL-111\+UNL-111\+UNL-111 of \[.*COPY BOUND/);
-  });
+  }, BUDGET_MS);
 
   it("prints the copy-limit line with the rows it names, so the limit cannot go vacuous", () => {
     const m = out.match(/# copy limit \(103\.2\.b[^)]*\): (\d+) of (\d+) rows with bodies ask more than their identity's cheapest units supply;[^\n]*\n((?:#   .*\n)*)/);
@@ -918,7 +918,7 @@ describe("[Hidden], the copy limit and a legend's [Add] (#528)", () => {
  * BANDLE TREE (OGN-278, a battlefield): "You may hide an additional card here." 107.3.b.1: "The maximum
  * occupancy of a Facedown Zone can increase or decrease." With it, one battlefield holds both Consults.
  */
-describe("one facedown card per battlefield held (#541)", () => {
+describe("one facedown card per battlefield held (#541)", { timeout: BUDGET_MS }, () => {
   const price = (set: string, ...rest: string[]) => {
     const s = execFileSync("node", ["scripts/adversarial-check.mjs", "--price", set, ...rest], { encoding: "utf8" });
     const m = s.match(/all T(\d+|Infinity), .*pays T(\d+|Infinity)/);
@@ -1020,33 +1020,33 @@ describe("a legend's restricted [Add] (#540)", () => {
     expect(r.pays).toBe(2);
     expect(r.line).toContain(`legend ${b} [Add] one rainbow for spells`);
     expect(price("SFD-087:2").pays).toBe(3);
-  });
+  }, BUDGET_MS);
 
   it("leaves a unit's Power under Daughter of the Void unpaid (the control)", () => {
     expect(price("OGN-247:1,OGN-092:1").all).toBe(price("OGN-092:1").all);
-  });
+  }, BUDGET_MS);
 
   it.each(["SFD-189", "SFD-244"])("pays Deathcrown and Ornn under %s Fire Below the Mountain at all T3, as walked: the rainbow pays the gear", (b) => {
     const r = price(`${b}:1,SFD-191:1,SFD-058:1`);
     expect(r.all).toBe(3);
     expect(r.line).toContain(`legend ${b} [Add] one rainbow for gear and its abilities`);
     expect(price("SFD-191:1,SFD-058:1").all).toBe(4);
-  });
+  }, BUDGET_MS);
 
   it("leaves a spell's Power under Fire Below the Mountain unpaid (the control)", () => {
     expect(price("SFD-189:1,SFD-058:1,OGN-043:3").all).toBe(price("SFD-058:1,OGN-043:3").all);
-  });
+  }, BUDGET_MS);
 
   it.each(["OGN-253", "OGN-302"])("pays three Guillotines and Tryndamere under %s Hand of Noxus on T5, as walked: [Legion] E1 after the first card", (b) => {
     const r = price(`${b}:1,OGN-254:3,OGN-034:1`);
     expect(r.pays).toBe(5);
     expect(r.line).toContain(`legend ${b} [Add] [Legion] E1 once a card was played`);
     expect(price("OGN-254:3,OGN-034:1").pays).toBe(6);
-  });
+  }, BUDGET_MS);
 
   it("never pays the first card with Hand of Noxus's E1 (the control)", () => {
     expect(price("OGN-253:1,OGN-034:1").all).toBe(price("OGN-034:1").all);
-  });
+  }, BUDGET_MS);
 
   // The prune in `walk` lets a sub-turn reach the leaf `LE` Energy past its runes, for the legend's
   // own `settle` call; the plain call, with no readier, accepted it too, free and for any cost. So
@@ -1055,7 +1055,7 @@ describe("a legend's restricted [Add] (#540)", () => {
   // pay another, and the earliest plan is the one without Butcher: E12 on T6, T7 and T8.
   it("pays three Volibears under Butcher of the Sands at all T8: the legend's E2 is never free", () => {
     expect(price("VEN-141:1,OGN-158:3").all).toBe(8);
-  });
+  }, BUDGET_MS);
 
   it("refuses by name only the legends still unmodelled, each with the rows it leaves unpriced", () => {
     const m = out.match(/# legend \[Add\] [^\n]*; refused (\d+): ([^\n]*); unclassified/);
@@ -1066,7 +1066,7 @@ describe("a legend's restricted [Add] (#540)", () => {
 });
 
 /** --price input validation (#511): Number() read 0x1 and 1e0 as 1 and the destructure dropped a third field. */
-describe("--price refuses malformed specs (#511)", () => {
+describe("--price refuses malformed specs (#511)", { timeout: BUDGET_MS }, () => {
   const run = (spec: string) => spawnSync("node", ["scripts/adversarial-check.mjs", "--price", spec], { encoding: "utf8" });
   it.each([
     ["", ""],
@@ -1132,7 +1132,7 @@ describe("[Equip] outside reminder text (#530)", () => {
   it("pays Jax + three Angle Shots + Serrated Dirk on T3, as walked (jax-angle-shot-attach-draw)", () => {
     const s = execFileSync("node", ["scripts/adversarial-check.mjs", "--price", "SFD-119:1,SFD-011:3,SFD-009:1"], { encoding: "utf8" });
     expect(s, s).toMatch(/, pays T3,/);
-  });
+  }, BUDGET_MS);
 });
 
 /**
@@ -1170,19 +1170,19 @@ describe("a tribal cost reducer (#532)", () => {
 
   it("pays Herald of Scales + Mountain Drake on T4, as walked: the Drake costs 9 - 2", () => {
     expect(price("OGN-140:1,OGN-142:1")).toBe(4);
-  });
+  }, BUDGET_MS);
 
   it("pays Towering Combatant + Mountain Drake on T5: no Herald, no discount (the control)", () => {
     expect(price("UNL-099:1,OGN-142:1")).toBe(5);
-  });
+  }, BUDGET_MS);
 
   it("pays Herald + two Towering Combatants on T4: the discount is for Dragons only", () => {
     expect(price("OGN-140:1,UNL-099:2")).toBe(4);
-  });
+  }, BUDGET_MS);
 
   it("pays Herald + Gemdragon + three Eager Drakehounds on T3, as walked", () => {
     expect(price("OGN-140:1,UNL-104:1,SFD-006:3")).toBe(3);
-  });
+  }, BUDGET_MS);
 
   // A Herald bought in the same turn discounts only the Dragons after it, so the readier search
   // sequences it with them. Charged to every readier, two Heralds and a Gemdragon read T3 (4 + 4 out of
@@ -1190,15 +1190,15 @@ describe("a tribal cost reducer (#532)", () => {
   // two Mountain Drakes read T1. An exhaustive search of the same rules gives 4, 4 and 3.
   it("pays two Heralds + a Gemdragon on T4: a Herald paid after the Gemdragon does not discount it", () => {
     expect(price("OGN-140:2,UNL-104:1")).toBe(4);
-  });
+  }, BUDGET_MS);
 
   it("pays three Heralds + three Gemdragons + two Mountain Drakes on T4, not T1", () => {
     expect(price("OGN-140:3,UNL-104:3,OGN-142:2")).toBe(4);
-  });
+  }, BUDGET_MS);
 
   it("still pays two Heralds + a Gemdragon + two Eager Drakehounds on T3: the Drakehounds' refunds pay", () => {
     expect(price("OGN-140:2,UNL-104:1,SFD-006:2")).toBe(3);
-  });
+  }, BUDGET_MS);
 
   it("prices the three Gemdragon rows at pays T5, not T7 (T6 with the reducer alone, #544 the rest)", () => {
     for (const id of ["gemdragon-henge-vi-blind-fury", "dragonstorm-confront-grand-plaza", "dragonstorm-brambleback-trinity-conquer"])
@@ -1244,16 +1244,16 @@ describe("an Energy-to-Power exchange (#544)", () => {
 
   it("pays Henge + two Acceleration Gates + two Commander Ledros on T5, as walked", () => {
     expect(price("SFD-117:1,VEN-150:2,OGN-231:2")).toBe(5);
-  });
+  }, BUDGET_MS);
 
   it("pays Spirit's Refuge + two Acceleration Gates + two Commander Ledros on T6: no exchange (the control)", () => {
     expect(price("OGN-063:1,VEN-150:2,OGN-231:2")).toBe(6);
-  });
+  }, BUDGET_MS);
 
   it("does not exchange a readier's own Power: Henge + two Gates + one Ledros reads T4, as the control", () => {
     expect(price("SFD-117:1,VEN-150:2,OGN-231:1")).toBe(4);
     expect(price("OGN-063:1,VEN-150:2,OGN-231:1")).toBe(4);
-  });
+  }, BUDGET_MS);
 
   it("prints the exchange predicate with its one member and the rows that hold it", () => {
     const m = out.match(/^# exchange [^\n]*: 1 card carries it: SFD-117 Ancient Henge; (\d+) of (\d+) rows hold one$/m);
@@ -1281,21 +1281,21 @@ describe("a spell aimed at a unit the row plays (#552)", () => {
 
   it("pays Ride the Wind aimed at Yasuo at all T4, one turn later than the unordered schedule", () => {
     expect(price("OGN-205:1,OGN-173:1", "--aim", "OGN-173@OGN-205")).toEqual({ all: 4, unitLast: false, pays: 4 });
-  });
+  }, BUDGET_MS);
 
   it("pays the same cards unordered at all T3, the spell before Yasuo (the control: master's schedule)", () => {
     expect(price("OGN-205:1,OGN-173:1")).toEqual({ all: 3, unitLast: true, pays: 4 });
-  });
+  }, BUDGET_MS);
 
   it("pays Ride the Wind aimed at Vi on T2, the turn Vi lands: the same turn is legal", () => {
     expect(price("OGN-036:1,OGN-173:1", "--aim", "OGN-173@OGN-036")).toEqual({ all: 2, unitLast: false, pays: 2 });
-  });
+  }, BUDGET_MS);
 
   it("refuses an --aim whose cards are not both in the set", () => {
     const r = spawnSync("node", ["scripts/adversarial-check.mjs", "--price", "OGN-205:1,OGN-173:1", "--aim", "OGN-173@OGN-036"], { encoding: "utf8" });
     expect(r.status).toBe(2);
     expect(r.stderr).toContain("# --price: bad --aim");
-  });
+  }, BUDGET_MS);
 
   it("holds the two-copy Yasuo Hold-curve CHAIN at T5 and the Windrider CHAIN's schedule at T5", () => {
     expect(rows.get("yasuo-ride-the-wind-hold-curve-turn-five")?.pays).toBe(5);
@@ -1311,7 +1311,7 @@ describe("a spell aimed at a unit the row plays (#552)", () => {
       expect(m![2]).toContain("OGN-173>OGN-205 (yasuo-ride-the-wind-hold-curve-turn-five)");
       expect(m![2]).toContain("OGN-173>UNL-177 (ivern-ride-the-wind-double-conquer)");
     }
-  });
+  }, BUDGET_MS);
 });
 
 /**
@@ -1374,7 +1374,7 @@ describe("an ability that lives only in effect (#548)", () => {
   it("reads the data/ of its working directory: a Seal with no text at all pays T7, not T6", () => {
     expect(price(SEAL)).toMatch(/all T6,/);
     expect(price(SEAL, dirOf("blank"))).toMatch(/all T7,/);
-  });
+  }, BUDGET_MS);
 
   const pins: [string, string, string, RegExp][] = [
     ["Seal of Rage + Bushwhack Tryndamere", "OGN-040", SEAL, /all T6,/],
@@ -1391,7 +1391,7 @@ describe("an ability that lives only in effect (#548)", () => {
       const inText = price(set);
       expect(inText).toMatch(line);
       expect(price(set, dirOf(moved))).toBe(inText);
-    });
+    }, BUDGET_MS);
   }
 
   it("counts the same rows that hold a readier with the Acceleration Gate's text in effect", () => {
