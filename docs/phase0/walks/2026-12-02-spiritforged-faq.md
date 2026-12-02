@@ -359,7 +359,7 @@ Reaches:
 - `reveler-svellsongur-jhin-infinite-power`: HOLDS. step 6 "B attacks. It carries no Svellsongur, so its single trigger readies A."
 - `riven-shattered-svellsongur-weaponmaster-pull`: HOLDS. step 5 "Svellsongur copies Riven's own text onto itself": printed text, as the FAQ says; the step does not count the second instance (see the findings)
 - `steel-paws-svellsongur-might`: HOLDS. step 3 copies the printed "[Empowered]" line, not the Might it grants: 2 instances, 14 Might
-- `svellsongur-copy-hold`: HOLDS. step 3 "B copies her printed line once"; three Svellsongur on Ahri give 3 instances, one on the Sentinel 2 (FAQ 508)
+- `svellsongur-copy-hold`: HOLDS. step 3 "B copies her printed line once"; two Svellsongur on Ahri give 3 instances, one on the Sentinel 2 (FAQ 508)
 - `svellsongur-eminent-benefactor-gold`: HOLDS. step 2 "2, then 3, then 4 instances of his hold line": four, not eight
 - `svellsongur-ornn-hold`: HOLDS. step 3 "Ornn's printed trigger and the Svellsongur copy each resolve — two separate look-at-4s"
 - `svellsongur-qiyana-victorious-modal`: HOLDS. step 3 "Resolve the four instances one at a time."
@@ -519,7 +519,7 @@ reason for each question that reached the entry, the other verdicts named with t
 
 - `renata-mastermind-points` — HOLDS (Q11: Step 3: "score 1 point (ability-granted, not capped by rule 470)" (FAQ 407). The entry treats her point as an ability Gain outside the Scoring process, which is what FAQ 407 calls an "extra" point)
 - `tryndamere-brambleback-conquer` — HOLDS (Q10: Step 4: "The eight ability points are Gains by ability (R2 = A), so 470's once-per-battlefield cap does not touch them" (FAQ 375). The entry separates his "score 1 point" gains from the battlefield's own Score, as the FAQ does)
-- `svellsongur-copy-hold` — HOLDS (Q17: step 3 "B copies her printed line once"; three Svellsongur on Ahri give 3 instances, one on the Sentinel 2 (FAQ 508); Q18 NOT TOUCHED: no Aphelios)
+- `svellsongur-copy-hold` — HOLDS (Q17: step 3 "B copies her printed line once"; two Svellsongur on Ahri give 3 instances, one on the Sentinel 2 (FAQ 508); Q18 NOT TOUCHED: no Aphelios)
 - `svellsongur-ornn-hold` — HOLDS (Q17: step 3 "Ornn's printed trigger and the Svellsongur copy each resolve — two separate look-at-4s"; Q18 NOT TOUCHED: no Aphelios)
 - `guardian-passage-svellsongur` — HOLDS (Q17: step 2 "the printed trigger and the copy each return a unit or gear from trash"; Q18 NOT TOUCHED: no Aphelios)
 - `azir-aphelios-attach` — NOT TOUCHED (Q18: no Svellsongur, so one instance; steps 1–3 pick three different modes, which either reading allows)
