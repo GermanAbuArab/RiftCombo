@@ -258,7 +258,17 @@ export const REREAD = {
     // No row for 383.4.b.2: 10-09 dropped "is Finalized", and whether a Targeting Effect is now put on the
     // chain before the spell's costs are paid is R37, open on #803. Its citers stay on 07-16 (#715).
   },
-  tournament: {},
+  tournament: {
+    // "must register a Main Deck" became "must use a Main Deck": the composition (40 cards with the
+    // champion, 1 Legend, 12 runes, 3 battlefields of unique names) is word for word, and registering
+    // is still 401.1, word for word in both editions. `was` keeps on 07-16 an entry that prints the
+    // 07-16 clause (#716).
+    "402.1": { to: "402.1", from: "6be83075a0989d9b", as: "9929d2faca567a16", by: "#716", was: String.raw`must register a Main Deck` },
+    // No row for 505.2: 10-09 deleted it and its number now holds a longer rule (each iteration's
+    // actions "performed on the same set of cards", every step said "with certainty, not just the
+    // outcome", and 505.2.a's fully deterministic loops with an example of a recycle-and-draw loop that
+    // is not one). The meaning changed; its 14 citers stay on 07-16 until each loop is re-walked (#716).
+  },
 };
 
 /**

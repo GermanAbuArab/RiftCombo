@@ -556,13 +556,16 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     expect([core(OLD).get("347.1"), core(OLD).get("347.2.a")]).toEqual([core(NEW).get("347.1"), core(NEW).get("347.2.a")]);
     expect(core(NEW).get("347.1")).toBe("Play a Card or Activated Ability that is legally timed.");
     // Each was pinned by another paragraph: none of the five moved in #659. isolate-deckhand moved when
-    // #713 re-read 190.3.a and 190.3.a.1, its bare 348 citations with it.
-    for (const id of ["charm-evacuate-conquer", "bard-mercurial-mass-relocation", "amateur-recital-free-evacuation", "possession-action-defender-flip"]) {
+    // #713 re-read 190.3.a and 190.3.a.1, and amateur-recital when #716 re-read Tournament Rules 402.1,
+    // their bare 348 citations with them.
+    for (const id of ["charm-evacuate-conquer", "bard-mercurial-mass-relocation", "possession-action-defender-flip"]) {
       const e = combos.combos.find((x) => x.id === id)!;
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
     }
-    const isolate = combos.combos.find((x) => x.id === "isolate-deckhand-open-conquer")!;
-    expect([isolate.rulesVersion, isolate.id in ledger.entries]).toEqual([NEW, true]);
+    for (const id of ["isolate-deckhand-open-conquer", "amateur-recital-free-evacuation"]) {
+      const e = combos.combos.find((x) => x.id === id)!;
+      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([NEW, true]);
+    }
   });
 
   it("keeps on 07-16 every entry that states 464.2.d's task, before the number or after it (#659)", () => {
@@ -749,6 +752,42 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
       expect(e && JSON.stringify(e), id).toContain(`381 ${id === "eclipse-herald-thwonk-repeat-two-stuns" ? "pins" : "confines"} Activated Abilities to '${now}'`);
       expect(JSON.stringify(e), id).not.toContain("Controlling Player's Turn");
     }
+  });
+
+  it("reads Tournament 402.1 as 07-16 meant it, and repoints its citers (#716)", () => {
+    const tr = (v: string) => paragraphs(v, "tournament") as Map<string, string>;
+    // One verb: the deck it describes is word for word, and registering it is 401.1 in both books.
+    expect(tr(OLD).get("402.1")!.replace("must register a Main Deck", "must use a Main Deck")).toBe(tr(NEW).get("402.1"));
+    expect(tr(NEW).get("401.1")).toBe(tr(OLD).get("401.1"));
+    expect(tr(OLD).get("401.1")).toContain("required to register their decks");
+    const row = REREADS.tournament!["402.1"]!;
+    expect([row.to, row.by, row.from, row.as]).toEqual(["402.1", "#716", hash(tr(OLD).get("402.1")!), hash(tr(NEW).get("402.1")!)]);
+    // gromp-arena-svellsongur-xp had 402.1 as its only pin; it moves with a tournament ledger row.
+    expect(ledger.entries["gromp-arena-svellsongur-xp"]!.refs["402.1"]?.[0]).toBe("tournament");
+  });
+
+  it("leaves Tournament 505.2 with no row, its meaning changed, and its 14 citers on 07-16 (#716)", () => {
+    const tr = (v: string) => paragraphs(v, "tournament") as Map<string, string>;
+    expect("505.2" in REREADS.tournament!).toBe(false);
+    expect(tr(OLD).get("505.2")).toBe("Players performing a loop must have each iteration of the loop be identical with no conditional actions.");
+    // 10-09 asks more of a loop than 07-16 did: the same set of cards, and every step known, not the outcome.
+    expect(tr(NEW).get("505.2")).toContain("performed on the same set of cards");
+    expect(tr(NEW).get("505.2")).toContain("not just the outcome");
+    expect(tr(NEW).get("505.2.a")).toContain("Loops must be fully deterministic");
+    const citers = ["lux-infinite-energy", "lux-infinite-power", "renata-mastermind-points", "pursuer-herald-recruits", "renata-bubble-bot-ready", "jayce-mesmerize-renata", "jhin-fiora-facebreaker-recall", "garen-fiora-malzahar-facebreaker-recruits", "jhin-virtuoso-ekko-malzahar-vi", "gemdragon-henge-vi-blind-fury", "twilight-reveler-eye-facebreaker-recruits", "lady-luminosity-loop-comet", "threshold-reveler-infinite-energy", "reveler-svellsongur-jhin-infinite-power"];
+    for (const id of citers) {
+      const e = combos.combos.find((x) => x.id === id)!;
+      expect([e.rulesVersion, e.id in ledger.entries, JSON.stringify(e).includes("**505.2**")], id).toEqual([OLD, false, true]);
+    }
+  });
+
+  it("keeps on 07-16 an entry whose hand-walk quote prints a re-read paragraph's 07-16 words (#716)", () => {
+    // The walk is quoted as written, so its "that battlefield" cannot become 10-09 190.3.a.1's "that Battlefield".
+    const e = combos.combos.find((x) => x.id === "karthus-machine-evangel-renata-plaza")! as Entry & { sources: { kind: string; quote?: string }[] };
+    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
+    expect(e.sources.some((s) => s.kind === "manual-walk" && s.quote?.includes("if that battlefield is not already Contested"))).toBe(true);
+    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
+    expect(record).toContain("- `karthus-machine-evangel-renata-plaza` [verified]: .sources[2].quote quotes core 190.3.a.1 in its 2026-07-16 words");
   });
 });
 
@@ -945,12 +984,13 @@ describe("the nine Svellsongur BURSTs re-walked at v + 1 under R36 = B (#722)", 
 describe("the four Svellsongur ALT_WINs and one INFINITE re-walked at v + 1 under R36 = B (#723)", () => {
   type Walked = Entry & { status: string; class: string; notes?: string; sources: { kind: string; title: string }[] };
   const WALK = "docs/phase0/walks/2026-11-26-r36-rewalk-2.md";
-  // Where docs/phase0/walks/2026-11-26-r36-rewalk-2.md put each one. All five stay on 2026-07-16, each on
+  // Where docs/phase0/walks/2026-11-26-r36-rewalk-2.md put each one. Four stay on 2026-07-16, each on
   // the open re-read issues of the paragraphs it cites; a verified one keeps the walk it was promoted on.
-  const BATCH: Record<string, { status: string; class: string; pins: string[] }> = {
+  // desert-call moved when #716 re-read Tournament Rules 402.1, its last pin, and stays walked on 07-16.
+  const BATCH: Record<string, { status: string; class: string; on?: string; pins: string[] }> = {
     "corina-svellsongur-plaza": { status: "verified", class: "ALT_WIN", pins: ["#713", "#716", "#717"] },
     "reveler-svellsongur-jhin-infinite-power": { status: "verified", class: "INFINITE", pins: ["#713", "#716", "#718"] },
-    "desert-call-vi-sand-soldier-plaza": { status: "verified", class: "ALT_WIN", pins: ["#715", "#716"] },
+    "desert-call-vi-sand-soldier-plaza": { status: "verified", class: "ALT_WIN", on: NEW, pins: ["#715", "#716"] },
     "noxian-drummer-eye-svellsongur-plaza": { status: "candidate", class: "ALT_WIN", pins: ["#713", "#715", "#716", "#717"] },
     "svellsongur-trevor-leblanc-plaza": { status: "candidate", class: "ALT_WIN", pins: ["#713", "#715", "#716", "#654"] },
   };
@@ -967,14 +1007,14 @@ describe("the four Svellsongur ALT_WINs and one INFINITE re-walked at v + 1 unde
     expect(batch.flatMap((e) => strings(e).filter((s) => /2\^[0-9]|2\^v/.test(s)).map((s) => `${e!.id}: ${s.slice(0, 80)}`))).toEqual([]);
   });
 
-  it("each lands where the walk put it, on 2026-07-16, a candidate with no walkedVersion", () => {
+  it("each lands where the walk put it, a candidate with no walkedVersion", () => {
     const faults = batch.flatMap((e) => {
       const want = BATCH[e!.id]!;
       const walked = want.status === "verified" ? OLD : "";
       return [
         ...(e!.status === want.status ? [] : [`${e!.id} is ${e!.status}`]),
         ...(e!.class === want.class ? [] : [`${e!.id} is ${e!.class}`]),
-        ...(e!.rulesVersion === OLD ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
+        ...(e!.rulesVersion === (want.on ?? OLD) ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
         ...((e!.walkedVersion ?? "") === walked ? [] : [`${e!.id} has walkedVersion ${JSON.stringify(e!.walkedVersion)}`]),
         ...(e!.sources.some((s) => s.kind === "manual-walk" && s.title.includes(WALK)) ? [] : [`${e!.id} cites no ${WALK}`]),
       ];
@@ -1010,10 +1050,11 @@ describe("the eleven Svellsongur ENGINEs re-walked at v + 1 under R36 = B (#724)
   // Where docs/phase0/walks/2026-11-26-r36-rewalk-3.md put each one. The two with no other pin moved to
   // 2026-10-09 and stand on the walk; the rest stay on 2026-07-16 on the open re-read issues of the
   // paragraphs they cite, a verified one on the walk it was promoted on, a demoted one with none.
-  const BATCH: Record<string, { status: string; on: string; pins: string[] }> = {
+  const BATCH: Record<string, { status: string; on: string; walked?: string; pins: string[] }> = {
     "steel-paws-svellsongur-might": { status: "verified", on: NEW, pins: [] },
     "forge-of-fluft-free-svellsongur": { status: "verified", on: NEW, pins: [] },
-    "gromp-arena-svellsongur-xp": { status: "verified", on: OLD, pins: ["#716"] },
+    // The #716 re-read of Tournament Rules 402.1 moved it; it stays walked on the rules of its walk (#716).
+    "gromp-arena-svellsongur-xp": { status: "verified", on: NEW, walked: OLD, pins: ["#716"] },
     "anivia-svellsongur-double-burn": { status: "verified", on: OLD, pins: ["#717", "#718"] },
     "svellsongur-apprentice-smith-gear-dig": { status: "candidate", on: OLD, pins: ["#718"] },
     "svellsongur-ava-achiever-hidden-flood": { status: "candidate", on: OLD, pins: ["#718"] },
@@ -1040,7 +1081,7 @@ describe("the eleven Svellsongur ENGINEs re-walked at v + 1 under R36 = B (#724)
   it("each lands where the walk put it, ENGINE still, a candidate with no walkedVersion", () => {
     const faults = batch.flatMap((e) => {
       const want = BATCH[e!.id]!;
-      const walked = want.status === "verified" ? want.on : "";
+      const walked = want.status === "verified" ? (want.walked ?? want.on) : "";
       return [
         ...(e!.status === want.status ? [] : [`${e!.id} is ${e!.status}`]),
         ...(e!.class === "ENGINE" ? [] : [`${e!.id} is ${e!.class}`]),
