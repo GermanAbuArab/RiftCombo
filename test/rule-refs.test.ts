@@ -666,12 +666,14 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
   });
 
-  it("keeps on 07-16 an entry that prints 381 in its 07-16 words (#715)", () => {
-    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8").split("\n## Pinned entries")[1]!.split("\n");
-    for (const [id, path] of [["eclipse-herald-thwonk-repeat-two-stuns", ".prerequisites.notable[3]"], ["vex-mocking-shadow-gloomist-relay", ".prerequisites.notable[1]"]]) {
-      const e = combos.combos.find((x) => x.id === id)!;
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-      expect(record.find((l) => l.startsWith("- `" + id + "`")), id).toContain(`${path} prints core 381 in its ${OLD} form`);
+  it("rewrites a quote of 381's clause alone in its 10-09 words, the row's `part`, and moves the entry (#715)", () => {
+    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
+    const [[was, now]] = Object.entries((REREADS.core!["381"]! as Row & { part: Record<string, string> }).part);
+    expect([core(OLD).get("381"), core(NEW).get("381")]).toEqual([expect.stringContaining(was!), expect.stringContaining(now!)]);
+    for (const id of ["eclipse-herald-thwonk-repeat-two-stuns", "vex-mocking-shadow-gloomist-relay", "solari-shrine-vi-peacekeeper-attack-draw", "seal-of-rage-baccai-reaper-finalization-power"]) {
+      const e = onNew.find((x) => x.id === id);
+      expect(e && JSON.stringify(e), id).toContain(`381 ${id === "eclipse-herald-thwonk-repeat-two-stuns" ? "pins" : "confines"} Activated Abilities to '${now}'`);
+      expect(JSON.stringify(e), id).not.toContain("Controlling Player's Turn");
     }
   });
 });

@@ -238,8 +238,12 @@ export const REREAD = {
     // controller's Main Phase during an Open State. 07-16 already gave that window: 145.2 and 151.2
     // (Units, Gear: "the controlling player's Main Phase during an Open State"), and 335 gives the Turn
     // Player priority in no other phase; all three word for word in 10-09. 381.2 and 381.3 are the
-    // 378.1 / 378.2 cases. `was` keeps on 07-16 an entry that prints the 07-16 clause (#715).
-    "381": { to: "381", from: "ec42594d1d1c6583", as: "53c7a7120a6d0164", by: "#715", was: String.raw`Controlling Player[’']s Turn` },
+    // 378.1 / 378.2 cases. `part` rewrites a quote of the clause alone; `was` keeps on 07-16 an entry that
+    // paraphrases it (#715).
+    "381": {
+      to: "381", from: "ec42594d1d1c6583", as: "53c7a7120a6d0164", by: "#715", was: String.raw`Controlling Player[’']s Turn`,
+      part: { "the Controlling Player's Turn and during an Open State": "the appropriate Player's Turn and during an Open State" },
+    },
     // The "unless" is 383.2.c.3, where #656 read 07-16 323.4: a trigger on its source leaving the board
     // is processed before the zone change, as 07-16 did for its own death (323.4, 428.1.a.1.b,
     // 808.1.d.2). Every other Condition is evaluated after the event, word for word (#715).
