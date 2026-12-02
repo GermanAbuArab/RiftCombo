@@ -25,17 +25,17 @@
   ],
   "prerequisites": {
     "easy": [
-      "Gemcraft Seer is mono-Mind and Flurry of Feathers mono-Calm, so 103.1.b.1 needs a Calm/Mind legend: OGN-255 / OGN-303 Nine-Tailed Fox, SFD-189 / SFD-244 Fire Below the Mountain, UNL-189 / UNL-230 Bashful Bloom, or VEN-145 / VEN-192 Curator of the Sands. Neither card is Signature, so 103.2.d.2 imposes nothing and all four names are open."
+      "Gemcraft Seer is mono-Mind and Flurry of Feathers mono-Calm, so 103.2.b.1 needs a Calm/Mind legend: OGN-255 / OGN-303 Nine-Tailed Fox, SFD-189 / SFD-244 Fire Below the Mountain, UNL-189 / UNL-230 Bashful Bloom, or VEN-145 / VEN-192 Curator of the Sands. Neither card is Signature, so 103.3.d.2 imposes nothing and all four names are open."
     ],
     "notable": [
       "817.2.b IS THE ENTRY, AND IT IS THE OPPOSITE OF THE OBVIOUS READING. 'If the player does not recycle the top card and nothing else happens in between the triggers resolving, each instance of Vision will see the same card.' So four simultaneous Visions are NOT four free peeks at four different cards. They are four chances to say 'bury this one' — 817.2.a lets you choose separately for each instance — and the moment you decline, every remaining instance shows you the same card again.",
-      "WHICH IS EXACTLY WHY IT IS GOOD. The product is: look at the top card; recycle it and look at the next; repeat up to four times; stop the instant you like what is there. That is a four-card dig with a stop button, for no card and no extra Energy, and 416.1 puts everything you buried on the BOTTOM of the Main Deck rather than in the trash.",
-      "AND IT NEVER BURNS YOU OUT. 431.1.c: 'If an instruction directs a player to look at or reveal cards in excess to the number of cards in a player's Main Deck, that player looks at or Reveals as many as possible, but does not Burn Out', with 431.1.c.1 extending that to the zone change that follows. So the dig is safe even in a deck run to empty, unlike any draw.",
+      "WHICH IS EXACTLY WHY IT IS GOOD. The product is: look at the top card; recycle it and look at the next; repeat up to four times; stop the instant you like what is there. That is a four-card dig with a stop button, for no card and no extra Energy, and 417.1 puts everything you buried on the BOTTOM of the Main Deck rather than in the trash.",
+      "AND IT NEVER BURNS YOU OUT. 432.1.c: 'If an instruction directs a player to look at or reveal cards in excess to the number of cards in a player's Main Deck, that player looks at or Reveals as many as possible, but does not Burn Out', with 432.1.c.1 extending that to the zone change that follows. So the dig is safe even in a deck run to empty, unlike any draw.",
       "THE STATIC REACHES A TOKEN BY RULE. 'Other friendly units have [Vision]' is a continuous ability; 185.2.b makes a token unit a unit, and 383.2.c.1 has an ability active in a zone apply to an object entering that zone at the same time — the same route that puts 'your Mechs have [Vision]' onto a Mech token. 817.1.c's trigger is 'the permanent entering the Board', not 'when played', so a token qualifies without any argument about 350.2.",
       "IT IS INSTANT-SPEED ON EITHER TURN. Flurry of Feathers is [Reaction], so 813.1.c.1 admits it 'during Closed States on any player's turn' — the dig can be taken inside the opponent's combat, after you know what you need.",
-      "THE BIRDS ARE NOT THE POINT HERE, AND ONE OF THEM CAN BE. Four 1 Might bodies with [Deflect] die to `OGN-133 Flurry of Blades` simultaneously (143.2.a), so they are not a garrison; what they reliably are is four Vision instances. `UNL-077 Soul Shepherd` (Mind, 'Your token units have +1 :rb_might:') is the repair if the same deck wants them to survive, and it is in domain here.",
-      "THE OTHER MODE IS A COUNTERSPELL, so the card is never dead — but choosing it gives no Visions. 103.2.b caps the copies at three, i.e. three digs a game.",
-      "IT DOES NOT SCORE. Deck sculpting is card SELECTION, not card advantage; 416.1.a sends the buried cards to the bottom and no card in the pool turns that into a point."
+      "THE BIRDS ARE NOT THE POINT HERE, AND ONE OF THEM CAN BE. Four 1 Might bodies with [Deflect] die to `OGN-133 Flurry of Blades` simultaneously (143.2.b), so they are not a garrison; what they reliably are is four Vision instances. `UNL-077 Soul Shepherd` (Mind, 'Your token units have +1 :rb_might:') is the repair if the same deck wants them to survive, and it is in domain here.",
+      "THE OTHER MODE IS A COUNTERSPELL, so the card is never dead — but choosing it gives no Visions. 103.3.b caps the copies at three, i.e. three digs a game.",
+      "IT DOES NOT SCORE. Deck sculpting is card SELECTION, not card advantage; 417.1.a sends the buried cards to the bottom and no card in the pool turns that into a point."
     ]
   },
   "steps": [
@@ -43,29 +43,29 @@
     "Hold Flurry of Feathers until you need a card. 813.1.c.1 lets it be played in any Closed State on either player's turn.",
     "Choose the second mode: four 1 Might Bird tokens with [Deflect] enter the board. Gemcraft Seer's static has already given each of them [Vision] (383.2.c.1), and 817.1.c fires on each one entering.",
     "383.3.d lets you order the four triggers on the Chain and 340.1 resolves them one at a time.",
-    "On the first: look at the top card of your Main Deck. Recycle it (416.1 sends it to the bottom) and the next trigger sees a new top card; decline and 817.2.b guarantees the next trigger sees the same one.",
-    "Stop as soon as the top card is what you want. Nothing has been drawn, so 431.1.a is never in play, and 431.1.c means even an empty deck costs nothing.",
-    "The Birds remain as four [Deflect] bodies, worth one damage each to an attacker (143.2.a with 465.2.c.4)."
+    "On the first: look at the top card of your Main Deck. Recycle it (417.1 sends it to the bottom) and the next trigger sees a new top card; decline and 817.2.b guarantees the next trigger sees the same one.",
+    "Stop as soon as the top card is what you want. Nothing has been drawn, so 432.1.a is never in play, and 432.1.c means even an empty deck costs nothing.",
+    "The Birds remain as four [Deflect] bodies, worth one damage each to an attacker (143.2.b with 467.2.c.4)."
   ],
-  "terminatesIn": "engine only — up to four cards buried and a stop button, at [Reaction] speed, three times a game (103.2.b); it selects rather than draws, so nothing is gained in raw cards and nothing here scores",
+  "terminatesIn": "engine only — up to four cards buried and a stop button, at [Reaction] speed, three times a game (103.3.b); it selects rather than draws, so nothing is gained in raw cards and nothing here scores",
   "sources": [
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16",
+      "date": "2026-10-09",
       "quote": "817.2.b. \"If the player does not recycle the top card and nothing else happens in between the triggers resolving, each instance of Vision will see the same card.\" 817.2.a. \"The player may choose to recycle or not recycle for each instance of Vision separately.\""
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16",
+      "date": "2026-10-09",
       "quote": "817.1.c. \"The trigger is the permanent entering the Board.\""
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16",
-      "quote": "431.1.c. \"If an instruction directs a player to look at or reveal cards in excess to the number of cards in a player's Main Deck, that player looks at or Reveals as many as possible, but does not Burn Out, then proceeds with the rest of the instruction.\""
+      "date": "2026-10-09",
+      "quote": "432.1.c. \"If an instruction directs a player to look at or reveal cards in excess to the number of cards in a player's Main Deck, that player looks at or Reveals as many as possible, but does not Burn Out, then proceeds with the rest of the instruction.\""
     },
     {
       "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-rules-second-pass.md), issue #170",
@@ -73,7 +73,7 @@
       "date": "2026-09-07"
     }
   ],
-  "rulesVersion": "2026-07-16",
+  "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-07, issue #170, from `gemcraft-seer-vision-generalization`. Card text verbatim from data/corpus_flat.txt. The content is 817.2.b, which no entry had cited: mass Vision is not N looks, it is one look with up to N re-rolls, and that distinction is the whole difference between 'four free cards seen' (wrong) and 'a four-deep dig with a stop button' (right). Trap check: 431.1.c is quoted so the dig is stated as Burn-Out-safe rather than assumed; the tokens' Vision is sourced to 383.2.c.1 + 817.1.c rather than to 350.2; the Birds are explicitly NOT claimed as a garrison, with the Flurry of Blades sweep and the in-domain repair named; the counterspell mode is noted so the card is never called dead; produces is card-advantage-engine because the dig is what feeds a combo piece, and the notable says plainly that it is selection and not raw cards."
+  "notes": "HAND-WALKED 2026-09-07, issue #170, from `gemcraft-seer-vision-generalization`. Card text verbatim from data/corpus_flat.txt. The content is 817.2.b, which no entry had cited: mass Vision is not N looks, it is one look with up to N re-rolls, and that distinction is the whole difference between 'four free cards seen' (wrong) and 'a four-deep dig with a stop button' (right). Trap check: 432.1.c is quoted so the dig is stated as Burn-Out-safe rather than assumed; the tokens' Vision is sourced to 383.2.c.1 + 817.1.c rather than to 350.2; the Birds are explicitly NOT claimed as a garrison, with the Flurry of Blades sweep and the in-domain repair named; the counterspell mode is noted so the card is never called dead; produces is card-advantage-engine because the dig is what feeds a combo piece, and the notable says plainly that it is selection and not raw cards."
 }

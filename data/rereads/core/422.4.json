@@ -1,0 +1,13 @@
+{
+  "why": "\"ignored\" became \"negated\" three times (further discard instructions, the rest of the discard instruction, the entire discard instruction): a discard short of cards is no illegal target and no unavailable information, so 10-09 359.3.e.6 calls it Negated. Nothing is discarded past the hand in either edition, and the example still ends \"Regardless of how many cards they discard, they then draw 2.\" `was` keeps on 07-16 an entry that says the instruction is ignored next to the number; `part` rewrites a quote of one sentence (#719).",
+  "to": "423.4",
+  "from": "948b32865767a375",
+  "as": "88a13f962177c080",
+  "by": "#719",
+  "was": "(?:whole|entire|discard) instructions? (?:is|are) ignored|ignores? the discard",
+  "part": {
+    "further discard instructions are ignored": "further discard instructions are negated",
+    "the rest of the discard instruction is ignored": "the rest of the discard instruction is negated",
+    "the entire discard instruction is ignored": "the entire discard instruction is negated"
+  }
+}

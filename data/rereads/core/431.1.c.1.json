@@ -1,0 +1,8 @@
+{
+  "why": "\"any further instructions are ignored\" became \"are negated\": a reveal or look short of cards is no illegal target and no unavailable information, so 10-09 359.3.e.6 calls it Negated, and 432.1.c.1 still negates every further instruction by its own words, so none of them happens in either edition. \"This does not cause a Burn Out\", the clause every citer leans on, is word for word. `was` keeps on 07-16 an entry that says the instructions are ignored next to the number (#719).",
+  "to": "432.1.c.1",
+  "from": "01794f00aad231d8",
+  "as": "232101398f13eb32",
+  "by": "#719",
+  "was": "instructions are (?:then )?(?:simply )?ignored|ignores? the leftover"
+}
