@@ -82,6 +82,8 @@ export const hash = (s) => crypto.createHash("sha256").update(skeleton(s)).diges
  * rows may share a `to` (429.2 and 429.3.a both read into 430.2): `from` tells them apart, and an entry
  * that cites both stays pinned. A paragraph Riot split in two has `into` in place of `to` and `as`: per 10-09 half, its hash
  * and the entries whose citation that half holds (`ids`); an entry neither lists stays pinned (#656).
+ * A row with `to` may list `ids` too, when its re-read holds for some citers only; an entry it does not
+ * list stays pinned (#820: 505.2, which a re-walk of each loop found to hold for 13 of its 14).
  * test/rule-refs.test.ts accepts the 10-09 text at `to` for the 07-16 hash the ledger keeps.
  *
  * Each row is a file, data/rereads/<book>/<07-16 number>.json, with its reasoning in `why` (#807), so a
