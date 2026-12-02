@@ -13,7 +13,8 @@ Card text is from `data/cards.json` (Riot's gallery API through `scripts/build-c
 are `data/Riftbound-Core-Rules-2026-10-09.txt`, each paragraph quoted whole as `paragraphs()` in
 `scripts/rules-editions.mjs` prints it, with its 2026-07-16 number where it moved; every paragraph
 quoted here has the same text in `data/Riftbound-Core-Rules-2026-07-16.txt` but 811.5.a, 811.6, the
-split 323.7 and the new 811.1.d.3, each marked below. The FAQ is `data/Riftbound-FAQ-Origins-2025-10-16.txt`.
+split 323.7, the new 811.1.d.3, and, in "The Warden half", 355.17, the new 355.17.a and 355.17.b, and
+811.1.d.5 (07-16 811.1.d.3), each marked where it is quoted. The FAQ is `data/Riftbound-FAQ-Origins-2025-10-16.txt`.
 
 Walked 2026-12-02 (UTC). The file name carries 2026-12-03, the date #865 fixed for it.
 
@@ -165,7 +166,7 @@ make clear it cannot reach a card with the keyword anywhere else, which shows Ri
 apart in printed text; it errata'd no Saboteur. Its Teemo answer, "Noxus Saboteur do not have the Hidden keyword", is
 about the Saboteur's own keyword and does not read his text.
 
-## The question, posted on #865 (no R number)
+## The question, posted on #865 (no R number; the thinker moved it to #868)
 
 Under 2026-10-09 811.5.a, does Noxus Saboteur's "Your opponents' [Hidden] cards can't be revealed
 here" still stop an opponent's facedown hidden card from being played at his battlefield?
@@ -194,34 +195,51 @@ choice the Warden restricts is made for a revealed unit card, so his text reache
 the same in both editions.
 
 That is the 07-16 walk, and it does not carry to 10-09 by itself, because 10-09 rewrote 355.17 and
-added 355.17.a and 355.17.b, all on the choices of that same step. 07-16 355.17 was another rule:
-*"If a spell or ability requires one or more players to make choices that are not outlined in this
-section, they are made on resolution."* 10-09 splits the constraints on a choice in two. 355.17:
-*"If a Game Effect has introduced a mandatory requirement on any of these choices, that mandatory
-requirement must be followed if possible. A mandatory requirement is one that specifies what choice
-can be made or how that choice is made, but doesn't specifically disallow other game states."* And
-355.17.b: *"If there are one or more restrictions on choices being made during this process, those
-restrictions must be followed. Failure to do so means the card will fail to finalize."* The Warden's
-"only" is a restriction on any reading (054.2: "it cannot be performed under any other
-circumstances"). What decides the Warden half on 10-09 is which kind 811.1.d.1 is:
+added 355.17.a and 355.17.b, all on the choices of that same step.
+
+355.17, 2026-07-16 (another rule; 10-09 moved this text to 355.18):
+
+> If a spell or ability requires one or more players to make choices that are not outlined in this section, they are made on resolution.
+
+355.17, 2026-10-09:
+
+> If a Game Effect has introduced a mandatory requirement on any of these choices, that mandatory requirement must be followed if possible. A mandatory requirement is one that specifies what choice can be made or how that choice is made, but doesn't specifically disallow other game states. Example: Here to Help is a spell that reads in part “You may play a unit from your hand to a battlefield you control.” If its controller decides to play a unit, they must play it to a battlefield they control. Example: Rek’Sai, Swarm Queen is a unit that reads “When I attack, you may reveal the top 2 cards of your Main Deck. You may banish one, then play it. If it is a unit, you may play it here. Recycle the rest.” The “you may play it here,” portion of this ability is not a mandatory requirement, because the player isn’t required to play the unit to that location.
+
+355.17.a, new in 2026-10-09:
+
+> If there are multiple mandatory requirements that do not conflict, players must make a choice that will satisfy those mandatory requirements. Any individual group of such complementary mandatory requirements that contains as many non-contradictory mandatory requirements as possible forms a set. If there are two or more sets of mandatory requirements that are mutually contradictory, choose one of those sets and ignore the rest. Example: Here to Help is played from facedown at Targon’s Peak. Its controller chooses to play a Dune Drake from hand. The other battlefield is Dragon Roost. When finalizing Dune Drake, they choose to pay the [A][A] additional cost from Dragon Roost. There are two competing mandatory requirements here: playing Dune Drake to Targon’s Peak, or playing it to Dragon Roost. Dune Drake’s controller must choose one of those requirements to satisfy, and ignore the rest. Example: If Here to Help were played from hand, and its controller controlled both battlefields, if they paid the [A][A] additional cost, they would have no choice but to play Dune Drake to Dragon Roost as it would satisfy both mandatory requirements.
+
+355.17.b, new in 2026-10-09:
+
+> If there are one or more restrictions on choices being made during this process, those restrictions must be followed. Failure to do so means the card will fail to finalize. Example: Perched Grimwyrm is a unit that reads “Play me only to a battlefield you conquered this turn.” If a player plays Perched Grimwyrm via Here to Help and they haven’t conquered a battlefield this turn, Perched Grimwyrm will fail to finalize. Although Here to Help presents a mandatory requirement, Perched Grimwyrm’s restriction on being played overrides it. Example: Mageseeker Warden is a unit that reads in part “While I'm at a battlefield, opponents can only play units to their base.” If a player attempts to play a Perched Grimwyrm to a battlefield they’ve conquered this turn while their opponent controls a Mageseeker Warden at a battlefield, the Perched Grimwyrm will fail to finalize.
+
+811.1.d.5, 2026-10-09 (the text of 07-16 811.1.d.3, renumbered):
+
+> If a hidden spell or a play effect of a hidden permanent causes you to play a unit, you must choose to play that unit at that battlefield.
+
+The Warden's "only" is a restriction, and 10-09 says so in his own name: 355.17.b's second example
+plays a Perched Grimwyrm against a Mageseeker Warden and it fails to finalize, the outcome 355.17.b
+gives a restriction. The same paragraph's first example puts a restriction over a mandatory
+requirement: "Although Here to Help presents a mandatory requirement, Perched Grimwyrm’s restriction
+on being played overrides it." What decides the Warden half on 10-09 is which kind 811.1.d.1 is:
 
 - As a restriction, the Warden half holds, now on a paragraph of its own. 811.1.d calls these choices
   *"restricted to the battlefield where it was hidden"*. Two restrictions that no location meets
-  together leave the card unable to finalize (355.17.b), so it is not played.
+  together leave the card unable to finalize, as the Grimwyrm under the Warden in 355.17.b's second
+  example does, so it is not played.
 - As a mandatory requirement, the Warden half stops nothing. 811.1.d.1's wording is "must be played
-  to that battlefield", and 355.17.a's own example names "playing Dune Drake to Targon's Peak", the
-  battlefield Here to Help was played from facedown at, as one of "two competing mandatory
-  requirements". The example names no paragraph. The one that puts the Drake at Targon's Peak is, on
-  its words, 10-09 811.1.d.5: *"If a hidden spell or a play effect of a hidden permanent causes you to
-  play a unit, you must choose to play that unit at that battlefield."* That is a "must" paragraph
-  under the same 811.1.d as 811.1.d.1. The rules never class 811.1.d.1 itself, so reading it as a
-  mandatory requirement too is an analogy. A mandatory requirement is followed only "if possible".
-  The Warden makes it impossible, so the unit would be played to base at no cost (422.3's example:
-  "can be Played for [0]"), and would reach their battlefield a turn late, like any unit played to
-  base.
+  to that battlefield". 355.17.a's first example counts "playing Dune Drake to Targon’s Peak", the
+  battlefield Here to Help was played from facedown at, as one of two "competing mandatory
+  requirements". The example names no paragraph. On its words, the one that puts the Drake at Targon's
+  Peak is 811.1.d.5, a "must" paragraph under the same 811.1.d as 811.1.d.1. The rules never class
+  811.1.d.1 itself, so reading it as a mandatory requirement too is an analogy. A mandatory
+  requirement is followed only "if possible", and the restriction overrides it (355.17.b's first
+  example). Base, unlike the Grimwyrm's conquered battlefield, is a location the Warden's restriction
+  allows. So the unit would be played to base at no cost (422.3's example: "can be Played for [0]"),
+  and would reach their battlefield a turn late, like any unit played to base.
 
 This walk does not choose between them. The Warden half is walked on 07-16 only. The question is
-posted on #865 with the Saboteur's.
+posted on #865 with the Saboteur's, and the thinker moved both to #868.
 
 One 10-09 addition was read for it. 811.1.d.3's third example lets a card's text send a unit played
 from facedown to *"a battlefield other than the one where it was hidden"*. That example grants a
@@ -254,4 +272,4 @@ showdown, Predict, reveal the top card) never read [Hidden]; `grep -c -i hidden`
   re-walked.
 
 Verdict: needs a reading — held on 2026-07-16 (verified 2026-07-16 2026-07-16), 811.5.a cited in
-the R33 notable, the question on #865 with readings A' and B'.
+the R33 notable, the question on #865 with readings A' and B' (moved to #868).

@@ -50,6 +50,16 @@ describe("warden-saboteur-hidden-lock re-walked against 10-09 Core 811.5.a: a ne
     // The restriction reading's words, in both editions; the mandatory-requirement reading's "must" sibling, new in 10-09.
     for (const v of [OLD, NEW]) expect(core(v).get("811.1.d"), v).toContain("restricted to the battlefield where it was hidden");
     expect(core(NEW).get("811.1.d.5")).toContain("you must choose to play that unit at that battlefield");
+    expect(core(NEW).get("811.1.d.5")).toBe(core(OLD).get("811.1.d.3"));
+    expect(core(NEW).get("355.18")).toBe(core(OLD).get("355.17"));
+    // 355.17.b names the Warden: his "only" is a restriction, and a restriction overrides a mandatory requirement.
+    expect(core(NEW).get("355.17.b")).toContain("Mageseeker Warden is a unit that reads in part");
+    expect(core(NEW).get("355.17.b")).toContain("restriction on being played overrides it");
+    // The walk pastes every 10-09 paragraph the Warden half's question rests on, whole.
+    for (const n of ["355.17", "355.17.a", "355.17.b", "811.1.d.5"]) expect(read(WALK), n).toContain(`> ${core(NEW).get(n)}
+`);
+    expect(read(WALK)).toContain(`> ${core(OLD).get("355.17")}
+`);
     expect(read(WALK)).toContain("The Warden half is walked on 07-16 only.");
   });
 
