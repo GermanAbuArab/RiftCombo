@@ -1,0 +1,93 @@
+{
+  "id": "svellsongur-copy-hold",
+  "name": "Svellsongur copies — multiplied Hold points",
+  "class": "BURST",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "As this is attached to a unit, copy that unit's text to this Equipment's effect text. TWO ON AHRI, ONE ON BLUE SENTINEL: each Svellsongur copies only the printed text of the unit it is attached to (479.1.d, 479.1.b.1), never the Effect Text another Svellsongur appended there (479.3.c), so v Svellsongur on one unit give v + 1 instances - 3 point triggers on Ahri and 2 hold multipliers on the Sentinel. Rewritten 2026-11-26 (#722, R36 = B): the 2026-09-06 split (#45) put all three on Ahri, which on the 2026-10-09 layers is 9 points, one fewer than this split of the same five cards at the same price."
+    },
+    {
+      "card": "OGN-066",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E5 P1 M4. 'When I hold, you score 1 point.' The multiplicand - two of the three Svellsongur go on this body."
+    },
+    {
+      "card": "UNL-087",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E4 P1 M4, [Shield 2]. 'Your hold effects for holding here trigger an additional time.' Wearing the third Svellsongur, whose copy of her printed text carries the line a second time (K = 2) and a second [Shield 2], which 814.2 sums to Shield 4."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "burst-points"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains cover Calm and Mind (103.2.b.2). Four exist: OGN-255 Nine-Tailed Fox, SFD-189 Fire Below the Mountain, UNL-189 Bashful Bloom and VEN-145 Curator of the Sands."
+    ],
+    "notable": [
+      "Hold one battlefield with Ahri carrying two Svellsongur and Blue Sentinel carrying the third. Any battlefield you can Hold works - this entry names none, so it is never a 1-in-3 draw.",
+      "How a Svellsongur stack counts on the 2026-10-09 rules, R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): Svellsongur's sentence is a copy effect, applied in Layer 1 (479.1.d), and a copy sees only the copyable traits, the printed ones (479.1.b.1), which are distinct from the actual traits later layers modify (479.1.c). The Effect Text an attached card appends is a Layer 3 effect (479.3.a, 479.3.c), and 478.2 applies each effect 'only a single time across all sequences', so the recurrence of 478.3 cannot make one Svellsongur copy what another appended. Each Svellsongur copies the printed line once: a unit wearing v Svellsongur carries v + 1 instances of its trigger, in every attach order, since 482.3 orders effects only within a Layer and Sublayer. The #45 walk's compounding count was made on the 2026-07-16 layers, which put the copy and the append in one layer ordered by Timestamp.",
+      "Points per Hold: 1 + N x (1 + K), N the Ahri trigger instances and K the Sentinel multiplier instances. Two gears on Ahri and one on the Sentinel give N = 3, K = 2 -> 1 + 3 x 3 = 10. The other three splits of the SAME five cards at the SAME price are worse: all three on Ahri gives N = 4, K = 1 -> 9 (what this entry declared from 2026-09-06, #45); one and two gives N = 2, K = 3 -> 9; none and three gives N = 1, K = 4 -> 6. Each gear adds one to N or one to K, so the product is largest with the two balanced.",
+      "Ceiling with the 3-copy cap (103.3.b): 3 Ahri + 3 Sentinel + 3 Svellsongur, two gears on one Ahri and one on one Sentinel -> N = 3 + 2 = 5, K = 3 + 1 = 4, so 1 + 5 x 5 = 26 points. All three on one Ahri gives N = 6, K = 3 -> 25; one and two gives N = 4, K = 5 -> 25; none and three gives N = 3, K = 6 -> 22. 26 is also what this entry published before 2026-09-06, from the same additive count.",
+      "Cost, counted whole: 21 Energy and 8 Power. Ahri 5E + 1P, Sentinel 4E + 1P, and each Svellsongur is 3E + 1P to play PLUS its [Equip] of 1 Energy + 1 Calm Power. The '18 Energy' this entry and ahri-blue-sentinel-hold both used to publish left the three [Equip] payments out, and neither counted the Power at all.",
+      "Against ahri-blue-sentinel-hold, the same package without gear: that one also reaches 10 points, for 23 Energy and 5 Power over five bodies. This one reaches the same 10 for 2 Energy less but 3 Power more (three of them Calm specifically), and every one of its nine ability points needs both of its two bodies: killing Ahri or stripping her gear collapses the whole board, and killing the Sentinel leaves 4. Neither dominates the other, and the catalogue keeps both.",
+      "NOTHING IN THIS LINE IS PROTECTED FROM A GEAR KILL, AND THE POOL PRINTS SIXTEEN OF THEM. 718.5.b: 'Attached cards still can be chosen or targeted by game effects while Attached' - the Equipment's own printed Rules Text is Inactive while attached (718.2) and its [Equip] is unusable (721.2), but the CARD is a legal target for every turn it sits there. Swept with /\\bkills?\\b[^.]{0,80}\\bgear\\b/i over text+effect of every deckable base in data/cards.json, the pool has 16 base codes (15 names; Jayce, Man of Progress is printed twice) and EVERY ONE OF THE SIX DOMAINS prints at least one, so there is no identity this line can hide in. The unconditional enemy-facing ones are OGN-022 Thermo Beam, SFD-005 Detonate and VEN-003 Brittle Steel (Fury), OGN-224 Salvage (Order), SFD-032 Disarming Rake (Calm) and SFD-077 Rocket Barrage (Mind). OGN-022 Thermo Beam - Fury, E5 + 2 Fury Power, '[Action] (Play on your turn or in showdowns.) Kill all gear.' - is the only card in the pool that kills EVERY gear at once, so it answers the whole payoff with one card; it is symmetric, which makes it cheap for a gearless deck and expensive for anyone else (the shape acceptable-losses-ravenbloom-prefect-gearless-gear-hate already records for OGN-179). This entry is the only one of the twelve that already gestured at the problem - a notable of its own says 'killing Ahri or stripping her gear collapses the whole board' - but it names no card and gives no timing; this note supplies both and does not replace it.",
+      "THE TIMING CUTS BOTH WAYS, AND NO [Reaction] GEAR KILL EXISTS. Swept over all sixteen gear kills: none carries [Reaction]. Thermo Beam and Salvage are [Action], which 806.1.c.1 makes short for 'This can be played during showdowns on any player's turn'; Detonate and Brittle Steel are plain spells, and 155 confines a spell to 'an Open State outside of Showdowns on its controller's turn'. The Score this line pays on happens at 315.2.b.2 inside your own Beginning Phase, where the opponent holds no priority in a Neutral Open State (312.2.a) and the Closed State the trigger opens admits only a [Reaction] (813.1.c.1). So the opponent can NEVER strip the gear in the window that pays - every answer has to be cast on their own turn, one full turn before. That is what keeps the line alive, and it is also the window in which to defend it: the removal spell on the Chain is a Closed State, 312.2.c hands out priority there and 813.1.c.1 admits a [Reaction] in response.",
+      "7 ENERGY ANSWERS THE GARRISON THIS LINE NEEDS. OGN-123 Unchecked Power is mind, 7 Energy + 2 Power: \"Exhaust all friendly units, then deal 12 to all units at battlefields.\". 143.2.b kills on marked damage at or above Might, so it kills every body at or below Might 12 SIMULTANEOUSLY however many there are: the binding constraint is MIGHT PER BODY, not the number of bodies, so going wider answers nothing. A CHEAPER ANSWER EXISTS AND IT IS NOT AVAILABLE TO EVERY OPPONENT: OGN-268 Bullet Time costs 1 Energy + 4 Power here (it pays per point of damage, so it scales to any garrison) and is [Action], so 806.1.c.1 puts it inside any showdown on any player's turn - but it is a SIGNATURE card tagged Miss Fortune, and 103.3.d.2 requires every Signature card to carry the Chosen Champion Legend's tag, so only a Miss Fortune legend can run it. Count it as a matchup, not as the field. THE IDENTITY DOES HOLD AN ANSWER: OGN-294 Trifarian War Camp +1 (that battlefield only), SFD-089 Rumble, Scrapper +1 (Mech bodies only), UNL-077 Soul Shepherd +1 (token bodies only) - a permanent, garrison-wide +Might is the only thing that lifts every body at once, since a single-target pump is useless against a sweep that hits all of them. (A battlefield protection is a 1-in-3: 487.5 has each player \"randomly select one (1) of their three (3) Battlefields\", so it is not a card you can count on drawing.) WHEN THE ANSWER LANDS, AND IT IS NOT INSIDE THE HOLD. A Hold resolves at 315.2.b.2, which Holds \"all Battlefields they Control\", inside YOUR Beginning Phase - and 312.2.a gives a player priority only \"When the turn is in a Neutral Open State during their Main Phase\", i.e. their own. So the opponent cannot answer in the Hold window itself; they answer on THEIR turn, which is the turn immediately before it. The cost of that is yours, not theirs: your own Main Phase comes AFTER your Beginning Phase (315 then 316), so there is no window in which to rebuild the garrison. Holding up a [Reaction] on their turn is the only response this line has."
+    ]
+  },
+  "steps": [
+    "Play Ahri and Blue Sentinel to the same battlefield. Ahri is the multiplicand (N), the Sentinel is the multiplier (K).",
+    "Attach Svellsongur A to Ahri. 725.1 lets its attach-time passive run despite 718.2, and 136.2.c / 718.3 append the copied text to her Rules Text (435.1.c), in Layer 3 (479.3.c). 136.2.d makes the copied 'I' mean Ahri, so it fires as a Unit's Hold Ability under 383.4.d.2.a. Ahri now carries 2 point triggers.",
+    "Attach Svellsongur B to the same Ahri. Its copy is applied in Layer 1 (479.1.d) and sees her copyable traits, the printed text (479.1.b.1), not the Effect Text A appended in Layer 3 (479.1.c, 479.3.c): B copies her printed line once (R36 = B; R6 = A as narrowed by it, a live copy of the current copyable text, never a snapshot). Ahri carries 3.",
+    "Attach Svellsongur C to Blue Sentinel: it copies the Sentinel's printed text, so the Sentinel carries two instances of 'Your hold effects for holding here trigger an additional time.' and K = 2. The order of the three attaches is not a choice you can lose: 478.2 applies each copy once, all three in Layer 1 (479.1.d), and 482.3 orders effects only within a Layer and Sublayer, so every order gives the same count.",
+    "Hold the battlefield at your Beginning Phase (471.2): the Score is 1 point, capped by 472. Then N x (1 + K) = 3 x 3 = 9 ability Gains (194.1.c), which R2 = A keeps outside 472's cap and 473.1.a.1 exempts from the Final Point restriction. 10 points."
+  ],
+  "terminatesIn": "burst of ten points in one Hold, nine of them ability Gains that 472 does not cap",
+  "sources": [
+    {
+      "title": "Hunt v2 lens L4, entry L4-09 (docs/phase0/hunt2/L4-points-altwins.md)",
+      "kind": "agent",
+      "date": "2026-09-02"
+    },
+    {
+      "title": "REFUTE pass 2026-09-03 (docs/phase0/hunt2/REFUTE-2026-09-03.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Hand walk 2026-09-04 (docs/phase0/walks/2026-09-04-r6-r10-r28-batch.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-04"
+    },
+    {
+      "title": "Hand walk 2026-09-06, issue #45 (docs/phase0/walks/2026-09-06-issue45-two-boards.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06",
+      "note": "Superseded on the 2026-10-09 rules by R36 = B (#706): its compounding count was walked on the 2026-07-16 layers."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Hand walk 2026-11-26, issue #722 - the R36 re-walk of the Svellsongur BURSTs at v + 1 on the 2026-10-09 rules (docs/phase0/walks/2026-11-26-r36-rewalk-1.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-26"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "notes": "HAND-WALKED 2026-09-04 (docs/phase0/walks/2026-09-04-r6-r10-r28-batch.md). The existence chain: 718.2 deactivates only PRINTED Rules Text, but 725.1 carves out exactly an attach-time passive and Svellsongur reads 'As this is attached to a unit, copy ...'; 136.2.b/136.2.c/718.3 keep the Effect Text active and append it to the Top-Most Card; 136.2.d makes 'I' the unit, with Guardian Angel and Brutalizer as the rules' own worked examples. R1 = A keeps the Sentinel adding trigger instances to the single Score rather than creating a second one, so 473.2.c is not contradicted; R2 = A keeps 472 off the ability points, and 473.1.a.1 keeps the Final Point restriction off them. REWRITTEN 2026-09-06 (docs/phase0/walks/2026-09-06-issue45-two-boards.md), issue #45, without changing a quantity: all three gears moved onto Ahri, because the 2026-07-16 layers put the copy and the append in one layer ordered by Timestamp and gave a compounding count; the 17 points and the ceiling of 41 it published were that count. Cost restated whole at 21 Energy + 8 Power; the old 18 Energy omitted the three [Equip] payments. RE-WALKED 2026-11-26 on the 2026-10-09 rules (docs/phase0/walks/2026-11-26-r36-rewalk-1.md, #722), WITH A CORRECTION and again without changing a quantity: R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954) makes each Svellsongur a Layer 1 copy of the printed text alone (479.1.d, 479.1.b.1, 479.1.c), the append a Layer 3 effect (479.3.a, 479.3.c), and 478.2 applies each effect once, so v Svellsongur give v + 1 instances in any attach order. The #45 split is 9 there; two gears on Ahri and one on the Sentinel give 10, the best of the four splits, and the attach targets moved to it. Ceiling 26. R6 = A stands as narrowed by R36: the copy is live while attached and reads the current copyable text. Class unchanged: BURST, and the 10 land in ONE Hold."
+}

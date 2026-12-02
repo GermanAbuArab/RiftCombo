@@ -1,0 +1,71 @@
+{
+  "id": "draven-showboat-arena-kingpin-score-scaling-body",
+  "name": "The pool's one body whose Might is your score, and a repeatable +3 that is a modifier rather than a buff",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-028",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E5 P1 M3. 'My Might is increased by your points.' Swept: three cards in the pool read your point total and this is the only one whose Might does. In zero entries before this walk."
+    },
+    {
+      "card": "UNL-001",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E5 M3. 'I enter ready. :rb_exhaust:: Give a unit +3 :rb_might: this turn.' Three copies (103.3.b) is +9 on one body per turn. In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mono-Fury, so any of the sixteen legend names carrying Fury holds it (103.2.b.1): Daughter of the Void (OGN-247), Relentless Storm (OGN-249), Loose Cannon (OGN-251), Hand of Noxus (OGN-253), Dark Child - Starter (OGS-017), Mechanized Menace (SFD-181), Purifier (SFD-183), Glorious Executioner (SFD-185), Void Burrower (SFD-187), Virtuoso (UNL-181), Pridestalker (UNL-183), Bloodharbor Ripper (UNL-185), Piltover Enforcer (UNL-187), Rogue Assassin (VEN-139), Butcher of the Sands (VEN-141), Master of Shadows (VEN-143)."
+    ],
+    "notable": [
+      "SWEPT, WITH THE MEMBERS NAMED. Five cards in the pool read your point total, three of them arithmetically and two as a proximity check (SFD-201 Chem-Baroness and VEN-091 Corrupted Dragon read whether your score is within 3 of the Victory Score): `OGN-028 Draven, Showboat` ('My Might is increased by your points'), `OGN-112 Kai'Sa, Evolutionary` (points as a cost CEILING for a spell replayed from the trash) and `SFD-055 Needlessly Large Yordle` (a discount for each point SCORED FROM HOLDING THIS TURN). Draven is the only one whose body size is your score, and the only one that reads the running total rather than a turn's worth.",
+      "AND HE COUNTS ALL THREE KINDS OF POINT. 194.1 lists them separately — 194.1.a a Hold, 194.1.b a Conquer, 194.1.c 'Spells, Triggered Abilities and Activated Abilities that instruct them to gain one or more points' — so a card-text 'score 1 point' grows him exactly as a Conquer does. This is R2 = A read from the useful side: 471 and 472 never see the third kind, and neither does Draven's clause, which just reads the total.",
+      "THE KINGPIN'S +3 IS A MODIFIER, NOT A BUFF, WHICH IS WHY THREE OF HIM STACK. 702.3: 'There can only be one Buff on a Unit at a time', and 703 fixes a Buff at exactly +1. 'Give a unit +3 :rb_might: this turn' places no counter, so 702.3 is silent and three Kingpins exhausting on the same body is +9 — the same distinction the catalogue draws for Lee Sin, Centered and Soul Shepherd.",
+      "AND HE PAYS EVERY TURN FROM THE TURN HE LANDS. 'I enter ready' is 143.4.a's exception to 143.4 ('Units enter the Board exhausted'), so the exhaust is available immediately; 416.3.a ('A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn') hands it back each Awakening. It is a permanent faucet, not a one-shot.",
+      "ARITHMETIC WITH THE ENTRY'S OWN QUANTITIES: at 4 points Draven is Might 7 standing; with three Kingpins exhausting he attacks at 16, and 467.2.c reads that number on your side of the damage step.",
+      "STATE THE WEAKNESS, BECAUSE IT IS THE OPPOSITE OF WHAT A READER ASSUMES: he is SMALLEST when you are behind. At 0 points he is a 3-Might body for 5 Energy + 1 Power. This is a card that widens a lead, never one that closes a gap, and any line that treats him as a stabiliser has it backwards.",
+      "PRICE THE BOARD: 5 Energy + 1 Fury Power for Draven and 5 Energy for each Kingpin — the full three-Kingpin version is 20 Energy + 1 Power spread across turns, which is what the 16 actually costs."
+    ]
+  },
+  "steps": [
+    "Play Draven, Showboat (5 Energy + 1 Fury Power). He is Might 3 plus your current score.",
+    "Play Arena Kingpin (5 Energy). 'I enter ready' means his exhaust is live the same turn (143.4.a).",
+    "Score by any of 194.1's three routes — a Hold, a Conquer, or a card-text point gain. Each one is +1 Might on Draven, permanently, with no upkeep.",
+    "In the Main Phase before an attack, exhaust every Kingpin on Draven: +3 each, stacking, because none of it is a Buff counter (702.3, 703).",
+    "Move him in (144.2, 144.4); 466.2.c.1 makes you the Attacker and 467.2.c reads his total Might.",
+    "416.3.a readies the Kingpins at your next Awakening and the pump is available again."
+  ],
+  "terminatesIn": "engine — a body that gains 1 Might per point scored, permanently, plus up to +9 a turn from the Kingpins; nothing here scores by itself, so it converts a lead into board control and never starts one",
+  "netPerIteration": "+1 Might per point scored (permanent) and +3 per Kingpin exhaust (per turn)",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "702.3: 'There can only be one Buff on a Unit at a time.' 702.3.a: 'If a Buff is added, or instructed to be added, on a Unit that already has a Buff, it is not placed instead.' 703: 'Each Buff individually contributes +1 Might to a Unit.' 143.4: 'Units enter the Board exhausted.' 143.4.a: 'This can be altered by Accelerate or similar game effects.' 416.3.a: 'A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn.' 144.2: 'Exhausting the Unit is the Cost for this action.' 466.2.c.1: 'The Attacker is the player whose unit(s) applied the Contested status to the Battlefield.' 467.2.c: 'Starting with the Attacker, each player assigns an amount of damage equal to their summed Might among the other's Units.'"
+    },
+    {
+      "title": "Rules readings R2, issue #11 (ruled 2026-09-03)",
+      "kind": "manual-walk",
+      "date": "2026-09-03"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. OGN-028 Draven, Showboat and UNL-001 Arena Kingpin were both in ZERO entries. Draven has TWO base codes (OGN-028 and VEN-172, same name, same type), which CardIndex.equivalents already bridges. Card text verbatim from data/corpus_flat.txt; 103.2.b.1, 103.3.b, 143.4, 143.4.a, 144.2, 144.4, 194.1, 416.3.a, 466.2.c.1, 467.2.c, 468.5.d, 702.3, 702.3.a, 703 opened in the Core Rules file. The 'reads your point total' sweep was run over the whole corpus and its three members are named. No unruled reading; R2 is cited as already ruled."
+}

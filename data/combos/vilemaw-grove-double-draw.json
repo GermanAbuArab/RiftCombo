@@ -1,0 +1,76 @@
+{
+  "id": "vilemaw-grove-double-draw",
+  "name": "Vilemaw holds the Grove of the God-Willow — the unit draws and the battlefield draws",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-060",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E8 P2 M8, [Ambush]. 'Enemy units here with less Might than me don't deal combat damage. When I hold, draw 1.' At 8 Might he is both the draw and the reason the battlefield keeps being yours."
+    },
+    {
+      "card": "OGN-280",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BOARD",
+      "note": "Colorless battlefield. 'When you hold here, draw 1.' Its own hold trigger is one of YOUR hold effects (R8 = A), and here it simply adds a second draw."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Calm and Mind: OGN-255 Nine-Tailed Fox (Ahri), which the source plays; the Grove is Colorless, so 103.2.b.1 never touches it."
+    ],
+    "notable": [
+      "THE BATTLEFIELD IS RANDOM AND CANNOT BE DOUBLED UP: random 1 of 3 in Duel (487.5) and Skirmish (489.5), chosen in Match (488.5); 103.5.c and Tournament Rules 402.1 forbid a second copy by name. Every turn the Grove is not the one drawn, this entry is Vilemaw alone.",
+      "VILEMAW'S OTHER CLAUSE IS WHAT MAKES THE HOLD REPEAT, and it is worth reading precisely: 'Enemy units here with less Might than me don't deal combat damage'. At 8 Might that is most of the pool, but it is not [Tank] and not immunity - an 8+ Might attacker fights him normally and nothing stops spells.",
+      "8 Energy and 2 Power is the real barrier, not the rules. [Ambush] lets him arrive as a [Reaction] to a battlefield where you already have units, which is how the cost gets paid on a turn that also does something else.",
+      "The draws are a liability past the point where the Main Deck runs thin: 432.1.a Burns Out and 194.1.d hands the opponent a point. Two a turn arrives faster than one."
+    ]
+  },
+  "steps": [
+    "Hold or take the Grove of the God-Willow with any body.",
+    "Play Vilemaw there - [Ambush] lets him come down as a Reaction to a battlefield where you have units.",
+    "Survive the opponent's turn; 8 Might plus the no-combat-damage clause does most of that work.",
+    "Your Beginning Phase: 315.2.b.2 Holds the Grove. It Scores 1 point (471.2) and both hold effects fire - the Grove draws 1, Vilemaw draws 1.",
+    "Repeat every turn."
+  ],
+  "netPerIteration": "+2 cards and +1 point per turn from one battlefield",
+  "terminatesIn": "engine only - two cards a turn while he holds, and the deck is finite",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — TempoKing Ash - Riftbound, \"My Ahri Deck Made Him RAGE QUIT\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=u9pgyt9Um5U&t=76",
+      "date": "2026-05-09",
+      "quote": "[1:16] it can be absolutely insane because Vilemaw has draw in his card, and then he will also get draw from this so he can get two draw per turn. It's a crazy combo. So, that's why I'm running Grove of the God-Willow.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md), issue #62 section 2.6. OGN-255 Nine-Tailed Fox had no entry before this. The pairing is simple and the walk's contribution is the two things around it: the battlefield is drawn at random and cannot be stacked (487.5, 103.5.c, TR 402.1), which every battlefield-dependent entry in this catalogue states; and two draws a turn on a finite Main Deck is the liability CLAUDE.md has carried since the first session, not pure profit. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; no recall. Depends on no unruled reading - R8 is cited for completeness but the two triggers here do not need to share a controller to both fire."
+}

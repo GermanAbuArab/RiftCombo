@@ -1,0 +1,8 @@
+{
+  "why": "The Ability-Altering layer, third since 10-09 gave Copy effects a layer of their own before Trait-Altering; it still comes after Trait-Altering and before Arithmetic. The diff pairs it with 479.2 \"2. Trait-Altering Effects\" on the shared ordinal; 477.2.b and 477.2.c are 479.3.b and 479.3.c word for word. `was` keeps on 07-16 an entry that calls it the second layer (#654).",
+  "to": "479.3",
+  "from": "f53ee650d27bda68",
+  "as": "a99bb3f08efe1b23",
+  "by": "#654",
+  "was": "[Ll]ayer 2\\b|second layer"
+}

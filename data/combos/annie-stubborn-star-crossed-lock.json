@@ -1,0 +1,76 @@
+{
+  "id": "annie-stubborn-star-crossed-lock",
+  "name": "Star-Crossed bounces Annie with the threat, and replaying Annie fetches Star-Crossed back",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGS-010",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Chaos unit, E4 P1 M3. 'When you play me, return a spell from your trash to your hand.' The spell it fetches is the one that bounced it, which is what closes the cycle."
+    },
+    {
+      "card": "UNL-128",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Chaos spell, E3 P1, [Reaction]. 'Return a friendly unit and an enemy unit to their owners' hands.' The friendly half is not a drawback here - it is the return trip for Annie."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Fury and Chaos: OGS-017 Dark Child (Annie), whose 'At the end of your turn, ready up to 2 runes' pays part of the next cycle."
+    ],
+    "notable": [
+      "THE 'DRAWBACK' IS THE ENGINE. Star-Crossed must return a friendly unit as well as an enemy one; pointing the friendly half at Annie puts her back in hand, and replaying her is what returns Star-Crossed from the trash. Neither card loops on its own.",
+      "IT IS ONE BOUNCE A TURN, PAID IN FULL. 3 Energy + 1 Power for Star-Crossed and 4 Energy + 1 Power for Annie is 7 Energy and 2 Power a cycle, every cycle, with no discount anywhere - which is exactly the trap the Blitzcrank false positive registered in data/synergies.json is about, and this entry does not repeat it.",
+      "IT ANSWERS ONE THREAT, NOT A BOARD. 'an enemy unit' is singular, and a bounced permanent is not dead - the opponent replays it, and the source's own account is a turn-by-turn grind against one card, not a lock in the sense tianna-wildclaw-point-lock is.",
+      "[Reaction] is the reason it works as an answer at all: 813.1.b gives Reaction every permission of Action, so Star-Crossed can be held for the moment the threat lands and does not have to be cast into an open board."
+    ]
+  },
+  "steps": [
+    "Annie, Stubborn on the board, Star-Crossed in hand.",
+    "The opponent lands the unit you cannot beat.",
+    "Play Star-Crossed as a [Reaction] (3 Energy + 1 Power): return their unit AND Annie to hand. Star-Crossed resolves to your trash.",
+    "Replay Annie (4 Energy + 1 Power). Her play trigger returns a spell from your trash to your hand - Star-Crossed.",
+    "Repeat next turn, for as long as you can pay 7 Energy and 2 Power a turn."
+  ],
+  "netPerIteration": "one enemy unit bounced per turn, for 7 Energy and 2 Power; Star-Crossed is never consumed",
+  "terminatesIn": "engine only - one bounce a turn, bounded by Energy and Power, not by copies",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Zelonius - Riftbound, \"Prismaticism's Annie Deck Is INSANE! (Deck Guide + Gameplay)\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=2_I-2EIF3HQ&t=105",
+      "date": "2026-06-02",
+      "quote": "[1:45] So, we've got Annie Stubborn as the champ. This can get into a really disgusting loop where your opponent plays a big unit. So, I played a best of three against my friend last night. … He was playing Diana. He played his [Yi]. He didn't have many runes up. I played Star Crossed on like a two cost unit on his [Yi]. [Yi] goes back. He plays [Yi] again the next turn. I play Annie from base. Get Star Crossed back and [do it again]",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md), issue #62 section 2.6. What makes this worth an entry rather than a synergy row is that the two cards fix each other's drawback and neither is a loop alone. What keeps it honest is the price: nothing here is discounted, so the source's word 'loop' is true in the sense that the pieces come back and false in the sense that would matter - 7 Energy and 2 Power a turn is the whole cost, every turn. That is the same arithmetic the Blitzcrank exclusion in data/synergies.json rests on. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; a return to hand is not a Recall (457 sends a permanent to its Base, not to its owner's hand), so 458 and 460 do not apply. Depends on no unruled reading."
+}

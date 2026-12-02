@@ -1,0 +1,72 @@
+{
+  "id": "blast-cone-moonfall-forced-attacker",
+  "name": "Blast Cone and Moonfall — the opponent attacks into your garrison, stunned, on your turn",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-133",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BASE",
+      "note": "Chaos gear, E4 P1. 'When you play this, you may move an enemy unit. When you move an enemy unit, you may exhaust this to [Stun] it.' The second trigger fires on ANY enemy move you make, not only its own, so it keeps paying after the play effect is spent."
+    },
+    {
+      "card": "UNL-198",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Mind/Chaos spell, E3 P1, [Action]. 'Choose a battlefield where you have units. You may move up to one enemy unit to that battlefield. Then give enemy units there -2 Might this turn.' The drag AND the shrink in one card, at [Action] speed."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "UNL-198 Moonfall is a SIGNATURE card tagged Diana, so 103.3.d.2 forces a Diana legend that also covers chaos + mind: UNL-197 Scorn of the Moon — the only one. Domain-legal legends without the Diana tag cannot run the list. (Rebuilt from the census by test/legend-lines.test.ts, 2026-09-07; an earlier line named legends that cannot hold a Diana Signature card.)",
+      "A garrison of your own at the destination battlefield — Moonfall's own condition, and what makes the combat one-sided."
+    ],
+    "notable": [
+      "The mechanism is CLAUDE.md's #58 and #141 finding used offensively, and every link was opened. 190.3.a.1 applies Contested to a battlefield when a unit whose controller does not control it moves there — it keys on the MOVED unit's controller, not on who caused the move. 466.2.c.1: 'The Attacker is the player whose unit(s) applied the Contested status to the Battlefield.' So dragging an enemy body onto a battlefield you control makes THEM the Attacker, on YOUR turn.",
+      "The stun then blanks their whole side of the damage step: 424.1.b — 'A Stunned Unit does not contribute its might to damage in the combat damage step.' 467.2.c has each player assign damage equal to their summed Might; theirs is nothing, yours is the whole garrison.",
+      "It still has to DIE, and that is where Moonfall's second clause earns its place: 424.1.c with 710 keeps the stunned body's full CURRENT Might as the damage needed to kill it (the #89 correction to #61), and -2 Might this turn lowers exactly that number. 143.2.c caps the downside: a Might driven below zero is TREATED as 0 for the damage step, so the -2 can never hand the attacker anything back — though 143.2.c.1 warns it 'is not 0', which matters only if something later tries to add Might back.",
+      "One stun per turn. The Cone's second ability costs its own exhaust and 315.1.b readies it at Awaken, so three Moonfalls across three turns is three stuns; three in one turn is one stun and two ordinary drags. 424.1.a.1 ('A Stunned Unit can not be Stunned again') closes the other door.",
+      "This does not reach an EMPTY board. If the dragged unit is the opponent's last body at its origin, 323.5 strips their Control there as a bonus — but the combat this entry wins is at YOUR battlefield, and 468.5's Conquer is not available to you there because 466.2.c.2 and 323.10.a make you the Defender who already controls it (the #118 finding). This is removal, not a point.",
+      "Four drags a game at most: the Cone's play effect once, plus three Moonfalls (103.3.b)."
+    ]
+  },
+  "steps": [
+    "Have a garrison at a battlefield you control, and the Blast Cone on the board and ready.",
+    "In your Main Phase, cast Moonfall for E3 + 1 Power choosing that battlefield. Move one enemy unit there, then give enemy units there -2 Might this turn.",
+    "The Cone's second trigger sees the enemy move: exhaust it to [Stun] the unit you just dragged.",
+    "The Cleanup applies Contested (190.3.a.1). 323.8 stages the Combat and 323.12 opens it; 466.2.c.1 makes the OPPONENT the Attacker on your own turn, and 466.2.c.3 hands the designations out.",
+    "467.2.c: the stunned attacker assigns nothing (424.1.b); your garrison assigns its summed Might against a body that 424.1.c / 710 price at its current Might, already 2 lower. It dies and you take nothing.",
+    "468.1.a.2's recall of surviving Attackers has nothing to send home. Repeat next turn with the second Moonfall, after 315.1.b readies the Cone."
+  ],
+  "terminatesIn": "engine only — up to four enemy bodies dragged and up to one killed per turn with no damage taken, bounded by three Moonfalls (103.3.b) and by one Cone exhaust a turn. Nothing here scores: you are the Defender at your own battlefield, so 468.5 gives no Conquer.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06, issue #153 — the 55 synergy rules no catalogued entry stands on (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "190.3.a.1: 'Units moving to or being played to a battlefield apply Contested status if that Battlefield is not already Contested and that Unit's controller does not already control that battlefield.' 466.2.c.1: 'The Attacker is the player whose unit(s) applied the Contested status to the Battlefield.' 424.1.b: 'A Stunned Unit does not contribute its might to damage in the combat damage step.' 424.1.a.1: 'A Stunned Unit can not be Stunned again.'"
+    },
+    {
+      "title": "Issue #153 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/153",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §14), issue #153, from the orphan rule blast-cone-enemy-move. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.2, 103.2.b.3, 103.3.b, 143.2.c, 143.2.c.1, 190.3.a.1, 315.1.b, 323.5, 323.8, 323.10.a, 323.12, 424.1.a.1, 424.1.a.2, 424.1.b, 424.1.c, 466.2.c.1, 466.2.c.2, 466.2.c.3, 467.2.c, 468.1.a.2, 468.5, 710. CLAUDE.md recorded that 'no entry of the catalogue moves an ENEMY unit' as of #58; this is the first that does it to make them the Attacker, and it names the reason the line does NOT score (#118's 466.2.c.2 / 323.10.a). Trap check: the combat has units of both players, so the empty-battlefield trap does not arise; no [Repeat] is used, and Moonfall carries none; no [Temporary]; no token; the drag is a move by effect, not a Recall, so 457 does not carve it out; 167 is not touched. Depends on no unruled reading."
+}

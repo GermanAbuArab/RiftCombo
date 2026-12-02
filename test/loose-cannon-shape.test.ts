@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import type { Combo } from "../src/types.js";
+import { loadCatalogue } from "../src/load.js";
 
 /**
  * 383.2.a.1 IS A POSITIONAL TEST AND GETTING IT BACKWARDS IS SILENT AND ALWAYS FLATTERS THE LINE.
@@ -46,7 +46,7 @@ const LOOSE_CANNON: Record<string, string[]> = {
   "UNL-177": ["Ivern, Friend to All", "Ivern"],
 };
 
-const combos = JSON.parse(readFileSync("data/combos.json", "utf8")).combos as Combo[];
+const combos: Combo[] = loadCatalogue().combos;
 
 const prose = (c: Combo) => [
   ...c.steps, ...(c.prerequisites?.notable ?? []), c.terminatesIn ?? "", c.netPerIteration ?? "", c.notes ?? "",

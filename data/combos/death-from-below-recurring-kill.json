@@ -1,0 +1,69 @@
+{
+  "id": "death-from-below-recurring-kill",
+  "name": "Death from Below buys itself back for one Power — repeatable removal and a sacrifice outlet",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-186",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Fury/Chaos spell, E4 P1. 'Kill a unit at a battlefield. Then, if it had 3 Might or less, do this: You may play this from your trash for 1 rainbow Power.' It does not say ENEMY unit, so it is also a sacrifice outlet."
+    },
+    {
+      "card": "OGN-037",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "TRASH",
+      "note": "Fury unit, E3 P1 M3, [Assault 2]. 'When you kill a unit with a spell, you may pay 1 Energy + 1 Fury Power to play me from your trash.' 429.5.b attributes the kill to the spell, because the Kill instruction is in the spell's own text."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "UNL-186 Death from Below is a SIGNATURE card tagged Pyke, so 103.3.d.2 forces a Pyke legend that also covers fury + chaos: UNL-185 Bloodharbor Ripper — the only one. Domain-legal legends without the Pyke tag cannot run the list. (Rebuilt from the census by test/legend-lines.test.ts, 2026-09-07; an earlier line named legends that cannot hold a Pyke Signature card.)"
+    ],
+    "notable": [
+      "The timing is printed, not read in. 'Do this:' is a Reflexive Trigger (388.1) and 389.1 puts it on the chain as a NEW pending item, while 359.3.d finishes the spell by executing its text 'and then place the card in the Trash of the owning player'. By the time the reflexive item resolves the card is in the trash, which is where 'play this from your trash' looks. This is the same shape the project already ruled as R26 = B.",
+      "One rainbow Power per repetition, with no per-event cap, as long as each target had 3 Might or less. The ceiling is the 12-card Rune Deck (103.4.a) — the same bound that makes zed-clone-eye-recruits an ENGINE rather than an INFINITE.",
+      "It may kill your OWN Immortal Phoenix, and this needed no filed reading: 383.2.c.1's worked example is that card by name — 'This ability triggers if Immortal Phoenix is in your trash immediately after you kill a unit with a spell, even if the unit you killed with a spell was that Immortal Phoenix.' The issue avoided this on 141.1.b.2 grounds; Riot answers it directly.",
+      "DOMAIN WALL, and it splits the whole death-and-return lens in two: this is Fury/Chaos and OGN-236 Karthus, Eternal is Order. A legend has exactly two domains (103.2.b), so the Karthus multiplier and this outlet can never share a deck.",
+      "Not an INFINITE even next to lux-infinite-power, for the same reason: that engine is Mind/Order."
+    ]
+  },
+  "steps": [
+    "Play Death from Below for 4 Energy + 1 Power. Kill a unit at a battlefield — yours or theirs.",
+    "If it had 3 Might or less, the reflexive trigger goes on the chain (388.1, 389.1) while the spell finishes resolving into the trash (359.3.d).",
+    "The trigger resolves: replay Death from Below out of the trash for 1 rainbow Power. It kills again.",
+    "Repeat while runes and legal targets last. Each kill also satisfies Immortal Phoenix's trigger (429.5.b), so one Fury Power and one Energy returns him from the trash."
+  ],
+  "netPerIteration": "one kill per 1 rainbow Power after the first cast, plus one Immortal Phoenix return per time he is in the trash",
+  "terminatesIn": "engine — one kill per rainbow Power, bounded by the 12-rune deck (103.4.a) and by targets of 3 Might or less; never unbounded",
+  "sources": [
+    {
+      "title": "Hunt lens — issue #36 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/36",
+      "date": "2026-09-05",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Hand walk 2026-09-05 (docs/phase0/walks/2026-09-05-death-and-return-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-05",
+      "quote": "383.2.c.1, worked example: 'This ability triggers if Immortal Phoenix is in your trash immediately after you kill a unit with a spell, even if the unit you killed with a spell was that Immortal Phoenix.' Riot answers by name the question the hunt had deliberately avoided."
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-death-and-return-candidates.md), issue #36. REWRITTEN UPWARD: the issue said it had deliberately avoided the reading of Death from Below killing the Phoenix itself, because 141.1.b.2 says a unit in the trash 'cannot take actions'. There is nothing to avoid — 383.2.c.1's worked example is that exact card and that exact case, so the entry uses it and no reading is filed. The second repeatable sacrifice outlet in the pool alongside SFD-178 Blade of the Ruined King, and the only one that is a spell. Trap check: no attack designation is needed, so 807.1.d/383.4.e/463 cannot bite; no [Repeat]; no [Temporary]; no recall; no rune recycled for Power; all costs are Main Phase costs, so 167 does not bite."
+}

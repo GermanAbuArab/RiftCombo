@@ -1,2 +1,4 @@
 auth or database present: security-scan required before push
-exempt: data/combos.json
+exempt: data/combos/
+exempt: data/rereads/
+exempt: data/rules-remap-2026-10-09/

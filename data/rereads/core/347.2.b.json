@@ -1,0 +1,8 @@
+{
+  "why": "\"Focus passes to the next Player\" is \"the next Player gains Focus\": 346 says both of one event in both editions (\"Focus passes, and the next Player gains both Focus and Priority\"), and 313.2 gives that player Priority. `was` keeps on 07-16 an entry that quotes the 07-16 clause outside a whole quote of the paragraph (#659).",
+  "to": "347.2.b",
+  "from": "7ae8bca612dbc0cb",
+  "as": "cade40df40259598",
+  "by": "#659",
+  "was": "Focus passes to the next Player in Turn Order"
+}

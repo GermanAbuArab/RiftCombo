@@ -1,0 +1,77 @@
+{
+  "id": "karthus-black-rose-double-channel",
+  "name": "Karthus doubles every Deathknell — the Black Rose Dignitary dies for two runes instead of one",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-236",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E3 P1 M3. 'Your [Deathknell] effects trigger an additional time.' One card that upgrades every death trigger in the deck."
+    },
+    {
+      "card": "UNL-152",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E3 M2, [Assault]. '[Deathknell] Channel 1 rune exhausted.' A 3 Energy body that ramps twice when it dies."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are Order, so any legend with Order works; the source's is a LeBlanc legend."
+    ],
+    "notable": [
+      "THE RUNES ARRIVE EXHAUSTED, SO THEY ARE NEXT TURN'S ENERGY. 'Channel 1 rune exhausted' twice is two runes on the board and zero Energy now; 315.1.b readies them in your next Awaken. That is ramp, not a burst.",
+      "R1 = A IS THE RULE BEING USED AND IT IS ALREADY RULED. Karthus adds one extra instance of each Deathknell, and two Karthus add two - the same stacking the catalogue's other five Karthus entries stand on.",
+      "IT NEEDS THE DIGNITARY TO DIE, WHICH IS A COST AND NOT A PLAN. A 2 Might body with [Assault] dies readily in combat, which is the deck's way of cashing it, but nothing here kills it on demand - that is what karthus-honest-broker-blade-gold buys with the Blade of the Ruined King.",
+      "Karthus must be on the board when the Dignitary dies: 'Your Deathknell effects' is a static ability on him and 124 makes an object that changes zones a new object, so a Karthus in the trash does nothing.",
+      "This is the cheapest of the six Karthus entries - two 3-Energy bodies - and the only one whose payload is runes."
+    ]
+  },
+  "steps": [
+    "Karthus, Eternal on the board.",
+    "Play Black Rose Dignitary (3 Energy).",
+    "Let it die - in combat with [Assault], or to anything else.",
+    "Its [Deathknell] channels 1 rune exhausted, and Karthus's static ability triggers it an additional time: a second rune, also exhausted.",
+    "Both ready in your next Awaken (315.1.b)."
+  ],
+  "netPerIteration": "+2 runes channelled exhausted per Dignitary death, instead of 1",
+  "terminatesIn": "engine only - two runes per body that dies, ramp for next turn",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — GG Haven, \"Draw, Deceive and Destroy | LeBlanc Beginner Guide\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=WODDb_6Br9I&t=763",
+      "date": "2026-04-09",
+      "quote": "[12:43] let's look at our core combo first. So, this is the Death trigger combo. So, essentially, because your Karthus's Death trigger[s] twice, with Black Rose you're channeling two, with Glas[c] M[ix]ologist you can play two units with no more than three energy cost. With Honest Broker, you're playing two Gold Gear token[s] exhausted.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. UNL-152 Black Rose Dignitary appeared in no entry before this. The source quote is a single sentence that names FOUR Karthus payloads, two of which the catalogue already holds - karthus-glasc-mixologist-double-reanimate and karthus-honest-broker-blade-gold - so it is also external corroboration for those, and it is cited on this entry rather than duplicated onto them. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation is required for the Deathknell; no [Repeat]; no [Temporary]; no token; no recall; the channelled runes are exhausted, so 167 never applies. Depends on R1 (ruled A)."
+}

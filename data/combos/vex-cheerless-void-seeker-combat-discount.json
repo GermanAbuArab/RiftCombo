@@ -1,0 +1,66 @@
+{
+  "id": "vex-cheerless-void-seeker-combat-discount",
+  "name": "Vex swings spell costs by two in both directions, and 155 is why only an [Action] can use the window",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-146",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E5 P1 M5. 'While I'm in combat, friendly spells cost :rb_energy_1::rb_rune_rainbow: less to a minimum of :rb_energy_1:, and enemy spells cost :rb_energy_1::rb_rune_rainbow: more.' In zero entries before this walk."
+    },
+    {
+      "card": "OGN-024",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Fury spell, E3 P1, [Action]. 'Deal 4 to a unit at a battlefield. Draw 1.' Under Vex it is 2 Energy and no Power. In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Chaos + Fury, so five legend names (103.2.b.2): Loose Cannon (OGN-251), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Bloodharbor Ripper (UNL-185), Master of Shadows (VEN-143).",
+      "Vex actually IN a combat — 740.2.c requires her to occupy a battlefield where combat is ongoing AND to have a combat designation, so a Vex sitting at your base does nothing."
+    ],
+    "notable": [
+      "155 IS THE SELECTION RULE FOR EVERY PARTNER SHE CAN HAVE. 'A spell can be played during an Open State outside of Showdowns on its controller's turn' — that is the whole permission a plain spell gets, so a spell without [Action] or [Reaction] can never be cast in the window Vex's own text creates. Her partners are exactly the [Action] and [Reaction] spells in the identity, and `OGN-024 Void Seeker` is the biggest Energy-plus-Power one available to a Chaos/Fury legend.",
+      "THE DISCOUNT IS TWO RESOURCES AND THE FLOOR ONLY BINDS ONE. 'costs :rb_energy_1::rb_rune_rainbow: less to a minimum of :rb_energy_1:' takes Void Seeker from 3 Energy + 1 Power to 2 Energy and nothing else. 356.4.e is why the floor does not leak into anything else — 'If a discount applies a minimum cost, that minimum applies only to that discount' — and 356.6 is why the rainbow half is simply wasted on a spell with no Power cost, rather than becoming Energy.",
+      "AND THE OTHER HALF IS A TAX ON THEM IN THE SAME WINDOW. 'enemy spells cost :rb_energy_1::rb_rune_rainbow: more' is a cost increase applied inside the Showdown their attack opened — where their Energy is already coming off runes they had to leave ready (167, 416.3.a). A two-resource swing in each direction is four resources of tempo per exchange, and it exists only while she is in the fight.",
+      "SHE IS ALSO A LIABILITY, AND THE ENTRY SAYS SO. Being 'in combat' means being a legal damage assignment: 467.2.b sums her 5 Might into the defence and 467.2.c.3 lets the opponent spend lethal on her first to switch the discount off mid-combat. The card asks you to keep a 5-Might body in every fight you want cheap spells in.",
+      "THE DISCOUNT HAS THE USUAL SIDE EFFECT. 166.2, 203.1 and 356.4.b mean you SPEND less, so every 'if you spent N or more' clause reads the smaller number — `SFD-143 Sivir, Mercenary`'s 'if you've spent at least :rb_rune_rainbow::rb_rune_rainbow: this turn' is a Chaos card one slot away and is switched off by exactly this. `UNL-004 Prepared Neophyte` is the Fury version of the same trap.",
+      "Void Seeker replaces itself, which is what makes the discount compound: 2 Energy for 4 damage and a card, at Showdown speed (806.1.b), and 143.2.b kills any body up to 4."
+    ]
+  },
+  "steps": [
+    "Play Vex, Cheerless (5 Energy + 1 Chaos Power) at a battlefield that will be fought over.",
+    "When combat opens there, she gains a combat designation and is 'in combat' (740.2.c).",
+    "Cast Void Seeker inside that Showdown (806.1.b, and 155 is why a spell without [Action] could not be here at all).",
+    "Vex's discount applies: 3 Energy + 1 Power becomes 2 Energy and no Power (356.4.e, 356.6).",
+    "Deal 4 to a unit at a battlefield and draw 1. 143.2.b kills anything up to 4 Might.",
+    "Any spell the opponent answers with, in that same window, costs them 1 Energy and 1 rainbow more."
+  ],
+  "terminatesIn": "engine — a two-resource discount on every [Action] spell you cast in a combat Vex is in, and a two-resource tax on theirs, for as long as she survives it; nothing here scores",
+  "netPerIteration": "-1 card, -2 Energy, 4 damage and +1 card; the opponent's answer in the same window costs 1 Energy + 1 Power more",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Body / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "155: 'A spell can be played during an Open State outside of Showdowns on its controller's turn.' 806.1.b: 'Action grants the corresponding card or effect permission to be played or activated during Showdowns, even when it is not the Controlling player's turn.' 740.2.c: 'A unit is in combat if it is occupying a battlefield where combat is ongoing and has a combat designation.' 356.4.e: 'If a discount applies a minimum cost, that minimum applies only to that discount.' 356.6: 'Energy and Power costs can't be reduced below 0.' 166.2, 203.1, 356.4.b (a discount reduces what is spent). 467.2.b: 'Sum the Might of all Defending Units.' 467.2.c.3 (lethal must be assigned to a unit before moving to the next). 143.2.b: 'If a Unit ever has nonzero damage marked on it equalling or exceeding its Might, it is Killed.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173. SFD-146 Vex, Cheerless and OGN-024 Void Seeker were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.2, 143.2.b, 155, 166.2, 167, 203.1, 356.4.b, 356.4.e, 356.6, 416.3.a, 467.2.b, 467.2.c.3, 740.2.c, 806.1.b opened in the Core Rules file. Both cards legal in both formats; neither is Signature. No unruled reading. 155 is the reusable half: it is the paragraph that decides which spells can exist in a Showdown at all, and it silently rules out most of the partner list any 'while I'm in combat, spells cost less' card appears to have."
+}

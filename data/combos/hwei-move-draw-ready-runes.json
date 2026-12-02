@@ -1,0 +1,81 @@
+{
+  "id": "hwei-move-draw-ready-runes",
+  "name": "Hwei, Brooding Painter — every move is a card or two Energy, and the first one each turn is free",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-080",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E5 P1 M5. 'When I move, draw 1, then discard 1. Then, do the following based on the discarded card's type: Spell — Draw 1. Gear — Ready up to 2 runes. Unit — Give me +3 Might this turn.' Modal, and you pick the mode by choosing what to discard."
+    },
+    {
+      "card": "UNL-083",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Mind spell, E2, [Hidden][Action]. 'Choose a unit you control and another unit you control at a different location. If at least one of them has [Temporary], move each to the other's location. Draw 1.' The in-turn mover, and it replaces itself."
+    },
+    {
+      "card": "UNL-078",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Mind gear, E2 P1, [Temporary]. 'When you play this, play a ready 3 Might Sprite unit token with [Temporary] to your base. [Deathknell][>] Repeat this gear's play effect.' Two [Temporary] bodies per copy — the half of the swap Smoke and Mirrors requires."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine",
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains only need Mind — all three cards are mono-Mind, so any Mind legend runs the whole line.",
+      "Hwei has to be ready to use his free move, which 315.1.b gives back every Awaken; 143.4 makes him enter exhausted, so the first free move is the turn after he lands."
+    ],
+    "notable": [
+      "THE MOVER THE HUNT ASKED FOR IS TWO MOVERS, AND THE FIRST IS FREE. Issue #59 filed this candidate as conditional on finding a repeatable Mind mover and missed the cheapest one: Hwei's own Standard Move. 144.2 — 'Exhausting the Unit is the Cost for this action' — is the WHOLE cost, and 315.1.b readies him at every Awaken. One move a turn, base to battlefield or battlefield to base (144.4), for nothing at all.",
+      "THE SECOND MOVER IS MONO-MIND. UNL-083 Smoke and Mirrors swaps two of your units at different locations provided one carries [Temporary]. 446.1 makes that a Move ('A Permanent changing its position from any space on the Board to another space on the Board is a Move') and 456.1 excludes only Recalls, so Hwei's 'When I move' fires. Mind is the domain that prints [Temporary] bodies: UNL-078 Sprite Fountain (two per copy), OGN-094 Sprite Call, UNL-084 Sprite Queen, UNL-082 Lillia.",
+      "WHAT A MOVE IS WORTH, ALL THREE MODES. Discard a SPELL: draw 1, discard 1, draw 1 = net +1 card in hand. Discard a GEAR: ready up to 2 runes, and 164.2.a makes each rune 1 Energy again = +2 Energy. Discard a UNIT: +3 Might this turn, a 5 to 8 body for one combat. The floor is therefore +1 card OR +2 Energy per turn for 0 Energy, and each Smoke and Mirrors buys one more move for 2 Energy while replacing itself, so an extra move is +1 net card for 2 Energy.",
+      "THE CEILING, STATED. One free move a turn plus three Smoke and Mirrors (103.2.b). Nothing in mono-Mind readies Hwei repeatably: VEN-150 Acceleration Gate and OGN-162 Miss Fortune, Captain both reach him but are Mind/Body and are a one-shot and a once-a-turn respectively. Four moves in a turn is the honest maximum.",
+      "THE [Hidden] DISCOUNT, NOW PRICED ON THE RULE INSTEAD OF ON THE OTHER ENTRY (CORRECTED 2026-09-06). This entry used to record that the catalogue was inconsistent about 811.1.d.2 and to price at base cost 'matching the older entry and erring expensive'. The clause decides it and needed no vote. 811.1.d.2 IS SETTLED BY THE RULE'S OWN WORKED EXAMPLES, WHICH NAME THESE CARDS. The clause is \"If a hidden spell or a play effect of a hidden permanent chooses any targets, those targets must be chosen from among options at that battlefield, unless the ability explicitly restricts targeting in a way that makes this impossible\", and 811.1.d.2.a adds \"Each target is treated separately and individually when processing this rule.\" The exception is therefore PER TARGET, not per card, and the reglamento works both of these cards by name: Tideturner — \"Because its play effect has a targeting restriction that can never be fulfilled by a unit at its battlefield, its target may be chosen freely from among the available options\"; Smoke and Mirrors — \"the first unit chosen can be chosen at the battlefield Smoke and Mirrors was played from, so it must be. The second unit chosen explicitly restricts targeting in a way that makes this impossible, so it can be chosen from any location.\" So a hidden Smoke and Mirrors is legal, and its first chosen unit must be at the battlefield it was hidden at — which for this line means Hwei or the Sprite has to be standing there. The headline stays at 2 Energy per copy because 811.1.b makes the hidden copy playable only 'beginning on the next turn' and allows one facedown per battlefield you control, and 323.7 trashes it if you lose that battlefield; a copy hidden a turn ahead costs 1 rainbow Power and 0 Energy instead, which turns an extra move from '2 Energy' into '1 Power spent last turn'.",
+      "OVERLAP DECLARED. lillia-smoke-mirrors-sprite-relay already uses Smoke and Mirrors as UNL-082 Lillia's mover, and both entries want the same three copies, so in one deck they are alternatives rather than additions. A swap that pairs Lillia with Hwei is illegal anyway: neither has [Temporary].",
+      "THE SPRITES NEVER HOLD. 816.1.b kills a [Temporary] permanent 'at the start of this permanent's controller's Beginning Phase, before scoring', so they are the other half of a swap and nothing else — this entry claims no Hold and no Grand Plaza count from them."
+    ]
+  },
+  "steps": [
+    "Play Hwei, Brooding Painter (5 Energy + 1 Power). He enters exhausted (143.4).",
+    "Next Awaken readies him (315.1.b). Standard-Move him base to battlefield: the cost is his own exhaust and nothing else (144.2).",
+    "His trigger: draw 1, then discard 1. Discard a spell for another card, or a gear to ready 2 runes (+2 Energy), or a unit for +3 Might.",
+    "For more moves in the same turn, play Sprite Fountain (2 Energy + 1 Power) for a ready [Temporary] Sprite at your base.",
+    "Play Smoke and Mirrors (2 Energy): choose Hwei and the Sprite, at different locations. They swap, Hwei's trigger fires again, and the spell draws 1 to replace itself.",
+    "Up to three swaps a turn, alternating Hwei between base and battlefield."
+  ],
+  "netPerIteration": "per move: +1 card (discard a spell) or +2 Energy (discard a gear) or +3 Might; the first move each turn costs nothing, each further one costs 2 Energy and a Smoke and Mirrors that replaces itself",
+  "terminatesIn": "engine only — one free move a turn forever, plus at most three swaps in any single turn; nothing in mono-Mind readies Hwei repeatably",
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Lente del draw — issue #59 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/59",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-draw-lens-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-draw-lens-candidates.md), issue #59 candidate 6, which the hunt filed as CONDITIONAL on somebody finding the mover. UNL-080 and UNL-078 appeared in no entry with Hwei before this; UNL-083 is already lillia-smoke-mirrors-sprite-relay's, and the overlap is declared in the notables. Card text verbatim from data/corpus_flat.txt; 143.4, 144.2, 144.4, 164.2.a, 315.1.b, 415.1, 420.1, 420.2.a, 446.1, 456.1, 811.1.b, 811.1.d.2 and 816.1.b opened in the Core Rules. Ban check: none of the three carries a [BANNED marker. THE WALK'S ADDITION over the hunt: the hunt looked for a mover and missed the free one — the Standard Move, whose entire cost 144.2 makes the unit's own exhaust, readied every Awaken by 315.1.b. It also records the pricing inconsistency between two existing entries over 811.1.d.2 rather than silently picking a side. Trap check: no attack designation; no [Repeat]; the [Temporary] Sprites never Hold and the entry claims none (816.1.b); a swap is a Move and not a Recall (446.1, 456.1); no Gold; no battlefield of its own. Depends on no unruled reading. 811.1.d.2 CORRECTED 2026-09-06 (docs/phase0/walks/2026-09-06-issue89-tournament-corpus.md, issue #89's extra task). This entry recorded the inconsistency between tideturner-mega-mech-swap and lillia-smoke-mirrors-sprite-relay and declined to pick a side, which was the right instinct and the wrong conclusion: 811.1.d.2.a works Smoke and Mirrors by name and settles it per target. Its own phrasing — that the exception 'applies on its face, since the spell is DEFINED by choosing units at different locations' — was also too broad: only the SECOND target escapes, the first must be at the hiding battlefield. All three entries now state the same rule. The declared prices are unchanged; no class and no quantity moved."
+}

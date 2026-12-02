@@ -1,0 +1,66 @@
+{
+  "id": "maduli-the-list-might-gate",
+  "name": "Maduli's move costs a Power and no exhaust, so 'I can't be readied' costs him nothing — and The List opens his gate by shrinking the garrison",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-144",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E7 P1 M6. 'I can't be readied. :rb_rune_chaos:: Move me to an occupied enemy battlefield if my Might is greater than the total Might of enemy units there.' In zero entries before this walk."
+    },
+    {
+      "card": "UNL-138",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Chaos gear, E1. 'As you play this, name a tag. :rb_exhaust:: Give a unit with the named tag -2 :rb_might: this turn.' In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Any legend with Chaos among its two domains (103.2.b.3) — 16 names: Loose Cannon (OGN-251), Unforgiven (OGN-259), Swift Scout (OGN-263), Bounty Hunter (OGN-267), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Blade Dancer (SFD-195), Prodigal Explorer (SFD-199), Battle Mistress (SFD-203), Bloodharbor Ripper (UNL-185), Gloomist (UNL-193), Scorn of the Moon (UNL-197), Voidreaver (UNL-201), Master of Shadows (VEN-143), Soul's Reflection (VEN-151), Heart of the Tempest (VEN-155).",
+      "1 Chaos Power per move, and the named tag chosen when The List is played — one tag per copy, fixed for the game."
+    ],
+    "notable": [
+      "THE DRAWBACK IS FREE, AND THAT IS THE FINDING. 'I can't be readied' looks crippling: 143.4 has him enter exhausted and nothing can ever stand him up, so his Standard Move — whose cost is his own exhaust (144.2, 421.3.a) — is gone for good. But his printed ability's cost is ONE CHAOS POWER and no exhaust, so it is unaffected; and combat does not read exhaustion at all (466.2.c.3 designates by presence, 467.2.b sums Might, neither filters by state, #61). A permanently exhausted 6-Might body that moves by ability is a fully functional attacker.",
+      "AND HE ARRIVES AS THE ATTACKER, REPEATEDLY. The ability is an effect move, so 190.3.a.1 applies Contested and 466.2.c.1 makes you the Attacker; 810.1.c.3 confirms [Ganking] was never needed, since it only widens the Standard Move. There is no once-per-turn clause on the ability, so he moves as often as you can pay — 381 confines that to your own Main Phase in an Open State.",
+      "THE GATE IS A TOTAL, WHICH IS WHY A -2 IS WORTH MORE THAN A +2. 'if my Might is greater than the total Might of enemy units there' — a garrison of three 3-Might bodies is 9 and shuts a 6-Might Maduli out. The List takes one of them to 1, which is -2 off the total; 479.4.e.2.a applies increases first and decreases LAST, so the reduction always wins the race against a pump, and 143.2.c keeps a floorless reduction honest ('If a unit's Might is ever less than 0, it is treated as 0 when referenced by spells and abilities' — it reads as 0 but is not 0).",
+      "WINNING THE GATE IS WINNING THE COMBAT. The same inequality that lets him in — his Might above their summed Might — is what 467.2.b and 467.2.c read at the damage step, so a legal move is by construction a combat he wins outright unless they reinforce in response.",
+      "THE LIST'S TAG IS NAMED ONCE AND FOR THE GAME. 'As you play this, name a tag' is chosen during the play steps, so a copy that named Poro is dead against a Mech board. Three copies (103.3.b) is three tags; the -2 is once per turn per copy (the exhaust, readied by 416.3.a), and it lasts only 'this turn', which is fine because Maduli's gate is checked as the ability resolves.",
+      "381 also means neither half reaches the opponent's turn: The List carries no [Action] or [Reaction], and neither does Maduli's move. This is a Main Phase engine, and the opponent gets a full turn to rebuild the garrison in front of him."
+    ]
+  },
+  "steps": [
+    "Play The List (1 Energy), naming a tag the opponent's deck is built on.",
+    "Play Maduli the Gatekeeper (7 Energy + 1 Chaos Power). He enters exhausted (143.4) and can never be readied — which costs him nothing.",
+    "In your Main Phase, exhaust The List: give an enemy unit with the named tag -2 Might this turn (479.4.e.2.a applies the decrease last).",
+    "Check the gate: Maduli's 6 against the enemy garrison's new summed Might.",
+    "Pay 1 Chaos Power and move him to that battlefield. 190.3.a.1 applies Contested; 466.2.c.1 makes you the Attacker.",
+    "The combat resolves on the same inequality the gate tested (467.2.b, 467.2.c), so he wins it unless they reinforce."
+  ],
+  "terminatesIn": "engine — one gated attack per Chaos Power, every Main Phase, with The List shaving 2 off the garrison once a turn; nothing here scores by itself",
+  "netPerIteration": "-1 Chaos Power, one enemy garrison entered by a 6-Might attacker whose Might exceeds their total",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Body / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "144.2: 'Exhausting the Unit is the Cost for this action.' 421.3.a: 'The Cost is Exhausting one or more Units.' 143.4: 'Units enter the Board exhausted.' 190.3.a.1: 'Units moving to or being played to a battlefield apply Contested status...' 466.2.c.1: 'The Attacker is the player whose unit(s) applied the Contested status to the Battlefield.' 810.1.c.3: 'It does not give additional abilities or activations of Movement, only new options for the Standard Move.' 381: 'All Activated Abilities can only be activated on the appropriate Player's Turn and during an Open State.' 479.4.e.2.a (increases apply first, decreases last). 143.2.c: 'If a unit's Might is ever less than 0, it is treated as 0 when referenced by spells and abilities, and when summing Might to be assigned as damage in the Combat Damage Step.' 467.2.b: 'Sum the Might of all Defending Units.' 416.3.a: 'A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173. UNL-144 Maduli the Gatekeeper and UNL-138 The List were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.3, 103.3.b, 143.2.c, 143.4, 144.2, 190.3.a.1, 381, 416.3.a, 421.3.a, 466.2.c.1, 466.2.c.3, 467.2.b, 467.2.c, 479.4.e.2.a, 810.1.c.3 opened in the Core Rules file. Both cards legal in both formats; neither is Signature. No unruled reading. The first notable is the reusable half: a printed 'I can't be readied' only costs a unit what its EXHAUST would have bought, and a unit whose abilities have no exhaust in their costs loses nothing at all."
+}

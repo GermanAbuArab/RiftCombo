@@ -3,7 +3,7 @@
 > Moved verbatim from `CLAUDE.md` by #274 (2026-10-06). Read before editing `data/synergies.json` or a synergy predicate.
 
 ## Synergies (#22)
-- `data/synergies.json` is a SEPARATE file and must stay separate. `combos.json`'s whole value is that every row in it was walked by hand; a text-matched row in there destroys that invariant.
+- `data/synergies.json` is a SEPARATE file and must stay separate. The combo catalogue's (`data/combos/`) whole value is that every row in it was walked by hand; a text-matched row in there destroys that invariant.
 - The unit is a PATTERN: one `anchor` base code plus a `partner` predicate over the pool. The rule is hand-verified once and carries `basis.rules` (Core Rules paragraphs), optional `basis.readings` (R-numbers from issue #11) and `basis.combos` (the verified entries it was extracted from). The instances are text matches. **Regla verificada, instancias por texto** — the UI says so in its own words and never presents a pair as a combo.
 - **Print the whole match list and read it before shipping a rule.** `npm run synergies` prints every list, `-- --match` prints only the fragment each predicate caught, `-- <id>` narrows. A rule whose list you cannot read end to end is written too loosely; `test/synergies.test.ts` caps a rule at 150 matches for that reason.
 - What the predicates are allowed to lean on: 383.4.c.1 and 383.4.d.1 give `"When I conquer…"` / `"When I hold…"` as the standard wording of those trigger categories, and 823.1.b makes [Hunt] both. That is why the hold and conquer predicates are honest rather than guesses.

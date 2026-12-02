@@ -1,0 +1,87 @@
+{
+  "id": "vex-apathetic-gloomist-play-tax",
+  "name": "The only free repeatable stun in the pool, and Eclipse Herald's ready half is dead on the very turn it fires",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-150",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E4 M4. '[Deflect] When an opponent plays a unit while I'm at a battlefield, [Stun] it. They can't move it this turn.' The only stun in the pool with no cost, no per-turn cap and no attack requirement. Also in vex-star-crossed-rebound-stun; the overlap is declared."
+    },
+    {
+      "card": "OGN-059",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E7 P1 M7. 'When you stun an enemy unit, ready me and give me +1 [M] this turn.' 423.1.a.1's own worked example is this card. In no entry before this."
+    },
+    {
+      "card": "UNL-055",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Calm unit, E5 P1 M5. '[Shield] [Tank] When you [Stun] an enemy unit at a battlefield, you may move me to that battlefield.' Its trigger needs the stunned unit to be AT A BATTLEFIELD, which the opponent chooses. In no entry before this."
+    },
+    {
+      "card": "UNL-193",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Calm/Chaos legend, tag Vex. 'When you or an ally hold, you may exhaust me to draw 1.' The only legend whose identity covers both Vex plus Eclipse Herald. In no entry before this."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "tempo-denial"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Gloomist is Calm/Chaos: Vex, Apathetic is Chaos, Vex, Mocking and Eclipse Herald are Calm. 103.1.b breaks on any other legend pairing here.",
+      "Vex, Apathetic must be AT A BATTLEFIELD, not at your base - the location clause is on her, and it is the whole trigger."
+    ],
+    "notable": [
+      "IT IS THE ONLY FREE REPEATABLE STUN, AND THE CHECK WAS THE WHOLE TABLE. Reading all 22 stun producers of issue #61: the spells are one-shot; UNL-133 Blast Cone and UNL-194 Shadow carry an exhaust in the cost; VEN-135 Kennen costs [2] and has two windows; OGN-051, OGN-225, UNL-052 and VEN-120 are 'when you play me' triggers; OGN-200, OGN-238, UNL-176 and UNL-196 are attack triggers. UNL-150 alone has no cost, no cap and no attack requirement. And its location clause is on VEX - 'When an opponent plays a unit while I'm at a battlefield' - not on the unit played, so one Vex taxes every unit the opponent plays anywhere.",
+      "ECLIPSE HERALD'S 'READY ME' IS DEAD ON THE TURN IT FIRES, AND ONLY THE MIGHT IS LIVE. Vex's trigger fires on the OPPONENT'S turn. A ready buys nothing there: the Standard Move needs Priority, which 312.2.a gives only 'when the turn is in a Neutral Open State during their Main Phase'; 144.1.c forbids the action 'during a Showdown or Combat' in any case; and 415.3.a readies him in your own Awakening Phase regardless. What IS live is '+1 [M] this turn', and it is live on exactly the turn that matters, because 465.2.b sums Defending Might in the damage step of the attack he is standing in. N units played means he defends at 7+N. It does not carry to the next turn. This narrows issue #61's R2 rather than contradicting it.",
+      "VEX, MOCKING'S MOVE IS OPPONENT-DEPENDENT, AND TAKING IT CAN COST YOU. Her trigger needs 'an enemy unit at a battlefield', and 355.2.a makes the default play destination 'the controller's Base or a Battlefield the controller controls' - a unit played to their base gives her nothing. And if it was played to a battlefield THEY control and you take the move, 190.3.a applies Contested keyed on your unit's controller, so 464.2.c.1 makes YOU the Attacker on THEIR turn, and 814.1.d switches [Shield] off, since its '+1 while I'm a defender' needs the Defender designation. Take the move onto your own battlefields; decline it onto theirs.",
+      "[TANK] AND [DEFLECT] ARE NOT PROTECTION AND ARE NOT COUNTED AS SUCH. [Tank] ('I must be assigned combat damage first') only reorders 465.2.c's assignment; [Deflect] makes the opponent pay a rune to CHOOSE Vex, which does not touch combat damage at all. Neither is claimed as a payoff here.",
+      "ARITHMETIC WITH THE QUANTITIES DECLARED. Vex, Apathetic costs 4 Energy and by 143.4 her trigger starts the turn after she lands. From then, per unit the opponent plays: one stun, 0 Energy, 0 cards, no cap. Three units played on their turn gives Eclipse Herald +3 Might for that turn and three bodies that deal no combat damage (423.1.b), one of which also cannot walk ('They can't move it this turn'). Gloomist converts your Holds into cards at one per turn, since her ability costs her own exhaust (414.1.b, 415.3.a).",
+      "THE \"OR AN ALLY\" HALF OF UNL-193 IS 2V2 ONLY (issue #118, walked 2026-09-06). Gloomist reads \"When you or an ally hold, you may exhaust me to draw 1\", and this entry uses only the \"you hold\" half. An ally exists only in 489, 2v2 (Magma Chamber): 489.1 four players, 489.5.c.1 alternating teams, 489.3 \"Victory Score: 11\" against 194.3's default 8, 489.8.d \"Points are shared by a team\". 489.8.c says outright \"Control is not shared\", and 469.2 defines Hold as maintaining Control of a battlefield \"during their Beginning Phase\", so the ally's Hold is theirs, fired on their turn by 315.2.b.2. IT DOES NOT DOUBLE THE TRIGGER, WHICH IS THE CORRECTION TO ISSUE #118's FINDING E. The cost is \"you may EXHAUST me\", and 315.1.b readies your legend only in YOUR Awakening — nothing readies it in between — so across a full team round-trip you get exactly ONE activation whether it comes from your own Hold or your ally's. What the clause actually buys is a CHOICE of window (decline your own Hold in your Beginning Phase and take the ally's later in the round) and an insurance policy for the turn you control no battlefield at all and therefore never Hold. 2v2 also brings 489.8.b and 469.1.a, which disqualify from your team's scoring any battlefield your teammate controlled during your Beginning Phase. In the Duel (485) this entry is written for, the clause is dead text. Nothing about this entry's class, quantities or steps changes."
+    ]
+  },
+  "steps": [
+    "Play Vex, Apathetic (4 Energy) and get her to a battlefield; 143.4 makes her enter exhausted, so the trigger is live from the following turn.",
+    "Play Eclipse Herald (7 Energy + 1 Power) at that same battlefield - his +1 Might only helps where he is standing when the damage step runs.",
+    "On the opponent's turn, every unit they play triggers Vex: stun it, and they cannot move it this turn.",
+    "Each of those stuns readies Eclipse Herald and gives him +1 Might this turn. The ready is dead now (312.2.a, 144.1.c, 415.3.a); the Might is what you keep for this turn's combat.",
+    "If the stunned unit landed at a battlefield you control, take Vex, Mocking's move to it; if it landed at one they control, decline - 190.3.a with 464.2.c.1 would make you the Attacker on their turn.",
+    "In the damage step the stunned bodies contribute nothing (423.1.b) and Eclipse Herald defends at 7 plus the number of stuns (465.2.b).",
+    "At step 3d of cleanup the stuns clear (423.1.a.2) and the Might expires. Next turn the tax runs again for nothing."
+  ],
+  "netPerIteration": "one free stun per unit the opponent plays, worth +1 Might on Eclipse Herald for that turn and one enemy body that neither fights nor walks - 0 Energy and 0 cards per stun",
+  "terminatesIn": "engine only - the ceiling is how many units the opponent chooses to play, 423.1.a.1 stops a body being stunned twice, 423.1.a.2 clears the state at cleanup 3d, and nothing in the line gains a point",
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Lente de stun y exhaust enemigo - issue #61 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/61",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-stun-lens-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-stun-lens-candidates.md), issue #61 candidate 4, REWRITTEN. OGN-059 Eclipse Herald, UNL-055 Vex, Mocking and UNL-193 Gloomist appeared in NO entry before this; UNL-150 Vex, Apathetic is in vex-star-crossed-rebound-stun and the overlap is declared - that entry MANUFACTURES the replay Vex taxes and is mono-Chaos, while this one is the payoff side of the same trigger. THE WALK'S CORRECTIONS to #61: the hunt counted Eclipse Herald's 'ready me' as part of the payoff, and it is dead on the turn it fires (312.2.a, 144.1.c, 415.3.a) - only the '+1 [M] this turn' is live, and it is live in the right combat by 465.2.b; and it presented Vex, Mocking's move as free upside, when taking it onto a battlefield the opponent controls makes YOU the Attacker on THEIR turn (190.3.a, 464.2.c.1) and switches [Shield] off (814.1.d). The uniqueness claim was checked by reading all 22 stun producers of #61's own table rather than by grep. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.1.b, 143.4, 144.1.c, 190.3.a, 312.2.a, 355.2.a, 414.1.b, 415.3.a, 423.1.a.1, 423.1.a.2, 423.1.b, 464.2.c.1, 465.2.b, 465.2.c, 814.1.d. Ban check: none of the four carries a [BANNED marker in data/corpus_flat.txt. Trap check: no attack designation is claimed as a payoff, and where one would arise the entry says to decline the move; no [Repeat]; no [Temporary]; no token; no recall; no Gold; no battlefield of its own. Depends on no unruled reading. REFINED 2026-09-06 (issue #118, docs/phase0/walks/2026-09-06-2v2-showdown-action-lens.md): one notable added for the uncatalogued \"or an ally hold\" half of the legend, with 489.1, 489.3, 489.5.c.1, 489.8.b, 489.8.c, 489.8.d, 469.1.a, 469.2, 315.1.b and 315.2.b.2 opened. The walk corrects the issue's claim that the clause doubles the trigger's frequency: the exhaust cost plus 315.1.b cap it at one activation per team round-trip. No change to class, quantities or steps."
+}

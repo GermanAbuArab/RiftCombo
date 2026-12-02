@@ -1,0 +1,87 @@
+{
+  "id": "hidden-blade-tactical-retreat-linked-instruction-draw",
+  "name": "359.3.e.14.b: a plain second sentence executes even when the first instruction's action was REPLACED - so save your own unit from your own Hidden Blade and still draw 2",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-213",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Order spell, E2 P1. '[Hidden] (Hide now for :rb_rune_rainbow: to react with later for :rb_energy_0:.) [Action] (Play on your turn or in showdowns.) Kill a unit at a battlefield. Its controller draws 2.' Riot uses this card for all three of 359.3.e.14's worked examples. The second sentence references the UNIT, never the kill action - which is the whole line."
+    },
+    {
+      "card": "UNL-175",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Order spell, E2. '[Reaction] (Play any time, even before spells and abilities resolve.) Choose a friendly unit. The next time it would die this turn, heal it, exhaust it, and recall it instead.' A replacement, not a removal - which is exactly the distinction 359.3.e.14.a and 359.3.e.14.b turn on."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both spells are mono-Order, so 103.2.b.3 admits them under any legend with Order among its two domains - measured over data/cards.json those include OGN-253 / OGN-302 Hand of Noxus (fury/order), OGN-261 / OGN-306 Radiant Dawn (calm/order), OGN-265 / OGN-308 Herald of the Arcane (mind/order), OGN-269 / OGN-310 The Boss (body/order), SFD-197 / SFD-247 Emperor of the Sands (calm/order), SFD-201 / SFD-249 Chem-Baroness (mind/order), SFD-205 / SFD-251 Grand Duelist (body/order), UNL-203 / UNL-237 Keeper of the Hammer (body/order) and VEN-153 / VEN-196 Matriarch of War (body/order).",
+      "Neither is a Signature card (checked against data/cards.json), so 103.3.d.2 imposes no legend, and neither is banned or restricted in either format.",
+      "Hidden Blade says 'a unit at a battlefield', so the body you aim at must be standing at one - not at your base."
+    ],
+    "notable": [
+      "THE RULE, AND RIOT WORKS IT ON THIS CARD THREE TIMES. 359.3.e.14 defines linked instructions - 'Hidden Blade reads \"Kill a unit at a battlefield. Its controller draws 2.\" The \"its\" in the second instruction references the unit in the first, so the two instructions of the spell are linked.' Then 359.3.e.14.b: 'If the Game Action performed in an earlier linked instruction is Negated, this will not affect the later linked instruction, unless the later linked instruction directly references the Game Action being performed. An instruction is Negated if the event its execution generates is replaced or skipped, or if the game action can’t be performed because of a reason other than it being Ignored', with 'The later linked instruction doesn't reference an action directly, so it will execute even if the kill action of the earlier linked action is negated.' 359.3.e.13 through .e.14.c are cited by no entry and no synergy rule in this project.",
+      "SO THE LINE IS: AIM IT AT YOUR OWN SAVED BODY. Tactical Retreat replaces the death with heal-exhaust-recall; the kill action is replaced, not ignored; and 'Its controller draws 2' - you - executes anyway. Two Energy for two cards and a unit you keep. The [Hidden] mode makes it cheaper still: 811.1.b plays a hidden card 'ignoring its base cost', so from the turn after the hide, Hidden Blade is 0 Energy and the whole line costs the 2 Energy of Tactical Retreat.",
+      "AND 359.3.e.14.a IS THE TRAP THAT KILLS THE OBVIOUS VARIANT. 'In order for a later linked instruction to execute, its earlier linked instruction must have executed or been negated. If the earlier linked instruction is Ignored, the later linked instruction will also be Ignored. If any individual target of an earlier linked instruction is ignored, it will also be ignored by any later linked instruction', with Riot's own case: 'If the chosen unit changes zones or moves to base in reaction to Hidden Blade, the spell will mistarget and the first instruction will be ignored ... the unit's controller will not draw 2.' A bounce, a recall or a move in response gives you NOTHING. The save must REPLACE the death while the unit stays a legal target - which is what Tactical Retreat does and what a Recall-in-response does not.",
+      "THE PAIR RIOT CONTRASTS IS THE READING TO CARRY. Its second example at 359.3.e.14.b is Deathgrip: 'Kill a friendly unit. If you do, give +[M] equal to its Might to another friendly unit this turn.' - 'If the friendly unit in question is not killed by Deathgrip because its death is replaced with another event, the later linked instruction will not execute because \"if you do\" directly references the game action.' So 'X. Then Y.' survives a replacement and 'X. If you do, Y.' does not. That is a general split across the whole pool, decided by three words.",
+      "IT ALSO WORKS ON THE OPPONENT'S HIDDEN BLADE, AND THAT IS WORTH KNOWING BEFORE YOU SAVE. If they aim it at your unit and you replace the death, 'Its controller draws 2' still resolves - and the controller is YOU. Saving into their Hidden Blade is a two-card profit; bouncing out of it is zero, because 359.3.e.14.a ignores the whole spell.",
+      "THE COST IS THE POSITION. 457 sends the saved body to the BASE without a Move, so any 'While I'm at a battlefield' text switches off, 460.1 leaves its other statuses alone, and 315.1.b readies it only at your next Awakening. If it was the last body at a battlefield you controlled, 323.5 strips that battlefield at the next Cleanup. Two cards for a turn of tempo.",
+      "AND THE SAVE IS A ONE-SHOT PER CARD. Tactical Retreat says 'The next time it would die this turn', so one replacement per copy; three copies (103.3.b) are three uses. Zhonya's Hourglass and Guardian Angel are the Calm alternatives if the deck can afford a second domain.",
+      "A DELAYED WOULD-DIE SHIELD IS ENDED BY A BOUNCE, NOT ONLY BY REMOVAL, AND NO SHIELD ENTRY SAID SO (upgrade 2026-09-12, #187 batch 9). 391.5 defines a Delayed LINKED Ability as one that references the generating ability or the Game Objects it affects *\"instead of a window of time\"* - which is what a *\"Choose a friendly unit. The next time it would die this turn\"* shield is, against a *\"the next spell you play this turn\"* delay, which IS a window of time and falls under 392 instead. **391.5.a then has teeth: *\"If that Ability affects a Game Object, the Delayed Linked Ability`s window will be as long as that Game Object is in an appropriate zone.\"*** So returning the shielded body to hand CLOSES the window - and 359.3.e.4 makes the body that comes back a different object, so replaying it does not restore the shield. The cheapest answer in the pool is `OGN-169 Gust` at one Energy; see `windsinger-gust-bounce-as-a-counterspell`, which reaches the same paragraph from the opposite side. Note which half applies before citing 391.5 at all: this project nearly published it against Ravenborn Tome and Raging Firebrand, whose delays are windows of time and therefore 392."
+    ]
+  },
+  "steps": [
+    "Hide OGN-213 Hidden Blade face down at a battlefield you control for one rainbow (811.1.b). From the following turn it is playable for 0 Energy.",
+    "Have a friendly unit standing at a battlefield - Hidden Blade's clause is 'a unit at a battlefield'.",
+    "Play UNL-175 Tactical Retreat (2 Energy, [Reaction]) choosing that unit: the next time it would die this turn, it is healed, exhausted and recalled instead.",
+    "Play Hidden Blade, targeting your own saved unit. Its first instruction attempts to kill it.",
+    "Tactical Retreat REPLACES the death - the unit is a legal target throughout, so 359.3.e.14.a's mistarget case never arises and the first instruction executed.",
+    "359.3.e.14.b: the second instruction, 'Its controller draws 2', does not reference the kill action, so it executes. You draw 2.",
+    "The unit is at your base, exhausted (457, 460.1); 315.1.b readies it at your next Awakening. If it was your last body at that battlefield, 323.5 strips it at the next Cleanup.",
+    "Never substitute a bounce or a recall for the save: 359.3.e.14.a ignores the whole spell if the unit stops being a legal target, and you draw nothing."
+  ],
+  "netPerIteration": "two cards for 2 Energy and a turn of one unit's tempo, with the unit kept",
+  "terminatesIn": "engine only - nothing here scores. Three copies of each (103.3.b), one replacement per Tactical Retreat, and one facedown per battlefield with two battlefields on a Duel table (811.1.b, 487.4)",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 359.3.e.14.b",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "If the Game Action performed in an earlier linked instruction is Negated, this will not affect the later linked instruction, unless the later linked instruction directly references the Game Action being performed. An instruction is Negated if the event its execution generates is replaced or skipped, or if the game action can’t be performed because of a reason other than it being Ignored."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 359.3.e.14.b worked examples",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "The later linked instruction doesn’t reference an action directly, so it will execute even if the kill action of the earlier linked action is negated. Example: Deathgrip reads “Kill a friendly unit. If you do, give +[M] equal to its Might to another friendly unit this turn.” If the friendly unit in question is not killed by Deathgrip because its death is replaced with another event, the later linked instruction will not execute because “if you do” directly references the game action."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 359.3.e.14.a",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "In order for a later linked instruction to execute, its earlier linked instruction must have executed or been negated. If the earlier linked instruction is Ignored, the later linked instruction will also be Ignored. If any individual target of an earlier linked instruction is ignored, it will also be ignored by any later linked instruction."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #187, sub-rule lane 100-499; from the filtered probe). 359.3.e.13, 359.3.e.14, 359.3.e.14.a, 359.3.e.14.b and 359.3.e.14.c are cited by no entry and no synergy rule in this project, and all three of 359.3.e.14's worked examples name OGN-213 Hidden Blade, with the contrast case naming SFD-163 Deathgrip. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 103.3.b, 103.3.d.2, 315.1.b, 323.5, 359.3.e.14, 359.3.e.14.a, 359.3.e.14.b, 457, 460.1, 487.4, 811.1.b. REPORT TO THE MANAGER: the general split is three words wide - 'X. Then Y.' executes even when X's game action was REPLACED, while 'X. If you do, Y.' does not, because only the second directly references the action; and BOTH are switched off if the first instruction is IGNORED (a mistarget), which is 359.3.e.14.a. That reaches every save card in the pool from a direction the catalogue has not used. Distinct from renata-time-warp-ekko-refresh and katarina-reckless-hidden-blade, neither of which cites 359.3.e.14, and from spirit-wheel-tactical-retreat-reaction-draw. Trap check: a bounce or recall in response gives nothing (359.3.e.14.a); the save costs the position under 457 and 323.5 and the entry says so; one replacement per Tactical Retreat; no unruled reading.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Have a friendly unit standing at a battlefield - Hidden Blade's clause is 'a unit at a battlefield'"
+  }
+}

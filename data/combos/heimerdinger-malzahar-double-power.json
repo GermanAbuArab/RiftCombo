@@ -1,0 +1,76 @@
+{
+  "id": "heimerdinger-malzahar-double-power",
+  "name": "Heimerdinger copies Malzahar — a second body-to-Power conversion each turn",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-111",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Mind unit, E3 P1 M3. Malzahar's exhaust is part of the ability's cost, so it is one of the '[exhaust] abilities' Heimerdinger has. Using it exhausts HEIMERDINGER and kills a friendly permanent of your choice."
+    },
+    {
+      "card": "OGN-113",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Mind unit, E4 M3. 'Kill a friendly unit or gear, exhaust: [Action] — [Add] 2 rainbow.' No restriction clause, so R30 does not apply."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mono-Mind: any Mind legend."
+    ],
+    "notable": [
+      "THE CEILING IS FUEL, NOT THE ABILITY. Every activation eats one of your own units or gear, so the output is +2 rainbow Power per body, twice a turn instead of once. A token maker is what makes it worth the second activation — the Recruits of heimerdinger-vanguard-armory-recruits are the obvious feed, but that pairing is Mind/Order and this one is mono-Mind, so they are alternatives rather than a stack.",
+      "167 — 'Every player's Rune Pool empties at the start of each player's Main Phase and the end of each player's turn.' The Power has to be made and spent inside the same Main Phase or it is gone, which is the same trap platewyrm-egg-defender-gate had to be corrected for.",
+      "The ability is [Action], so it also works in showdowns on either player's turn (806.1.c.1), and its own reminder says abilities that add resources cannot be reacted to.",
+      "143.4 — Heimerdinger enters exhausted, so the second conversion starts the turn after he lands.",
+      "Malzahar is one of the twelve printings in the pool that make Power WITHOUT recycling a rune, which is the exception battle-mistress-gold-refund had to be rewritten for. Doubling him doubles a source that does not feed rune-recycle triggers."
+    ]
+  },
+  "steps": [
+    "Malzahar, Fanatic and Heimerdinger, Inventor both on the board and ready.",
+    "Main Phase: kill a friendly unit or gear and exhaust Malzahar — [Add] 2 rainbow Power.",
+    "Kill a second friendly unit or gear and exhaust Heimerdinger, using his copy of the same ability — [Add] 2 more.",
+    "Spend it this Main Phase (167)."
+  ],
+  "netPerIteration": "+2 rainbow Power per friendly permanent killed, twice per turn instead of once",
+  "terminatesIn": "engine only — 4 rainbow Power a turn if you have two spare bodies, and nothing at all if you do not",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube - gyroseanplays, \"Going Infinite in Mel is INSANE! (but kinda complicated)\", 7.091 views",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=_a8Osr36BX0&t=237",
+      "date": "2026-08-14",
+      "quote": "[3:57] going to use Heimerdinger's uh effect to [3:59] tap him and copy Malzahar's tap ability, [4:03] which says kill a friendly unit, add two [4:05] power. I'm going to kill the Bubblebot, [4:08] adding two power.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Internet mining lens — issue #46 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/46",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md), issue #46 section 1. The smallest of the three Heimerdinger entries and the one with the clearest bound: the ability is free to copy, the bodies it eats are not. Cross-references sprite-fountain-malzahar-jayce, which already uses Malzahar as a bodies-into-Power converter; this doubles its rate. The source's own deck needs Heimerdinger to be a Mech for unrelated reasons ('Heimerdinger needs to be a mech' at [3:53]) — that is a requirement of their Mel shell, not of this pairing, and it is deliberately not in the prerequisites. Card text verbatim from data/corpus_flat.txt. Depends on no unruled reading."
+}

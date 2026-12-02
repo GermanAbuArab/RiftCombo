@@ -1,8 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { loadCatalogue } from "../src/load.js";
 
 /**
- * Every `basis.combos` id in `data/synergies.json` has to resolve to an entry in `data/combos.json`.
+ * Every `basis.combos` id in `data/synergies.json` has to resolve to an entry in `data/combos/`.
  *
  * Written 2026-09-12 because a synergy lane caught itself writing two of those ids FROM MEMORY, and
  * both were invented. Nothing in the project validated them: the rules file, the card codes, the rule
@@ -19,15 +20,13 @@ import { describe, expect, it } from "vitest";
  * is asserted here.
  */
 const root = new URL("..", import.meta.url);
-const combos = JSON.parse(readFileSync(new URL("data/combos.json", root), "utf8")) as {
-  combos: { id: string }[];
-};
+const combos = loadCatalogue();
 const synergies = JSON.parse(readFileSync(new URL("data/synergies.json", root), "utf8")) as {
   synergies: { id: string; basis?: { combos?: string[] } }[];
 };
 
 describe("synergy rules cite entries that exist", () => {
-  it("resolves every basis.combos id against data/combos.json", () => {
+  it("resolves every basis.combos id against data/combos/", () => {
     const ids = new Set(combos.combos.map((c) => c.id));
     const bad: string[] = [];
     let checked = 0;

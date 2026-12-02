@@ -1,0 +1,85 @@
+{
+  "id": "herald-of-scales-gemdragon-drakehound-net-positive",
+  "name": "A floored DISCOUNT and an unfloored REFUND are different objects — together they make the pool's cheapest Dragon pay you to cast it",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-140",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E4 M3. 'Your Dragons' Energy costs are reduced by :rb_energy_2:, to a minimum of :rb_energy_1:.' A DISCOUNT with a floor, and 356.4.e is explicit that the floor 'applies only to that discount'. It is also a Dragon-cost reducer that touches nothing else in the deck, so it is only as good as the Dragon count."
+    },
+    {
+      "card": "UNL-104",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E8 M8, itself a Dragon. 'When you play me or another Dragon, ready up to 2 runes.' This is a REFUND, not a discount: 164.2.a gives a rune '[Reaction][>] [E]: Add [1]', so two readied runes are two Energy back AFTER the cost was paid. No floor can reach it and 356.6 has nothing to floor."
+    },
+    {
+      "card": "SFD-006",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Fury unit, E3 P1 M3, tagged Dog, Dragon and Noxus. 'I enter ready.' The cheapest Dragon in the pool, so it is the one the floored discount takes all the way down — and its own body dodges 143.4, so it can pay 144.2's exhaust and walk the turn it lands."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Herald of Scales and Gentle Gemdragon are mono-Body and Eager Drakehound is mono-Fury, so 103.2.b.1 needs a Fury/Body legend: OGN-249 / OGN-300 Relentless Storm, SFD-183 / SFD-241 Purifier, UNL-183 / UNL-227 Pridestalker, or VEN-141 / VEN-190 Butcher of the Sands. None of the three cards is Signature, so 103.3.d.2 imposes nothing and all four names are open."
+    ],
+    "notable": [
+      "THE ARITHMETIC, ON EAGER DRAKEHOUND. Printed E3 + 1 Fury Power. Herald of Scales takes the Energy to max(1, 3 − 2) = 1. Gentle Gemdragon's trigger then readies two runes, which 164.2.a turns back into 2 Energy. Net: you pay 1 Energy and 1 Fury Power, and you get 2 Energy back — the body is Energy-POSITIVE, and the only real cost is the Power.",
+      "AND THE FLOOR IS EXACTLY WHY THE TWO CARDS ARE NOT REDUNDANT. 356.4.e: 'If a discount applies a minimum cost, that minimum applies only to that discount.' A second Herald of Scales would floor at 1 again and buy nothing on a 3-Energy body; the Gemdragon's refund is not a discount at all, so no minimum can see it and it is worth a flat 2 Energy on every Dragon in the deck, cheap or expensive.",
+      "THE REFUND FIRES ON THE GEMDRAGON ITSELF. 'When you play me or another Dragon' — so its own E8, taken to E6 by the Herald, is refunded 2 the moment it lands: net E4 for an 8 Might body.",
+      "AND ON THE EXPENSIVE END IT IS A FLAT 4. `UNL-118 Elder Dragon` at E12 + 4 Power becomes E10 paid and 2 back, i.e. E8; `OGN-142 Mountain Drake` at E9 becomes E7 paid and 2 back, i.e. E5 for a 10 Might body. The floor never engages above E3, so the pair is worth exactly 4 Energy on every Dragon printed at E4 or more.",
+      "'READY UP TO 2 RUNES' IS BOUNDED BY WHAT YOU EXHAUSTED. 416.1.b: 'A Unit that is already Ready cannot be Readied again', and the same is true of a rune — a turn in which you have spent fewer than two runes gets less than the full refund. On a curve where the Dragon itself is the turn's big play, the runes are exhausted, so the refund is real.",
+      "EAGER DRAKEHOUND IS ALSO A DOG. Its tags are Dog, Dragon and Noxus, so a single E1 body counts for `UNL-046 Friendship`, `UNL-167 Starhound`, `UNL-168 Undying Loyalty` and `UNL-177 Ivern, Friend to All` as well as for every Dragon rule — and no card in the pool carries two of Bird/Cat/Dog/Poro, so it is the cheapest way to fill the Dog slot in any deck that also wants Dragons.",
+      "AND IT IS WHAT TURNS `SFD-094 Direwing` ON: 'I enter ready if you control another Dragon' costs E1 here to satisfy. This entry is the ramp; `direwing-dune-drake-ready-attacker` is one of the things the ramp pays for.",
+      "IT DOES NOT SCORE. Nothing in Fury or Body converts a rune refund into points; the product is bodies on the board a turn or two earlier than the curve allows."
+    ]
+  },
+  "steps": [
+    "Play Herald of Scales (E4). From now on every Dragon in the deck costs 2 Energy less, floored at 1 by its own clause.",
+    "Play a Dragon. Pay max(1, printed − 2) Energy plus its printed Power in full — the discount is written on Energy only.",
+    "If Gentle Gemdragon is already on the board, its trigger fires on that play: ready up to 2 runes. 164.2.a lets each of them pay 1 Energy again this turn.",
+    "For Gentle Gemdragon's own entry, the order is the other way round and still works: the Herald takes it from E8 to E6, and its own 'when you play me' trigger refunds 2 of that.",
+    "On Eager Drakehound the net is +1 Energy for the turn: 1 paid, 2 returned, and a 3 Might body that entered ready and can pay 144.2's exhaust to walk to a battlefield immediately.",
+    "The refund does not carry: 167 empties the Rune Pool at the start of your next Main Phase, so the returned Energy has to be spent this turn."
+  ],
+  "terminatesIn": "engine only — a flat 4 Energy off every Dragon printed at E4 or more, and a net gain of 1 Energy on Eager Drakehound; bounded per turn by how many runes were exhausted to ready back, and nothing here scores",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "356.4.e. \"If a discount applies a minimum cost, that minimum applies only to that discount.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "164.2.a. \"[Reaction][>] [E]: Add [1].\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "416.1.b. \"A Unit that is already Ready cannot be Readied again.\""
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-rules-second-pass.md), issue #170",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #170, from `herald-of-scales-dragon-discount` and `gentle-gemdragon-dragon-ready`; SFD-006 Eager Drakehound was in ZERO entries and is the cheapest Dragon in the pool. Card text verbatim from data/corpus_flat.txt; the Dragon population (19 names) was enumerated from data/cards.json by tag. The content is the discount/refund distinction: 356.4.e is usually cited to stop two discounts stacking below a floor, and the constructive reading is that a REFUND is not a discount and no floor reaches it. Trap check: the Power component is stated as unreduced (the Herald's clause says Energy); the refund is bounded by 416.1.b on already-ready runes; 167 is cited so the Energy is not claimed to bank; the Dog tag is checked against the measured fact that no pool card carries two of the four tags."
+}

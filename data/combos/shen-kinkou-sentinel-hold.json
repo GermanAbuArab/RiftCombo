@@ -1,0 +1,62 @@
+{
+  "id": "shen-kinkou-sentinel-hold",
+  "name": "Shen, Leader of the Kinkou Order × Blue Sentinel — the one Sentinel line a second Sentinel breaks",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-138",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E6 P2 M7, [Shield]. 'When I hold, if there is exactly one other unit you control here, you score 1 point.'"
+    },
+    {
+      "card": "UNL-087",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E4 P1 M4, [Shield 2]. 'Your hold effects for holding here trigger an additional time.' Exactly one copy — a second one breaks Shen's condition."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points",
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Mind and Order — OGN-265 Herald of the Arcane, OGS-021 Lady of Luminosity, SFD-201 Chem-Baroness, UNL-199 Deceiver."
+    ],
+    "notable": [
+      "THE SECOND SENTINEL IS A DOWNGRADE, AND THIS IS THE ONLY LINE IN THE CATALOGUE WHERE THAT IS TRUE. Shen's 'if there is exactly one other unit you control here' sits immediately after the trigger condition, so 383.2.a.1 makes it part of the Trigger Condition — 'Any additional conditional statement immediately after the Condition must be true in order for the Condition to be fulfilled.' With two Sentinels there are three of your units at the battlefield, Shen sees two others, and the trigger never reaches the Chain at all: the line goes from 3 points a turn to 1. Every other Blue Sentinel entry (ahri-blue-sentinel-hold, ivern-sentinel-hold, blue-sentinel-trinity-force-hold, nasus-ascended-sentinel-arena-hold) scales with K; this one is pinned at K = 1 and at exactly two bodies on the battlefield.",
+      "Three points a turn from a single battlefield: 1 from the Score itself (471.2 → 473.1, capped at one per battlefield per turn by 472) plus 2 from Shen, whose hold effect fires 1 + K = 2 times under R1 = A with stacking. R2 = A keeps the two ability points outside 472 — card-text 'score 1 point' is a Gain under 194.1.c, not a 471 Score.",
+      "The Sentinel pays a third of its own cost every turn. Its own 'When I hold, [Add] rainbow at the start of your next Main Phase' is one of your hold effects too, so it fires twice: 2 rainbow Power. That Power survives 167, and the reason is the Main Phase's own task order — 316.3 empties every Rune Pool FIRST and 316.4 is where 'at the start of Main Phase game effects take place'. The catalogue has been treating that Power as real since world-atlas-sentinel-gold without ever citing why; 316.2 / 316.3 / 316.4 is why.",
+      "Both bodies defend: Shen is 7 Might with [Shield] (8 defending) and the Sentinel 4 with [Shield 2] (6). Losing either ends the line — the Sentinel takes the multiplier away, and killing the Sentinel also breaks Shen's 'exactly one other unit' the other way, leaving Shen alone and silent.",
+      "In a Duel 315.2.b.2 Holds every battlefield you control, and 487.4 puts two on the table, so a second Shen + Sentinel pair on the other battlefield doubles the rate to 6 points a turn. That is 24 Energy and 6 Power of investment, and it still reaches 8 across two Beginning Phases rather than one — the class stays ENGINE, never BURST.",
+      "Do not try to add a third body for value: any friendly unit that walks to that battlefield switches Shen off. Nothing may be played there either, since 355.2.a makes a battlefield you control a default play location and the token or unit would land in the count.",
+      "WHICH \"other units\" the condition counts: 185.1 + 185.2.b (\"Token units have a Might\") make a Recruit or a Sprite one of the other units you control here, so the line cannot share a battlefield with any token producer. Attached gear is SAFE: 818.1 makes Equip an Activated Ability and an attached card is not a unit, so Shen or the Sentinel may wear Equipment freely (#159, 2026-09-06).",
+      "Time Warp (OGN-122, Mind, legal in Mind/Order) was walked and does NOT close this to 8: one Additional Turn is 3 + 3 = 6. It reaches 8 only at 4 + 4, i.e. holding the SECOND Duel battlefield through both Beginning Phases (487.4, 315.2.b.2) (#159, 2026-09-06)."
+    ]
+  },
+  "steps": [
+    "Get Shen, Leader of the Kinkou Order (6 Energy + 2 Order Power) and exactly one Blue Sentinel (4 Energy + 1 Mind Power) onto the same battlefield and establish Control of it.",
+    "Keep the garrison at exactly those two units. Survive to your Beginning Phase.",
+    "Scoring Step (315.2.b.2): you Hold. That is 1 point (473.1), capped by 472 at one per battlefield.",
+    "Shen's hold effect fires 1 + K = 2 times (R1 = A). Its condition was checked at the Hold and found exactly one other friendly unit here — the Sentinel — so both instances resolve: 2 more points, outside 472 by R2 = A. Three points this turn.",
+    "The Sentinel's own hold effect also fires twice: 2 rainbow Power arrives at 316.4, after 316.3 has emptied the pool.",
+    "Repeat every turn the garrison survives."
+  ],
+  "netPerIteration": "+3 points and +2 rainbow Power per turn, per battlefield held",
+  "terminatesIn": "engine — 3 points a turn from one battlefield; it reaches the Victory Score across turns, never in one event",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule blue-sentinel-hold (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-06 from issue #160. VEN-138 is an uncatalogued partner of blue-sentinel-hold (45 partners, 9 entries carrying UNL-087). Card text verbatim from data/corpus_flat.txt; 383.2.a.1, 471.2, 472, 473.1, 194.1.c, 167, 316.2-316.4 and 315.2.b.2 opened in the Core Rules file. It stands on R1 = A with stacking and R2 = A, both ruled 2026-09-03; no new reading. The formula was checked against its own declared quantities before authoring — 1 + 1 x (1 + 1) = 3, and the class is ENGINE because that never reaches 8 in one scoring event. Trap check: a Hold needs no Attacker designation (807.1.d / 383.4.e / 463); no [Temporary]; no [Repeat]; no recall; no token; nothing recycled; the Sentinel's [Shield 2] is a Might bonus while defending, not a would-die replacement, so 808.1.d.1 does not bite."
+}

@@ -71,7 +71,7 @@ export type ComboStatus = "verified" | "candidate" | "refuted";
  *
  * The cost was not hypothetical and it reached a player. `role: "multiplier"` was authored on THREE
  * `uses` rows and is not a member of this union; nothing checked, because no `Ingredient` is ever
- * written in TypeScript — they are authored in `data/combos.json` and arrive through an unchecked
+ * written in TypeScript — they are authored in `data/combos/` and arrive through an unchecked
  * cast in `src/load.ts`. `web/main.ts` renders `u.role` straight into the route card's sub-line, so
  * three entries showed a reader *"multiplier"* where every other entry using the same card showed
  * *"engine"*.
@@ -99,7 +99,7 @@ export type IngredientRole = (typeof INGREDIENT_ROLES)[number];
  * Where a piece has to be for the line to work. A RUNTIME list with the type derived from it, for
  * the reason `SOURCE_KINDS` below is one: a union that exists only at compile time is checked only
  * where a value is WRITTEN in TypeScript, and no `Ingredient` ever is — they are authored in
- * `data/combos.json` and arrive through an unchecked cast in `src/load.ts`.
+ * `data/combos/` and arrive through an unchecked cast in `src/load.ts`.
  *
  * That is not hypothetical here. `ATTACHED` was in use on 24 `uses` rows across 22 entries, every
  * one an Equipment on a carrier, while this union declared eight members and not that one, and
@@ -140,7 +140,7 @@ export interface Feature {
 /**
  * The kinds a source can carry. A runtime list, and the type is derived from it, because a union that
  * exists only at compile time is checked only where a source is WRITTEN in TypeScript — and none are:
- * they are authored in `data/combos.json` and arrive through a JSON import. `video` (the deck-tech
+ * they are authored in `data/combos/` and arrive through a JSON import. `video` (the deck-tech
  * transcripts of #46 and #62) sat in the catalogue 54 times without ever being declared here, and
  * nothing said so. `test/combos.test.ts` walks every source in the catalogue against this list.
  */
@@ -243,7 +243,7 @@ export interface BodyRequirement {
  * Every key an entry may carry, as a RUNTIME list — the third place in this file that has needed
  * one, after `SOURCE_KINDS` and `ZONES`, and for the identical reason: no `Combo` is ever WRITTEN
  * in TypeScript, so the interface below is never applied to the values it describes. `src/load.ts`
- * reads `data/combos.json` through an unchecked cast, and an EXTRA key is the one shape a cast
+ * reads `data/combos/` through an unchecked cast, and an EXTRA key is the one shape a cast
  * cannot notice at all — a missing key at least breaks a reader eventually.
  *
  * That is not hypothetical. `spinning-axe-factory-recall-inactive-temporary` carried a TOP-LEVEL
@@ -406,7 +406,7 @@ export interface SynergyBasis {
   readings?: string[];
   /** Core Rules paragraph numbers, in the edition synergies.json's `rulesVersion` names (2026-07-16). */
   rules: string[];
-  /** Ids in combos.json this pattern was extracted from. Empty means it stands on the rules alone. */
+  /** Ids in the combo catalogue this pattern was extracted from. Empty means it stands on the rules alone. */
   combos: string[];
 }
 
@@ -414,7 +414,7 @@ export interface SynergyBasis {
  * AUTHORED RULE, TEXT-MATCHED INSTANCES — a weaker guarantee than a Combo and it must be shown as
  * one. The rule itself was walked by hand once against card text and the Core Rules, exactly like a
  * combo. The cards it pairs the anchor with come from running `partner` over the pool: nobody
- * walked those pairs one by one. Never merge these into combos.json.
+ * walked those pairs one by one. Never merge these into the combo catalogue.
  */
 export interface Synergy {
   id: string;

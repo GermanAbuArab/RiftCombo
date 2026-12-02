@@ -1,0 +1,80 @@
+{
+  "id": "adaptatron-treasure-hoard-conquer-buff-faucet",
+  "name": "Adaptatron eats the Gold the same Conquer made it, because 205 puts his kill at RESOLUTION and 340.1 lets you order it second",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-056",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E4 M3. 'When I conquer, you may kill a gear. If you do, buff me. (If I don't have a buff, I get a +1 :rb_might: buff.)' The wording is 'you may X. If you do, Y', which 205's worked example makes a game action performed at RESOLUTION and explicitly not a cost — so the gear only has to exist when this trigger resolves, not when it is finalized."
+    },
+    {
+      "card": "SFD-220",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Colorless battlefield. 'When you conquer here, you may pay :rb_energy_1: to play a Gold gear token exhausted.' Written 'pay X to Y', so 383.3.b makes the 1 Energy the trigger's base cost, paid to finalize — but the Gold itself is played when the trigger RESOLVES, which is what has to happen first."
+    }
+  ],
+  "needs": [
+    "conquer-engine"
+  ],
+  "produces": [
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Adaptatron is mono-Calm and Treasure Hoard is Colorless, so 103.2.b.1 is satisfied by any legend with Calm as one of its two domains. Neither card is Signature."
+    ],
+    "notable": [
+      "THE ORDERING IS THE ENTRY, AND IT IS LEGAL RATHER THAN CLEVER. Both triggers fire off the same Conquer. 383.3.d: 'If more than one Triggered Ability is Triggered simultaneously, then the player that controls the Abilities selects the order to place them on the Chain.' 340.1: 'The newest Finalized Chain Item resolves.' So place Adaptatron's trigger FIRST and Treasure Hoard's SECOND, and the Hoard's resolves first, putting the Gold on the board before Adaptatron looks for a gear.",
+      "AND IT IS THE POSITIVE MIRROR OF A TRAP THIS CATALOGUE ALREADY RECORDS. A resource produced by one trigger can never fund another trigger's 383.3.b BASE COST from the same event, because 383.3.b.1 demands payment at finalization — which is why `monastery-hirana-warmogs-conquer-draw` has to sit out its first Conquer. Adaptatron's kill is not a base cost (205), it is a linked game action at resolution, so the same event CAN feed it.",
+      "205 CUTS THE OTHER WAY TOO, AND THE ENTRY DEPENDS ON IT: 'the later instruction checks whether the game action was performed, not whether a cost was paid'. If the kill is not performed — no gear on the board — the buff simply does not happen and nothing is lost. The 'you may' makes the whole clause optional, so a Conquer with no Gold is never a misplay.",
+      "WHAT THE FODDER COSTS. 1 Energy per Conquer for a Gold that is killed rather than cashed. That is deliberately the cheap side of the trade: 187.5's Gold ability has an exhaust in its cost, so a Gold played EXHAUSTED cannot be cashed until your next Awakening anyway — this line spends a token that was going to be idle for a turn and converts it into a permanent 702 Buff counter now.",
+      "702.3 IS THE CEILING AND IT IS LOW ON ITS OWN. Adaptatron only ever buffs himself, so the second Conquer places nothing (702.3.a). The line is worth one counter per SPEND, not one per Conquer — pair it with a buff spender (Monastery of Hirana, Wallop, Call to Glory, Fae Dragon's Gold clause) or with a payoff that reads the counter without removing it (`OGN-063 Spirit's Refuge`, `OGN-053 Stand United`).",
+      "THE BATTLEFIELD IS NOT GUARANTEED. 487.4.a has each player provide three battlefields and 487.5 randomly selects one, and 103.5.c forbids running duplicates of a name, so Treasure Hoard shows up one time in three.",
+      "AND THE LINE CONSUMES CONQUERS IT DOES NOT PRODUCE. 472 caps Scoring once per battlefield per turn and 348.2.a refuses Control to a player who already has it, so re-conquering the Hoard you hold needs a garrison that leaves.",
+      "204.1.c IS THE FIRST AND CLEANER SOURCE FOR THIS, AND IT CARRIES THE WORKED EXAMPLE: \"On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect. It must be paid to finalize the triggered ability\", with Riot's example being Overzealous Fan - \"When I defend, you may kill me to move an attacking unit to its base\" - and the note that \"in order to finalize the ability to the chain, its controller must kill Overzealous Fan\". 383.3.b says the same thing later in the book. The companion is 204.3.a: a cost appearing in a SPELL, in an ACTIVATED ability, or in a LATER part of a trigger's effect is paid on resolution instead, which is the 205 \"pay X. If you do, Y\" family and the reason the two look alike on the card and behave differently on the chain."
+    ]
+  },
+  "steps": [
+    "Bring Treasure Hoard as one of your three battlefields and get Adaptatron standing where he will take part in the Conquer.",
+    "Conquer the Treasure Hoard. 468.5 establishes Control and 468.5.d makes it a Conquer, so both triggers fire simultaneously.",
+    "Order them under 383.3.d: place Adaptatron's on the Chain first, Treasure Hoard's second. Pay Treasure Hoard's 1 Energy to finalize it (383.3.b.1).",
+    "340.1 resolves the newest item — Treasure Hoard's — and a Gold gear token is played exhausted.",
+    "340.1 then resolves Adaptatron's. The optional game action is available: kill the Gold. 205 checks that the action was performed, and it was, so the linked instruction executes and Adaptatron gets a +1 Might Buff counter.",
+    "Spend that counter on whatever the deck reads it with, and the next Conquer can place another one; leave it in place and 702.3.a refuses the second."
+  ],
+  "terminatesIn": "engine only — one 702 Buff counter per Conquer at the Treasure Hoard for 1 Energy, capped at one at a time by 702.3 unless the deck also spends it; 472 caps the Conquers at one there per turn and nothing here scores",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "205. \"An instruction that requires a player to pay resources or spend counters or XP that does not also have a linked Effect, is not a Cost.\" Example: \"When I attack, you may pay [4][C]. If you do, kill a unit here.\" \"Paying [4][C] in this way is not a cost of the ability, base or otherwise, but a game action being performed by a player. The later instruction checks whether the game action was performed, not whether a cost was paid\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "383.3.d. \"If more than one Triggered Ability is Triggered simultaneously, then the player that controls the Abilities selects the order to place them on the Chain.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "340.1. \"The newest Finalized Chain Item resolves. Execute its game effects in their entirety.\""
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-rules-second-pass.md), issue #170",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #170, from the buff-supply synergy rules; OGN-056 Adaptatron was in ZERO entries. Card text verbatim from data/corpus_flat.txt. The content is the 205 / 383.3.b split read from the constructive side: this catalogue has repeatedly recorded that a same-event resource cannot pay a trigger's base cost, and 205 marks the family where it CAN, because the requirement sits at resolution and 383.3.d plus 340.1 let the controller order it there. Trap check: the ordering is derived from the two paragraphs rather than asserted; 205's second sentence is quoted so the failure mode (no gear, no buff, nothing lost) is stated; 702.3.a is named as the real ceiling and the spenders are listed in a notable rather than added to uses[]; 487.5 and 103.5.c are cited for the battlefield's randomness; `needs: conquer-engine` is declared."
+}

@@ -2,10 +2,11 @@
 import fs from "fs";
 import { EDITIONS } from "./rules-editions.mjs";
 import { parseAsOf, inForce } from "./legality-asof.mjs";
+import { loadCombos } from "./lib/combos.mjs";
 const { asOf, rest: argv } = parseAsOf(process.argv.slice(2));
 // A row's refs resolve in the Core Rules of the edition its rulesVersion names (#645: two are live).
 const RULES=Object.fromEntries(Object.entries(EDITIONS).map(([v,f])=>[v,fs.readFileSync(f.core,"utf8")]));
-const db=JSON.parse(fs.readFileSync("data/combos.json","utf8"));
+const db=loadCombos(process.cwd());
 const C=JSON.parse(fs.readFileSync("data/cards.json","utf8")).cards;
 const leg={entries:inForce(JSON.parse(fs.readFileSync("data/legality.json","utf8")).entries,asOf)}; // as of --as-of, default today (#668)
 const dom={},nm={},sig={}; for(const c of C){dom[c.base]=c.domains||[];nm[c.base]=c.name;sig[c.base]=c.signature;}

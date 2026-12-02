@@ -5,7 +5,7 @@
 // 489.3, the 2v2 mode — "Victory Score: 11".
 //
 // Every BURST and CHAIN in the catalogue was walked against 8, because that is what a Constructed
-// game asks for, and `data/combos.json` carries no format on any of them. Nothing here changes a
+// game asks for, and `data/combos/` carries no format on any of them. Nothing here changes a
 // class or a match: the classes stay as they were authored and this is what the UI says about them,
 // so a player toggling to 2v2 is told that a line reaching 8 is three points short there.
 

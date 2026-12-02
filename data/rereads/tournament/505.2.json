@@ -1,0 +1,4 @@
+{
+  "by": "#716",
+  "why": "No row for 505.2: 10-09 deleted it and its number now holds a longer rule (each iteration's actions \"performed on the same set of cards\", every step said \"with certainty, not just the outcome\", and 505.2.a's fully deterministic loops with an example of a recycle-and-draw loop that is not one). The meaning changed; its 14 citers stay on 07-16 until each loop is re-walked (#716)."
+}

@@ -1,0 +1,69 @@
+{
+  "id": "explosimian-detonation-amplifier-bomb-chain",
+  "name": "Explosimian's three Bombs set off under a Detonation Amplifier — six doubled Bomb Deathknells for 12 damage at one battlefield",
+  "class": "ENGINE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "RAD-094",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E6 M6. 'When I hold, play three Bomb gear tokens to a single battlefield.' The Bombs have [Deploy], which 830.1.b.1 lets go to any battlefield, enemy-occupied ones included, so the hold at YOUR battlefield arms the ENEMY's garrison."
+    },
+    {
+      "card": "RAD-017",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Fury gear, E4 P1, [Deploy]. 'When you play this, you may kill another friendly unit or gear to draw 1. Friendly [Deathknell] effects here trigger an additional time.' A fourth trigger multiplier in the pool, after OGN-236, UNL-029 and UNL-087; its play trigger is also the fuse."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal",
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend's Domain Identity covers Fury and Chaos (103.2.b.4): Explosimian is Chaos, the Amplifier Fury. RAD-141 Hexplosives Expert (Ziggs), the Radiance Bomb legend, is one such legend; any Fury/Chaos legend runs the two cards.",
+      "Explosimian present at a battlefield you hold in your Beginning Phase (383.4.d.2.a), and an enemy garrison at the battlefield the Bombs go to."
+    ],
+    "notable": [
+      "A BOMB IS A DEATHKNELL. 187.12 defines the token: 'A Bomb gear token is a domainless gear token with “[Deploy]” and “[Deathknell][>] Deal 2 to an enemy unit here and kill all other Bombs you control here.”' So the Amplifier's 'Friendly [Deathknell] effects here trigger an additional time' reaches every Bomb at its battlefield, and 808.2 has each instance trigger separately.",
+      "THE COUNT. Explosimian's hold puts Bombs B1, B2, B3 at the enemy's battlefield. In your Main Phase the Amplifier is played there ([Deploy], 830.1.b.1) and its play trigger kills B1 (another friendly gear) to draw 1. B1's Deathknell fires twice; the first execution deals 2 and kills B2 and B3, whose Deathknells fire twice each; the second finds no other Bomb. Six executions of 'Deal 2 to an enemy unit here', each a separate Deal with its own target: 12 damage at that battlefield in 2-point pieces, for 4 Energy + 1 Fury Power that turn, plus the draw.",
+      "WHY THE DEATH COUNTS FOR A TOKEN. 186.1 makes a token cease to exist 'immediately after moving to its new zone', so the Bomb is still killed and sent to the Trash, which is 808.1.d's trigger; 808.1.d.2 puts the trigger on the chain before the move and 808.1.d.3 notes its location first, which is what keeps it 'here' under the Amplifier.",
+      "LIMITS. Each execution needs an enemy unit at that battlefield to target (a [Deflect] unit costs a rainbow per choice, 809.1.b.3); a garrison of one 2-Might body wastes ten. The Amplifier has [Deploy]: 'When an opponent holds here, kill this', so on the enemy's battlefield it is one use unless you take the battlefield. Without the Amplifier the same three Bombs deal 6.",
+      "LEADS, NOT IN THIS ENTRY (walked only on paper in the walk document): RAD-142 Hexplosive Minefield (Fury/Chaos, Ziggs Signature) kills any number of friendly Bombs and plays that many back at end of turn, which would make the chain repeat each turn under one Amplifier; RAD-023 Ziggs, Short-Fused gives 'Abilities of friendly gear' 1 Bonus Damage, which would make each execution 3 (715.2) if a dead token's Deathknell still counts as an ability of friendly gear - an open reading."
+    ]
+  },
+  "steps": [
+    "Have Explosimian at a battlefield you control through the opponent's turn. Your Beginning Phase: it holds, and its trigger plays three Bomb gear tokens to the battlefield where the enemy garrison stands (830.1.b.1).",
+    "Main Phase: play Detonation Amplifier (E4 P1) to that battlefield. Its play trigger kills one Bomb: draw 1.",
+    "That Bomb's Deathknell fires twice (the Amplifier, 808.2): the first execution deals 2 to an enemy unit there and kills the other two Bombs, whose Deathknells fire twice each. Six executions of Deal 2, targets chosen one by one: 12 damage across the garrison."
+  ],
+  "terminatesIn": "12 damage at one battlefield and a draw, once per Amplifier",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "accessed": "2026-11-27",
+      "quote": "187.12: 'A Bomb gear token is a domainless gear token with “[Deploy]” and “[Deathknell][>] Deal 2 to an enemy unit here and kill all other Bombs you control here.”' 808.2: 'Each instance of Deathknell a Permanent may have will trigger separately.' 808.1.d: 'The Trigger for this and similar effects that trigger on their source’s death is the Permanent being Killed and sent to the Trash.' 808.1.d.3: 'Before the card is moved to the Trash, note its location, its attributes, and any other details related to the effect of its triggered ability to process the trigger after it has been Finalized.' 186.1: 'If a token is put into any Non-Board Zone besides the chain, it ceases to exist immediately after moving to its new zone.' 830.1.b.1: 'Deploy grants permission for Gear to be played to any Battlefield, including enemy occupied and open battlefields.'"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Synthesis pass over Radiance 2026-11-27, issue #733 (docs/phase0/walks/2026-11-27-rad-synthesis.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27",
+      "quote": ""
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "SYNTHESIZED 2026-11-27 for #733, the Radiance pass of #200's synthesis method. CANDIDATE, not verified: the card text and the paragraphs above were read on 2026-10-09; the line has not been walked as a game. Load-bearing: that a trigger multiplier adds one instance per copy (R1 = A, ruled for Blue Sentinel and Red Brambleback on issue #11, and the reading ruined-rex-karthus-doubled-deathknell already stands on for OGN-236), applied here to a [Deathknell] on a token. RAD-017 is the pool's fourth trigger multiplier, which the 'exactly FOUR trigger multipliers' line of docs/rules-notes/combos.md now names."
+}

@@ -1,0 +1,78 @@
+{
+  "id": "stare-down-arachnoid-horror-lone-survivor",
+  "name": "Sweep all but the biggest: Stare Down manufactures the 'alone' condition, and the Spider's permission plays the answer straight into the garrison",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-107",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Body spell, E2. Here it is used PARTIALLY on purpose: choose a friendly unit whose Might sits above the second-largest enemy body and at or below the largest, and exactly one enemy survives."
+    },
+    {
+      "card": "UNL-117",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BASE",
+      "note": "Body unit, E6 + 1 Body Power, M6. '[Hunt 2] (When I conquer or hold, gain 2 XP.) I can be played to an occupied battlefield if an enemy unit is alone there. Friendly units can be played to an occupied battlefield if an enemy unit is alone there.' The pool's own reminder text on SFD-036 Lonely Poro fixes what 'alone' means: no OTHER unit of that player is there."
+    },
+    {
+      "card": "UNL-102",
+      "quantity": 2,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Body unit, E3 M3. '[Hunt] ... Spend 2 XP: [Buff] me.' Cheap Might played straight into the fight, and a third and fourth Hunt trigger on the Conquer."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "All three cards are mono-Body, so ANY legend whose two domains include Body runs the line (103.2.b.1). Nothing here is Signature (103.3.d.2).",
+      "An enemy battlefield with two or more bodies, at least one of which outsizes the rest. Arachnoid Horror must already be on the board, since her permission is a static and not a play trigger."
+    ],
+    "notable": [
+      "THE PARTIAL SWEEP IS THE POINT, AND IT IS THE INVERSE OF stare-down-yone-blademaster-base-strike. Stare Down moves 'all enemy units at that battlefield with less Might than the chosen unit'. Choose a friendly at M4 against a garrison of M6/M3/M2 and the two small bodies go home while the M6 stays — which is precisely the 'an enemy unit is alone there' condition Arachnoid Horror's two permissions ask for. Yone's line needs the sweep to be total; this one needs it not to be. They are two different lines on one spell, not two versions of one.",
+      "WHAT 'ALONE' MEANS IS SETTLED BY THE POOL'S OWN REMINDER TEXT, NOT BY A READING. SFD-036 Lonely Poro prints '(I'm alone if there are no other friendly units here)' and UNL-210 Forbidding Waste says '(It's alone if there are no other friendly units here)', so 'an enemy unit is alone here' is a measurement on the OPPONENT's side only: your own garrison is unrestricted and can be as wide as you like.",
+      "PLAYING IN IS AN ATTACK WITH NO MOVE AND NO EXHAUST. 355.2.a makes the base or a battlefield you control the default play locations and 355.2.b lets a game effect grant others — the Horror's second sentence is exactly such a grant, and it covers 'friendly units', not only herself. 190.3.a.1 then reads 'Units moving to or being played to a battlefield apply Contested status if that Battlefield is not already Contested and that Unit's controller does not already control that battlefield', and 466.2.c.1 makes 'the Attacker ... the player whose unit(s) applied the Contested status'. So the bodies you play in are Attackers without ever paying 144.2's exhaust, and 143.4's 'Units enter the Board exhausted' costs nothing — combat does not read exhaustion (466.2.c.3 and 467.2.b do not filter by state).",
+      "THE ARITHMETIC OF THE COMBAT, WITH THE QUANTITIES DECLARED. 467.2.c: 'Starting with the Attacker, each player assigns an amount of damage equal to their summed Might among the other's Units.' Against one M6 defender, two Crowd Favorites (M3 each) played in are a summed 6 — exactly lethal and not one point more, and 467.2.c.3 forces that lethal onto the single body first. The defender assigns 6 back, and 467.2.c.4 forbids assigning more than the minimum needed to kill, so it kills at most both M3 bodies. Bring Arachnoid Horror in as well (she may be played in too) and the sum is 12 against 6: the defender still only has 6 to spend, and 468.1.a.1's 'Insert 3c. Heal all Units' erases the marked damage at the end of the combat anyway.",
+      "WHAT THE CONQUER PAYS. Winning empties the enemy side, so 468.3.a gives you the combat, 468.5 establishes Control and 468.5.d says 'Establishing Control results in a Conquer if that player has not yet scored this Battlefield this turn' — one point by 473.1. 383.4.c.2.a then fires the Hunt of every unit present: Arachnoid Horror 2 plus 1 per Crowd Favorite, and Stare Down's own printed 'Gain 1 XP' on top.",
+      "COST AND CEILING. Stare Down E2, two Crowd Favorites E6, and the Horror's E6 + 1 Body Power already standing. 472 caps it at one Score per battlefield per turn and 487.4 puts two on a Duel table; 103.3.b caps the spell at three copies and Crowd Favorite at three.",
+      "WHAT REFUTES IT. (a) If the surviving body is bigger than your summed Might, you hand the opponent a free kill — this line is priced in Might, and the entry names its own bar: your sum must be at least the survivor's Might. (b) If the garrison is a single body to begin with, Stare Down is not needed at all and the Horror's permission is already on. (c) The Horror's permission is a static on HER, so she must survive on the board; a removal spell in response to the play (813.1.c.1 admits a [Reaction] in the Closed State the play opens) switches the permission off before the unit lands."
+    ]
+  },
+  "steps": [
+    "An earlier turn: play Arachnoid Horror (E6 + 1 Body Power). She enters exhausted (143.4); it does not matter, because nothing in this line asks her to move.",
+    "Main Phase, Neutral Open State. Play Stare Down for 2 Energy, choosing a friendly unit whose Might is above the second-largest enemy body and at or below the largest. The small bodies move to their base (355.10.d: they are not targets); you gain 1 XP.",
+    "Exactly one enemy unit is left at that battlefield, which turns on both of Arachnoid Horror's permissions (355.2.b).",
+    "Play two Crowd Favorites (E3 each) straight to that battlefield — and Arachnoid Horror too if she is still in hand. 190.3.a.1 applies Contested as they are played; 466.2.c.1 makes you the Attacker with no Standard Move and no exhaust paid.",
+    "The next Cleanup stages a Combat (323.8: units of opposing players are present) and 323.12 opens it. 467.2.c assigns your summed Might; 467.2.c.3 puts lethal on the lone defender first.",
+    "468.3.a gives you the combat, 468.5 establishes Control and 468.5.d makes it a Conquer: 1 point by 473.1, plus every Hunt trigger of every unit present (383.4.c.2.a)."
+  ],
+  "netPerIteration": "one point and 3-4 XP for 2 Energy plus the bodies you were going to play anyway, with the fight guaranteed to be one-on-many instead of many-on-many",
+  "terminatesIn": "engine only — one Score per battlefield per turn (472), two battlefields in a Duel (487.4), three spells a game (103.3.b)",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Synergy rules stare-down-empties-the-garrison and dauntless-vanguard-occupied-battlefield-assault (data/synergies.json)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-rules-second-pass.md), issue #170",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07 (issue #170). It joins two orphan synergy rules that had never been walked into an entry: stare-down-empties-the-garrison supplies the evacuation and dauntless-vanguard-occupied-battlefield-assault supplies the mechanism by which a PLAYED unit takes the Attacker designation. The contribution is that Stare Down is a dial, not a switch: used partially it manufactures the 'an enemy unit is alone there' condition that four cards in the pool key on. UNL-102 Crowd Favorite was in zero entries. Card text verbatim from data/corpus_flat.txt; the meaning of 'alone' is taken from the pool's own reminder text on SFD-036 and UNL-210, not from a reading. Citations opened and read: 103.2.b.1, 103.3.b, 143.4, 144.2, 190.3.a.1, 355.2.a, 355.2.b, 355.10.d, 383.4.c.2.a, 466.2.c.1, 466.2.c.3, 467.2.b, 467.2.c, 467.2.c.3, 467.2.c.4, 468.1.a.1, 468.3.a, 468.5, 468.5.d, 472, 473.1, 487.4, 813.1.c.1, 823.1.b, 823.1.c.1. Ban check: UNL-107, UNL-117 and UNL-102 carry no [BANNED marker. Signature check: none is Signature. Arithmetic against its own declared quantities: two M3 bodies sum to 6 against one M6 defender (467.2.c), exactly lethal. Trap check: an Attacker designation DOES exist here, so unlike the other two Stare Down lines an [Assault] rider would work; no token; no [Temporary]; no [Repeat]; the Horror's permission is a static that must survive to the play. Depends on no unruled reading."
+}

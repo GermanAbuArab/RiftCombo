@@ -8,6 +8,7 @@
     "build:data": "node scripts/build-cards.mjs && node scripts/build-corpus.mjs",
     "build:legality": "node scripts/build-cards.mjs --legality-only && node scripts/build-corpus.mjs",
     "test": "vitest run",
+    "pretypecheck": "node scripts/assemble-combos.mjs",
     "typecheck": "tsc --noEmit",
     "find": "tsx src/cli.ts",
     "build:web": "node scripts/build-web.mjs && node scripts/check-functions.mjs",

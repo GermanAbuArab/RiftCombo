@@ -1,0 +1,78 @@
+{
+  "id": "blast-of-power-action-removal-bloodless-conquer",
+  "name": "155 is what separates the Order removal ladder — Vengeance is cheaper and wider and can never take a battlefield, because the Conquer happens inside the Showdown",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGS-012",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Order spell, E6 P1. '[Action] (Play on your turn or in showdowns.) Kill a unit at a battlefield.' More expensive and narrower than Vengeance in every way except the one that matters here: 806.1.b lets it be played inside an opened Combat."
+    },
+    {
+      "card": "OGN-219",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E4 M4, and the pool's only mono-Order card with no rules text at all. It is in uses[] because the chain needs an ATTACKER standing there when the last defender dies — 468.3.a asks who has units remaining, and a spell cannot answer that on its own."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Order, so 103.2.b.1 is satisfied by any legend with Order as one of its two domains. Neither is Signature, so 103.3.d.2 imposes nothing."
+    ],
+    "notable": [
+      "155 IS THE WHOLE LADDER: 'A spell can be played during an Open State outside of Showdowns on its controller's turn.' That is the default, and [Action] is the exception (806.1.b: 'permission to be played or activated during Showdowns, even when it is not the Controlling player's turn'). So `OGN-229 Vengeance` — E4 + 2 Power, 'Kill a unit', no location clause and no gate — is cheaper and strictly wider in WHAT it can kill, and it can never do this job, because it cannot be played once the Combat has opened.",
+      "THE CHAIN, IN ORDER. Move in (190.3.a.1 applies Contested), 323.8 stages the Combat, 323.12 opens it; inside the Showdown, kill the last defending unit; 467.1 makes the damage tasks Outstanding only 'If both Attacking and Defending units remain at this battlefield', so with the defence empty no damage is assigned at all; 468.3.a: 'A Player has won a combat if they received either the attacker or defender designation and are the only Player that has units remaining at this battlefield during this step'; 468.5 establishes Control and 468.5.d — 'Establishing Control results in a Conquer if that player has not yet scored this Battlefield this turn.'",
+      "A BLOODLESS CONQUER GENERATES ZERO EXCESS DAMAGE. 467.1's tasks never become Outstanding, so nothing is assigned and R28's 'attacking Might that never got assigned' has nothing to measure — the removal-conquer family and the six excess-damage cards are mutually exclusive in principle, not merely by domain.",
+      "AND IT IS CAPPED AT TWO A TURN WHATEVER YOU SPEND. 471.1 defines a Conquer at a battlefield 'not yet Scored this turn', 472 caps Scoring once per battlefield per turn and 487.4 puts two battlefields on a Duel table. Three Blasts of Power do not buy three Conquers.",
+      "THE ATTACKER HAS TO SURVIVE TO THE STEP, WHICH IS WHY A BODY IS IN uses[] AND NOT IN A NOTABLE. 468.3.a asks who 'has units remaining'; if the defender's removal answers yours first there is no winner and 468.3.d is No Result. Vanguard Sergeant is chosen for being the cheapest mono-Order body with no text to lose — the line wants a garrison, not a payoff.",
+      "TWO NAMED MEMBERS OF THE SAME FAMILY ARE BANNED IN BOTH FORMATS (`OGN-168 Fight or Flight` and `SFD-122 Called Shot`, both marked `[BANNED constructed:banned, 2v2:banned]` in `data/corpus_flat.txt`), which is worth knowing before a list is built on the shape.",
+      "AND THE LADDER'S OTHER RUNGS ARE PRICED THE SAME WAY: `SFD-158 Sandshifter` is a body and gated at Might 3; `VEN-131 Decree of Unity` is E2 + 1 Power and gated on an enemy Chaos unit or gear; `OGN-225 Solari Chief` kills at any Might but needs the target already stunned, and 424.1.a.2 clears a stun at cleanup step 3d so both halves must be cast the same turn. Blast of Power is the only rung that is both ungated and playable in a Showdown.",
+      "SCOPED AGAINST ITS TWIN: `blast-of-power-bloodless-conquer` is the one-card version of this argument and merged seven minutes earlier; it carries the full 468.5 / 468.5.e chain, the zero-excess-damage consequence and the 472 + 487.4 ceiling. What THIS entry adds is a job for OGN-219 Vanguard Sergeant, the pool’s only mono-Order card with no rules text - a refusal of him as “a body that reads no other card” was correctly re-scoped here, because a bloodless conquer reads no text at all."
+    ]
+  },
+  "steps": [
+    "Garrison a battlefield of yours and keep Blast of Power in hand; the line is played on YOUR turn, into a battlefield the opponent holds with a small garrison.",
+    "Move Vanguard Sergeant (and whatever else) in. 190.3.a.1 applies Contested and 466.2.c.1 makes you the Attacker; 323.8 stages the Combat and 323.12 opens it.",
+    "In the Showdown, play Blast of Power (E6 + 1 Order Power) and kill the last defending unit. 806.1.b is the permission; 155 is why Vengeance could not have been held for this window.",
+    "The Showdown closes. 467.1's damage tasks require both Attacking and Defending units to remain, and they do not, so no damage is assigned and nothing of yours dies.",
+    "468.3.a gives you the combat: you are the only player with units remaining. 468.5 establishes Control and 468.5.d makes it a Conquer.",
+    "Any 'when you conquer' text on the bodies standing there fires (383.4.c.2.a puts a unit's Conquer ability on the Chain for the units present when control is gained), and 472 refuses a second Score at that battlefield this turn."
+  ],
+  "terminatesIn": "engine only — one Conquer with no damage per Blast of Power, hard-capped at two Conquers a turn by 472 with 487.4; three copies a game (103.3.b) and the entry supplies the Conquer rather than the point",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "155. \"A spell can be played during an Open State outside of Showdowns on its controller's turn.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "467.1. \"If both Attacking and Defending units remain at this battlefield, the following Tasks become Outstanding, in the specified order:\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "468.3.a. \"A Player has won a combat if they received either the attacker or defender designation and are the only Player that has units remaining at this battlefield during this step.\" 468.5.d. \"Establishing Control results in a Conquer if that player has not yet scored this Battlefield this turn.\""
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-rules-second-pass.md), issue #170",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #170, from a lead routed by rc-manager3 out of rc-walk-order's mono-Order slice; OGS-012 Blast of Power and OGN-219 Vanguard Sergeant were both in zero entries. Card text verbatim from data/corpus_flat.txt. The content is the ladder's spine: 155 makes a plain spell your-turn-and-Open-State-only, so the CHEAPER and WIDER removal (OGN-229 Vengeance, four words and no gate) is the one that cannot take a battlefield, while the expensive narrow one can. Trap check: the attacker body is in uses[] rather than in a notable, because 468.3.a needs units remaining and the matcher and planner must price it; the excess-damage disjointness is stated so the line is not mistaken for a Tryndamere feeder; 472 with 487.4 is named as the hard cap so three copies are not read as three Conquers; the two banned members of the family are named; the other rungs of the ladder are priced with their gates."
+}

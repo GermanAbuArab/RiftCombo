@@ -1,0 +1,95 @@
+{
+  "id": "garen-cleave-dominus-double-assault",
+  "name": "Double reads CURRENT Might, so a doubler played inside the opened combat is worth the whole [Assault] value more than the same card played in the Main Phase",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGS-007",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E6 P1 M5. '[Assault 2], [Shield 2] (+2 :rb_might: while I'm an attacker or defender.)' The pool's clearest carrier of BOTH conditional keywords, which is the shape 433.1.a's own worked example is written on."
+    },
+    {
+      "card": "OGN-004",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Fury spell, E1. '[Action] (Play on your turn or in showdowns.) Give a unit [Assault 3] this turn.' 807.2 sums granted Assault with printed Assault, so Garen attacks at Assault 5."
+    },
+    {
+      "card": "VEN-142",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Fury/Body SIGNATURE spell, E4, tagged Renekton. '[Action] (Play on your turn or in showdowns.) This turn, double a unit's Might and give it rainbow-rainbow: Ready me.' Being Signature, 103.3.d.2 forces the legend to a Renekton legend."
+    },
+    {
+      "card": "OGN-034",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E7 P2 M8. 'When I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you score 1 point.' The second attacker and the reason the excess is worth counting."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points"
+  ],
+  "prerequisites": {
+    "easy": [
+      "VEN-142 Dominus is a Signature card tagged Renekton, so 103.3.d.2 forces the legend to a Renekton legend. Measured over data/cards.json there is exactly ONE name and two base codes: VEN-141 / VEN-190 Butcher of the Sands (Fury/Body). This is a one-legend field, not a domain field.",
+      "That legend's domains are Fury and Body, and every card here is inside them: Garen is mono-Body, Cleave and Tryndamere are mono-Fury, Dominus is Fury/Body. 103.2.b.2 is satisfied.",
+      "None of the four is banned or restricted in either format. 103.3.d.1 leaves room, since Dominus is one of the at most three Signature cards, and 103.3.d.2 is satisfied because it carries the Renekton tag the legend prints."
+    ],
+    "notable": [
+      "THE FINDING IS AN ORDERING ONE AND IT HAS A PRICE TAG. 433.1: 'Doubling is the act of increasing a numeric attribute by an amount equal to that attribute's current value.' CURRENT, not printed - so a doubler played before the Attacker designation reads a smaller number than the same card played after it, and the difference is exactly the [Assault] value. 807.1.c makes [Assault] functionally short for 'While I am an attacker, I have +X [M]' and 807.1.d.1 keeps it in effect for as long as the unit holds the designation.",
+      "THE TWO NUMBERS, SIDE BY SIDE. Garen is printed Might 5 and Cleave takes him to Assault 5 (807.2 sums the granted [Assault 3] with his printed [Assault 2]; Riot's own example there is Petty Officer + Cleave = Assault 4). Dominus played in the MAIN PHASE reads Might 5, gives +5, and Garen attacks at 5 + 5 + 5 = 15. Dominus played INSIDE the opened combat reads 5 + 5 = 10, gives +10, and Garen attacks at 20. Same two cards, five more Might, for nothing but the order they are played in.",
+      "AND THE INCREASE OUTLIVES THE DESIGNATION. 433.1.a: 'This creates an effect that modulates that attribute by that specific amount for the duration specified by the Game Effect that instructed the player to perform this action.' Dominus says 'This turn', so when the combat ends and 807.1.d.1 drops the Assault, the +10 stays and Garen is Might 15 for the rest of the turn. Riot's worked example at 433.1.a says the same thing from the [Shield] side: 'After combat, Shield no longer applies, but the +5 Might from Last Stand does, so the unit's Might is 8.'",
+      "GAREN'S [SHIELD 2] IS WORTH NOTHING ON THIS LINE, AND THAT IS THE POINT. 814.1.c makes [Shield] short for 'While I am a defender, I have +X [M]'. The rules' example doubles a DEFENDER and so reads the Shield; this line doubles an ATTACKER and reads the Assault instead. The two halves of Garen's text are mutually exclusive by designation, and Cleave is in uses[] because [Assault] is the half you can buy.",
+      "THE EXCESS DAMAGE, WITH THE QUANTITIES DECLARED. Summed attacking Might is Garen 20 plus Tryndamere 8 = 28 (467.2.c: 'each player assigns an amount of damage equal to their summed Might'). 467.2.c.4 caps assignment at the minimum needed to kill, so against a garrison of summed Might M exactly M is assigned and 28 - M is excess (R28 = A: excess damage is attacking Might that never got assigned). Against a Might 8 defender that is 20 excess against Tryndamere's threshold of 5 - the line is not close, which is why the honest content here is the ORDERING delta and not the total. CORRECTED 2026-10-26 (#472, the follow-up PR #471 listed for #464): against a Might 8 defender there is no point at all. The point needs Tryndamere alive at the Conquer, and the defender decides: 383.4.c.2.a: 'The Conquer Abilities of Units are put on the Chain as Pending Items after the Unit(s) these effects correspond to are present at a Battlefield when a player gains control of it and gains 1 Victory Point from Conquering.' 365.1: 'Passive Abilities of Permanents are typically only active while on the Board.' The defender picks the deaths: 467.2.c: 'Starting with the Attacker, each player assigns an amount of damage equal to their summed Might among the other's Units.' With 467.2.c.3: 'Units must have lethal damage assigned to them in full before damage is assigned to a different Unit. Example: If a player has 5 damage to distribute among four 3 Might units, they may not choose to assign 2 damage to one of the units and 1 damage to each of the remaining 3. They must assign 3 damage to one, and the remaining 2 to another.' Tryndamere is Might 8, so a garrison of 8 or more kills him whatever Garen's Might is, and the defender picks him. Against a garrison of summed Might G with no damage marked and nothing else changing Might in the combat, the defender choosing the deaths that cost most, counting the Conquer and the point: G 1 to 7, 2; 8 to 27, 1 (Tryndamere dies and Garen conquers alone); 28 or more, 0 (both sides die, or the garrison survives, and 468.5: 'If no Showdown or Combat is staged at this location, the player with Units remaining here Establishes Control if they didn’t already control this Battlefield.'). And at every G of 1 to 7 the excess already clears 5 with Garen bare at 5 + 2 ([Assault 2]) = 7: 15 - 7 = 8. So neither Cleave nor Dominus buys the point against any garrison; the Might they add buys the Conquer against a bigger one (up to 27 instead of 14) and the Might 15 body after the combat. The ordering delta is real Might and no point. Re-derived on 2026-10-26 from the rules above.",
+      "THE WINDOW IS AN [ACTION] ONE AND IT IS AFTER THE DESIGNATION. Both Cleave and Dominus are [Action] (806.1.b), and 466.2.e.1 / 466.2.f put a window inside a combat that has already OPENED, while 466.2.c.3 designates the attackers before it. Cleave may be played in the Main Phase (155) with no loss, since [Assault] is read at the designation either way; Dominus MUST wait for the window or it costs you the Assault value.",
+      "THE RIDER IS REAL BUT SMALL. Dominus also grants Garen 'two rainbow: Ready me', an activated ready with no cap per turn - the fact dominus-xerath-henge-removal is built on. Here it walks Garen home or to a second battlefield carrying his +10; it adds no point, because 472 caps Scoring at one per battlefield per turn."
+    ]
+  },
+  "steps": [
+    "Run VEN-141 (or VEN-190) Butcher of the Sands as your legend - forced by Dominus's Renekton tag under 103.3.d.2 - and play OGS-007 Garen, Rugged (6 Energy + 1 Power) and OGN-034 Tryndamere, Barbarian (7 Energy + 2 Power). 143.4 has them enter exhausted, so they attack from the following turn.",
+    "In your Main Phase, play OGN-004 Cleave (1 Energy) giving Garen [Assault 3]. 807.2 sums it with his printed [Assault 2]: Assault 5 for the turn.",
+    "Standard-move Garen and Tryndamere to the enemy battlefield (144.3 makes the two moves one action to a shared destination). Contested applies (190.3.a.1), the Combat stages (323.8) and opens (323.12), and 466.2.c.3 designates them Attackers. Garen's current Might is now 5 + 5 = 10.",
+    "Inside the opened Combat Showdown, play VEN-142 Dominus (4 Energy) on Garen (806.1.b, 466.2.e.1). 433.1 reads his CURRENT Might of 10 and gives +10: Garen attacks at 20.",
+    "The damage step assigns the defending garrison its minimum lethal out of your 28 summed Might (467.2.c, 467.2.c.4); everything above that is excess assigned to enemy units.",
+    "You win the combat and Conquer (468.5, 468.5.d). Tryndamere's trigger checks 'if you assigned 5 or more excess damage' and you score 1 point (194.1.c; R2 = A makes that a point Gain by ability, not a 471 Score). CORRECTED 2026-10-26 (#472, the follow-up PR #471 listed for #464): the point only against a garrison of 1 to 7 summed Might. From 8 the defender kills Tryndamere and the Conquer is the Score alone; from 28 it is 0 (the excess notable).",
+    "After the combat 807.1.d.1 drops the Assault, but 433.1.a keeps the +10 for the rest of the turn: Garen stands at Might 15, and Dominus's granted 'two rainbow: Ready me' can walk him somewhere else with it."
+  ],
+  "netPerIteration": "five more attacking Might for playing the same doubler inside the combat instead of before it, and a Might 15 body for the rest of the turn",
+  "terminatesIn": "one point per Conquer; 472 caps Scoring at one per battlefield per turn and 487.4 puts two on a Duel table, so this is an engine and not a burst - three Dominus (103.3.b) is three such turns",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 433.1",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Doubling is the act of increasing a numeric attribute by an amount equal to that attribute's current value."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 433.1.a worked example",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "A unit with 3 base Might and Shield 2 is in combat as a Defender. Since Shield applies, its current Might is 5. A player chooses it as the target for Last Stand, a spell that reads in part \"Double a friendly unit's Might this turn.\" Its current Might is 5, so it gets +5 Might this turn, for a current Might of 10. After combat, Shield no longer applies, but the +5 Might from Last Stand does, so the unit's Might is 8."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 807.1.c",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "It is functionally short for \"While I am an attacker, I have +X [M].\""
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #187, uncited-rules-blocks slice: 433 Double). Rule 433 is cited by NO entry and no synergy rule in this project, although six cards in the pool double a Might and four of them already carry entries - the arithmetic they were written on never named the paragraph. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.2, 103.3.b, 103.3.d.1, 103.3.d.2, 143.4, 144.3, 155, 190.3.a.1, 194.1.c, 323.8, 323.12, 433.1, 433.1.a, 466.2.c.3, 466.2.e.1, 466.2.f, 467.2.c, 467.2.c.4, 468.5, 468.5.d, 472, 487.4, 806.1.b, 807.1.c, 807.1.d.1, 807.2, 814.1.c. The legend field is ONE NAME because Dominus is Signature (103.3.d.2), verified against data/cards.json: VEN-141 / VEN-190 Butcher of the Sands, the pool's only Renekton legend. Distinct from vi-hotheaded-excess-threshold (Vi doubles her own printed Might with no conditional bonus in the number) and from renekton-dominus-double-conquer (VEN-092, a different body and no Assault). Trap check: the Shield half of Garen is dead on offence by 814.1.c; the doubler must be played after the Attacker designation or it is worth five less; the excess is comfortably over the threshold and the entry says so rather than hiding it; no unruled reading. REVISED 2026-10-26 (#472, the follow-up PR #471 listed for #464): dated corrections on the excess notable and step 6. Against a Might 8 defender the defender's 8 damage kills Tryndamere (467.2.c, 467.2.c.3), so the point holds only at a garrison of 1 to 7 summed Might, where the excess clears 5 with Garen bare; Cleave and Dominus buy Might, the Conquer against garrisons of 15 to 27 and the post-combat body, not the point. The class stays ENGINE and the status verified. No unruled reading beyond R2 = A and R28 = A."
+}

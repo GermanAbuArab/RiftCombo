@@ -3,7 +3,7 @@ import { BUDGET_MS } from "./budget.js";
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { CardIndex } from "../src/cards.js";
-import { loadCardIndex, loadSynergies } from "../src/load.js";
+import { loadCardIndex, loadCatalogue, loadSynergies } from "../src/load.js";
 import { partnersOf } from "../src/synergies.js";
 // @ts-expect-error plain .mjs shared with scripts/build-web.mjs, which cannot import TypeScript.
 import { slimCard, WEB_CARD_FIELDS } from "../scripts/web-card-fields.mjs";
@@ -116,7 +116,7 @@ describe("the run plays the browser downloads", () => {
     // for the page to link; an index reader gets the name. Resolved through the same `nameOf` the
     // build passes, from the real catalogue, so a play naming an entry the catalogue lost keeps the
     // raw id rather than inventing a name — and is then caught by the raw-id assertion below.
-    const names = new Map(((JSON.parse(readFileSync("data/combos.json", "utf8")) as { combos: { id: string; name: string }[] }).combos).map((e) => [e.id, e.name]));
+    const names = new Map(loadCatalogue().combos.map((e) => [e.id, e.name]));
     const nameOf = (id: string) => names.get(id) ?? null;
     const one = readPlay("2026-09-12-x.md", "# Play — x\n\nIssue #200, 2026-09-12.\n\n**Subject: `svellsongur-copy-hold`.** Rest.\n", nameOf);
     expect(one.lede).toBe(`Subject: ${names.get("svellsongur-copy-hold")}. Rest.`);
@@ -159,7 +159,7 @@ describe("the run plays the browser downloads", () => {
  */
 describe("the authored prose the browser downloads", () => {
   const imported = [...readFileSync(new URL("../web/main.ts", import.meta.url), "utf8")
-    .matchAll(/from "\.\.\/(data\/[^"]+\.json)"/g)].map((m) => m[1]).filter((f): f is string => Boolean(f));
+    .matchAll(/from "\.\.\/((?:data|build\/generated)\/[^"]+\.json)"/g)].map((m) => m[1]).filter((f): f is string => Boolean(f));
   const strings = (node: unknown, out: string[] = []): string[] => {
     if (typeof node === "string") out.push(node);
     else if (Array.isArray(node)) node.forEach((n) => strings(n, out));
@@ -171,7 +171,8 @@ describe("the authored prose the browser downloads", () => {
   it("knows which files the bundle actually imports", () => {
     // A sweep that matches nothing reads as a pass. Assert the population before asserting the property.
     expect(imported.length, "web/main.ts imports no data JSON — the regex above has rotted").toBeGreaterThanOrEqual(4);
-    expect(imported).toContain("data/combos.json");
+    // The catalogue arrives as the one file scripts/assemble-combos.mjs writes from data/combos/ (#807).
+    expect(imported).toContain("build/generated/combos.json");
     expect(imported).toContain("data/synergies.json");
     expect(imported).toContain("data/features.json");
   });
@@ -241,10 +242,12 @@ describe("the authored prose the browser downloads", () => {
     expect(seen).toHaveLength(1);
     expect(seen[0]?.cb({ path: "/repo/node_modules/pkg/data/table.json" }), "a dependency's data file must be left to esbuild").toBeNull();
     expect(seen[0]?.cb({ path: "/elsewhere/data/x.json" })).toBeNull();
+    // The second anchor (#807) is build/generated/ itself, not build/.
+    expect(seen[0]?.cb({ path: "/repo/build/x.json" })).toBeNull();
   });
 
   it("keeps the audit trail it exists to protect", () => {
-    const db = read("data/combos.json") as { combos: { id: string; notes?: string }[] };
+    const db = loadCatalogue() as { combos: { id: string; notes?: string }[] };
     const kept = stripInternalDeep(db) as { combos: { id: string; notes?: string }[] };
     expect(strings(kept).filter((s) => s.includes("HAND-WALKED")).length).toBeGreaterThan(400);
     const lost = db.combos.filter((c, i) => c.notes && !kept.combos[i]?.notes).map((c) => c.id);

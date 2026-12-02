@@ -32,6 +32,7 @@ import { tsImport } from "tsx/esm/api";
 import { slimCard } from "./web-card-fields.mjs";
 import { loadPlays } from "./web-plays.mjs";
 import { stripInternalDeep } from "./web-combo-prose.mjs";
+import { loadCombos } from "./lib/combos.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const FAKE = "pub-0000000000000000";
@@ -51,11 +52,12 @@ if (!cdp && !executablePath) {
 // The site as build:web renders it, with an id.
 const readData = (f) => stripInternalDeep(JSON.parse(readFileSync(join(ROOT, "data", f), "utf8")));
 const cards = JSON.parse(readFileSync(join(ROOT, "data", "cards.json"), "utf8"));
-const names = new Map(JSON.parse(readFileSync(join(ROOT, "data", "combos.json"), "utf8")).combos.map((e) => [e.id, e.name]));
+const catalogue = loadCombos(ROOT);
+const names = new Map(catalogue.combos.map((e) => [e.id, e.name]));
 const plays = loadPlays(ROOT, (id) => names.get(id) ?? null);
 const { renderSite } = await tsImport("../src/render/site.ts", import.meta.url);
 const site = renderSite({
-  combos: readData("combos.json").combos,
+  combos: stripInternalDeep(catalogue).combos,
   cards: cards.cards.map(slimCard),
   legality: readData("legality.json").entries,
   features: readData("features.json").features,

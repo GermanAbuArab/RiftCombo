@@ -1,0 +1,70 @@
+{
+  "id": "mechanized-menace-breakneck-mech-token-keywords",
+  "name": "Two statics turn every Mech token into a Shield-Deflect-Ganking body — and [Ganking] is the answer to the token walk bottleneck",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-181",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Fury/Mind legend. 'Your Mechs have [Shield]. (+1 :rb_might: while they're defenders.)' 814.1.b.3 makes a bare [Shield] worth 1, and 187.4 — 'A 3 [M] Mech token is a domainless unit token with 3 Might and the Mech tag' — gives every Mech token the tag by rule, so the grant reaches tokens with no extra text needed."
+    },
+    {
+      "card": "SFD-071",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Mind unit, E8 P2 M7. 'Your Mechs have [Deflect] and [Ganking]. (Opponents must pay :rb_rune_rainbow: to choose us with a spell or ability. We can move from battlefield to battlefield.) I enter ready if you control another Mech.' The [Ganking] half is what makes this more than a wall: 144.4.c.1 lets a Mech take its Standard Move from battlefield to battlefield, which is the leg the project has measured as the bottleneck of every token line."
+    },
+    {
+      "card": "SFD-021",
+      "quantity": 3,
+      "role": "resource",
+      "zone": "BOARD",
+      "note": "Fury unit, E6 P1 M6. '[Deathknell] — Play two 3 :rb_might: Mech unit tokens to your base. (When I die, get the effect.)' The token source. Note where they land: 'to your base', which is why the [Ganking] above is worth what it is — without it, a token born at the base can only ever reach one battlefield and never move between them (144.4.a, 144.4.b)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "token-body-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mechanized Menace IS the legend, SFD-181 or SFD-240 (Fury/Mind), so this is a one-legend line by construction. Breakneck Mech is mono-Mind and Ferrous Forerunner is mono-Fury, so 103.2.b.3 is satisfied exactly and there is no room for a third domain."
+    ],
+    "notable": [
+      "WHAT A 3-MIGHT MECH TOKEN IS WORTH UNDER BOTH STATICS: 3 Might standing, 4 defending (814.1.c), 1 rainbow Power for an opponent to choose it with a spell or ability (809.1.c, and 809.1.c.1 lets that Power be any Domain), and a Standard Move from battlefield to battlefield (144.4.c.1). Two Forerunners' worth is four such bodies for the price of two deaths.",
+      "[GANKING] IS AN OPTION, NOT AN EXTRA MOVE. 810.1.c.3: 'It does not give additional abilities or activations of Movement, only new options for the Standard Move', and 810.2 makes a second instance redundant. So each token still moves once a turn and still pays 144.2's exhaust — what changes is that the second battlefield of a Duel is now reachable without walking home first.",
+      "THE TOKENS ARE STILL TOKENS. 185 keeps them out of every 'cards' count, 186.1 makes them cease to exist the moment they enter any Non-Board Zone, and 417.1 can never recycle one. They are bodies and mobility, and nothing else.",
+      "THEY ENTER EXHAUSTED (143.4), SO THE FIRST MOVE IS NEXT TURN unless something alters it — 143.4.a names Accelerate 'or similar game effects', and SFD-171 Renata Glasc, Industrialist ('Your tokens enter ready') and OGN-011 Magma Wurm are the two sources in the pool. Neither is in uses[] because neither is in this identity: Renata is Order and Magma Wurm is Fury but the shell has no room to spare. This is the honest delay in the line.",
+      "BREAKNECK MECH'S OWN 'I enter ready if you control another Mech' IS A REAL CLAUSE AND A REAL ORDERING: play a Forerunner (or any Mech) first and the E8 + 2 Power body arrives able to move the same turn.",
+      "IT DOES NOT SCORE. Every one of these keywords is defensive or positional; the points still have to come from a Hold or a Conquer somewhere else, which is why this produces token-body-engine and nothing more."
+    ]
+  },
+  "steps": [
+    "Deck-build under a Mechanized Menace legend (SFD-181 or SFD-240). 'Your Mechs have [Shield]' is a static from turn one.",
+    "Play Ferrous Forerunner (E6 + 1 Fury Power). When it dies — in combat, or to any of your own kill costs — its Deathknell plays two 3-Might Mech unit tokens to your base.",
+    "187.4 gives each token the Mech tag by rule, so both statics reach them: [Shield] from the legend, [Deflect] and [Ganking] from Breakneck Mech.",
+    "Play Breakneck Mech (E8 + 2 Power) with another Mech already on the board, so its own clause lets it enter ready.",
+    "Standard-Move the tokens. 144.4.a takes them from your base to a battlefield; 144.4.c.1 — the [Ganking] permission — then lets them cross from that battlefield to the other one without returning home, paying 144.2's exhaust once each. 144.3 moves any number of them as a single game action to a shared destination."
+  ],
+  "terminatesIn": "engine only — two 3-Might tokens per Forerunner death (six on three copies, 103.3.b), each defending at 4, each costing an opponent a rainbow to target, each able to cross between battlefields; nothing here scores",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "187.4. A 3 [M] Mech token is a domainless unit token with 3 Might and the Mech tag."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-cards.md), issue #171",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #171 — the fourth of the ten uncatalogued legend names, and the first entry to use SFD-181 or SFD-071. Card text verbatim from data/corpus_flat.txt. 187.4 is the citation that makes the whole line work and it is quoted rather than paraphrased: the tokens get the Mech tag BY RULE, so neither static needs the token to say anything. Trap check: 810.1.c.3 and 810.2 are cited so [Ganking] is not mistaken for an extra move or stacked; 143.4 and 143.4.a are cited so the entering-exhausted delay is stated rather than glossed, and the two cards that would fix it are named together with the reason neither fits this identity (103.2.b, two domains); 185 / 186.1 / 417.1 are cited so the tokens are never counted as cards or recycled; no attack is claimed anywhere."
+}

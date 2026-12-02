@@ -1,0 +1,70 @@
+{
+  "id": "peak-guardian-albus-ferros-rune-refill",
+  "name": "Peak Guardian into Albus Ferros — five Power that costs no runes",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-223",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E6 P1 M5. 'When you play me, buff me. Then, if I am at a battlefield, buff all other friendly units there.' 355.2.a makes a battlefield you control a default play location, so the second sentence is live on the turn he is played — the #111 correction to the #100 hunt, which had called this clause dead letter."
+    },
+    {
+      "card": "OGN-230",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BASE",
+      "note": "Order unit, E4 M3. 'When you play me, spend any number of buffs. For each buff spent, channel 1 rune exhausted.' 702.3 is what makes 'buffs spent' and 'buffed units' the same number; 702.2.b.1 and 702.2.b.2 cap it at real buffs on units you control."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Order, so 103.2.b.3 admits them under any legend carrying Order: 'If a card has a single Domain, then that card is permitted in the Domain Identity'. Neither is Signature, so 103.3.d.2 forces no legend.",
+      "Peak Guardian must be played to a battlefield you control, with other friendly units already there. Four other bodies is five buffs."
+    ],
+    "notable": [
+      "The naive reading of Albus is a RAMP — N buffs into N extra runes on the board — and it is wrong. 431.1 channels 'from the top of a player's Rune Deck' and 431.3 says 'If there aren't sufficient runes in the Rune Deck, channel as many as possible.' A deck channelling 2 a turn (315.3.b) is at 10-12 runes by the turn it can afford E10, and the Rune Deck is nearly empty. The naive line channels 2.",
+      "What makes it real is 161.2.b — 'When a Rune is Recycled it is returned to the Rune Deck, not the Main Deck' — read with 164.2.b, '[Reaction][>] Recycle this: Add [C]', a cost with NO exhaust in it, so a rune already tapped for Energy still pays it. Recycle five exhausted runes for 5 Power, then let Albus channel five back. The rune count ends where it started and the Power was free.",
+      "Rate: E10 + 1 Order Power and two cards for 5 Power, against the project's ~9 Energy per Power for a loop (issue #21's ledger). About 2 Energy per Power, and it leaves an M5 and an M3 on the board.",
+      "The honest limit is 431.1: the runes come back FROM THE TOP of the Rune Deck, so the count is restored but the domains are not chosen. A line that needs five Power of one named domain cannot lean on this.",
+      "Not a loop. Albus's trigger is 'When you play me', so it is once per copy — three castings a game (103.3.b), and each needs its own bank of buffs."
+    ]
+  },
+  "steps": [
+    "Tap ready runes for Energy (164.2.a) to pay for the turn. They are now exhausted.",
+    "Play Peak Guardian to a battlefield you control (355.2.a). He buffs himself and every other friendly unit there — five bodies present is five buffs (702.2.a), and 702.3 stops any of them doubling up.",
+    "Recycle five of the EXHAUSTED runes for 5 Power (164.2.b; the cost is 'Recycle this', with no exhaust in it). 161.2.b returns them to the Rune Deck.",
+    "Play Albus Ferros and spend the five buffs (702.2.b). Channel five runes exhausted (431.2's own worked example is this wording). The board is back to the rune count it started the turn with.",
+    "Spend the 5 Power in the same Main Phase. 167 empties the Rune Pool at the START of the Main Phase, so nothing here is carried across a phase boundary."
+  ],
+  "terminatesIn": "engine only — five Power for E10 + 1 Order Power with the rune count unchanged, once per copy of Albus (three a game). Nothing here scores.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06, issue #153 — the 55 synergy rules no catalogued entry stands on (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "164.2.b: '[Reaction][>] Recycle this: Add [C].' — the cost is the recycle, with no exhaust symbol, which is why an already-tapped rune still pays it. 161.2.b: 'When a Rune is Recycled it is returned to the Rune Deck, not the Main Deck.' 431.3: 'If there aren't sufficient runes in the Rune Deck, channel as many as possible.' 702.3: 'There can only be one Buff on a Unit at a time.'"
+    },
+    {
+      "title": "Issue #153 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/153",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §1), issue #153, from the orphan synergy rule albus-ferros-buff-bank. Card text verbatim from data/corpus_flat.txt. Citations opened in the Core Rules file: 103.2.b.3, 103.3.b, 103.3.d.2, 161.2.b, 164.2.a, 164.2.b, 167, 315.3.b, 355.2.a, 431.1, 431.2, 431.3, 702.2.a, 702.2.b, 702.2.b.1, 702.2.b.2, 702.3, 703. The walk's own first reading (Albus as a rune RAMP) was refuted by 431.1 + 431.3 and replaced by the refill reading; that correction is the entry. Trap check: no attack and no Attacker designation; no [Repeat]; no [Temporary]; no token anywhere, so 185 / 186.1 / 417.1 never arise; no recall, so 457 and 808.1.d.1 do not bite; nothing is added in Awaken, so 167 does not bite; no battlefield of yours is required, so 190.1 / 190.6.d and the 487.5 random draw do not apply. Depends on no unruled reading."
+}

@@ -1,7 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
-import { BOOKS, CITE_NEW, EDITIONS, HELD_ON_OLD, REREAD, bornOnNew, catalogueText, citations, hash, legs, paragraphs } from "../scripts/rules-editions.mjs";
+import { BOOKS, CITE_NEW, EDITIONS, HELD_ON_OLD, bornOnNew, catalogueText, citations, hash, paragraphs } from "../scripts/rules-editions.mjs";
+import { NEW, OLD, REREADS, citersOn07, combos, ledger, ledgerFaults, legsOf, onNew, pinsOf, remapped, type Entry, type Half, type Leg, type Row } from "./rereads/shared.js";
 
 /**
  * Every rule paragraph this catalogue cites has to exist in a rules document we ship.
@@ -19,7 +20,7 @@ import { BOOKS, CITE_NEW, EDITIONS, HELD_ON_OLD, REREAD, bornOnNew, catalogueTex
  * 2. The anchor is `^\s*`, never `^`. The Core Rules carry 120 form-feed page breaks and 89 headings
  *    sit immediately after one, where a bare `^` cannot see them — JavaScript's `^` matches after a
  *    newline, not after a `\f`. Measured: 57 of those 89 are invisible to the bare anchor and 25 of
- *    the 57 are cited by `data/combos.json`, among them `143.4.a`, `170.11.a`, `190.6.b`, `377.2.b`
+ *    the 57 are cited by the catalogue (`data/combos/`), among them `143.4.a`, `170.11.a`, `190.6.b`, `377.2.b`
  *    and `416.3`. With the wrong anchor this test would fail 25 correct citations and someone would
  *    "fix" the data. `\s` matches `\f`, which is what makes the safe form safe.
  * 3. The tokenizer, not an exclusion list, is where a non-reference gets dropped. `probe-500-899.md`
@@ -32,7 +33,8 @@ import { BOOKS, CITE_NEW, EDITIONS, HELD_ON_OLD, REREAD, bornOnNew, catalogueTex
  * Existence is not enough for an entry moved to 2026-10-09: 260 Core numbers that changed paragraph
  * between the editions still exist in 10-09 holding other text, so a 07-16 number left behind would
  * resolve and cite the wrong rule. Those entries are checked against the committed ledger
- * (data/rules-remap-2026-10-09.json) by the TEXT each number meant; see the last describe block.
+ * (data/rules-remap-2026-10-09/, one file per entry) by the TEXT each number meant, with the helpers in
+ * test/rereads/shared.ts; each re-read batch's own pins are in test/rereads/<issue>.test.ts (#807).
  */
 const root = new URL("..", import.meta.url);
 type Edition = { core: string; tournament: string };
@@ -42,8 +44,6 @@ const TEXTS: Record<string, Edition> = Object.fromEntries(
     { core: readFileSync(new URL(f.core, root), "utf8"), tournament: readFileSync(new URL(f.tournament, root), "utf8") },
   ]),
 );
-const OLD = "2026-07-16";
-const NEW = "2026-10-09";
 const { core, tournament } = TEXTS[OLD]!;
 
 /**
@@ -107,7 +107,6 @@ const BLOCK_WILDCARD = /^\d{3}(\.[0-9a-z]+)*\.x$/;
 const OLD_NUMBERING_ENTRY = "jhin-fiora-facebreaker-recall";
 
 type Hit = { ref: string; id: string; path: string; edition: string };
-type Entry = { id: string; rulesVersion?: string; walkedVersion?: string };
 
 function collect(file: string, entries: Entry[], fileEdition?: string): Hit[] {
   const hits: Hit[] = [];
@@ -122,14 +121,13 @@ function collect(file: string, entries: Entry[], fileEdition?: string): Hit[] {
   return hits;
 }
 
-const combos = JSON.parse(readFileSync(new URL("data/combos.json", root), "utf8")) as { combos: Entry[] };
 const synergies = JSON.parse(readFileSync(new URL("data/synergies.json", root), "utf8")) as {
   rulesVersion: string;
   synergies: Entry[];
 };
 
 const hits = [
-  ...collect("combos.json", combos.combos),
+  ...collect("combos", combos.combos),
   ...collect("synergies.json", synergies.synergies, synergies.rulesVersion),
 ];
 
@@ -184,59 +182,6 @@ describe("every rule paragraph the catalogue cites exists in a rules document we
     expect(resolves("485.4.a")).toBe(true);
   });
 });
-
-/**
- * The #645 ledger. Per entry moved to 2026-10-09: the 07-16 numbers the move rewrote (`moved`) and,
- * per number the entry cites after it, [book, occurrences, hash of the 07-16 text it meant], and per
- * paragraph new in 10-09 it is declared to cite (`added`, CITE_NEW, #804), [book, hash of its 10-09 text].
- */
-type Ledger = { from: string; to: string; entries: Record<string, { moved: string[]; refs: Record<string, [string, number, string]>; added?: Record<string, [string, string]> }> };
-const ledger = JSON.parse(readFileSync(new URL("data/rules-remap-2026-10-09.json", root), "utf8")) as Ledger;
-
-/**
- * Reworded paragraphs a re-read found to mean the same: per book and 07-16 number, the 10-09 number and
- * the hashes of both texts, or, for a paragraph Riot split, per 10-09 half its hash and the entries it holds (`into`).
- */
-type Half = { as: string; ids: string[] };
-type Row = { to?: string; from: string; as?: string; by: string; into?: Record<string, Half> };
-type Rereads = Record<string, Record<string, Row>>;
-type Leg = { id: string; to: string; from: string; as: string; by: string; ids?: string[] };
-const REREADS = REREAD as Rereads;
-const legsOf = legs as (rows: Record<string, Row>) => Leg[];
-/** Whether a re-read reads the 07-16 text hashed `meant` as the 10-09 text hashed `now` at `num`, for the entry `who`. */
-const heldAs = (rereads: Rereads, book: string, num: string, meant: string, now: string, who: string) =>
-  legsOf(rereads[book] ?? {}).some((r) => r.to === num && r.from === meant && r.as === now && (!r.ids || r.ids.includes(who)));
-
-/** Everything wrong with one moved entry against its ledger row; [] when it holds. */
-function ledgerFaults(entry: Entry, row: Ledger["entries"][string], rereads: Rereads = REREADS): string[] {
-  const faults: string[] = [];
-  const moved = new Set(row.moved);
-  const seen = new Map<string, number>();
-  for (const c of citations(entry) as { kind: string; tok: string; path: string }[]) {
-    if (c.kind === "wild") continue;
-    const r = row.refs[c.tok];
-    if (r) seen.set(c.tok, (seen.get(c.tok) ?? 0) + 1);
-    else if (moved.has(c.tok)) faults.push(`${c.tok} at ${c.path} is a 07-16 number the move rewrote`);
-    // A paragraph new in 10-09, declared in CITE_NEW (#804); its text and its absence from 07-16 are checked below.
-    else if (row.added?.[c.tok]) continue;
-    // A dotted number with no row was never checked against the text it meant: the /h that #645 left
-    // in 435.1.g/h, a shorthand member its reader did not see, names a new 10-09 paragraph (#698).
-    else if (c.kind === "ref") faults.push(`${c.tok} at ${c.path} has no ledger row`);
-  }
-  for (const [num, [book, count, h]] of Object.entries(row.refs)) {
-    const text = (paragraphs(NEW, book) as Map<string, string>).get(num);
-    if (text === undefined) faults.push(`${num} is not a ${NEW} ${book} paragraph`);
-    else if (hash(text) !== h && !heldAs(rereads, book, num, h, hash(text), entry.id)) faults.push(`${num} in the ${NEW} ${book} rules is not the paragraph the entry meant`);
-    if ((seen.get(num) ?? 0) < count) faults.push(`${num} cited ${seen.get(num) ?? 0} times, the ledger counts ${count}`);
-  }
-  for (const [num, [book, h]] of Object.entries(row.added ?? {})) {
-    const text = (paragraphs(NEW, book) as Map<string, string>).get(num);
-    if (text === undefined) faults.push(`${num} is not a ${NEW} ${book} paragraph`);
-    else if (hash(text) !== h) faults.push(`${num} in the ${NEW} ${book} rules is not the text declared new`);
-    if ((paragraphs(OLD, book) as Map<string, string>).has(num)) faults.push(`${num} is a ${OLD} ${book} paragraph, not one new in ${NEW}`);
-  }
-  return faults;
-}
 
 describe("entries moved to the 2026-10-09 rules cite the paragraphs they meant (#645 ledger)", () => {
   const byId = new Map(combos.combos.map((e) => [e.id, e]));
@@ -349,10 +294,6 @@ describe("a moved entry cites a paragraph new in 2026-10-09 only where it is dec
 });
 
 describe("reworded paragraphs re-read and held let their citations move (REREAD)", () => {
-  const onNew = combos.combos.filter((e) => e.rulesVersion === NEW);
-  const born = bornOnNew(combos, ledger.entries);
-  const remapped = onNew.filter((e) => e.walkedVersion !== NEW && !born.has(e.id));
-
   it("names the two shipped texts each verdict was read on, and an issue that holds it", () => {
     const rows = [...BOOKS].flatMap((b: string) => legsOf(REREADS[b] ?? {}).map((r) => ({ b, ...r })));
     expect(rows.length).toBeGreaterThan(0);
@@ -391,14 +332,6 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     expect(ledgerFaults(citer!, row)).toEqual([]);
     const { "429.3.a": _, ...rest } = REREADS.core!;
     expect(ledgerFaults(citer!, row, { core: rest, tournament: {} })).toContain(`430.2 in the ${NEW} core rules is not the paragraph the entry meant`);
-  });
-
-  it("is in the remap record row for row, a re-read that moved nothing too (#654)", () => {
-    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
-    const table = record.split("\n## Reworded or deleted paragraphs re-read and held\n")[1]!.split("\n## ")[0]!;
-    const listed = [...table.matchAll(/^\| (\w+) (\S+) \| (\S+) \| (#\d+) \|$/gm)].map((m) => m.slice(1).join(" "));
-    const rows = [...BOOKS].flatMap((b: string) => legsOf(REREADS[b] ?? {}).map((r) => `${b} ${r.id} ${r.to} ${r.by}`));
-    expect(listed.sort()).toEqual(rows.sort());
   });
 
   it("leaves no re-read paragraph's 07-16 words in an entry on 10-09, which prints none of them (#655)", () => {
@@ -474,7 +407,7 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
   });
 
   it("keeps on 07-16 an entry that prints 355.7 in its 07-16 words next to the number (#658)", () => {
-    const near = new RegExp(String.raw`355\.7(?![0-9a-z]|\.[0-9a-z])[^]{0,120}?(?:${REREAD.core["355.7"].was})`);
+    const near = new RegExp(String.raw`355\.7(?![0-9a-z]|\.[0-9a-z])[^]{0,120}?(?:${(REREADS.core!["355.7"]! as Row & { was: string }).was})`);
     const strings = (n: unknown): string[] => (typeof n === "string" ? [n] : n && typeof n === "object" ? Object.values(n).flatMap(strings) : []);
     for (const id of ["blade-dancer-caitlyn-choose-ready", "jae-medarda-repulse-counter-that-pays-for-itself"]) {
       const e = combos.combos.find((x) => x.id === id)!;
@@ -550,293 +483,29 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     }
   });
 
-  it("reads 348's 'a card' as what 347.1 and 347.2.a already said, and keeps its five citers where they were (#659)", () => {
+  it("reads 348's 'a card' as what 347.1 and 347.2.a already said, and moves none of its five citers for it (#659)", () => {
     const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
     expect(core(OLD).get("348")!.replace("without playing a spell", "without playing a card")).toBe(core(NEW).get("348"));
     expect([core(OLD).get("347.1"), core(OLD).get("347.2.a")]).toEqual([core(NEW).get("347.1"), core(NEW).get("347.2.a")]);
     expect(core(NEW).get("347.1")).toBe("Play a Card or Activated Ability that is legally timed.");
-    // Each was pinned by another paragraph: none of the five moved in #659. isolate-deckhand moved when
-    // #713 re-read 190.3.a and 190.3.a.1, and amateur-recital when #716 re-read Tournament Rules 402.1,
-    // their bare 348 citations with them.
-    for (const id of ["charm-evacuate-conquer", "bard-mercurial-mass-relocation", "possession-action-defender-flip"]) {
-      const e = combos.combos.find((x) => x.id === id)!;
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-    }
-    for (const id of ["isolate-deckhand-open-conquer", "amateur-recital-free-evacuation"]) {
-      const e = combos.combos.find((x) => x.id === id)!;
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([NEW, true]);
-    }
+    // Each was pinned by another paragraph: none of the five moved in #659. A re-read of that paragraph
+    // moves one with its bare 348 (isolate-deckhand when #713 re-read 190.3.a and 190.3.a.1,
+    // amateur-recital when #716 re-read Tournament Rules 402.1), so which edition each is on is read
+    // from the data, not listed here (#807).
+    const held = citersOn07("core 348");
+    const moved = remapped.filter((e) => (citations(e) as { kind: string; tok: string }[]).some((c) => c.kind === "bare" && c.tok === "348")).map((e) => e.id);
+    expect([...held, ...moved].sort()).toEqual(["amateur-recital-free-evacuation", "bard-mercurial-mass-relocation", "charm-evacuate-conquer", "isolate-deckhand-open-conquer", "possession-action-defender-flip"]);
+    for (const id of held) expect((pinsOf(id) ?? []).filter((p) => !p.startsWith("core 348 ")), id).not.toEqual([]);
+    for (const id of moved) expect(ledgerFaults(combos.combos.find((x) => x.id === id)!, ledger.entries[id]!), id).toEqual([]);
   });
 
   it("keeps on 07-16 every entry that states 464.2.d's task, before the number or after it (#659)", () => {
-    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
-    const form = record.split("\n## Pinned entries")[1]!.split("\n").filter((l) => l.includes("prints core 464.2.d in its 2026-07-16 form"));
-    expect(form.map((l) => /^- `([^`]+)`/.exec(l)![1]).sort()).toEqual(["leona-zealot-stun-lethal-spread", "possession-action-defender-flip", "radiant-dawn-stun-buff-free-glory"]);
+    const form = combos.combos.filter((e) => pinsOf(e.id)?.some((p) => p.endsWith("prints core 464.2.d in its 2026-07-16 form")));
+    expect(form.map((e) => e.id)).toEqual(["leona-zealot-stun-lethal-spread", "possession-action-defender-flip", "radiant-dawn-stun-buff-free-glory"]);
     const e = combos.combos.find((x) => x.id === "radiant-dawn-stun-buff-free-glory")! as Entry & { steps: string[] };
     expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
     expect(e.steps[1]).toContain("the Attacker takes Focus at 464.2.d");
-    expect(form.find((l) => l.startsWith("- `radiant-dawn-stun-buff-free-glory`"))).toContain(".steps[1] prints core 464.2.d in its 2026-07-16 form");
-  });
-
-  it("moves 190.3.a and 190.3.a.1 citations, whose only change is an article and a capital (#713)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    expect(core(OLD).get("190.3.a")!.replace("applied to the battlefield", "applied to a Battlefield")).toBe(core(NEW).get("190.3.a"));
-    expect(core(OLD).get("190.3.a.1")!.replace("if that battlefield is", "if that Battlefield is")).toBe(core(NEW).get("190.3.a.1"));
-    // A capital means nothing in these rules: the same 10-09 sentence keeps two lower-case battlefields.
-    expect(core(NEW).get("190.3.a.1")).toContain("being played to a battlefield");
-    expect(core(NEW).get("190.3.a.1")).toContain("does not already control that battlefield");
-    // 190.3.a.2 (a controller change) is new in 10-09, another paragraph, and no 07-16 text cites it.
-    expect([core(OLD).has("190.3.a.2"), core(NEW).has("190.3.a.2")]).toEqual([false, true]);
-    const citer = onNew.find((e) => e.id === "isolate-deckhand-open-conquer")!;
-    const row = ledger.entries[citer.id]!;
-    expect([row.refs["190.3.a"]?.[2], row.refs["190.3.a.1"]?.[2]]).toEqual([REREADS.core!["190.3.a"]!.from, REREADS.core!["190.3.a.1"]!.from]);
-    expect(ledgerFaults(citer, row)).toEqual([]);
-    for (const id of ["190.3.a", "190.3.a.1"]) {
-      const { [id]: _, ...rest } = REREADS.core!;
-      expect(ledgerFaults(citer, row, { core: rest, tournament: {} }), id).toContain(`${id} in the ${NEW} core rules is not the paragraph the entry meant`);
-    }
-  });
-
-  it("puts a whole quote of 190.3.a.1 in its 10-09 words whichever apostrophe it prints, and keeps that apostrophe (#713)", () => {
-    const now = (paragraphs(NEW, "core") as Map<string, string>).get("190.3.a.1")!.replace(/\.$/, "");
-    expect(now).toContain("Unit’s");
-    const ascii = JSON.stringify(onNew.find((e) => e.id === "isolate-deckhand-open-conquer")!);
-    const curly = JSON.stringify(onNew.find((e) => e.id === "yasuo-ride-the-wind-hold-curve-turn-five")!);
-    expect(ascii).toContain(now.replace(/’/g, "'"));
-    expect(curly).toContain(now);
-  });
-
-  it("keeps on 07-16 an entry that prints part of 190.3.a.1 in its 07-16 words (#713)", () => {
-    const e = combos.combos.find((x) => x.id === "on-the-hunt-yasuo-triple-third-move")!;
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
-    expect(JSON.stringify(e)).toContain("190.3.a.1 applies Contested only 'if that battlefield is not already Contested");
-  });
-
-  it("reads 204.1, 204.2 and 204.2.a's 'card or ability' as costs 07-16 already paid for every card, and moves no citer (#714)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    for (const id of ["204.1", "204.2", "204.2.a"]) expect(core(OLD).get(id)!.replace("spell or ability", "card or ability"), id).toBe(core(NEW).get(id));
-    // 07-16 replaced "the card’s Base Costs" and made a unit pay an additional cost; 10-09 says the same.
-    for (const id of ["356.1.a", "356.2.a.1"]) expect(core(NEW).get(id), id).toBe(core(OLD).get(id));
-    expect(core(OLD).get("356.1.a")).toContain("replace the card’s Base Costs");
-    expect(core(OLD).get("356.2.a.1")).toContain(`Example: A unit has the passive ability "As an additional cost to play me, kill a friendly unit."`);
-    // #714 moved neither citer: each was held by another paragraph. 811.1.d.2 still holds katarina;
-    // #717 re-read 359.3.f.2, academy's other pin, and moved it.
-    const katarina = combos.combos.find((x) => x.id === "katarina-pyke-dockside-additional-cost-survives")!;
-    expect([katarina.rulesVersion, katarina.id in ledger.entries]).toEqual([OLD, false]);
-    const academy = onNew.find((x) => x.id === "academy-ruthless-strike-cost-once-effect-twice")!;
-    expect([academy.rulesVersion, ledger.entries[academy.id]?.refs["359.3.f.2"]?.[0]]).toEqual([NEW, "core"]);
-  });
-
-  it("moves 204.3.a citations to 204.1.c, where 10-09 put its rule, and 204.3.b's to 204.3.a, which 10-09 gave its words (#714)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    expect(core(NEW).get("204.3.a")).toBe(core(OLD).get("204.3.b"));
-    const example = (t: string) => t.slice(t.indexOf("Example: "));
-    expect(example(core(NEW).get("204.1.c")!)).toBe(example(core(OLD).get("204.3.a")!));
-    // The trigger's cost is paid to put it on the chain, in both editions.
-    for (const id of ["740.4.a.2", "383.3.b.1"]) expect(core(NEW).get(id), id).toBe(core(OLD).get(id));
-    const citer = onNew.find((e) => e.id === "blood-rose-insightful-investigator-cost-at-resolution")!;
-    const row = ledger.entries[citer.id]!;
-    expect([row.refs["204.1.c"]?.[2], row.refs["204.3.a"]?.[2]]).toEqual([REREADS.core!["204.3.a"]!.from, hash(core(OLD).get("204.3.b")!)]);
-    expect(ledgerFaults(citer, row)).toEqual([]);
-    const { "204.3.a": _, ...rest } = REREADS.core!;
-    expect(ledgerFaults(citer, row, { core: rest, tournament: {} })).toContain(`204.1.c in the ${NEW} core rules is not the paragraph the entry meant`);
-  });
-
-  it("counts the 204.3 that 204.1.c's own words cite when a whole quote of 07-16 204.3.a turns into them (#714)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    const see = "See rule 204.3. Costs within Instructions for more information.";
-    expect([core(OLD).get("204.3.a"), core(NEW).get("204.1.c")]).toEqual([expect.not.stringContaining(see), expect.stringContaining(see)]);
-    expect(core(NEW).get("204.3")).toBe(core(OLD).get("204.3"));
-    const citer = onNew.find((e) => e.id === "blood-rose-insightful-investigator-cost-at-resolution")!;
-    expect(JSON.stringify(citer)).toContain(see);
-    expect(ledger.entries[citer.id]!.refs["204.3"]).toEqual(["core", 2, hash(core(OLD).get("204.3")!)]);
-    expect(ledgerFaults(citer, ledger.entries[citer.id]!)).toEqual([]);
-  });
-
-  it("puts a quote of 204.3.a's or 206's rule sentence alone in its 10-09 words, the row's `part` (#714)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    const part = (id: string) => (REREADS.core![id]! as Row & { part: Record<string, string> }).part;
-    for (const id of ["204.3.a", "206"])
-      for (const [was, now] of Object.entries(part(id))) {
-        expect(core(OLD).get(id), id).toContain(was);
-        expect(core(NEW).get(REREADS.core![id]!.to!), id).toContain(now);
-      }
-    // tryndamere quoted 204.3.a's rule without its example; lux quotes 206's rule with a straight apostrophe, and keeps it.
-    const tryndamere = JSON.stringify(onNew.find((e) => e.id === "tryndamere-hextech-gauntlets-enforcer")!);
-    expect(tryndamere).toContain(Object.values(part("204.3.a"))[0]!);
-    expect(tryndamere).not.toContain("taken to be the base cost");
-    const lux = JSON.stringify(onNew.find((e) => e.id === "lux-illuminated-singularity-printed-cost")!);
-    expect(lux).toContain(Object.values(part("206"))[0]!.replace(/’/g, "'"));
-    expect(lux).not.toContain("even if that cost has been altered");
-  });
-
-  it("reads 206's 'card or token’s' and copied cost as 185.3.a.1 and its own Reflection example already said (#714)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    expect(core(OLD).get("206")!.replace("a card’s cost", "a card or token’s cost").replace("its printed or copied cost", "its printed—or if a copy effect is applied, copied—cost")).toBe(core(NEW).get("206"));
-    expect(core(NEW).get("185.3.a.1")).toBe(core(OLD).get("185.3.a.1"));
-    expect(core(OLD).get("185.3.a.1")).toBe("Although tokens do not have costs, their cost is treated as being 0 for all purposes.");
-    expect(core(OLD).get("206")).toContain("a Reflection token that is currently a copy of Noxus Hopeful");
-  });
-
-  it("keeps on 07-16 an entry that prints 206 or 204.2 in its 07-16 words (#714)", () => {
-    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8").split("\n## Pinned entries")[1]!.split("\n");
-    for (const [id, path, num] of [["helm-empowered-spell-tax", ".prerequisites.notable[2]", "206"], ["katarina-pyke-dockside-additional-cost-survives", ".sources[1].quote", "204.2"]]) {
-      const e = combos.combos.find((x) => x.id === id)!;
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-      expect(record.find((l) => l.startsWith("- `" + id + "`")), id).toContain(`${path} prints core ${num} in its ${OLD} form`);
-    }
-  });
-
-  it("does not read a whole quote of 10-09 323.8 as 07-16 323.9, which is its first words (#714)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    expect(core(NEW).get("323.8")!.startsWith(core(OLD).get("323.9")!.replace(/\.$/, ""))).toBe(true);
-    expect(JSON.stringify(onNew.find((e) => e.id === "ride-the-wind-overzealous-fan-non-combat-showdown-conversion")!)).toContain(core(NEW).get("323.8"));
-  });
-
-  it("moves a theft entry of #796 only with a walk of its steal step against 10-09 190.3.a.2 (#714)", () => {
-    const core = paragraphs(NEW, "core") as Map<string, string>;
-    const theft = ["possession-action-defender-flip", "ava-achiever-hostile-takeover-conquer", "conscription-signpost-empty-garrison", "conscription-forge-of-the-fluft-equipment-outlives-the-theft", "mystic-reversal-defy-counter-tiers", "mystic-reversal-charm-free-reaim", "rebuttal-mel-souls-reflection-offset-empower"];
-    const moved = theft.map((id) => combos.combos.find((x) => x.id === id)! as Entry & { sources: { kind: string; title: string }[] }).filter((e) => e.rulesVersion === NEW);
-    expect(moved.map((e) => e.id)).toEqual(["mystic-reversal-defy-counter-tiers", "rebuttal-mel-souls-reflection-offset-empower"]);
-    for (const e of moved) {
-      const walks = e.sources.filter((s) => s.kind === "manual-walk").map((s) => /(docs\/phase0\/walks\/[\w.-]+\.md)/.exec(s.title)?.[1]).filter((p) => p !== undefined);
-      const quotes = (p: string) => ["190.3.a.2", "190.3.b.1", "344.2"].every((id) => readFileSync(new URL(p, root), "utf8").includes(`${id}: *"${core.get(id)}"*`));
-      expect(walks.some(quotes), e.id).toBe(true);
-    }
-  });
-
-  it("reads 378, 381, 383.2.c, 383.4.d.2.b and 395 as 07-16 meant them, and repoints their citers (#715)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    // 381's turn is 381.1's Main Phase, which 145.2 and 151.2 already gave in both books.
-    expect(core(OLD).get("381")!.replace("Controlling Player's Turn", "appropriate Player's Turn")).toBe(core(NEW).get("381"));
-    expect(core(NEW).get("381.1")).toBe("If the source of the Activated Ability is controlled by a player, that is the controller’s Main Phase during an Open State.");
-    for (const id of ["145.2", "151.2"]) {
-      expect(core(NEW).get(id), id).toBe(core(OLD).get(id));
-      expect(core(OLD).get(id), id).toContain("during the controlling player's Main Phase during an Open State");
-    }
-    // 378, 381: the new sub-paragraphs answer cases 07-16 did not name.
-    for (const id of ["378.1", "378.2", "381.1", "381.2", "381.3"]) expect([core(OLD).has(id), core(NEW).has(id)], id).toEqual([false, true]);
-    expect(core(OLD).get("378")).toBe("The controlling player chooses when and whether to activate an Activated Ability.");
-    expect(core(NEW).get("378")).toBe("The player who controls the source of the Activated Ability decides when and whether to activate the ability.");
-    // 383.2.c adds only the leaves-the-board case, 383.2.c.3, which #656 read as 07-16 323.4.
-    expect(core(NEW).get("383.2.c")).toBe(core(OLD).get("383.2.c")!.replace(/\.$/, ", unless the event the Condition checks is the source of the triggered ability leaving the board."));
-    expect(REREADS.core!["323.4"]!.to).toBe("383.2.c.3");
-    // 383.4.d.2.b drops the point that 383.4.d.2.c already did not need.
-    expect(core(OLD).get("383.4.d.2.b")!.replace("is put on the Chain as a Pending Item", "are put on the Chain as Pending Items").replace(" and gained 1 Victory Point", "")).toBe(core(NEW).get("383.4.d.2.b"));
-    for (const id of ["383.4.d", "383.4.d.2.c"]) expect(core(NEW).get(id), id).toBe(core(OLD).get(id));
-    // 395 moved to 396 with a capital; 10-09 395 is 07-16 394's words.
-    expect(core(OLD).get("395")!.replace("granted deathknell", "granted Deathknell")).toBe(core(NEW).get("396"));
-    expect(core(NEW).get("395")).toBe(core(OLD).get("394"));
-    expect(REREADS.core!["395"]!.to).toBe("396");
-    for (const id of ["378", "381", "383.2.c", "383.4.d.2.b", "395"]) {
-      const row = REREADS.core![id]!;
-      expect([row.by, row.from, row.as], id).toEqual(["#715", hash(core(OLD).get(id)!), hash(core(NEW).get(row.to!)!)]);
-    }
-    // The Rebuttal entry quoted 07-16 381 whole and now quotes 10-09 381.
-    const rebuttal = JSON.stringify(onNew.find((e) => e.id === "rebuttal-mel-souls-reflection-offset-empower")!);
-    expect(rebuttal).toContain(core(NEW).get("381")!.replace(/’/g, "'"));
-    expect(rebuttal).not.toContain("Controlling Player's Turn");
-  });
-
-  it("leaves 383.4.b.2 with no row while R37 is open (#803), and its one citer on 07-16 (#715)", () => {
-    expect("383.4.b.2" in REREADS.core!).toBe(false);
-    const e = combos.combos.find((x) => x.id === "jae-medarda-marching-orders-repeat-two-draws")!;
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
-  });
-
-  it("rewrites a quote of 381's clause alone in its 10-09 words, the row's `part`, and moves the entry (#715)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    const [was, now] = Object.entries((REREADS.core!["381"]! as Row & { part: Record<string, string> }).part)[0]!;
-    expect([core(OLD).get("381"), core(NEW).get("381")]).toEqual([expect.stringContaining(was), expect.stringContaining(now)]);
-    for (const id of ["eclipse-herald-thwonk-repeat-two-stuns", "vex-mocking-shadow-gloomist-relay", "solari-shrine-vi-peacekeeper-attack-draw", "seal-of-rage-baccai-reaper-finalization-power"]) {
-      const e = onNew.find((x) => x.id === id);
-      expect(e && JSON.stringify(e), id).toContain(`381 ${id === "eclipse-herald-thwonk-repeat-two-stuns" ? "pins" : "confines"} Activated Abilities to '${now}'`);
-      expect(JSON.stringify(e), id).not.toContain("Controlling Player's Turn");
-    }
-  });
-
-  it("reads Tournament 402.1 as 07-16 meant it, and repoints its citers (#716)", () => {
-    const tr = (v: string) => paragraphs(v, "tournament") as Map<string, string>;
-    // One verb: the deck it describes is word for word, and registering it is 401.1 in both books.
-    expect(tr(OLD).get("402.1")!.replace("must register a Main Deck", "must use a Main Deck")).toBe(tr(NEW).get("402.1"));
-    expect(tr(NEW).get("401.1")).toBe(tr(OLD).get("401.1"));
-    expect(tr(OLD).get("401.1")).toContain("required to register their decks");
-    const row = REREADS.tournament!["402.1"]!;
-    expect([row.to, row.by, row.from, row.as]).toEqual(["402.1", "#716", hash(tr(OLD).get("402.1")!), hash(tr(NEW).get("402.1")!)]);
-    // gromp-arena-svellsongur-xp had 402.1 as its only pin; it moves with a tournament ledger row.
-    expect(ledger.entries["gromp-arena-svellsongur-xp"]!.refs["402.1"]?.[0]).toBe("tournament");
-  });
-
-  it("leaves Tournament 505.2 with no row, its meaning changed, and its 14 citers on 07-16 (#716)", () => {
-    const tr = (v: string) => paragraphs(v, "tournament") as Map<string, string>;
-    expect("505.2" in REREADS.tournament!).toBe(false);
-    expect(tr(OLD).get("505.2")).toBe("Players performing a loop must have each iteration of the loop be identical with no conditional actions.");
-    // 10-09 asks more of a loop than 07-16 did: the same set of cards, and every step known, not the outcome.
-    expect(tr(NEW).get("505.2")).toContain("performed on the same set of cards");
-    expect(tr(NEW).get("505.2")).toContain("not just the outcome");
-    expect(tr(NEW).get("505.2.a")).toContain("Loops must be fully deterministic");
-    const citers = ["lux-infinite-energy", "lux-infinite-power", "renata-mastermind-points", "pursuer-herald-recruits", "renata-bubble-bot-ready", "jayce-mesmerize-renata", "jhin-fiora-facebreaker-recall", "garen-fiora-malzahar-facebreaker-recruits", "jhin-virtuoso-ekko-malzahar-vi", "gemdragon-henge-vi-blind-fury", "twilight-reveler-eye-facebreaker-recruits", "lady-luminosity-loop-comet", "threshold-reveler-infinite-energy", "reveler-svellsongur-jhin-infinite-power"];
-    for (const id of citers) {
-      const e = combos.combos.find((x) => x.id === id)!;
-      expect([e.rulesVersion, e.id in ledger.entries, JSON.stringify(e).includes("**505.2**")], id).toEqual([OLD, false, true]);
-    }
-  });
-
-  it("keeps on 07-16 an entry whose hand-walk quote prints a re-read paragraph's 07-16 words (#716)", () => {
-    // The walk is quoted as written, so its "that battlefield" cannot become 10-09 190.3.a.1's "that Battlefield".
-    const e = combos.combos.find((x) => x.id === "karthus-machine-evangel-renata-plaza")! as Entry & { sources: { kind: string; quote?: string }[] };
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
-    expect(e.sources.some((s) => s.kind === "manual-walk" && s.quote?.includes("if that battlefield is not already Contested"))).toBe(true);
-    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
-    expect(record).toContain("- `karthus-machine-evangel-renata-plaza` [verified]: .sources[2].quote quotes core 190.3.a.1 in its 2026-07-16 words");
-  });
-
-  it("re-reads thirteen of the fourteen 351 to 359 paragraphs as 07-16 meant them, each row hashed on both texts (#717)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    const rows = Object.entries(REREADS.core!).filter(([, r]) => r.by === "#717");
-    expect(rows.map(([id]) => id)).toEqual(["351.2", "356.4.c.1", "358.3", "358.5", "359.3.e.6", "359.3.e.9", "359.3.e.9.a", "359.3.e.11", "359.3.e.12", "359.3.e.14.a", "359.3.e.14.b", "359.3.e.16", "359.3.f.2"]);
-    for (const [id, r] of rows) expect([r.to, r.from, r.as], id).toEqual([id, hash(core(OLD).get(id)!), hash(core(NEW).get(id)!)]);
-    // The card goes to the trash after its effects either way: 359.3.d says so in both books.
-    expect(core(OLD).get("351.2")!.replace("when Played", "after resolving")).toBe(core(NEW).get("351.2"));
-    expect(core(NEW).get("359.3.d")).toBe(core(OLD).get("359.3.d"));
-    // A null check switches off what is built on it; 10-09 names that Ignored, and its examples are the same.
-    expect(core(OLD).get("359.3.e.12")!.replace("all calculations based on it are ignored", "all instructions based on it are Ignored")).toBe(core(NEW).get("359.3.e.12"));
-    // The clause 10-09 adds lets an effect say otherwise; the examples change only hidden to facedown.
-    expect(core(OLD).get("359.3.f.2")!.replace("execution of the instruction.", "execution of the instruction, unless specified otherwise by the effect.").replace("from hidden", "from facedown")).toBe(core(NEW).get("359.3.f.2"));
-  });
-
-  it("puts the moved quotes of 359.3.f.2 and 359.3.e.14 in their 10-09 words (#717)", () => {
-    const f2 = combos.combos.filter((e) => JSON.stringify(e).includes("will be checked on execution of the instruction"));
-    const tenNine = (e: Entry) => JSON.stringify(e).includes("checked on execution of the instruction, unless specified otherwise by the effect");
-    // morgana quotes a non-Riot source verbatim, which keeps it and its 07-16 words on 07-16.
-    expect(f2.filter((e) => e.rulesVersion === NEW).filter((e) => !tenNine(e)).map((e) => e.id)).toEqual([]);
-    expect(f2.filter((e) => e.rulesVersion === NEW).length).toBe(11);
-    expect(f2.filter((e) => e.rulesVersion === OLD).map((e) => [e.id, tenNine(e)])).toEqual([["morgana-apothecary-hextech-ray-doubling-ladder", false]]);
-    const blade = JSON.stringify(onNew.find((e) => e.id === "hidden-blade-tactical-retreat-linked-instruction-draw")!);
-    for (const id of ["359.3.e.14.a", "359.3.e.14.b"]) {
-      for (const [was, now] of Object.entries((REREADS.core![id]! as Row & { part: Record<string, string> }).part)) expect([blade.includes(was), blade.includes(now)], id).toEqual([false, true]);
-    }
-  });
-
-  it("leaves 358.3.a with no row while R38 is open (#815), and its three citers on 07-16 (#717)", () => {
-    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    expect("358.3.a" in REREADS.core!).toBe(false);
-    // 10-09 drops the skipped-as-impossible sentence and the Here to Help example, and new 355.17 reads such a play anew.
-    expect(core(OLD).get("358.3.a")).toContain("On resolution, that game action will be skipped as it is an impossible instruction.");
-    expect(core(NEW).get("358.3.a")).not.toContain("impossible instruction");
-    expect(core(NEW).get("358.3.a")).toContain("the move instruction will be negated");
-    for (const id of ["here-to-help-warden-fizzle-still-played", "rell-magnetic-recurve-bow-per-attack", "karthus-glasc-mixologist-double-reanimate"]) {
-      const e = combos.combos.find((x) => x.id === id)!;
-      expect([e.rulesVersion, e.id in ledger.entries, JSON.stringify(e).includes("358.3.a")], id).toEqual([OLD, false, true]);
-    }
-  });
-
-  it("keeps on 07-16 an entry whose own words print 359.3.e.11 in its 07-16 form, the row's `was` (#717)", () => {
-    const e = combos.combos.find((x) => x.id === "undercover-agent-karthus-empty-hand-draw")! as Entry & { name: string };
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
-    expect(new RegExp((REREADS.core!["359.3.e.11"]! as Row & { was: string }).was).test(e.name)).toBe(true);
-    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
-    expect(record).toContain("- `undercover-agent-karthus-empty-hand-draw` [verified]: core 422.4 reworded in 2026-10-09; .name prints core 359.3.e.11 in its 2026-07-16 form");
+    expect(pinsOf(e.id)).toContain(".steps[1] prints core 464.2.d in its 2026-07-16 form");
   });
 });
 
@@ -897,12 +566,11 @@ describe("a slash shorthand cites its members too (#652)", () => {
     const entry = combos.combos.find((e) => e.id === "zed-clone-eye-recruits")!;
     expect(JSON.stringify(entry)).toContain("359.3.f.1 and 359.3.f.2 read 'here' at execution");
     expect((citations(entry) as { kind: string; tok: string }[]).some((c) => c.kind === "ref" && c.tok === "359.3.f.2")).toBe(true);
-    // 359.3.f.2 has a row now, so only 420.1 holds the entry on 07-16.
+    // 359.3.f.2 has a row now, so no reason the remap gives for holding the entry on 07-16 names it
+    // (at #717 only 420.1 did); a re-read that lifts the rest moves it with 359.3.f.2 in its ledger row.
     expect("359.3.f.2" in REREADS.core!).toBe(true);
-    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
-    const row = record.split("\n## Pinned entries")[1]!.split("\n").find((l) => l.startsWith("- `zed-clone-eye-recruits`"));
-    expect(row).toBe("- `zed-clone-eye-recruits` [verified]: 420.1 is in both books, its sentence names neither, and the two readings move differently");
-    expect(entry.rulesVersion).toBe(OLD);
+    if (entry.rulesVersion === OLD) expect(pinsOf(entry.id)!.filter((p) => p.includes("359.3.f.2"))).toEqual([]);
+    else expect(ledger.entries[entry.id]!.refs["359.3.f.2"]?.[0]).toBe("core");
   });
 
   it("goes back to 07-16 with its head in the catalogue text the notes readers count", () => {
@@ -914,10 +582,8 @@ describe("a slash shorthand cites its members too (#652)", () => {
   });
 });
 
-describe("entries held on 2026-07-16 by id stay there, pinned in the remap record with their reason (#707)", () => {
+describe("entries held on 2026-07-16 by id stay there, pinned by the remap with their reason (#707)", () => {
   const held = Object.entries(HELD_ON_OLD as Record<string, string>);
-  const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
-  const pinned = record.split("\n## Pinned entries")[1]!.split("\n").filter((l) => l.startsWith("- `"));
 
   // R36 = B lifted every hold: #725 re-walked the last twelve, so the list is empty and these pass
   // vacuously until a new hold is added.
@@ -930,20 +596,14 @@ describe("entries held on 2026-07-16 by id stay there, pinned in the remap recor
     expect(faults).toEqual([]);
   });
 
-  it("lists each one under Pinned entries with its reason", () => {
-    for (const [id, why] of held) {
-      const line = pinned.find((l) => l.startsWith(`- \`${id}\` [`));
-      expect(line, id).toBeDefined();
-      expect(line!.slice(line!.indexOf("]: ") + 3).split("; "), id).toContain(why);
-    }
+  it("gives each one its reason among the remap's reasons for holding it", () => {
+    for (const [id, why] of held) expect(pinsOf(id), id).toContain(why);
   });
 });
 
 describe("entries re-walked by hand on 2026-10-09 stand on that walk, outside the remap (#708)", () => {
   type Walked = Entry & { status: string; sources: { kind: string; title: string }[] };
   const rewalked = (combos.combos as Walked[]).filter((e) => e.walkedVersion === NEW);
-  const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8");
-  const listed = (head: string) => (record.split(`\n## ${head}`)[1] ?? "").split("\n## ")[0]!.split("\n").filter((l) => l.startsWith("- `"));
   const strings = (n: unknown): string[] => (typeof n === "string" ? [n] : n && typeof n === "object" ? Object.values(n).flatMap(strings) : []);
 
   it("names each one's walk, numbers it on 10-09, and keeps it out of the ledger", () => {
@@ -961,11 +621,8 @@ describe("entries re-walked by hand on 2026-10-09 stand on that walk, outside th
     expect(faults).toEqual([]);
   });
 
-  it("is listed under Re-walked in the remap record and not under Pinned", () => {
-    const rw = listed("Re-walked on").map((l) => /^- `([^`]+)`/.exec(l)![1]);
-    const pinned = listed("Pinned entries").map((l) => /^- `([^`]+)`/.exec(l)![1]);
-    expect(rw.sort()).toEqual(rewalked.map((e) => e.id).sort());
-    expect(rewalked.filter((e) => pinned.includes(e.id)).map((e) => e.id)).toEqual([]);
+  it("is not one the remap reads, so it is never pinned", () => {
+    expect(rewalked.filter((e) => pinsOf(e.id)).map((e) => e.id)).toEqual([]);
   });
 
   it("no entry on 10-09 says a copy keeps its own Might, which was R27's reading of 07-16 only", () => {
@@ -974,6 +631,13 @@ describe("entries re-walked by hand on 2026-10-09 stand on that walk, outside th
     expect(onNew.filter((e) => strings(e).some((s) => r27.test(s))).map((e) => e.id)).toEqual([]);
   });
 });
+
+/**
+ * Whether an entry a re-walk below left on 2026-07-16, for the open re-read of a paragraph it cites, has
+ * been moved since by the remap: numbered on 10-09 with a ledger row. A move keeps `walkedVersion`. Read
+ * from the data so a re-read batch does not edit these tables (#807), as #713 to #717 had to.
+ */
+const movedSince = (e: Entry, on: string) => on === OLD && e.rulesVersion === NEW && e.id in ledger.entries;
 
 describe("the nine Svellsongur BURSTs re-walked at v + 1 under R36 = B (#722)", () => {
   type Walked = Entry & { status: string; class: string; notes?: string; sources: { kind: string; title: string }[] };
@@ -1011,7 +675,7 @@ describe("the nine Svellsongur BURSTs re-walked at v + 1 under R36 = B (#722)", 
       return [
         ...(e!.status === want.status ? [] : [`${e!.id} is ${e!.status}`]),
         ...(e!.class === want.class ? [] : [`${e!.id} is ${e!.class}`]),
-        ...(e!.rulesVersion === want.on ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
+        ...(e!.rulesVersion === want.on || movedSince(e!, want.on) ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
         ...((e!.walkedVersion ?? "") === walked ? [] : [`${e!.id} has walkedVersion ${JSON.stringify(e!.walkedVersion)}`]),
         ...(e!.sources.some((s) => s.kind === "manual-walk" && s.title.includes(WALK)) ? [] : [`${e!.id} cites no ${WALK}`]),
       ];
@@ -1070,7 +734,7 @@ describe("the four Svellsongur ALT_WINs and one INFINITE re-walked at v + 1 unde
       return [
         ...(e!.status === want.status ? [] : [`${e!.id} is ${e!.status}`]),
         ...(e!.class === want.class ? [] : [`${e!.id} is ${e!.class}`]),
-        ...(e!.rulesVersion === (want.on ?? OLD) ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
+        ...(e!.rulesVersion === (want.on ?? OLD) || movedSince(e!, want.on ?? OLD) ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
         ...((e!.walkedVersion ?? "") === walked ? [] : [`${e!.id} has walkedVersion ${JSON.stringify(e!.walkedVersion)}`]),
         ...(e!.sources.some((s) => s.kind === "manual-walk" && s.title.includes(WALK)) ? [] : [`${e!.id} cites no ${WALK}`]),
       ];
@@ -1142,7 +806,7 @@ describe("the eleven Svellsongur ENGINEs re-walked at v + 1 under R36 = B (#724)
       return [
         ...(e!.status === want.status ? [] : [`${e!.id} is ${e!.status}`]),
         ...(e!.class === "ENGINE" ? [] : [`${e!.id} is ${e!.class}`]),
-        ...(e!.rulesVersion === want.on ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
+        ...(e!.rulesVersion === want.on || movedSince(e!, want.on) ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
         ...((e!.walkedVersion ?? "") === walked ? [] : [`${e!.id} has walkedVersion ${JSON.stringify(e!.walkedVersion)}`]),
         ...(e!.sources.some((s) => s.kind === "manual-walk" && s.title.includes(WALK)) ? [] : [`${e!.id} cites no ${WALK}`]),
       ];
@@ -1215,7 +879,7 @@ describe("the last twelve Svellsongur ENGINEs re-walked at v + 1 under R36 = B (
       return [
         ...(e!.status === want.status ? [] : [`${e!.id} is ${e!.status}`]),
         ...(e!.class === "ENGINE" ? [] : [`${e!.id} is ${e!.class}`]),
-        ...(e!.rulesVersion === want.on ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
+        ...(e!.rulesVersion === want.on || movedSince(e!, want.on) ? [] : [`${e!.id} is numbered on ${e!.rulesVersion}`]),
         ...((e!.walkedVersion ?? "") === walked ? [] : [`${e!.id} has walkedVersion ${JSON.stringify(e!.walkedVersion)}`]),
         ...(e!.sources.some((s) => s.kind === "manual-walk" && s.title.includes(WALK)) ? [] : [`${e!.id} cites no ${WALK}`]),
       ];

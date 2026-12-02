@@ -37,5 +37,10 @@ export default defineConfig({
     // were green. Linux CI (ubuntu-latest, 4 vCPU) defaults to 3 forks, so a cap of 4 changes nothing
     // there.
     maxWorkers: 4,
+    // A FOURTH reason, added 2026-12-02 (#807). The catalogue is one file per entry in data/combos/, and
+    // web/main.ts, which the DOM files import, reads the one-file copy scripts/assemble-combos.mjs writes
+    // to build/generated/combos.json. Writing it once here, before any file loads, means a run by name
+    // reads the catalogue as it is on disk, never a copy an earlier run left.
+    globalSetup: ["./test/global-setup.ts"],
   },
 });

@@ -1,0 +1,70 @@
+{
+  "id": "shadows-of-the-past-evershade-stalker-stock-the-trash",
+  "name": "\"Trashes\" is plural and \"their owners' hands\" is the catch — picking from theirs is a gift, so the value has to be stocked by you",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-103",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Chaos spell, E3 P1. 'Return up to 2 units from trashes to their owners' hands.' In zero entries before this walk. NOTE: the corpus renders a dangling '[Effect] 1' on this card; that is a registered DATA anomaly (docs/data-anomalies.md), not card text, and nothing here leans on it."
+    },
+    {
+      "card": "UNL-123",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E3 M3. 'When you play me, discard 1, then draw 1.' The mandatory loot that puts a unit where the spell can reach it. In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mono-Chaos, so any of the sixteen legend names carrying Chaos holds it (103.2.b.1): Loose Cannon (OGN-251), Unforgiven (OGN-259), Swift Scout (OGN-263), Bounty Hunter (OGN-267), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Blade Dancer (SFD-195), Prodigal Explorer (SFD-199), Battle Mistress (SFD-203), Bloodharbor Ripper (UNL-185), Gloomist (UNL-193), Scorn of the Moon (UNL-197), Voidreaver (UNL-201), Master of Shadows (VEN-143), Soul's Reflection (VEN-151), Heart of the Tempest (VEN-155).",
+      "Two units of YOUR OWN in the trash when the spell resolves — see the first notable."
+    ],
+    "notable": [
+      "THE PLURAL IS A TRAP, NOT A REACH. 'Return up to 2 units from trashes to their owners' hands' lets you pick out of the opponent's trash, and 056 with 056.2 then sends the card to its OWNER's hand — so choosing one of theirs is a gift, not theft. The plural buys nothing; the value has to be stocked by you, which is exactly what the Stalker is for.",
+      "AND IT RETURNS TO HAND, SO NOTHING IS CHEATED. The bodies still have to be paid for in full. This is card advantage at 3 Energy + 1 Power for two cards, not a cost reduction — the cost-cheating reanimators in this domain are `OGN-196 Soulgorger` and `OGN-198 The Harrowing`, and the catalogue already pairs those two.",
+      "THE LOOT IS MANDATORY AND THE ORDER MATTERS. 'Discard 1, THEN draw 1' — you lose the card before you see the replacement, so it is a genuine cost when the hand is good and a genuine gain when it is not. 055 is the floor: with an empty hand you discard nothing and still draw ('do as much as you can, ignoring impossible instructions'). And 423.1.b — '\"When I am discarded\" abilities or other Triggered Abilities that trigger on discarding are executed after discarding has occurred' — means a discarded card with its own trigger fires from the trash, which 385.1 and 385.2 permit.",
+      "SO THE ENGINE IS: DISCARD SOMETHING EXPENSIVE, GET IT BACK. The Stalker is the cheapest way in mono-Chaos to put a specific big unit in the trash on purpose, and Shadows of the Past is the card that turns two such deliberate discards into two cards in hand — with a body left on the board either way.",
+      "432.2.b IS THE CLOCK AND IT RUNS THE WRONG WAY. A Burn Out 'Recycles their trash into their Main Deck', so an over-drawn deck randomises everything you carefully stocked back into the library. A list built on this pair has to respect 432.1.a: drawing past the deck costs a point (194.1.d) AND erases the currency.",
+      "THE PRINTED '[Effect] 1' IS A DATA ANOMALY, AND THE PROJECT REGISTERS RATHER THAN NORMALISES IT. Riot's gallery ships this spell with the Equipment-only `effect` field containing the single character '1', which the corpus renders as a dangling '[Effect] 1'. It is recorded in docs/data-anomalies.md and must never enter data/errata.json, since that overlay's find-string failure is the only mechanism keeping the card text honest. The entry claims nothing from it."
+    ]
+  },
+  "steps": [
+    "Play Evershade Stalker (3 Energy). Its ETB is mandatory: discard 1, then draw 1 — discard the expensive unit you intend to recover.",
+    "Play a second Stalker, or take a combat loss, so that two of your own units are in the trash.",
+    "Play Shadows of the Past (3 Energy + 1 Chaos Power): return up to 2 units from trashes to their owners' hands. Choose only your own — 056.2 sends anything of theirs to THEIR hand.",
+    "Replay the bodies at full cost; nothing here reduces it.",
+    "Watch the deck: 432.1.b and 432.1.a both end in a Burn Out, and 432.2.b then shuffles the trash back into the library."
+  ],
+  "terminatesIn": "engine — two cards recovered per Shadows of the Past, three a game (103.3.b), on top of a 3-Might body and a filtered card per Stalker; nothing here scores",
+  "netPerIteration": "two units out of your own trash and into your hand for 3 Energy + 1 Power, with the discard that stocked them costing a card and returning one",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "055: 'When executing card text, do as much as you can, ignoring impossible instructions.' 055.1: 'If all of a card's instructions are impossible, it is still played and resolved, but nothing happens.' 423.1.b: '\"When I am discarded\" abilities or other Triggered Abilities that trigger on discarding are executed after discarding has occurred.' 385.1: 'Triggered Abilities on cards outside of the Board rely on the Information Level of the zone they are in.' 385.2: 'Triggered Abilities outside of the Board will self-describe their context.' 432.2.b: 'Recycles their trash into their Main Deck.' 056: cards are owned by the player who included them in their deck, and a card entering a zone goes to its owner's corresponding zone."
+    },
+    {
+      "title": "Registered data anomalies (docs/data-anomalies.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-04"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. VEN-103 Shadows of the Past and UNL-123 Evershade Stalker were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 055, 055.1, 056, 056.2, 103.2.b.1, 103.3.b, 194.1.d, 385.1, 385.2, 423.1.b, 432.1.a, 432.1.b, 432.2.b opened in the Core Rules file. VEN-103's dangling '[Effect] 1' is checked against docs/data-anomalies.md and named as a registered anomaly in both the use note and a notable; the entry does not rely on it and it must not be moved into data/errata.json. No unruled reading."
+}

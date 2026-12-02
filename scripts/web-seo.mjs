@@ -99,7 +99,7 @@ export function pageFileProblem(file) {
 
 /**
  * Write each rendered page to its file under `out`. Every path segment of `p.file` (a combo id or play
- * slug among them, read from data/combos.json and docs/plays/) must have the slug shape, so no value
+ * slug among them, read from data/combos/ and docs/plays/) must have the slug shape, so no value
  * can leave `out` or name an unroutable page; a miss fails the build naming the value and its source.
  */
 export function writePages(out, pages) {

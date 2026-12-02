@@ -1,0 +1,10 @@
+{
+  "why": "\", unless specified otherwise by the effect\" is 002 (card text supersedes rules text, both editions word for word), and no citer's card says otherwise; \"from hidden\" is \"from facedown\" in the example, whose move and Stupefy answers are word for word. `part` rewrites a quote of the first sentence (#717).",
+  "to": "359.3.f.2",
+  "from": "99223771767313ee",
+  "as": "8016ceb9ac1c3809",
+  "by": "#717",
+  "part": {
+    "Information referenced in an instruction in this way will be checked on execution of the instruction": "Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "id": "sandswept-tomb-public-execution",
+  "name": "Sandswept Tomb is switched on from turn one and takes a Power off all twenty-four spells that choose a friendly unit",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-164",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BATTLEFIELD",
+      "state": "no Control needed",
+      "note": "Colorless battlefield. 'Each spell that chooses one or more units here that are friendly to it costs :rb_rune_rainbow: less.' THE SENTENCE CONTAINS NO 'YOU'. 190.6.d blanks a battlefield's instructions only through that word — 'If the battlefield has no Controller, \"you\" refers to no one, and all such instructions are ignored' — and the Tomb instead says 'friendly to it', keying on the spell's own controller. So unlike every 'While you control this battlefield' discount it is live from turn one, before anybody walks anywhere."
+    },
+    {
+      "card": "VEN-154",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Body/Order spell, E2 P1. 'Choose a friendly unit. Kill an enemy unit with less Might than it. [Flow] :rb_energy_5::rb_rune_rainbow::rb_rune_rainbow: (You may play this from your trash for its Flow cost. Then banish it.)' With the chosen friendly unit standing at the Tomb it costs E2 and no Power at all, and the Flow replay drops from E5 + 2 rainbow to E5 + 1. It is the pool's worked contrast to Stare Down: 355.10.d exempts a Game Object 'programmatically selected based on its characteristics rather than chosen' from being a target, and Public Execution CHOOSES, which is exactly why the Tomb sees it."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "PUBLIC EXECUTION IS A SIGNATURE CARD TAGGED AMBESSA, so this is a ONE-LEGEND line and not a domain line: 103.3.d.2 makes every Signature card carry the legend's champion tag, and the only legend in the pool carrying Ambessa is VEN-153 / VEN-196 Matriarch of War (Body/Order). A Body/Order domain check would have admitted Grand Duelist, Keeper of the Hammer, The Boss and Might of Demacia; every one of them is illegal here. 103.3.d.1 also spends one of the three Signature slots on it."
+    ],
+    "notable": [
+      "THE DISCOUNTED SET IS TWENTY-FOUR SPELLS, MEASURED. Filtering data/corpus_flat.txt to spells with a Power component whose text chooses a single friendly unit returns OGN-069, OGN-102, OGN-108, OGN-128, OGN-173, OGN-250, OGN-260, OGN-262, OGN-270, OGS-008, SFD-045, SFD-107, SFD-184, SFD-200, SFD-206, UNL-106, UNL-128, UNL-142, UNL-184, UNL-192, UNL-202, VEN-052, VEN-140, VEN-154. The Tomb is a flat 1 Power off every one of them, unbounded in uses — one named payoff is what an entry can price, but the class is what the battlefield is worth.",
+      "A MASS PUMP GETS NOTHING, AND THAT IS 355.10.d, NOT AN OVERSIGHT. 'Give friendly units +5 :rb_might:' (OGN-233 Grand Strategem) and 'Give friendly units +2 :rb_might:' (OGS-024 Decisive Strike) select programmatically and therefore choose nothing, so the Tomb never discounts them. Check the verb before counting a spell into the set.",
+      "THE CHOSEN UNIT HAS TO BE STANDING AT THE TOMB when the cost is determined — 'one or more units here that are friendly to it'. That makes the discount a reason to garrison this battlefield rather than the other one, and it is the whole cost of the line.",
+      "IT PAYS THE OPPONENT TOO. 'Friendly to it' is friendly to the spell, so their spells choosing their own units at the Tomb are equally cheap. In practice that only bites while both sides have bodies there, i.e. during a contest — which is also when your removal matters most.",
+      "POWER IS THE SCARCE CURRENCY, WHICH IS WHY A FLAT ONE MATTERS. 356.6 floors the cost at 0, and 135.2.e.5.b makes a rainbow spendable on any domain, so the discount is worth a whole domain rune on a two-domain spell. Public Execution goes from E2 + 1 Power to E2 flat.",
+      "SANDSWEPT TOMB IS NOT GUARANTEED TO BE ON THE TABLE: 487.4.a puts one of your three into a Duel, 487.5 picks it at random, 488.5 lets you choose in 1v1 Match play, and 103.5.c forbids a second copy of the name.",
+      "103.3.d.1 CAPS THE LIST AT THREE SIGNATURE CARDS and three copies of Public Execution spend all three slots. Two copies leave one slot for another Ambessa Signature card; the entry prices three because 829.1.b's Flow replay is what makes the third copy worth the slot."
+    ]
+  },
+  "steps": [
+    "Bring Sandswept Tomb as one of your three battlefields. It needs no Control and no set-up: there is no 'you' in its text for 190.6.d to blank.",
+    "Garrison it with the body you intend to choose — for Public Execution, the biggest Might you own, since the kill is capped by 'an enemy unit with less Might than it'.",
+    "Play Public Execution choosing that body. The Tomb's discount is a component discount applied while the cost is determined (356.4), taking the 1 Power to nothing; 356.6 floors it at 0.",
+    "Kill any enemy unit with less Might than the chosen one. Repeat with the other two copies, and again from the trash: 829.1.b lets each copy be played once more for its Flow cost — also a Power cheaper — and then banishes it, so three copies are six castings in a game."
+  ],
+  "netPerIteration": "1 rainbow Power saved on every spell that chooses a friendly unit standing at the Tomb — with Public Execution, a kill for E2 and no Power",
+  "terminatesIn": "engine only — an unbounded discount that never scores; the named payoff is bounded at six castings by 103.3.b plus 829.1.b's one Flow replay per copy",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "190.6.d. \"You\" in a battlefield's abilities refers to the battlefield's Controller, as does the implied \"you\" in instructions that don't specify a player like \"draw 1.\" If the battlefield has no Controller, \"you\" refers to no one, and all such instructions are ignored."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-cards.md), issue #171",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #171. Card text verbatim from data/corpus_flat.txt; the twenty-four-spell set was filtered out of the corpus rather than recalled. This is the second battlefield in the catalogue whose text survives 190.6.d because it never says 'you' (UNL-214 Ripper's Bay was the first, #161) — the check is on the WORD, not on the sentiment, and it is worth running on every battlefield before assuming it needs Control. THE FIRST DRAFT OF THIS ENTRY NAMED FIVE BODY/ORDER LEGENDS AND FOUR OF THEM WERE ILLEGAL — test/legend-lines.test.ts caught it before the entry was staged, which is exactly the #167 failure class: a Signature card in uses[] makes prerequisites.easy a one-legend field. Trap check: 355.10.d is cited so a mass pump is not counted into the discounted set; no attack, no token, no [Temporary]; 829.1.b bounds the Flow half at one replay per copy (108.6.c: nothing returns from Banishment); exactly one battlefield is named, so 487.4.a is respected.",
+  "legends": [
+    "VEN-153",
+    "VEN-196"
+  ],
+  "anyBodies": {
+    "count": 1,
+    "note": "Garrison it with the body you intend to choose — for Public Execution, the biggest Might you own, since the kill is capped by 'an enemy unit with less Might than it'"
+  }
+}

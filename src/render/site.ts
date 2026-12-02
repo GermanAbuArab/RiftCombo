@@ -67,11 +67,11 @@ export function renderSite(input: SiteInput): BuiltPage[] {
   };
   const slugs = new Set(input.plays.map((p) => p.slug));
   const candidates = input.combos.some((c) => c.status !== "verified");
-  const CATALOGUE = ["data/combos.json", "data/cards.json"];
+  const CATALOGUE = ["data/combos", "data/cards.json"];
   const ads = input.adsensePublisherId ?? "";
   return [
     page("/", landingPage(), ["src/render/pages.ts"]),
-    page("/combos", combosIndexPage(input.combos, ctx), ["data/combos.json"]),
+    page("/combos", combosIndexPage(input.combos, ctx), ["data/combos"]),
     ...input.combos.map((c) => page(`/combos/${c.id}`, comboPage(c, ctx, ads), CATALOGUE, isThin(authoredWords(c)))),
     page("/plays", playsIndexPage(input.plays), ["docs/plays"]),
     ...input.plays.map((p) => {

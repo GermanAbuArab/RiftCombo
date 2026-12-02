@@ -1,0 +1,93 @@
+{
+  "id": "lucian-skyfinity-double-conquer",
+  "name": "Skyfall makes Trinity Force pay on a conquer — Lucian readies himself and takes the second battlefield too",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-113",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Body unit, E3 M3, [Weaponmaster]. 'The first time I conquer each turn, ready me.' ONCE a turn, not once per conquer - which is exactly what caps the line at two battlefields."
+    },
+    {
+      "card": "SFD-030",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Fury Equipment. '[Effect] My hold effects are also conquer effects, and vice versa.' The hinge: it is what lets a hold-only payoff fire on a Conquer."
+    },
+    {
+      "card": "SFD-115",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Body Equipment. '[Effect] When I hold, score 1 point.' Under Skyfall it also pays on every Conquer."
+    },
+    {
+      "card": "SFD-184",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Fury/Body spell, E2 P1, [Action]. 'Move a friendly unit. You may attach up to one Equipment with the same controller to it. This turn, that unit has \"When I conquer, you may move me to my base.\"' It moves Lucian in, attaches the second gear for free, and sends him home after each conquer so the next move is legal."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Fury and Body: SFD-183 Purifier (Lucian), which the source takes as the Chosen Champion outright."
+    ],
+    "notable": [
+      "FOUR POINTS IN A TURN, WHICH IS NOT A BURST AND NOT A CHAIN. Each conquer pays twice - 1 by Score (471.1) and 1 by ability from Trinity Force (194.1.c, R2 = A) - and Lucian's self-ready buys a second battlefield, so a Duel's two battlefields (487.4) give 4. A BURST has to reach 8 in one scoring event and a CHAIN across several with no opponent turn in between; this reaches 8 in TWO turns, with the opponent's turn in the middle, which is what the source says in its own words.",
+      "'The first time I conquer each turn' IS THE CEILING. It is once a turn, not once per conquer, so there is no third battlefield even if one existed. #62's table quotes this line as '0 a 4 puntos en un turno'; the source itself says 'zero points to eight points in a matter of two turns'. Both are the same arithmetic seen over one turn and two.",
+      "BOTH GEARS MUST END UP ON LUCIAN. 435.1.c appends Effect Text to the Top-Most Card only; Relentless Pursuit is what attaches the second one 'without expending a further power', in the source's words, because [Weaponmaster] has already paid for the first.",
+      "The Weaponmaster discount is on PLAY: 'When you play me, you may [Equip] one of your Equipment to me for a rainbow less.' It cannot be re-used later in the turn.",
+      "Bill: Skyfall 3 + Lucian 3 + Trinity Force 4 + Relentless Pursuit 2 Energy and 1 Power, plus the [Equip] costs the discounts do not cover - a four-card, two-turn assembly before the first point."
+    ]
+  },
+  "steps": [
+    "Play Skyfall of Areion.",
+    "Play Lucian, Merciless and use [Weaponmaster] to equip Skyfall to him for a rainbow less.",
+    "Play Trinity Force and leave it unattached.",
+    "Play Relentless Pursuit: move Lucian to a battlefield and attach the Trinity Force to him on the way, for no extra Power.",
+    "Conquer: the Conquer Scores 1 (471.1), and Skyfall has made Trinity Force's hold effect a conquer effect, so it pays a second point by ability. Relentless Pursuit's grant moves him to base.",
+    "'The first time I conquer each turn, ready me' fires: Standard Move him to the second battlefield (144.4.a) and conquer it for 2 more points.",
+    "Next turn, hold what you kept for another 2."
+  ],
+  "netPerIteration": "+4 points in one turn: two battlefields, two points each",
+  "terminatesIn": "four points a turn - eight across two turns, with the opponent's turn in between, which is why it is not a CHAIN",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Riftlab, \"How to Play LUCIAN | Spiritforged Riftbound Legend Guide\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ncENcDY6zmg&t=65",
+      "date": "2026-02-15",
+      "quote": "[1:05] cards which could take you from zero points to eight points in a matter of two turns. … We are going to refer to this combo as the Skyfinity and it involves four cards. [1:22] This unit has the weapon master keyword and comes with a unique ability whereby he readies himself once per turn upon conquering a battlefield. [1:44] With Skyfall, any of your conquering effects your unit has also works when you hold and vice versa. With the Trinity Force, while you hold a battlefield, you score a point. By combining these two gears on the same unit, you can trigger the Trinity Force effect when you conquer, making you score two points instead of one.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md), issue #62 section 2.6. THE HIGHEST POINT RATE IN THE CATALOGUE THAT IS STILL AN ENGINE, and the class was checked rather than assumed: four points in a turn is enormous and is still not eight in one scoring event (BURST) nor eight before the opponent's next turn (CHAIN). #62's table and the source state the same figure over different windows and both are right. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation is needed - a Conquer comes from Establishing Control (468.5.d) or from a Showdown (348.2.a.1); no [Repeat]; no [Temporary]; no token; the 'move me to my base' Relentless Pursuit grants IS a move, not a recall, so 458 never applies to it. Depends on R2 (ruled A)."
+}

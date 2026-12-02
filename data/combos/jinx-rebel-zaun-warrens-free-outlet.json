@@ -1,0 +1,64 @@
+{
+  "id": "jinx-rebel-zaun-warrens-free-outlet",
+  "name": "Zaun Warrens is the one discard outlet that costs no Main Deck slot — and the conquer establishes Control first",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-202",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E5 P1 M5. 'When you discard one or more cards, ready me and give me +1 [M] this turn.' One trigger per discard EVENT, whatever the card count."
+    },
+    {
+      "card": "OGN-298",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BATTLEFIELD",
+      "note": "Colourless battlefield. 'When you conquer here, discard 1, then draw 1.' In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Any legend with Chaos among its two domains (103.2.b.3) — 16 names: Loose Cannon (OGN-251), Unforgiven (OGN-259), Swift Scout (OGN-263), Bounty Hunter (OGN-267), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Blade Dancer (SFD-195), Prodigal Explorer (SFD-199), Battle Mistress (SFD-203), Bloodharbor Ripper (UNL-185), Gloomist (UNL-193), Scorn of the Moon (UNL-197), Voidreaver (UNL-201), Master of Shadows (VEN-143), Soul's Reflection (VEN-151), Heart of the Tempest (VEN-155).",
+      "One of the three battlefields in the deck is the Warrens; 487.5 selects one of the three at random, so it is on the table one time in three."
+    ],
+    "notable": [
+      "THE POINT IS WHERE THE CARD LIVES, NOT WHAT IT DOES. Battlefields are a separate three-card zone (103.5.c, and Tournament Rules 402.1 'exactly 3 battlefields each with a unique name'), so the Warrens is the only one of Jinx's twenty-one partners that produces a discard event without occupying a Main Deck slot. It is also card-neutral — 'discard 1, then draw 1' — so it feeds her for free, on an event a Jinx deck is already trying to cause.",
+      "THE 'YOU' QUESTION IS SETTLED BY THE ORDER OF 468.5, NOT BY A READING. 190.6.d blanks a battlefield's abilities only while it has no Controller. Here the trigger is 'When you conquer here', and 468.5 has the player with units remaining Establish Control FIRST, with 468.5.d then saying 'Establishing Control results in a Conquer if that player has not yet scored this Battlefield this turn' and 471.1.b confirming 'A player will gain control of a Battlefield after establishing Control'. So at the instant the trigger condition is checked you are already the Controller and 190.6.d never bites. A battlefield you bring starts switched off (190.1); this one switches itself on with the very event it pays for.",
+      "ONE TRIGGER PER TURN, MAXIMUM, AND THE CEILING IS A RULE NOT A HABIT. 472: 'A player may only Score, from either method, once per Battlefield per turn', and 487.4 puts two battlefields on a Duel table. The Warrens is one of those two, so it can produce at most one conquer and therefore one Jinx trigger per turn. Do not price it as a repeatable engine at two or three a turn.",
+      "103.5.c forbids stacking copies ('Cannot include more than one of a Battlefield of the same name'), so there is no way to raise the odds of drawing it beyond one in three, and 487.5's 'randomly selects' is what makes it odds rather than a choice — 488.5 says only 'selects', so the 1v1 Match format differs here and the entry states both.",
+      "What Jinx gets: one ready and +1 Might this turn, at the moment you conquer — which is inside your Main Phase, so the ready is live and buys a Standard Move (144.2). That is the opposite of jinx-rebel-lunar-boon-reaction, where the ready is dead and the Might is the payoff.",
+      "The Warrens is colourless, so it constrains nothing: the identity of the deck is Jinx's Chaos alone (103.2.b.3), the widest legend list either card admits."
+    ]
+  },
+  "steps": [
+    "Bring Zaun Warrens as one of your three battlefields; 487.5 selects one of the three at random at setup.",
+    "Put Jinx, Rebel on the board (5 Energy + 1 Chaos Power).",
+    "Take the Warrens: your units remain there at the end of a combat or showdown, 468.5 Establishes Control, and 468.5.d makes that a Conquer.",
+    "The Warrens' trigger fires with you as its Controller: discard 1, then draw 1.",
+    "Jinx's trigger fires on that discard: ready her and give her +1 Might this turn. Spend the ready on a Standard Move (144.2)."
+  ],
+  "terminatesIn": "engine — one card-neutral discard event, one Jinx ready and +1 Might per conquer, capped at one a turn by 472; nothing here scores",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #169 — matrix families rows 6-18, second pass (docs/phase0/walks/2026-09-07-families-rows-6-18.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "468.5: '1. If no Showdown or Combat is staged at this location, the player with Units remaining here Establishes Control if they didn't already control this Battlefield.' 468.5.d: 'Establishing Control results in a Conquer if that player has not yet scored this Battlefield this turn.' 471.1.b: 'A player will gain control of a Battlefield after establishing Control.' 190.6.d: '\"You\" in a battlefield's abilities refers to the battlefield's Controller...' 472: 'A player may only Score, from either method, once per Battlefield per turn.' 103.5.c: 'Cannot include more than one of a Battlefield of the same name when there are more than one required for the deck.' 487.5: 'Each player randomly selects one (1) of their three (3) Battlefields.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #169, second pass over matrix row 6. OGN-298 Zaun Warrens was in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.3, 103.5.c, 144.2, 190.1, 190.6.d, 468.5, 468.5.d, 471.1.b, 472, 487.4, 487.5, 488.5 opened in the Core Rules file. Both cards legal in both formats. Card set OGN-202 + OGN-298 is not an existing uses[] set. No unruled reading: the 190.6.d worry is answered by the order inside 468.5, which is exactly the 'try a different legal ordering before filing a reading' discipline."
+}

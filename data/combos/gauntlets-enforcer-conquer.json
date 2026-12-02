@@ -1,0 +1,65 @@
+{
+  "id": "gauntlets-enforcer-conquer",
+  "name": "Hextech Gauntlets under Piltover Enforcer — draw and ready on Conquer",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-187",
+      "quantity": 1,
+      "role": "engine",
+      "note": "Legend. When you conquer, if you assigned 3 or more excess damage, you may exhaust me to ready a unit."
+    },
+    {
+      "card": "UNL-188",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "[Effect] When I conquer, if you assigned 3 or more excess damage, draw 1. Equip cost is 3 Energy + a rainbow rune; the Might of the bearer reduces the Energy only — the rune is always paid."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend is Piltover Enforcer (UNL-187, Fury/Order) — the trigger condition is the same wording on both cards."
+    ],
+    "notable": [
+      "Conquer while assigning 3 or more excess damage: the Gauntlets draw 1 and the legend readies a unit. Once per Conquer.",
+      "818.1.c.4 IS THE PARAGRAPH THAT MAKES A REDUCTION APPLY TO AN EQUIP COST AT ALL, AND IT WAS UNCITED (upgrade 2026-09-12, #191 batch 25). This entry cites 356.6 for the FLOOR - *\"Energy and Power costs can`t be reduced below 0\"* - and never the rule that lets cost-altering text inside an [Equip] clause change that cost in the first place. It is the Equip twin of 827.1.c.3, which this project cites constantly for Empower, and `UNL-188 Hextech Gauntlets` is its ONLY reader: of the pool`s 40 Equipment clauses, 36 are the bare form and the other four carry three non-resource costs plus the Gauntlets` cost-altering text.",
+      "WHAT KILLS IT, AND IT IS NOT NAMED ANYWHERE ELSE IN THIS ENTRY. 718.5.b: \"Attached cards still can be chosen or targeted by game effects while Attached.\" The Hextech Gauntlets sit on the carrier between the Equip and the Conquer, and 718.2 and 721.2 make only their printed text Inactive - the card is still a legal target, and killing it costs the draw AND the cost-altering text the notable above prices. Measured over every printing: FIFTEEN names kill a gear, they cover ALL SIX domains and NONE is colourless, so no opponent identity lacks one - and this is a Fury/Order line, so the two an opponent is likeliest to hold against it are in its own colours: OGN-022 Thermo Beam (Fury, E5 + 2 Power, [Action], kills ALL gear) and OGN-224 Salvage (Order, E2 + 1 Power, [Action]) - and ZERO of the fifteen carry [Reaction], so none reaches the Beginning-Phase Hold window (312.2.a with 813.1.c.1) - the answer has to be cast a turn early, which is also the turn in which to defend it. Thermo Beam is the one that matters, because a Conquer line usually has more than one gear on the board."
+    ]
+  },
+  "steps": [
+    "Equip Hextech Gauntlets to a 3+ Might unit (free).",
+    "Attack and conquer with 3+ excess damage.",
+    "Draw 1 from the Gauntlets; exhaust the legend to ready a unit."
+  ],
+  "terminatesIn": "engine only",
+  "sources": [
+    {
+      "title": "Hunt v2 lens L6, entry C7 (docs/phase0/hunt2/L6-equipment-legends.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "REFUTE pass 2026-09-03 (docs/phase0/hunt2/REFUTE-2026-09-03.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Hand walk 2026-09-04 (docs/phase0/walks/2026-09-04-jhin-fiora-gauntlets-pack.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-04"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "Fury/Order had no entry at all. Modest but real, and the only line found so far for that pair. REFUTE 2026-09-03: WOUNDED — the earlier note called the Equip free; only the Energy is reduced by Might, the rainbow Power stays. Both triggers share one condition and each fires once per Conquer: additive, not multiplicative. Kept as the only Fury/Order line. HAND-WALKED 2026-09-04 (docs/phase0/walks/2026-09-04-jhin-fiora-gauntlets-pack.md) once R28 was ruled A, which is what gives the shared condition a value. The Equip reduction is printed on 'this ability's Energy cost', so a 3+ Might bearer zeroes the Energy and the rainbow Power is still paid. The [Effect] 'When I conquer' is the bearer's own trigger by 136.2.d, the same chain as World Atlas and Trinity Force.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Equip Hextech Gauntlets to a 3+ Might unit (free)"
+  }
+}

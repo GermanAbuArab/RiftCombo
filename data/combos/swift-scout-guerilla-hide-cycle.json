@@ -1,0 +1,90 @@
+{
+  "id": "swift-scout-guerilla-hide-cycle",
+  "name": "Swift Scout — hiding for 1 Energy turns the Broker into an Energy-to-Power converter",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-263",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Mind/Chaos legend. 'You may pay 1 Energy to hide a card with [Hidden] instead of 1 rainbow Power.' That replaces 811.1.b's [A] and is the whole entry. Note her FIRST ability carries no exhaust — only the second (the Teemo bounce) does — so the two never compete, the same detail CLAUDE.md records for Renata Mastermind."
+    },
+    {
+      "card": "SFD-121",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Chaos unit, E3 M3. 'When you play a card from face down, play a Gold gear token exhausted.' Three separate permanents, three triggers per flip (no redundancy rule between objects)."
+    },
+    {
+      "card": "OGN-264",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Mind/Chaos spell, E2 P1. 'Return up to two cards with [Hidden] from your trash to your hand. You can hide ignoring costs this turn.' The pool's only recursion of hidden cards, and it only reaches SPELLS: a flipped unit stays on the board and never passes through the trash. 3 copies (103.2.b) = 6 cards recovered per game."
+    },
+    {
+      "card": "OGN-101",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Mind gear, E2. 'At the start of your Beginning Phase, if you control a facedown card at a battlefield, draw 1.' It wants a slot still LOADED when your Beginning Phase starts, which is in tension with flipping early — see the notable."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "legends": [
+    "OGN-263"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend is Swift Scout (OGN-263) by name: the entry is her first ability.",
+      "Cards with [Hidden] to cycle. Mind/Chaos has 18 legal names (20 text hits, minus Swift Scout and Guerilla Warfare, which only mention [Hidden], minus OGN-168 Fight or Flight, banned)."
+    ],
+    "notable": [
+      "THE DELAY IS ONE TURN, AND ONLY IF YOU FLIP ON THE OPPONENT'S TURN. Renata Glasc, Industrialist is Order and cannot enter a Mind/Chaos deck (103.1.b.4), so the Gold enters exhausted and waits for an Awaken (315.1.b). Flip on your own next turn and it does not ready until the turn after that. Flip on the OPPONENT'S turn instead — 811.1.b opens the window \"beginning on the next turn\" and 811.6 grants [Reaction] — and the Gold readies at your very next Awaken. The entry declares that ordering.",
+      "WHERE THE SECOND SLOT COMES FROM. 811.1.b gives one facedown per battlefield you control, and in a Duel there are two battlefields total (485.4). A second slot means either conquering the opponent's battlefield (and then 323.7 charges you the card if you lose it again) or bringing OGN-278 Bandle Tree, which is Colorless and legal here exactly as it is in black-market-broker-bandle-tree-gold. With one battlefield of your own the slot count is ONE.",
+      "323.7 IS THE REAL PRICE OF HIDING. A Cleanup step 5 reads \"Remove all Hidden cards from all Battlefields that are not controlled by the same player and place them in their owner's Trash\", and 466.5.c repeats it the instant somebody establishes Control. Losing the battlefield does not put the hidden card on hold — it TRASHES it.",
+      "MUSHROOM POUCH PULLS THE OTHER WAY. It checks \"if you control a facedown card at a battlefield\" at the start of your Beginning Phase, so a slot you emptied on the opponent's turn draws you nothing. With two slots you get both: flip one for the Power, leave the other loaded through your Beginning Phase for the draw.",
+      "RATE, stated so it can be argued with: 1 Energy plus one card with [Hidden] buys 3 rainbow Power (3 Brokers), available at your next Awaken. The loop-budget ledger (docs/phase0/walks/2026-09-04-loop-budget-ledger.md) prices Power at roughly 9 Energy inside the Lux engine, so the Energy side is cheap and the CARD is what this actually costs.",
+      "Battlefield entries: a player provides three battlefields and only one is used (485.4.a) — randomly in Duel (485.5) and Skirmish (487.5), chosen in Match (486.5) — and 103.4.c plus Tournament Rules 402.1 forbid bringing two of the same name, so there is no way to raise the odds. Only relevant if you bring the Bandle Tree for the second slot."
+    ]
+  },
+  "steps": [
+    "Swift Scout in the Legend Zone; three Black Market Brokers on the board; Mushroom Pouch in play.",
+    "In an Open State on your turn, hide two cards with [Hidden] paying 1 Energy each instead of 1 rainbow Power (Swift Scout over 811.1.b).",
+    "On the OPPONENT'S turn, flip one of them for 0 (811.1.b, 811.6): 3 Brokers → 3 Gold, exhausted.",
+    "Your Awaken readies them (315.1.b): 3 rainbow Power available on your turn.",
+    "Your Beginning Phase: the second slot is still loaded, so Mushroom Pouch draws 1.",
+    "Guerilla Warfare returns two spent [Hidden] spells from the trash and makes that turn's hides free; re-load the slots."
+  ],
+  "netPerIteration": "2 Energy and 2 cards with [Hidden] in, 6 rainbow Power out one turn later, plus a draw from Mushroom Pouch",
+  "terminatesIn": "engine only — one flip per slot per turn (811.1.b) and one card burned per flip; Guerilla Warfare recovers 2 spells a copy, 6 per game at the 3-copy cap (103.2.b)",
+  "sources": [
+    {
+      "title": "Hunt lens [Hidden]/[Ambush] — issue #40 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/40",
+      "date": "2026-09-05",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Hand walk 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-05",
+      "quote": "315.1.b readies at the Awaken of the turn that readies. Flip on your own next turn and the Gold waits until the turn after; flip on the opponent's turn — 811.1.b's \"beginning on the next turn\" plus 811.6's [Reaction] — and it readies at your very next Awaken."
+    }
+  ],
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md), issue #40 candidate 2. REWRITTEN from the #40 candidate in three places: (1) the delay #40 calls 'one turn' is TWO unless the flip is taken on the opponent's turn, which is what 811.1.b + 811.6 actually permit; (2) #40 assumes two slots without saying where the second comes from — it is a conquered enemy battlefield or the Bandle Tree, and with only your own battlefield the count is one; (3) the tension between flipping early and Mushroom Pouch's Beginning-Phase check, which #40 does not mention. Guerilla Warfare reaches spells only, because a flipped unit never enters the trash. Depends on no unruled reading."
+}

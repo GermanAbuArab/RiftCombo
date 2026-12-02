@@ -1,0 +1,71 @@
+{
+  "id": "svellsongur-treasure-hunter-gold",
+  "name": "Treasure Hunter × three Svellsongur — eight Gold a turn, from the base",
+  "class": "ENGINE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "SFD-130",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Chaos unit, E2 M1. 'When I move, play a Gold gear token exhausted.'"
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Calm gear, E3 P1, [Equip] 1 Energy + 1 Calm Power. Copies the bearer's text; three of them give 3 + 1 = 4 instances (R36 = B, #706)."
+    },
+    {
+      "card": "OGN-259",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Calm/Chaos legend. '2 Energy, exhaust: Move a friendly unit to or from your base.' The second move of the turn, and the one that walks the Hunter home."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Unforgiven (OGN-259) IS the legend, and its Calm/Chaos identity is exactly what Svellsongur (Calm) and Treasure Hunter (Chaos) need (103.2.b)."
+    ],
+    "notable": [
+      "TWO MOVES A TURN, FOUR INSTANCES EACH: 8 Gold. The Standard Move is move one and its cost is the Hunter's own exhaust (144.1.a, 144.2); the legend's ability is move two and its cost is 2 Energy and the LEGEND's exhaust, not the Hunter's — 421.3.a puts the exhaust price only on the Standard Move, so an effect move works on an already-exhausted body. Both are Moves under 448.1 and 421.2.a, so 'When I move' fires on each. This is the same two-move structure yasuo-stellacorn-svellsongur-draw walks with one Svellsongur; here the stack is three, and the payoff is Power rather than cards.",
+      "WHICH MATTERS, because the draw version has a ceiling this one does not. #59's rule: 432.1.a turns the draw past an empty deck into a Burn Out and 194.1.d hands the opponent a point. Gold has no such wall — 187.5 makes each token '[Reaction][>] Kill this, [exhaust]: [Add] [rainbow]', so eight a turn simply accumulate on the board.",
+      "The Power is next turn's. The Gold are printed exhausted and 315.1 Awaken has already run by your Main Phase, so they ready at your NEXT Awaken (315.1.b). SFD-171 Renata Glasc, Industrialist would make them enter ready (R25 = A) but she is mono-Order and 103.2.b.1 bars her from a Calm/Chaos deck — this line simply banks a turn behind, and against #44's measured free floor of 2 Power a turn that is still a transformation.",
+      "MOVE HIM TO A BATTLEFIELD YOU ALREADY CONTROL. 190.3.a.1 applies Contested only to units moving to or being played to a battlefield whose control is in question; arriving at one that is already yours opens nothing. Moving him to an enemy-held battlefield would make him the Attacker (466.2.c.1) and he is a 1-Might body — Svellsongur's Might Bonus is +0 (137.3), so three of them add nothing to his survival.",
+      "He ends every turn back at his base, which is the point: the only exposure is base removal (SFD-158 and the like), never combat. The engine's real fragility is that all three Svellsongur ride one 1-Might body, and 137.3.a detaches every Might Bonus and every copied instance the moment he dies.",
+      "Cost, counted whole: Treasure Hunter 2 Energy; each Svellsongur 3 Energy + 1 Calm Power to play PLUS 1 Energy + 1 Calm Power to [Equip]. 14 Energy and 6 Calm Power to assemble, then 2 Energy a turn for the legend's move.",
+      "Rider outside uses: OGN-173 Ride the Wind (Chaos, 2 Energy + 1 Power, 'Move a friendly unit and ready it') is a third move AND re-enables the Standard Move, so each copy is worth 8 more Gold in the turn it is cast. It is a card spent, not an engine, which is why it sits here rather than in uses."
+    ]
+  },
+  "steps": [
+    "Play Treasure Hunter (2 Energy) to your base.",
+    "Attach Svellsongur A, B and C to him, in that order (3 Energy + 1 Calm Power each to play, 1 Energy + 1 Calm Power each to [Equip]). 435.1.c gives him ALL the Effect Text of ALL three, in any order: 2, then 3, then 4 instances of 'When I move, play a Gold gear token exhausted'.",
+    "Main Phase: Standard-Move him from his base to a battlefield you already control (144.1.a, 144.4.a), exhausting him. Four instances fire: four Gold gear tokens, exhausted.",
+    "Activate Unforgiven (2 Energy, exhaust the legend): move him from that battlefield back to his base. Four more Gold. Eight this turn.",
+    "Your next Awaken readies all eight Gold, the Hunter and the legend (315.1.b). Repeat every turn."
+  ],
+  "netPerIteration": "+8 Gold gear tokens per turn, for 2 Energy, spendable as 8 rainbow Power from the following Awaken",
+  "terminatesIn": "engine — an unbounded Power bank; it scores nothing by itself",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #725 - the R36 re-walk 4/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "AUTHORED 2026-09-06 from issue #160. SFD-130 is an uncatalogued partner of svellsongur-copy — it is catalogued with Renata and Ride the Wind (treasure-hunter-industrialist-gold), never with the copier. Card text verbatim from data/corpus_flat.txt; 144.1.a, 144.2, 144.4.a, 190.3.a.1, 187.5, 315.1.b, 137.3, 137.3.a, 421.2.a, 421.3.a, 448.1, 478.2, 481.1, 482.3 and 103.2.b.1 opened in the Core Rules file. Stands on R6 = A and R9 (retired 2026-09-04 by finding 421.1 / 421.2.a and the Yasuo example rather than by ruling); no new reading. Trap check: no attack, and the entry says outright to move to a battlefield you already control so that 190.3.a.1 opens nothing; no token is recycled (185 / 417.1); no [Temporary]; no [Repeat]; a Move is not a Recall, so 457 / 458 / 460 do not apply; nothing is added in Awaken so 167 does not bite; the [Equip] costs are counted. [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on the Hunter give four instances of his move trigger, not eight: four Gold a move, eight a turn with the legend's second move (was sixteen), and Ride the Wind is worth eight more (was sixteen). Gold has no Burn Out wall, so the bank still accumulates and the class stays ENGINE. Back to candidate rather than verified because the re-count reads the 2026-10-09 layers while the entry cannot move to that edition yet: it cites 190.3.a.1 (#713), whose re-read on the 2026-10-09 text is open, so it keeps its rules pin until it closes.] [2026-12-02, #713: the re-read of 190.3.a.1 found the same rule, so #713 no longer pins this entry, and the remap moved it to the 2026-10-09 rules. It stays a candidate here: going back to verified on the R36 walk is a change of its own.]"
+}

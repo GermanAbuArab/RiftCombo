@@ -1,0 +1,66 @@
+{
+  "id": "irelia-graceful-perfect-execution-power-discount",
+  "name": "\"1 Energy or 1 rainbow less\" is a choice, and at nine Energy per Power the answer is always the Power",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-141",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E4 P1 M4. 'Your spells that choose me cost :rb_energy_1: or :rb_rune_rainbow: less.' In zero entries before this walk."
+    },
+    {
+      "card": "VEN-012",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Fury spell, E3 P1. 'Ready a unit and give it [Assault 3] this turn. [Flow] :rb_energy_3::rb_rune_fury:'. Chooses a unit, so Irelia discounts it. In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Chaos + Fury, so five legend names (103.2.b.2): Loose Cannon (OGN-251), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Bloodharbor Ripper (UNL-185), Master of Shadows (VEN-143).",
+      "A DECKBUILDING CONSTRAINT: no 'if you spent N' card in the list. See the last notable."
+    ],
+    "notable": [
+      "THE DISCOUNT IS A CHOICE, AND THE PROJECT'S OWN EXCHANGE RATE DECIDES IT. Irelia reads 'cost :rb_energy_1: or :rb_rune_rainbow: less', so you pick which component of the total cost comes down. The catalogue prices a Power at roughly NINE Energy inside a loop, and a Power is scarcer than an Energy at every stage of a normal game (315.3.b returns two runes a turn; 164.2.b spends one permanently to the Rune Deck, 161.2.b). Against Perfect Execution's printed 3 Energy + 1 Fury Power, taking the Power gives 3 Energy + 0 and taking the Energy gives 2 Energy + 1 Fury Power — the first is strictly better, and it is the choice a reader skips because both look like 'minus one'. CORRECTED 2026-10-24 (#452): not for good. 417.1.b: 'Runes are Recycled to the Rune Deck.' 431.1 channels it again when the deck reaches it, so a recycled rune is off the board on every turn until the Rune Deck runs dry, which once a rune is recycled is T7 at the earliest going first and T6 at the earliest going second with only the Channel Phase's two a turn (161.2.a, 315.3.b, 487.7); each two more runes recycled push it a turn later, and a card that channels more (431.2) brings it back sooner. So the spent rune is gone until then, not permanently, and a Power is still the scarcer resource.",
+      "AND THE RAINBOW HALF IS ONLY EVER A DOMAIN RUNE. No card in the pool prints a rainbow Power COST, so an 'or one rainbow less' rebate always comes off a printed domain Power. There is no case where it is dead letter on a card that has any Power cost at all, and no case where it saves you a rainbow you were going to pay.",
+      "WHAT THE SPELL BUYS: 416.1 makes 'Ready a unit' a real ready, so a body that already attacked gets its exhaust back; 807.1.b.3 and 807.2 sum [Assault 3] with anything already on it and 807.1.c scopes it to being an attacker. On Irelia herself that is Might 4 + 3 = 7 attacking, twice in a turn, for 3 Energy.",
+      "SHE HAS TO BE THE CHOICE, WHICH IS THE COST OF THE DISCOUNT. 'Your spells that choose me' — a Perfect Execution aimed at any other body is full price, so the discount and the payoff are pulling in the same direction only while Irelia is the one you want readied. That is a real constraint, not a formality.",
+      "THE ANTI-SYNERGY IS PRINTED IN THE SAME DOMAIN AND IS EASY TO BUILD BY ACCIDENT. A discount reduces what you SPEND (166.2, 203.1, 356.4.b), and `SFD-143 Sivir, Mercenary` (Chaos, 'If you've spent at least :rb_rune_rainbow::rb_rune_rainbow: this turn, I have +2 :rb_might: and [Ganking]') reads exactly that. Every rebate Irelia gives makes Sivir's clause harder to reach. 206 does not rescue her: that governs a 'COSTS N' check, which reads the printed cost — two different tests, and this list wants the first family and not the second.",
+      "356.4.e KEEPS A SECOND IRELIA HONEST: 'If a discount applies a minimum cost, that minimum applies only to that discount.' Irelia prints no floor, so two of her are two full reductions and 356.6 ('Energy and Power costs can't be reduced below 0') is the only stop — Perfect Execution at 3 Energy + 1 Power under two Irelias is 2 Energy + 0, and under three it is 1 Energy + 0.",
+      "[FLOW] IS PRICED AT FULL VALUE HERE ON PURPOSE. 829.1.b gives one replay per copy from the trash for 3 Energy + 1 Fury; whether Irelia's rebate reaches a Flow cost is not needed by this entry, so it is not claimed."
+    ]
+  },
+  "steps": [
+    "Play Irelia, Graceful (4 Energy + 1 Chaos Power) and walk her to a battlefield.",
+    "Attack with her (144.2): Might 4, and she is now exhausted.",
+    "Play Perfect Execution choosing Irelia. Her static takes the cost down by one component — take the Power: 3 Energy and no Fury Power.",
+    "She is readied (416.1) and has [Assault 3] this turn: Might 7 while attacking, with her exhaust available for a second Standard Move.",
+    "Later, replay Perfect Execution from the trash for its full [Flow] cost of 3 Energy + 1 Fury Power (829.1.b), which then banishes it."
+  ],
+  "terminatesIn": "engine — one Power saved on every spell that chooses Irelia, and a re-readied 7-Might attacker per Perfect Execution; nothing here scores",
+  "netPerIteration": "one Power (or one Energy, your choice) off each qualifying spell, plus a refunded exhaust and +3 Might while attacking",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "356.4.e: 'If a discount applies a minimum cost, that minimum applies only to that discount.' 356.6: 'Energy and Power costs can't be reduced below 0.' 166.2 / 203.1 / 356.4.b (a \"spent\" threshold reads what actually left the Rune Pool). 206 (a \"costs N\" check reads the printed cost). 416.1 (Readying marks a Game Object already on the board). 807.1.b.3: 'If X is omitted, it is presumed to be 1.' 807.1.c: 'It is functionally short for \"While I am an attacker, I have +X [M].\"' 807.2: 'the Assault Value of all granted Assault keywords is summed.' 144.2: 'Exhausting the Unit is the Cost for this action.' 161.2.b (a recycled rune returns to the Rune Deck). 315.3.b (two runes channelled each Channel Phase). 829.1.b: 'It is functionally short for \"You may play this from your trash for its flow cost. Then banish it.\"'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. SFD-141 Irelia, Graceful and VEN-012 Perfect Execution were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.2, 103.3.b, 144.2, 161.2.b, 166.2, 203.1, 206, 315.3.b, 356.4.b, 356.4.e, 356.6, 416.1, 807.1.b.3, 807.1.c, 807.2, 829.1.b opened in the Core Rules file. The entry deliberately does NOT claim that Irelia's rebate reaches a [Flow] cost — it is not needed, so it is not asserted. The Sivir anti-synergy is the same shape the batch-1 walk recorded for Raging Firebrand and is repeated here because the two cards share a domain and a deck slot."
+}

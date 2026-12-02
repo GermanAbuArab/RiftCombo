@@ -1,0 +1,8 @@
+{
+  "why": "\"a spell or ability\" is \"a card or ability\": 07-16 already paid every card's Base Costs and Additional Costs in the play process (356.1 \"replace the card’s Base Costs\", 356.2.a.1 \"A unit has the passive ability 'As an additional cost to play me, …'\"), and 206's Atakhan example is a unit with an additional cost. `was` keeps on 07-16 an entry that prints the 07-16 clause (#714).",
+  "to": "204.2",
+  "from": "ec0855e30adbe447",
+  "as": "3a978fcaf5255005",
+  "by": "#714",
+  "was": "base cost of the spell or ability"
+}

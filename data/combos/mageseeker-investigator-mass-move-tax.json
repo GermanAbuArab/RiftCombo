@@ -1,0 +1,64 @@
+{
+  "id": "mageseeker-investigator-mass-move-tax",
+  "name": "Mageseeker Investigator is the only card in the pool that prices 144.3 — the simultaneous move a swarm uses to arrive as one action",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-163",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E4 M4. 'Opponents must pay :rb_rune_rainbow: for each unit beyond the first to move multiple units to my battlefield at the same time.' It keys on 144.3 — 'Players may perform multiple Units' standard move simultaneously. This is treated as one game action performed on multiple Units', with 144.3.a requiring a shared destination and 144.3.c paying the exhausts together. Swept: no other card in the pool refers to moving multiple units at the same time."
+    },
+    {
+      "card": "VEN-118",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E6 M6. '[Tank] (I must be assigned combat damage first.)' The second half of the fortress: whatever gets through the toll still has to pay 815.1.c.2 — 'Units without Tank are invalid assignments until all units with Tank have lethal damage assigned to them' — so six damage lands on this body before anything else of yours can be assigned a point."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "tempo-denial"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Order, so 103.2.b.3 admits any legend with Order in its pair: SFD-201/SFD-249 Chem-Baroness, UNL-199/UNL-235 Deceiver, SFD-197/SFD-247 Emperor of the Sands, VEN-147/VEN-193 Eye of Twilight, SFD-205/SFD-251 Grand Duelist, UNL-195/UNL-233 Green Father, OGN-253/OGN-302 Hand of Noxus, VEN-155/VEN-197 Heart of the Tempest, OGN-265/OGN-308 Herald of the Arcane, UNL-203/UNL-237 Keeper of the Hammer, OGS-021 Lady of Luminosity, VEN-153/VEN-196 Matriarch of War, OGS-023 Might of Demacia - Starter, UNL-187/UNL-229 Piltover Enforcer, OGN-261/OGN-306 Radiant Dawn, OGN-269/OGN-310 The Boss, SFD-187/SFD-243 Void Burrower."
+    ],
+    "notable": [
+      "IT TAXES THE EXACT ACTION A SWARM NEEDS, AND THERE IS NO WAY ROUND IT WITHIN ONE MAIN PHASE. 144.3 is what lets any number of bodies arrive as ONE game action, and 144.4.a.1's cap counts OTHER PLAYERS rather than units (449.2.a opens 'In Modes of Play with more than two players'), so in a Duel a swarm is otherwise free to walk in whole. Against the Investigator, six bodies cost five rainbow Power.",
+      "SPLITTING THE MOVE DOES NOT DODGE IT, IT DELAYS IT: each unit's Standard Move costs its own exhaust (144.2) and 315.1.b readies it only at the attacker's next Awakening, so moving them one at a time means one body per turn, which is the whole point of 144.3 in the first place.",
+      "IT ONLY GUARDS THE BATTLEFIELD IT STANDS AT — 'to MY battlefield' — so it is a fortress piece and not a global lock, and it does nothing against a single unit arriving alone, against a unit PLAYED to the battlefield (190.3.a.1 covers 'moving to or being played to', but the Investigator's clause says move), or against 355.2.b's 'play me to an open battlefield' cards.",
+      "THE TOLL IS POWER AND POWER IS THE SCARCE CURRENCY, which is what makes a rainbow per body a real price rather than a speed bump; 809.1.c.1's principle applies here too in that the payment is not domain-locked, so any Power they hold will do.",
+      "THREE INVESTIGATORS DO NOT STACK USEFULLY ON ONE BATTLEFIELD — the clause is a cost added by each of them, so in principle it doubles, but 467.2.c makes three 4-Might bodies a better wall than one, and 103.3.b caps them at three anyway. The entry prices one.",
+      "IT DOES NOT SCORE AND IT DOES NOT LOCK: an opponent with the Power pays and walks in, and 054.1's 'can't beats can' is not engaged anywhere here.",
+      "CITATION UPGRADE (2026-09-09): the tax is an APPLIED COST, 204.4, whose worked example names this card - so it is not a cost of the move but a cost applied TO the move, and 430.3 is why the opponent can always find the Power if they have a Reaction source, since a resource-adding Reaction ability may be activated at any moment a cost must be paid. The entry does not claim otherwise; these are the paragraphs it should have stood on."
+    ]
+  },
+  "steps": [
+    "Play Mageseeker Investigator (E4) and garrison the battlefield you intend to keep.",
+    "Play Horns of the Dragon (E6) to the same battlefield. Its [Tank] is a static and needs nothing further.",
+    "An opponent who wants to take that battlefield with more than one body at once must use 144.3's simultaneous move, and the Investigator adds a rainbow Power for each unit beyond the first.",
+    "If they pay and attack anyway, 815.1.c.2 makes every unit you control there an invalid damage assignment until Horns of the Dragon has taken lethal — six damage (143.2.b) before the Investigator can be touched.",
+    "If instead they walk bodies in one at a time to dodge the toll, 144.2's exhaust and 315.1.b's once-a-turn ready mean one arrival per turn, and the garrison you are building outpaces it."
+  ],
+  "terminatesIn": "engine only — a standing Power toll on mass arrivals at one battlefield plus a 6-Might Tank behind it; nothing here scores and an opponent with spare Power still pays and comes in",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "144.3. Players may perform multiple Units' standard move simultaneously. This is treated as one game action performed on multiple Units. 144.3.a. When a Move like this is declared by a player, the units' Destination must be the same. 204.4: 'Applied Costs: These Costs are applied to one or more Game Actions, and typically take the form of a passive ability with a Cost within Instructions preceded by \"must.\"' — and its worked example is Mageseeker Investigator by name. 430.3: 'Activated abilities that Add resources and have the Reaction tag can be activated at any time that spells or abilities require resources be paid.'"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-order.md), issue #180",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #180 — the first entry to use UNL-163 or VEN-118. Card text verbatim from data/corpus_flat.txt. 144.3 is the paragraph this walk's own might-of-demacia-four-body-conquer-draw is built on, and the Investigator is the only card in the pool that prices it — the two entries are the two sides of one rule and each names the other's shape. Trap check: the entry states what the tax does NOT catch (a single arrival, a unit played rather than moved, 355.2.b's open-battlefield cards) rather than selling it as a lock; 144.2 and 315.1.b are cited so the split-the-move counterplay is priced honestly; 815.1.c.2 is cited for the Tank half; produces is empty, as on the other denial entries the vocabulary does not yet cover (issue #157)."
+}

@@ -1,0 +1,65 @@
+{
+  "id": "lightning-rush-heart-of-the-tempest-flow-fires-its-own-legend",
+  "name": "A [Flow] replay is a play from outside your hand, which is the printed trigger on the legend the Signature spell forces",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-156",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Order/Chaos spell, E1. 'Look at the top 3 cards of your Main Deck. You may choose a card from among them and draw it. Put the rest into your trash. [Flow] :rb_energy_2::rb_rune_rainbow:'. SIGNATURE, tagged Kennen. In zero entries before this walk."
+    },
+    {
+      "card": "VEN-155",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "LEGEND",
+      "note": "Order/Chaos legend. 'When you play a card from anywhere other than your hand, empower me. [Action][>] Disempower me, :rb_exhaust:: Give a unit [Assault 2] this turn.' Forced by 103.2.d.2, and the card the Flow cost is really buying."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "ONE LEGEND: Lightning Rush is a Signature card tagged Kennen, so 103.2.d.2 forces the pool's one Kennen legend, Heart of the Tempest (VEN-155), Order/Chaos — the spell's own two domains, so the pair is matched and nothing else in the list is constrained by it.",
+      "103.2.d.1 caps the deck at three Signature cards, and three Lightning Rushes spend all of it."
+    ],
+    "notable": [
+      "THE SPELL IS BUILT TO FIRE ITS OWN LEGEND. 829.1.b makes [Flow] functionally short for 'You may play this from your trash for its flow cost. Then banish it', and the legend's trigger reads 'when you play a card from anywhere other than your hand'. Every Flow replay is therefore an empower with no extra card spent — and the spell's own first half is what fills the trash it will be replayed from.",
+      "IT IS THE POOL'S ONLY BURN-OUT-SAFE TRASH FILLER, AND THE PARAGRAPH IS 431.1.c. 'If an instruction directs a player to look at or reveal cards in excess to the number of cards in a player's Main Deck, that player looks at or Reveals as many as possible, but does not Burn Out, then proceeds with the rest of the instruction', with 431.1.c.1 extending the protection to the zone change that follows. So 'look at 3, keep 1, trash 2' fills a trash and selects a card with an empty deck, where 431.1.a (drawing past the deck) and 431.1.b (milling past it) both cost a point.",
+      "THE RATE IS ONE [ASSAULT 2] PER TURN AND NO MORE, WHICH IS THE HONEST CAP. The legend's payoff costs its own exhaust, so 415.3.a hands it back only in your Awakening: six Flow plays across three copies (103.2.b + 829.1.b) can empower it six times, and six empowers still buy one pump a turn. 441.1.b ('An Empowered Game Object can not be Empowered') is why 'Disempower me' is in the cost at all — it is what makes the cycle repeatable rather than a single state change.",
+      "AND THE PUMP IS BOUGHT AFTER BLOCKS. The legend's ability carries [Action], so 806.1.b lets it be activated 'during Showdowns, even when it is not the Controlling player's turn'; 807.1.b.3 and 807.2 make its [Assault 2] sum with anything already on the body, and 807.1.c scopes it to being an attacker.",
+      "THE FLOW POOL IN THIS IDENTITY IS SEVEN CARDS, NAMED, so the legend is not dependent on Lightning Rush alone: `VEN-098 Stargazer`, `VEN-100 Up from the Deep`, `VEN-105 Twilight Step`, `VEN-113 Kennen, Storm of Shuriken` (Chaos) and `VEN-116 Dragon Form`, `VEN-127 Lacerate` (Order), plus Lightning Rush itself. Every one of them empowers the legend on its replay.",
+      "[FLOW] IS NEVER AN ENGINE ON ITS OWN. 829.1.b banishes the spell after the replay and 108.6.c is one-way, so three copies are six plays a game — the same bound the catalogue records for every other Flow card."
+    ]
+  },
+  "steps": [
+    "Play Lightning Rush from hand (1 Energy): look at the top 3, draw the one you want, put the other two in your trash. Nothing here can Burn Out (431.1.c, 431.1.c.1).",
+    "On a later turn, play it again from the trash for its [Flow] cost (2 Energy + 1 rainbow).",
+    "That is a play from outside your hand, so the legend's trigger fires and Heart of the Tempest becomes Empowered.",
+    "In a Showdown or your own Main Phase, use the legend at [Action] speed: Disempower it and exhaust it to give a unit [Assault 2] this turn.",
+    "829.1.b banishes the replayed copy. Repeat with the next copy, or with any of the other six [Flow] cards in the identity."
+  ],
+  "terminatesIn": "engine — card selection every turn plus one [Assault 2] a turn whenever a Flow play has re-Empowered the legend, six Flow plays a game from Lightning Rush alone; nothing here scores",
+  "netPerIteration": "one selected card and two cards into the trash for 1 Energy, and one empower per Flow replay against a payoff capped at one a turn by the legend's own exhaust",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the orphan dual-domain Signature spells (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16",
+      "quote": "829.1.b: 'It is functionally short for \"You may play this from your trash for its flow cost. Then banish it.\"' 431.1.c: 'If an instruction directs a player to look at or reveal cards in excess to the number of cards in a player's Main Deck, that player looks at or Reveals as many as possible, but does not Burn Out, then proceeds with the rest of the instruction.' 441.1.b: 'An Empowered Game Object can not be Empowered.' 441.2: '\"Empowered\" is a state for Game Objects on the board that other game effects and abilities can reference.' 415.3.a: 'A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn.' 806.1.b: 'Action grants the corresponding card or effect permission to be played or activated during Showdowns, even when it is not the Controlling player's turn.' 807.1.b.3: 'If X is omitted, it is presumed to be 1.' 807.1.c: 'It is functionally short for \"While I am an attacker, I have +X [M].\"' 807.2: 'the Assault Value of all granted Assault keywords is summed.' 108.6.c: 'Represents cards that have been removed from play in a more difficult-to-recover way, or a temporary space to hold cards while effects are being processed.'"
+    }
+  ],
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. VEN-156 Lightning Rush was in ZERO entries; VEN-155 Heart of the Tempest appears in `last-rites-stack-arena-reanimator` (SFD-150 + OGN-286 + VEN-155), a different card set and a different half of the legend. Card text verbatim from data/corpus_flat.txt; 103.2.b, 103.2.d.1, 103.2.d.2, 108.6.c, 415.3.a, 431.1.a, 431.1.b, 431.1.c, 431.1.c.1, 441.1.b, 441.2, 806.1.b, 807.1.b.3, 807.1.c, 807.2, 829.1.b opened in the Core Rules file. The seven-card [Flow] pool for Order/Chaos was swept over the corpus and its members are named. No unruled reading."
+}
