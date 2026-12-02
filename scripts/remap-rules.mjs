@@ -13,7 +13,7 @@
 // 479.1.b, 477.2 to 479.3, 477.3 to 479.4; #655: 464.2.b to 466.2.b, 464.2.d to 466.2.c.1.a,
 // 464.2.e to 466.2.d; #656: 323.4 to 383.2.c.3, 323.5 to 323.4, 323.8 to 323.7, 323.9 to 323.8, and
 // 323.7 split, per citer, into 323.6 and 323.6.a; #658: 355.7, 355.10.d and 355.11.b; #657: 465.2.c.3 to 467.2.c.3, 465.2.c.5 to
-// 467.2.c.5; #659: 347.1.b, 347.2.b and 348). The data marks the edition per ENTRY (`rulesVersion`), so
+// 467.2.c.5; #659: 347.1.b, 347.2.b and 348; #713: 190.3.a and 190.3.a.1). The data marks the edition per ENTRY (`rulesVersion`), so
 // the pin is per entry: an entry that cites any paragraph Riot reworded or deleted keeps every number
 // and `rulesVersion: "2026-07-16"`, and an entry whose every citation kept its text moves whole.
 // data/synergies.json carries one `rulesVersion` for the file and stays on 07-16.
@@ -127,14 +127,16 @@ const RIOT_TITLE = {
 };
 
 /**
- * A re-read paragraph's 07-16 words, as a quote may print them (any dash, any spacing, no final period),
- * and the 10-09 words at its `to`; null for a split one, whose whole words no one 10-09 paragraph holds.
+ * A re-read paragraph's 07-16 words, as a quote may print them (any dash, any spacing, either apostrophe,
+ * no final period), and the 10-09 words at its `to`; null for a split one, whose whole words no one 10-09
+ * paragraph holds. A quote of 190.3.a.1 prints "Unit's" for the rules' "Unit’s" in 29 of the 32 the
+ * catalogue held at #713, and `hash` folds the two already.
  */
 const wording = (book, id) => {
   if (!REREAD[book][id].to) return null;
   const r = F[book].get(id);
   const bare = (t) => t.replace(/\.$/, "");
-  const re = bare(r.old).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[‐-―−-]/g, "[‐-―−-]").replace(/ /g, "\\s+");
+  const re = bare(r.old).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[‐-―−-]/g, "[‐-―−-]").replace(/[’']/g, "[’']").replace(/ /g, "\\s+");
   return [new RegExp(re, "g"), bare(newText[book].get(REREAD[book][id].to))];
 };
 /**
@@ -153,7 +155,7 @@ const reword = (entry, path, s, rereads) => {
     const [book, id] = rr.split(" ");
     const w = wording(book, id);
     if (!w || !ownWords(entry, path, book)) continue;
-    s = s.replace(w[0], () => w[1]);
+    s = s.replace(w[0], (m) => (m.includes("'") ? w[1].replace(/’/g, "'") : w[1])); // the quote keeps its own apostrophe
   }
   return s;
 };
