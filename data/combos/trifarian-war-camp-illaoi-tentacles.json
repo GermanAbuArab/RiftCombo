@@ -43,7 +43,7 @@
       "ILLAOI GROWS WITH THE SWARM AND THE COUNT IS NOT LOCATION-BOUND: '+1 :rb_might: for each token unit you control', so tokens standing anywhere count. With T tokens she is Might 4 + T, and 5 + T while she stands at the War Camp. 185.1 + 185.2.b are the pair that make a token unit a unit for that count.",
       "TWO SCORES A TURN IS THE CEILING ON THE ILLAOI HALF. 472 caps Scoring at once per battlefield per turn and 487.4 puts two battlefields on a Duel table, so her trigger pays at most twice a turn however the deck is built.",
       "IT CANNOT BE COMBINED WITH THE GRAND PLAZA, AND THAT IS WORTH SAYING BECAUSE THE PLAZA IS THE OBVIOUS PAYOFF FOR A SWARM: 487.4.a puts exactly one of your three battlefields into a Duel and 103.5.c forbids two of a name, so a deck brings the War Camp or the Plaza, never both.",
-      "THE TOKENS ARE TOKENS: 185 keeps them out of every 'cards' count, 186.1 makes them cease to exist on entering any Non-Board Zone, 417.1 can never recycle one, and 143.4 has them enter exhausted so the first move is after your next Awakening."
+      "THE TOKENS ARE TOKENS: 185 keeps them out of every 'cards' count, 186.1 makes them cease to exist on entering any Non-Board Zone, a recycle from the board sends one toward the Main Deck like any unit (185.2.e, 417.1) and it ends there [2026-12-02, #799: this said no recycle could take one], and 143.4 has them enter exhausted so the first move is after your next Awakening."
     ]
   },
   "steps": [

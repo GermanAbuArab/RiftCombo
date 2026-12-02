@@ -1431,7 +1431,7 @@ Might per free body**.
 **The trap the pairing invites is refuted twice.** Hotheaded's recursion says *"recycle another
 friendly unit"* and *"play a Mech from your trash"* — and a Mech TOKEN can do neither: **185**
 (*"Tokens are not cards"*) with 416.1 and 416.3 stops it being recycled as a cost, and **186.1**
-stops it ever remaining in the trash to be replayed. Both halves need real cards.
+stops it ever remaining in the trash to be replayed. Both halves need real cards. [2026-12-02, #799: the first half is wrong. 185.2.e ("Tokens inherit the recycle destination of their type.") sends a token unit to the Main Deck, and the Spiritforged FAQ answers "Yes, he can." to Rumble, Hotheaded recycling a Mech token, so a Scrapper token is 4 Might of fuel. The 186.1 half stands. Re-walk: `2026-12-02-rumble-token-recycle.md`.]
 
 The two triggers also sit in different phases — the Scrapper's is a Hold (315.2.b.2) and Hotheaded's
 a Conquer (Main Phase) — so they do not compete, and 470 with 485.4 caps the Conquers at two.
