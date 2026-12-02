@@ -32,6 +32,7 @@
 //   - strip a markdown blockquote prefix, because it lands INSIDE a multi-line captured quote;
 //   - fold a BACKTICK used as an apostrophe, which CLAUDE.md does in places.
 import fs from "fs";
+import { BOOKS, EDITIONS } from "./rules-editions.mjs";
 import { rulesNotesFiles } from "./rules-notes.mjs";
 
 const dirs = ["docs/phase0/walks", "docs/plays"];
@@ -42,8 +43,8 @@ const files = dirs.flatMap((dir) =>
     .map((f) => `${dir}/${f}`)
 );
 const sources = [
-  "data/Riftbound-Core-Rules-2026-07-16.txt",
-  "data/Riftbound-Tournament-Rules-2026-07-16.txt",
+  // Every book of every live edition (#789): a hand-named 07-16 pair flagged verbatim 10-09 quotes.
+  ...Object.values(EDITIONS).flatMap((e) => BOOKS.map((b) => e[b])),
   "data/corpus_flat.txt",
   ...rulesNotesFiles(), // CLAUDE.md + docs/rules-notes (#274)
 ].map((f) => fs.readFileSync(f, "utf8"));
