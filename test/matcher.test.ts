@@ -45,7 +45,9 @@ describe("authored combos", () => {
     expect(kill.comboIds).toContain("lux-infinite-energy");
     expect(kill.comboIds).toContain("lux-infinite-power");
     expect(kill.class).toBe("INFINITE");
-    expect(kill.status).toBe("verified");
+    // A composed variant takes its weakest member's status: lux-infinite-power went back to
+    // candidate on 2026-12-02 (#810, Tournament Rules 505.2 at 2026-10-09), and so does the kill.
+    expect(kill.status).toBe("candidate");
   });
 
   it("never compose a variant no legend could run, so the matcher's guard cuts nothing (#64)", () => {

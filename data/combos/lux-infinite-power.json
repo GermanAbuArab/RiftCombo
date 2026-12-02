@@ -2,7 +2,7 @@
   "id": "lux-infinite-power",
   "name": "Retreat / Lecturing Yordle — infinite Power",
   "class": "INFINITE",
-  "status": "verified",
+  "status": "candidate",
   "uses": [
     {
       "card": "OGN-212",
@@ -34,6 +34,7 @@
       "Legend domains cover Mind and Order."
     ],
     "notable": [
+      "DEMOTED TO CANDIDATE 2026-12-02 (#810): THE PASS FAILS TOURNAMENT RULES 505.2 AS REWRITTEN ON 2026-10-09, WHICH ASKS THE LOOPING PLAYER TO KNOW EVERY STEP, NOT ONLY THE OUTCOME. Forge's recycle puts Forge and Retreat into the empty Main Deck together, so Core 416.5 orders them at random; Lecturing Yordle then draws ONE of the two, and the next step plays Retreat, which that draw may not have returned. That is the shape of the Illegal Loop example the 2026-10-09 text of Tournament Rules 505.2 gives (recycle different cards, draw one, play what was drawn), and that example's own exception for copies of one draw spell does not reach two different cards. Tried and failed as other orderings: recycling Retreat alone strands Forge in the trash; playing Yordle before the recycle Burns Out on the empty deck (431.1.a); bouncing Yordle before the recycle leaves one draw for two cards. The entry's steps also leave Yordle on the board at the end of the pass while the next pass plays it from hand (played twice, returned once). At an event this is at most a pass executed by hand, which the 2026-10-09 text of Tournament Rules 505.2 allows for a non-deterministic loop, gated on a draw, with no written branch for the Forge-first draw. Walk: docs/phase0/walks/2026-12-02-505-2-recycle-draw.md, section 1.",
       "Main Deck empty.",
       "Infinite Energy already established (this loop spends 9 Energy per Power).",
       "TOURNAMENT RULES 505 IS WHY THIS LOOP MAY BE SHORTCUT AT AN EVENT, AND IT WAS CITED BY NOTHING (upgrade 2026-09-12, #191 batch 27; Tournament Rules, labelled). **505.2** - *\"Players performing a loop must have each iteration of the loop be identical with no conditional actions\"* - and **505.9** - *\"If a sequence of actions is non-deterministic, it may not be shortcut and iterations must be performed manually.\"* Read against Core Rules 416.5, two or more cards recycled to the Main Deck simultaneously go to the bottom in RANDOM order, so a loop that recycles 2+ per pass is non-deterministic unless it draws all of them back. **The condition is checkable and this entry meets it**: the Main Deck is empty by construction, so every card recycled in a pass is drawn back inside that same pass and the random order never selects a subset. That means the *\"zero spare draws\"* invariant this catalogue maintains for a different reason - a fifth draw is Burn Out (431.1.a) on one side and a stranded random card on the other - is load-bearing a SECOND time, against a procedural rule it was not written for: it is exactly what makes the loop shortcuttable rather than hand-iterated at a table.",
@@ -83,9 +84,14 @@
       "date": "2026-06-14",
       "quote": "RiftBound - $1,000 Prize Pool, 2026-06-14. A registered list carries 3 Forge of the Future, 3 Retreat and 1 Lecturing Yordle. One combined board, so sideboard is not separated.",
       "accessed": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-12-02 (docs/phase0/walks/2026-12-02-505-2-recycle-draw.md)",
+      "kind": "manual-walk",
+      "date": "2026-12-02"
     }
   ],
   "rulesVersion": "2026-07-16",
-  "walkedVersion": "2026-07-16",
+  "walkedVersion": "",
   "notes": "SOURCE READ IN FULL 2026-09-04: the whole TCGplayer article was opened through a reader proxy and the quote above confirmed verbatim (docs/phase0/walks/2026-09-04-source-verification-tcgplayer.md)."
 }
