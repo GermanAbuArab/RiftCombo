@@ -59,14 +59,13 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     expect([spell!.length, permanent!.length]).toEqual([20, 13]);
   });
 
-  it("keeps on 07-16 the ten citers of 811.1.d.2 listed under neither half (#718)", () => {
+  it("keeps on 07-16 the nine citers of 811.1.d.2 listed under neither half (#718; the tenth re-walked by #844)", () => {
     const listed = new Set(legsOf(REREADS.core!).filter((l) => l.id === SPLIT).flatMap((l) => l.ids!));
     const neither = citersOn07(`core ${SPLIT}`).filter((id) => !listed.has(id)).sort();
     expect(neither).toEqual([
       "bone-skewer-pairofant-stunned-attacker-execution",
       "bone-skewer-vex-opponent-play-scheduler",
       "bushwhack-ferrous-forerunner-mechs-enter-ready",
-      "guerilla-warfare-ava-achiever-hidden-outside-facedown",
       "katarina-lotus-trap-sudden-storm-board-cap",
       "katarina-reckless-hidden-burn",
       "monster-harpoon-bushwhack-facedown-enabler",
@@ -112,13 +111,24 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     expect(herald).toContain('817.1.b: \'It is functionally short for "When this is played, [Predict]."\'');
   });
 
-  it("leaves 811.5.a with no row, and its one citer on 07-16: 10-09 says the opposite (#718)", () => {
+  it("leaves 811.5.a with no row, 10-09 saying the opposite for a facedown card, and its one citer re-walked by hand to 10-09 (#718, #844)", () => {
+    const GUERILLA = "guerilla-warfare-ava-achiever-hidden-outside-facedown";
     expect("811.5.a" in REREADS.core!).toBe(false);
-    expect(JSON.parse(read("data/rereads/core/811.5.a.json")).by).toBe("#718");
+    expect(JSON.parse(read("data/rereads/core/811.5.a.json")).by).toBe("#844");
     expect(core(OLD).get("811.5.a")).toBe("This is independent of the state of being facedown.");
     expect(core(NEW).get("811.5.a")).toBe("This is true as long as the card is not facedown. A facedown card is not a card with Hidden.");
     expect(core(NEW).get("811.5")).toBe(core(OLD).get("811.5"));
-    expect(citersOn07("core 811.5.a")).toEqual(["guerilla-warfare-ava-achiever-hidden-outside-facedown"]);
-    expect(pinsOf("guerilla-warfare-ava-achiever-hidden-outside-facedown")).toContain("core 811.5.a deleted in 2026-10-09");
+    // Facedown is a Board state, so the trash and the hand the line reads keep [Hidden]; the same in both editions.
+    for (const n of ["129.4", "355.9.a.3", "130.6"]) expect(core(NEW).get(n), n).toBe(core(OLD).get(n));
+    expect(core(NEW).get("129.4")).toContain("having a card's back side presented on the Board");
+    expect(core(NEW).get("422.2.a")).toContain("any time they have a Hidden card in their hand");
+    expect(citersOn07("core 811.5.a")).toEqual([]);
+    const e = byId(GUERILLA) as Entry & { status: string };
+    expect([e.status, e.rulesVersion, e.walkedVersion, pinsOf(GUERILLA)]).toEqual(["verified", NEW, NEW, undefined]);
+    const text = JSON.stringify(e);
+    expect(text).toContain("A facedown card is not a card with Hidden.");
+    expect(text).toContain("docs/phase0/walks/2026-12-03-guerilla-warfare-811-5-a.md");
+    // The 07-16 811.1.d.2 it cited is both 10-09 halves, since Ava's payload may be a spell or a permanent.
+    expect([text.includes("811.1.d.2"), text.includes("811.1.d.3")]).toEqual([true, true]);
   });
 });

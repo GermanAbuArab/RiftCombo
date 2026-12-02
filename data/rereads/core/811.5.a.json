@@ -1,4 +1,4 @@
 {
-  "why": "Changed meaning. 07-16 811.5.a, \"This is independent of the state of being facedown.\", is gone. 10-09 811.5.a says the opposite: \"This is true as long as the card is not facedown. A facedown card is not a card with Hidden.\" No row, so its one citer (guerilla-warfare-ava-achiever-hidden-outside-facedown, which states the 07-16 reading in its notables) stays on 07-16 until it is re-walked (#718).",
-  "by": "#718"
+  "why": "Changed meaning, so no row. 07-16 811.5.a, \"This is independent of the state of being facedown.\", is gone. 10-09 811.5.a says the opposite for a facedown card: \"This is true as long as the card is not facedown. A facedown card is not a card with Hidden.\" #718 gave it no row. Its one citer, guerilla-warfare-ava-achiever-hidden-outside-facedown, reads [Hidden] only on cards in the trash and in hand, which are not facedown (129.4, 355.9.a.3). It was re-walked by hand to 2026-10-09 and holds (#844, docs/phase0/walks/2026-12-03-guerilla-warfare-811-5-a.md), so the remap does not read it. A row would say the paragraph means what it meant, and it does not: RAD-103 Gutter Guardian's board pick reads [Hidden] on a card that may be facedown. So any later 07-16 citer stays pinned until it is walked.",
+  "by": "#844"
 }
