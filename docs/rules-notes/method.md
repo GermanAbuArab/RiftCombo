@@ -191,7 +191,7 @@ It prints the branch name, `saved decks of the test identity: 1` and the page to
 
 #238 asked to smoke-test "sign-in and a deck load" after a redeploy and could only run its anonymous part, because no identity existed. After any change to Vercel's variables, the Neon Auth config or the account code:
 
-1. The `Vercel` commit status of the merge sha, `gh api repos/GermanAbuArab/RiftCombo/commits/<merge sha>/status --jq '.statuses[] | select(.context=="Vercel") | "\(.state) \(.description)"'`, and wait for it to read `success Deployment has completed` (Ready); the deploy id to report is the last segment of that status's `target_url`. `npx vercel ls riftcombo` is the alternative only on a machine whose Vercel CLI is logged in, and the tower's is not (#822).
+1. The `Vercel` commit status of the merge sha, `gh api repos/GermanAbuArab/RiftCombo/commits/<merge sha>/status --jq '.statuses[] | select(.context=="Vercel") | "\(.state) \(.description)"'`, and wait for it to read `success Deployment has completed` (Ready); report the deploy by that status's `target_url`. `npx vercel ls riftcombo` is the alternative only on a machine whose Vercel CLI is logged in, and the tower's is not (#822).
 2. Half 1 against that deploy, which exercises the real redirect and origins.
 3. Half 2 from the same commit, which exercises sign-in and the deck load.
 
