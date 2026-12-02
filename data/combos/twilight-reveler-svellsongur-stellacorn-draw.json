@@ -16,7 +16,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BOARD",
-      "note": "Calm Equipment, E3 P1, [Equip] 1 Energy + 1 Calm Power. Copies the Reveler's text into its own Effect Text, which 434.1.c appends back to the Reveler: TWO instances of the attack trigger, so one attack readies two units. R36 = B (#706): v Svellsongur give v + 1 instances."
+      "note": "Calm Equipment, E3 P1, [Equip] 1 Energy + 1 Calm Power. Copies the Reveler's text into its own Effect Text, which 435.1.c appends back to the Reveler: TWO instances of the attack trigger, so one attack readies two units. R36 = B (#706): v Svellsongur give v + 1 instances."
     },
     {
       "card": "SFD-048",
@@ -30,7 +30,7 @@
       "quantity": 1,
       "role": "enabler",
       "zone": "HAND",
-      "note": "Calm spell, E3, [Hidden]. '[Stun] a unit.' ONE copy covers the whole turn (423.1.a.2). It has to be this card and not Facebreaker: Facebreaker is Order and the other three are Fury and Calm, which would make three domains and fail 103.1.b."
+      "note": "Calm spell, E3, [Hidden]. '[Stun] a unit.' ONE copy covers the whole turn (424.1.a.2). It has to be this card and not Facebreaker: Facebreaker is Order and the other three are Fury and Calm, which would make three domains and fail 103.2.b."
     }
   ],
   "needs": [],
@@ -42,23 +42,23 @@
       "Legend domains are Fury and Calm, and the pool holds exactly ONE such legend: VEN-139 Rogue Assassin. Facebreaker cannot be substituted for Back Off - it is Order, and the deck would need three domains."
     ],
     "notable": [
-      "Same board conditions as twilight-reveler-eye-facebreaker-recruits: the battlefield must already be the opponent's (466.5), with exactly one defender of 5+ Might, stunned once for the turn. The source sets the same bar in its own words.",
+      "Same board conditions as twilight-reveler-eye-facebreaker-recruits: the battlefield must already be the opponent's (468.5), with exactly one defender of 5+ Might, stunned once for the turn. The source sets the same bar in its own words.",
       "WHY ONE SVELLSONGUR IS NECESSARY AND SUFFICIENT. Without it each attack readies only ONE unit, and with two Revelers both readies are spent on the Revelers themselves - the Stellacorn never gets one and the line dies after two draws. With one Svellsongur there are two instances, so one attack readies the other Reveler AND the Stellacorn. A second Svellsongur would give three (v + 1, R36 = B), which this entry does not need.",
-      "THE CEILING IS YOUR OWN MAIN DECK, AND THAT IS WHY THIS IS NOT INFINITE. The mechanism is unbounded; the deck is not. 194.1.d lets an opponent gain a point 'When an opponent Burns Out', and 431.3 makes an empty Main Deck Burn Out again on every subsequent attempt, with 431.3.b/431.3.c chaining the points that gives away. Drawing your whole deck is the end of the resource, not the absence of a limit.",
+      "THE CEILING IS YOUR OWN MAIN DECK, AND THAT IS WHY THIS IS NOT INFINITE. The mechanism is unbounded; the deck is not. 194.1.d lets an opponent gain a point 'When an opponent Burns Out', and 432.3 makes an empty Main Deck Burn Out again on every subsequent attempt, with 432.3.b/432.3.c chaining the points that gives away. Drawing your whole deck is the end of the resource, not the absence of a limit.",
       "The source's own summary of the full package - 'infinite card draw, infinite energy, infinite power' - reaches Energy and Power only by ALSO running Jhin, Murderous Artist, which is Fury and would work here; this entry deliberately scopes to the draw half, because the Energy half is already catalogued as jhin-fiora-facebreaker-recall."
     ]
   },
   "steps": [
     "Attach Svellsongur to Reveler A (1 Energy + 1 Calm Power) - the Equip cost is part of the price and is counted.",
-    "First pass only: Back Off on the enemy defender. It stays stunned all turn (423.1.a.2), and playing it from hand draws 1.",
-    "A Standard Moves into the enemy battlefield, exhausting (144.2). 464.2.c.3 gives it the Attacker designation and BOTH instances of 'When I attack' go on the chain (383.4.e): ready Reveler B and ready the Stellacorn Herder.",
-    "Combat Cleanup heals and recalls the attackers (466.1.a.1, 466.1.a.2); No Result (466.3.d); A comes home exhausted (458).",
+    "First pass only: Back Off on the enemy defender. It stays stunned all turn (424.1.a.2), and playing it from hand draws 1.",
+    "A Standard Moves into the enemy battlefield, exhausting (144.2). 466.2.c.3 gives it the Attacker designation and BOTH instances of 'When I attack' go on the chain (383.4.e): ready Reveler B and ready the Stellacorn Herder.",
+    "Combat Cleanup heals and recalls the attackers (468.1.a.1, 468.1.a.2); No Result (468.3.d); A comes home exhausted (460).",
     "Standard Move the Stellacorn in: 'When I move, draw 1'. It is recalled the same way at the next cleanup.",
     "B attacks. It carries no Svellsongur, so its one 'When I attack' instance readies one unit, and that has to be A: readying the Stellacorn instead leaves both Revelers exhausted and ends the loop. A attacks again (step 3) and readies B and the Stellacorn, so the loop draws once per two Reveler attacks. Repeat until the Main Deck is the thing you are worried about."
   ],
   "netPerIteration": "+1 card drawn per two Reveler attacks (A's readies B and the Stellacorn, B's readies A), for 0 Energy and 0 cards",
-  "terminatesIn": "engine only - draws until your Main Deck is empty, and past that point 431.3 Burns Out on every further draw and hands the opponent a point each time (194.1.d)",
-  "rulesVersion": "2026-07-16",
+  "terminatesIn": "engine only - draws until your Main Deck is empty, and past that point 432.3 Burns Out on every further draw and hands the opponent a point each time (194.1.d)",
+  "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
   "sources": [
     {
@@ -94,9 +94,9 @@
       "accessed": "2026-09-06"
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16"
+      "date": "2026-10-09"
     },
     {
       "title": "Internet mining lens — issue #46 (GitHub)",
@@ -116,5 +116,5 @@
       "date": "2026-11-27"
     }
   ],
-  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md), issue #46 section 2. DOWNGRADED FROM THE DECLARED CLASS: #46 filed it as INFINITE and it is ENGINE, because what the loop produces is cards and the Main Deck is finite - 194.1.d and 431.3 turn 'draw your whole deck' from a resource into a countdown, which is the line CLAUDE.md already carried ('infinite draw is a liability') and this is the first entry where it decides a class. TWO CORRECTIONS TO THE CANDIDATE AS FILED. (1) #46 never named the stun card; with Facebreaker (Order) the package would be Fury + Order + Calm, three domains, and 103.1.b makes it unbuildable. The source names UNL-042 Back Off, which is Calm, and that is what makes VEN-139 Rogue Assassin - the pool's only calm/fury legend - a legal shell. (2) The card identified in #46 by transcription ('Spell Slinger' in the English auto-captions, 'Svelongur' in the French video) is confirmed as SFD-059 Svellsongur from the described behaviour, and the count it needs, two instances from one Svellsongur, is the same under R36 = B (#706, v + 1) as under the #45 walk and is not re-derived here. Card text verbatim from data/corpus_flat.txt. Depends on no unruled reading. [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. One Svellsongur gives two instances of the Reveler's attack trigger under that reading as before, so the line's count is unchanged: one attack readies the other Reveler and the Stellacorn Herder. notable[1]'s two-Svellsongur aside is re-counted at three instances (it was four). Stays verified on the rules it was walked on: it cites 431.3.c (#719), whose re-read on the 2026-10-09 text is open, and it moves when it closes.] [2026-12-02, #797: steps[5], name and netPerIteration counted two readies on both Revelers. Only Reveler A carries the Svellsongur, so B's attack has the one printed instance of VEN-020's 'When I attack, ready another friendly unit.' and must ready A or the loop stops: one draw per TWO Reveler attacks, not one per attack, as docs/plays/2026-10-04-the-defender-is-the-fuel.md already said. Class, status, rulesVersion and walkedVersion are unchanged.]"
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md), issue #46 section 2. DOWNGRADED FROM THE DECLARED CLASS: #46 filed it as INFINITE and it is ENGINE, because what the loop produces is cards and the Main Deck is finite - 194.1.d and 432.3 turn 'draw your whole deck' from a resource into a countdown, which is the line CLAUDE.md already carried ('infinite draw is a liability') and this is the first entry where it decides a class. TWO CORRECTIONS TO THE CANDIDATE AS FILED. (1) #46 never named the stun card; with Facebreaker (Order) the package would be Fury + Order + Calm, three domains, and 103.2.b makes it unbuildable. The source names UNL-042 Back Off, which is Calm, and that is what makes VEN-139 Rogue Assassin - the pool's only calm/fury legend - a legal shell. (2) The card identified in #46 by transcription ('Spell Slinger' in the English auto-captions, 'Svelongur' in the French video) is confirmed as SFD-059 Svellsongur from the described behaviour, and the count it needs, two instances from one Svellsongur, is the same under R36 = B (#706, v + 1) as under the #45 walk and is not re-derived here. Card text verbatim from data/corpus_flat.txt. Depends on no unruled reading. [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. One Svellsongur gives two instances of the Reveler's attack trigger under that reading as before, so the line's count is unchanged: one attack readies the other Reveler and the Stellacorn Herder. notable[1]'s two-Svellsongur aside is re-counted at three instances (it was four). Stays verified on the rules it was walked on: it cites 432.3.c (#719), whose re-read on the 2026-10-09 text is open, and it moves when it closes.] [2026-12-02, #797: steps[5], name and netPerIteration counted two readies on both Revelers. Only Reveler A carries the Svellsongur, so B's attack has the one printed instance of VEN-020's 'When I attack, ready another friendly unit.' and must ready A or the loop stops: one draw per TWO Reveler attacks, not one per attack, as docs/plays/2026-10-04-the-defender-is-the-fuel.md already said. Class, status, rulesVersion and walkedVersion are unchanged.]"
 }
