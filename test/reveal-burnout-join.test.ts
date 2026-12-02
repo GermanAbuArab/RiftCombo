@@ -29,7 +29,10 @@ import { loadCatalogue } from "../src/load.js";
  *    the 26, ZERO cite only a bare `424`, so the strict form costs nothing.
  *  - **A card matching "reveal" only inside reminder parentheses** would inflate the population,
  *    since 051 makes reminder text non-operative. Measured: stripping parenthesised text leaves the
- *    population at 38, unchanged, so every member matches on its operative text.
+ *    population at 38, unchanged, so every member matches on its operative text. [2026-12-02, #828:
+ *    39 users, 38 on operative text. The one more is empyrean-retreat-infinite-power, whose RAD-060
+ *    says "reveal" only in its [Show Off] reminder (a card from HAND, not the deck), and it argues no
+ *    431.1.c, so the join asks it for nothing.]
  *
  * Denominators re-measured here, not inherited: 766 live entries, 29 printings whose text says
  * reveal, 38 entries using one, 26 of those citing 431.1.c, 0 owed.
@@ -66,9 +69,11 @@ describe("an entry arguing 431.1.c owes 424, the mechanism under it", () => {
   });
 
   it("counts a card on its OPERATIVE text, not on its reminder parentheses (051)", () => {
-    // If these ever diverge, the population has grown a member that only MENTIONS revealing in a
-    // reminder, and the join would be asking it for a citation it does not owe.
-    expect(live.filter((c) => c.uses.some((u) => revealsOperative(u.card))).length).toBe(users.length);
+    // A member that only MENTIONS revealing in a reminder would be asked for a citation it does not
+    // owe if it argued 431.1.c. One exists since #828 (RAD-060's [Show Off] reminder); none argues it.
+    const reminderOnly = users.filter((c) => !c.uses.some((u) => revealsOperative(u.card)));
+    expect(reminderOnly.map((c) => c.id)).toEqual(["empyrean-retreat-infinite-power"]);
+    expect(reminderOnly.filter((c) => CITES_431_1_C.test(prose(c))).map((c) => c.id)).toEqual([]);
   });
 
   it("demands a SUB-paragraph, and that costs nothing today", () => {

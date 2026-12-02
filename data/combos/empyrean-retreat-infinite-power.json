@@ -1,0 +1,66 @@
+{
+  "id": "empyrean-retreat-infinite-power",
+  "name": "Retreat / The Empyrean — infinite Power",
+  "class": "INFINITE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "OGN-212",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Order gear, E2. 'Kill this: Recycle up to 4 cards from trashes.' Recycles itself and Retreat each pass; its play trigger makes a Recruit."
+    },
+    {
+      "card": "OGN-104",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Mind spell, E1. 'Return a friendly unit to its owner's hand. Its owner channels 1 rune exhausted.' Returns The Empyrean and channels back the rune recycled for Power."
+    },
+    {
+      "card": "RAD-060",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Mind unit, E8 M8. Shown off with a 1-Power card, it Predicts 1 and then draws 2: the whole randomly ordered pair Forge recycled, before anything is played from it."
+    }
+  ],
+  "needs": [
+    "infinite-energy"
+  ],
+  "produces": [
+    "infinite-power"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains cover Mind and Order."
+    ],
+    "notable": [
+      "CANDIDATE, AUTHORED 2026-12-02 (#828) as the replacement for lux-infinite-power, which Tournament Rules 505.2 at 2026-10-09 demoted (#810): Lecturing Yordle drew ONE of the two cards Forge recycles in random order (417.5) and the next step played the other. The Empyrean draws both before anything is played, so no step depends on which card was on top. Not walked by a second reader; walk: docs/phase0/walks/2026-12-02-infinite-power-hunt.md.",
+      "Main Deck empty and all twelve runes on the board between passes, the state lux-infinite-energy leaves (its own step: 'channel the recycled rune back exhausted (12 runes again)'). With the Rune Deck empty, Retreat's channel (431.1, the top rune) takes back exactly the rune recycled at step 1.",
+      "A card with a Power cost of 1 or more in hand to show off: Ekko, Recurrent (5 Energy + 1 Mind Power) sits in lux-infinite-energy's hand between its passes. Show off nothing and there is no draw; a card with no Power cost asks for a Predict 0, which this entry avoids.",
+      "The Predict looks at one of the two randomly ordered cards and always recycles none (437.1). This entry reads that as one identical action on the same set of cards, not a branch; a reading of 505.2.a's 'may not rely on probability' that counts a look at a random card would want a ruling.",
+      "The Power floats until the end of the turn (167), so the pass runs inside one Main Phase, under the same empty-deck clock as lux-infinite-energy."
+    ]
+  },
+  "steps": [
+    "Recycle a rune to add 1 Power of its domain (164.2.b). The Rune Deck now holds that rune.",
+    "Play Retreat (1 Energy) on The Empyrean: it returns to hand and you channel the recycled rune back exhausted (431.1).",
+    "Kill Forge of the Future: recycle Forge and Retreat. Deck: the 2 cards, in random order (417.5).",
+    "Play The Empyrean (8 Energy), showing off Ekko, Recurrent from hand: Predict 1 and recycle nothing, then draw 2 - the whole deck.",
+    "Play Forge (2 Energy): its play trigger makes a Recruit. Repeat from step 1."
+  ],
+  "netPerIteration": "-11 Energy, +1 Power of the recycled rune's domain, +1 Recruit token. Unbounded given infinite Energy.",
+  "terminatesIn": "infinite power (engine)",
+  "sources": [
+    {
+      "title": "Hunt 2026-12-02, issue #828 (docs/phase0/walks/2026-12-02-infinite-power-hunt.md)",
+      "kind": "manual-walk",
+      "date": "2026-12-02"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "AUTHORED 2026-12-02 from issue #828, the infinite-power hunt for the four Mind/Order needers left without a verified line by #810. Card text from data/cards.json; rules from the 2026-10-09 Core and Tournament Rules. Enters as candidate: no verified entry is added by #828."
+}
