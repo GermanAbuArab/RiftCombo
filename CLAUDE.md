@@ -130,8 +130,14 @@
   `gh api repos/GermanAbuArab/RiftCombo/commits/<merge sha>/status --jq '.statuses[] | select(.context=="Vercel") | "\(.state) \(.description)"'`
   reads `pending Vercel is deploying your app` while it builds, `success Deployment has completed` once
   Ready, and `failure` or `error` when the build fails; the status's `target_url` is the vercel.com
-  link Vercel attaches to that build. GitHub's Production deployment of the sha is
-  `gh api --method GET repos/GermanAbuArab/RiftCombo/deployments -f sha=<merge sha> -f environment=Production --jq '.[0].id'`.
+  link Vercel attaches to that build. A fourth reading, `success Canceled by Ignored Build Step`, means
+  the merge touched none of `vercel.json`'s `ignoreCommand` paths: nothing was built, production still
+  serves the last merge that built, and the deployments read below prints nothing for that sha (#830,
+  seen on `b720723`). **Decide by the description, never by the state alone**: both a deploy and a skip
+  read `success`. GitHub's Production deployment of the sha is
+  `gh api --method GET repos/GermanAbuArab/RiftCombo/deployments -f sha=<merge sha> -f environment=Production --jq '.[0].id'`,
+  and what is live now is the newest Production deployment,
+  `gh api --method GET repos/GermanAbuArab/RiftCombo/deployments -f environment=Production --jq '.[0] | "\(.sha[0:7]) \(.created_at)"'`.
   `--method GET` is required: `gh api` with `-f` defaults to POST and would CREATE a deployment.
   `npx vercel ls riftcombo` is the alternative only on a machine whose Vercel CLI is logged in; the
   tower's is not (`npx vercel whoami` -> `> Logged out.`, 2026-12-02).
