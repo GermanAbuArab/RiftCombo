@@ -55,7 +55,9 @@ function target(book, id, who) {
       if (l.from !== hash(r.old) || as === undefined || l.as !== hash(as)) throw new Error(`REREAD ${book} ${id} (${l.by}) was read on other texts than ${FROM} ${id} and ${TO} ${l.to}`);
     }
     const leg = held.find((l) => !l.ids || l.ids.includes(who));
-    if (!leg) return { pin: `${book} ${id} split in ${TO} into ${held.map((l) => l.to).join(" and ")}, and its row lists ${who} under neither` };
+    if (!leg && REREAD[book][id].into) return { pin: `${book} ${id} split in ${TO} into ${held.map((l) => l.to).join(" and ")}, and its row lists ${who} under neither` };
+    // A row that is not a split but holds for some citers only lists them in `ids` (#820: 505.2).
+    if (!leg) return { pin: `${book} ${id} re-read for the entries its row lists, and it does not list ${who}` };
     return { to: leg.to, reread: `${book} ${id}` };
   }
   return { pin: `${book} ${id} ${r.fate} in ${TO}` };
