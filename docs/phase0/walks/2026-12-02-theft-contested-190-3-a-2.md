@@ -4,7 +4,7 @@ Core 190.3.a.2 is new in the 2026-10-09 rules. #796 lists seven `verified` theft
 step has to be re-walked against it before the entry moves from `rulesVersion` 2026-07-16 to
 2026-10-09. #714 re-reads Core 204.1, 204.2, 204.2.a, 204.3.a and 206. For one of the seven,
 `mystic-reversal-defy-counter-tiers`, the last 07-16 pin is 206, so it moves in this batch, and this
-walk comes first (the tower thinker's comment on #714, 2026-12-02T14:39Z).
+walk comes first (the Mac thinker's comment on #714, 2026-12-02T14:39Z).
 
 The other six stay on 07-16 in #714. Each is still pinned by a paragraph this batch does not re-read.
 The pins are printed by the #714 dry run of `scripts/remap-rules.mjs` with the 204/206 rows in:
