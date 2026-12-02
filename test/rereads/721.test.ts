@@ -95,9 +95,10 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
     expect(pinsOf("mystic-reversal-charm-free-reaim")).toEqual(["core 751.1 deleted in 2026-10-09"]);
     expect(pinsOf("the-list-mel-defiant-soul-named-tag-banish-gate")).toEqual(["core 763.1 reworded in 2026-10-09"]);
     // Its own words say 158.2 ignores the delayed kill, the row's `was`: on 10-09 it is negated.
-    const ignored = new RegExp((REREADS.core!["158.2"]! as Row & { was: string }).was);
+    const was = (REREADS.core!["158.2"]! as Row & { was?: string }).was;
+    expect(was).toBe("(?:is|then) ignored");
     const noxian = byId("noxian-guillotine-recurve-bow-delayed-kill") as Entry & { prerequisites: { notable: string[] }; steps: string[]; notes: string };
-    expect([noxian.prerequisites.notable[7], noxian.steps[5], noxian.notes].map((s) => ignored.test(s!))).toEqual([true, true, true]);
+    expect([noxian.prerequisites.notable[7], noxian.steps[5], noxian.notes].map((s) => typeof s === "string" && new RegExp(was!).test(s))).toEqual([true, true, true]);
     expect(pinsOf("noxian-guillotine-recurve-bow-delayed-kill")).toEqual([".prerequisites.notable[7] prints core 158.2 in its 2026-07-16 form", ".steps[5] prints core 158.2 in its 2026-07-16 form", ".notes prints core 158.2 in its 2026-07-16 form"]);
   }, BUDGET_MS); // the first remap read (remapRows, ~2.4 s CPU alone) timed out at vitest's 5 s default at load 49 on the tower (#719)
 });
