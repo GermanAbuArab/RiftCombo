@@ -82,6 +82,8 @@ export const hash = (s) => crypto.createHash("sha256").update(skeleton(s)).diges
  * rows may share a `to` (429.2 and 429.3.a both read into 430.2): `from` tells them apart, and an entry
  * that cites both stays pinned. A paragraph Riot split in two has `into` in place of `to` and `as`: per 10-09 half, its hash
  * and the entries whose citation that half holds (`ids`); an entry neither lists stays pinned (#656).
+ * A row with `to` may list `ids` too, when its re-read holds for some citers only; an entry it does not
+ * list stays pinned (#820: 505.2, which a re-walk of each loop found to hold for 13 of its 14).
  * test/rule-refs.test.ts accepts the 10-09 text at `to` for the 07-16 hash the ledger keeps.
  *
  * Each row is a file, data/rereads/<book>/<07-16 number>.json, with its reasoning in `why` (#807), so a
@@ -275,9 +277,16 @@ const NOT_PROSE = new Set(["url", "date", "accessed", "rulesVersion", "card"]);
 const BARE = /(?<![-#=_0-9.A-Za-z$])(?<![A-Za-z]{2}\/)\d{3}(?![0-9a-z%]|\.[0-9a-z])/g;
 /**
  * Three-digit numbers that are not rules, measured on the #645 remap: an HTTP status ("returns HTTP
- * 403", "RELAYING the 403") and a count ("cites 702.3 **488 times**").
+ * 403", "RELAYING the 403") and a count ("cites 702.3 **488 times**"); and a line number in a file
+ * ("2026-08-14, lines 452-455", 8 entry files at #843), whose range end is then skipped with it.
  */
-const NOT_A_RULE = (s, at, len) => /HTTP/.test(s.slice(Math.max(0, at - 40), at)) || /^\*{0,2}\s*times\b/.test(s.slice(at + len));
+const NOT_A_RULE = (s, at, len) =>
+  /HTTP/.test(s.slice(Math.max(0, at - 40), at)) || /^\*{0,2}\s*times\b/.test(s.slice(at + len)) || /\blines?\s+$/i.test(s.slice(Math.max(0, at - 10), at));
+/**
+ * The end of a bare range (`386-388`), which BARE's no-hyphen lookbehind never sees, so a remap moved
+ * 386 and left 388 (#843). Read only after a bare start, so a card code (OGN-304) stays out.
+ */
+const RANGE_END = /-(\d{3})(?![0-9a-z%]|\.[0-9a-z])/y;
 /** `190.x`, this project's way of naming a whole block. */
 const WILD = /\b(\d{3})((?:\.(?:\d+[a-z]?|[a-z]))*)\.x\b/g;
 
@@ -299,7 +308,7 @@ const shorthand = (s, head, end) => {
  * Every rule-number token in one catalogue entry: { kind: "ref" | "bare" | "wild", tok, path, str, at }.
  * `ref` is the dotted tokenizer above, and each member of a slash shorthand after one, which carries
  * `sib: { head, seg }` and prints only `seg` at `at` (#652: 07-16 434.1.f/g/h is 10-09 435.1.f/g/i);
- * `wild` is `NNN.x`; `bare` is a three-digit section number.
+ * `wild` is `NNN.x`; `bare` is a three-digit section number, the end of a bare range included.
  */
 export function citations(entry) {
   const out = [];
@@ -319,6 +328,9 @@ export function citations(entry) {
       for (const m of node.matchAll(BARE)) {
         if (wild.has(m.index) || NOT_A_RULE(node, m.index, m[0].length)) continue;
         out.push({ kind: "bare", tok: m[0], path, str: node, at: m.index });
+        RANGE_END.lastIndex = m.index + m[0].length;
+        const end = RANGE_END.exec(node);
+        if (end && !NOT_A_RULE(node, end.index + 1, 3)) out.push({ kind: "bare", tok: end[1], path, str: node, at: end.index + 1 });
       }
     } else if (Array.isArray(node)) node.forEach((v, i) => walk(v, `${path}[${i}]`, key));
     else if (node && typeof node === "object") for (const [k, v] of Object.entries(node)) walk(v, `${path}.${k}`, k);
