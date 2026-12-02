@@ -177,7 +177,10 @@ console clean). Before that it had served `88470b1` (2026-09-14) for a week.
 
 **Deploying is a push to master.** The Vercel project has been connected to `GermanAbuArab/RiftCombo`
 since 2026-09-05, so every push to master runs `npm run build:web` on Vercel **against the committed
-tree** and goes to production. Check it with `npx vercel ls riftcombo`. `npx vercel deploy --prod`
+tree** and goes to production. Check it with the `Vercel` commit status GitHub holds for the sha,
+which any machine's `gh` login reads (`gh api repos/GermanAbuArab/RiftCombo/commits/<sha>/status`,
+read as `CLAUDE.md` "Verify" says); `npx vercel ls riftcombo` works only where the Vercel CLI is logged
+in, and the tower's is not (#822). `npx vercel deploy --prod`
 still exists but uploads the working tree, which twice published another session's uncommitted files:
 it is a fallback, not the normal path.
 

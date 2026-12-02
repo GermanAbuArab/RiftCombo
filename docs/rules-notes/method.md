@@ -191,7 +191,7 @@ It prints the branch name, `saved decks of the test identity: 1` and the page to
 
 #238 asked to smoke-test "sign-in and a deck load" after a redeploy and could only run its anonymous part, because no identity existed. After any change to Vercel's variables, the Neon Auth config or the account code:
 
-1. `npx vercel ls riftcombo` once, and wait for the deploy to read Ready.
+1. The `Vercel` commit status of the merge sha, `gh api repos/GermanAbuArab/RiftCombo/commits/<merge sha>/status --jq '.statuses[] | select(.context=="Vercel") | "\(.state) \(.description)"'`, and wait for it to read `success Deployment has completed` (Ready); a skipped merge never reads that, it reads `success Canceled by Ignored Build Step` (no `ignoreCommand` path touched, nothing built, #830), and since a change to the account layer touches `web/` or `src/` and therefore builds, a merge that skipped is not a deploy to smoke-test; report the deploy by that status's `target_url`. `npx vercel ls riftcombo` is the alternative only on a machine whose Vercel CLI is logged in, and the tower's is not (#822).
 2. Half 1 against that deploy, which exercises the real redirect and origins.
 3. Half 2 from the same commit, which exercises sign-in and the deck load.
 
