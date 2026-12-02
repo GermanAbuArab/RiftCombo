@@ -1,0 +1,4 @@
+{
+  "by": "#721",
+  "why": "No row for 763.1: 10-09 adds ten tags (Bomb, Graves, Jarvan IV, K'Sante, Lulu, Mordekaiser, Neeko, Orianna, Seraphine, Ziggs) and prints \"Miss Fortune\" where the 07-16 extraction reads \"Miss, Fortune\", so 127 tags became 137 and 763 lets a player name ten more. Its one citer, the-list-mel-defiant-soul-named-tag-banish-gate, rests on the list being exactly the 127 tags the pool prints; data/cards.json prints 136 today, all in the 10-09 list, whose one other tag is Bomb, the 187.12 gear token. It stays on 07-16 with a finding (#721)."
+}
