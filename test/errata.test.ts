@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { loadCatalogue } from "../src/load.js";
 // scripts/build-cards.mjs is plain JS with no declaration file, and the project's tsconfig does
 // not enable allowJs (it would pull the whole scripts/ directory into typecheck). applyErrata's
 // signature is (cards: Record<string, unknown>[], errata: Record<string, unknown>[]) => void.
@@ -105,5 +106,11 @@ describe("applyErrata / alreadyReprinted (#136)", () => {
     expect(cards.find((c: any) => c.code === "OGN-259").errata).toEqual([
       { effective: "2025-10-28", source: "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-card-errata" },
     ]);
+    // #772 had re-pasted the pre-errata wording into the catalogue; no entry quotes it again.
+    const catalogue = JSON.stringify([
+      loadCatalogue().combos,
+      JSON.parse(readFileSync(new URL("../data/synergies.json", import.meta.url), "utf8")).synergies,
+    ]);
+    expect(catalogue).not.toContain("to or from your base");
   });
 });
