@@ -619,11 +619,59 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     const core = paragraphs(NEW, "core") as Map<string, string>;
     const theft = ["possession-action-defender-flip", "ava-achiever-hostile-takeover-conquer", "conscription-signpost-empty-garrison", "conscription-forge-of-the-fluft-equipment-outlives-the-theft", "mystic-reversal-defy-counter-tiers", "mystic-reversal-charm-free-reaim", "rebuttal-mel-souls-reflection-offset-empower"];
     const moved = theft.map((id) => combos.combos.find((x) => x.id === id)! as Entry & { sources: { kind: string; title: string }[] }).filter((e) => e.rulesVersion === NEW);
-    expect(moved.map((e) => e.id)).toContain("mystic-reversal-defy-counter-tiers");
+    expect(moved.map((e) => e.id)).toEqual(["mystic-reversal-defy-counter-tiers", "rebuttal-mel-souls-reflection-offset-empower"]);
     for (const e of moved) {
       const walks = e.sources.filter((s) => s.kind === "manual-walk").map((s) => /(docs\/phase0\/walks\/[\w.-]+\.md)/.exec(s.title)?.[1]).filter((p) => p !== undefined);
       const quotes = (p: string) => ["190.3.a.2", "190.3.b.1", "344.2"].every((id) => readFileSync(new URL(p, root), "utf8").includes(`${id}: *"${core.get(id)}"*`));
       expect(walks.some(quotes), e.id).toBe(true);
+    }
+  });
+
+  it("reads 378, 381, 383.2.c, 383.4.d.2.b and 395 as 07-16 meant them, and repoints their citers (#715)", () => {
+    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
+    // 381's turn is 381.1's Main Phase, which 145.2 and 151.2 already gave in both books.
+    expect(core(OLD).get("381")!.replace("Controlling Player's Turn", "appropriate Player's Turn")).toBe(core(NEW).get("381"));
+    expect(core(NEW).get("381.1")).toBe("If the source of the Activated Ability is controlled by a player, that is the controller’s Main Phase during an Open State.");
+    for (const id of ["145.2", "151.2"]) {
+      expect(core(NEW).get(id), id).toBe(core(OLD).get(id));
+      expect(core(OLD).get(id), id).toContain("during the controlling player's Main Phase during an Open State");
+    }
+    // 378, 381: the new sub-paragraphs answer cases 07-16 did not name.
+    for (const id of ["378.1", "378.2", "381.1", "381.2", "381.3"]) expect([core(OLD).has(id), core(NEW).has(id)], id).toEqual([false, true]);
+    expect(core(OLD).get("378")).toBe("The controlling player chooses when and whether to activate an Activated Ability.");
+    expect(core(NEW).get("378")).toBe("The player who controls the source of the Activated Ability decides when and whether to activate the ability.");
+    // 383.2.c adds only the leaves-the-board case, 383.2.c.3, which #656 read as 07-16 323.4.
+    expect(core(NEW).get("383.2.c")).toBe(core(OLD).get("383.2.c")!.replace(/\.$/, ", unless the event the Condition checks is the source of the triggered ability leaving the board."));
+    expect(REREADS.core!["323.4"]!.to).toBe("383.2.c.3");
+    // 383.4.d.2.b drops the point that 383.4.d.2.c already did not need.
+    expect(core(OLD).get("383.4.d.2.b")!.replace("is put on the Chain as a Pending Item", "are put on the Chain as Pending Items").replace(" and gained 1 Victory Point", "")).toBe(core(NEW).get("383.4.d.2.b"));
+    for (const id of ["383.4.d", "383.4.d.2.c"]) expect(core(NEW).get(id), id).toBe(core(OLD).get(id));
+    // 395 moved to 396 with a capital; 10-09 395 is 07-16 394's words.
+    expect(core(OLD).get("395")!.replace("granted deathknell", "granted Deathknell")).toBe(core(NEW).get("396"));
+    expect(core(NEW).get("395")).toBe(core(OLD).get("394"));
+    expect(REREADS.core!["395"]!.to).toBe("396");
+    for (const id of ["378", "381", "383.2.c", "383.4.d.2.b", "395"]) {
+      const row = REREADS.core![id]!;
+      expect([row.by, row.from, row.as], id).toEqual(["#715", hash(core(OLD).get(id)!), hash(core(NEW).get(row.to!)!)]);
+    }
+    // The Rebuttal entry quoted 07-16 381 whole and now quotes 10-09 381.
+    const rebuttal = JSON.stringify(onNew.find((e) => e.id === "rebuttal-mel-souls-reflection-offset-empower")!);
+    expect(rebuttal).toContain(core(NEW).get("381")!.replace(/’/g, "'"));
+    expect(rebuttal).not.toContain("Controlling Player's Turn");
+  });
+
+  it("leaves 383.4.b.2 with no row while R37 is open (#803), and its one citer on 07-16 (#715)", () => {
+    expect("383.4.b.2" in REREADS.core!).toBe(false);
+    const e = combos.combos.find((x) => x.id === "jae-medarda-marching-orders-repeat-two-draws")!;
+    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
+  });
+
+  it("keeps on 07-16 an entry that prints 381 in its 07-16 words (#715)", () => {
+    const record = readFileSync(new URL("docs/rules-diff/remap-2026-10-09.md", root), "utf8").split("\n## Pinned entries")[1]!.split("\n");
+    for (const [id, path] of [["eclipse-herald-thwonk-repeat-two-stuns", ".prerequisites.notable[3]"], ["vex-mocking-shadow-gloomist-relay", ".prerequisites.notable[1]"]]) {
+      const e = combos.combos.find((x) => x.id === id)!;
+      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
+      expect(record.find((l) => l.startsWith("- `" + id + "`")), id).toContain(`${path} prints core 381 in its ${OLD} form`);
     }
   });
 });
@@ -956,7 +1004,7 @@ describe("the last twelve Svellsongur ENGINEs re-walked at v + 1 under R36 = B (
   // Where docs/phase0/walks/2026-11-26-r36-rewalk-4.md put each one. The five with no other pin moved to
   // 2026-10-09 and stand on the walk; the rest stay on 2026-07-16 on the open re-read issues of the
   // paragraphs they cite, a verified one on the walk it was promoted on, a demoted one with none.
-  const BATCH: Record<string, { status: string; on: string; pins: string[] }> = {
+  const BATCH: Record<string, { status: string; on: string; walked?: string; pins: string[] }> = {
     "svellsongur-qiyana-victorious-modal": { status: "verified", on: NEW, pins: [] },
     "svellsongur-eminent-benefactor-gold": { status: "verified", on: NEW, pins: [] },
     "svellsongur-ribbon-dancer-fiora-mass-ready": { status: "verified", on: NEW, pins: [] },
@@ -964,7 +1012,8 @@ describe("the last twelve Svellsongur ENGINEs re-walked at v + 1 under R36 = B (
     "svellsongur-traveling-merchant-discard": { status: "verified", on: NEW, pins: [] },
     "twilight-reveler-svellsongur-stellacorn-draw": { status: "verified", on: OLD, pins: ["#719"] },
     "yasuo-remorseful-svellsongur-nasus-conquer": { status: "verified", on: OLD, pins: ["#717"] },
-    "yasuo-stellacorn-svellsongur-draw": { status: "verified", on: OLD, pins: ["#715"] },
+    // The #715 re-read of 381 moved it; it stays walked on the rules of its walk (#715).
+    "yasuo-stellacorn-svellsongur-draw": { status: "verified", on: NEW, walked: OLD, pins: [] },
     "svellsongur-kato-the-arm-keyword-spread": { status: "candidate", on: OLD, pins: ["#717"] },
     "svellsongur-teemo-strategist-defend-burst": { status: "candidate", on: OLD, pins: ["#719", "#718"] },
     // The #713 re-read of 190.3.a.1 moved the one it alone pinned; a candidate stays one (#713).
@@ -987,7 +1036,7 @@ describe("the last twelve Svellsongur ENGINEs re-walked at v + 1 under R36 = B (
   it("each lands where the walk put it, ENGINE still, a candidate with no walkedVersion", () => {
     const faults = batch.flatMap((e) => {
       const want = BATCH[e!.id]!;
-      const walked = want.status === "verified" ? want.on : "";
+      const walked = want.status === "verified" ? (want.walked ?? want.on) : "";
       return [
         ...(e!.status === want.status ? [] : [`${e!.id} is ${e!.status}`]),
         ...(e!.class === "ENGINE" ? [] : [`${e!.id} is ${e!.class}`]),

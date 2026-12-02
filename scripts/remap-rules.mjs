@@ -14,7 +14,7 @@
 // 464.2.e to 466.2.d; #656: 323.4 to 383.2.c.3, 323.5 to 323.4, 323.8 to 323.7, 323.9 to 323.8, and
 // 323.7 split, per citer, into 323.6 and 323.6.a; #658: 355.7, 355.10.d and 355.11.b; #657: 465.2.c.3 to 467.2.c.3, 465.2.c.5 to
 // 467.2.c.5; #659: 347.1.b, 347.2.b and 348; #713: 190.3.a and 190.3.a.1; #714: 204.1, 204.2, 204.2.a
-// and 206, and 204.3.a to 204.1.c). The data marks the edition per ENTRY (`rulesVersion`), so
+// and 206, and 204.3.a to 204.1.c; #715: 378, 381, 383.2.c, 383.4.d.2.b, and 395 to 396). The data marks the edition per ENTRY (`rulesVersion`), so
 // the pin is per entry: an entry that cites any paragraph Riot reworded or deleted keeps every number
 // and `rulesVersion: "2026-07-16"`, and an entry whose every citation kept its text moves whole.
 // data/synergies.json carries one `rulesVersion` for the file and stays on 07-16.
