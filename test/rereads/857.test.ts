@@ -30,13 +30,13 @@ describe("Core 441 and 459 sit at two places in 2026-10-09: three entries re-cit
       expect(ledgerFaults(e, ledger.entries[id]!), id).toEqual([]);
       const text = strings(e).join("\n");
       expect(text, id).toMatch(/\b442\.1\.b\b/);
-      expect(text.match(/(?<![0-9.-])(441|827)(?![0-9-]|\.[0-9])/g), id).toBeNull();
+      expect(text.match(/(?<![0-9.-])(441|827)(?![0-9-])/g), id).toBeNull();
     }
   });
 
   it("quotes 807.1.d without its cross-reference to the Combat heading in the held entry", () => {
     const text = strings(byId(HELD)).join("\n");
     expect(text).toContain("807.1.d: 'Being an attacker means the Unit has gained the Attacker designation during Combat.')");
-    expect(text.match(/(?<![0-9.-])459(?![0-9-]|\.[0-9])/g)).toBeNull();
+    expect(text.match(/(?<![0-9.-])459(?![0-9-])/g)).toBeNull();
   });
 });
