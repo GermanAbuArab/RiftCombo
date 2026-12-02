@@ -25,10 +25,28 @@ describe("warden-saboteur-hidden-lock re-walked against 10-09 Core 811.5.a: a ne
   it("rests on a reveal of a card still facedown, and on 'Hidden cards' naming facedown cards in both editions", () => {
     expect(core(NEW).get("422.4")).toBe(core(OLD).get("421.4"));
     expect(core(NEW).get("422.4")).toContain("If a facedown card would change zones");
+    expect(core(NEW).get("468.5.c")).toContain("Remove all Hidden cards from this Battlefield");
     expect(core(NEW).get("468.5.c")).toBe(core(OLD).get("466.5.c"));
     expect(core(NEW).get("323.6.a")).toContain("Remove all Hidden cards from all Battlefields");
     // The Warden half and R33's own paragraphs did not change.
-    for (const n of ["811.1.d.1", "811.1.b", "811.5", "054.1", "054.2", "055", "002"]) expect(core(NEW).get(n), n).toBe(core(OLD).get(n));
+    for (const n of ["811.1.d.1", "811.1.b", "811.5", "054.1", "054.2", "055", "002"]) {
+      expect(core(NEW).get(n), n).toBeTypeOf("string");
+      expect(core(NEW).get(n), n).toBe(core(OLD).get(n));
+    }
+  });
+
+  it("walks the Warden half on 07-16 only: 10-09 split the play step's constraints into mandatory requirements and restrictions", () => {
+    // 354 moves the card to the Chain (422.4 reveals it) before 355.2 chooses where the unit enters.
+    for (const n of ["354", "355.2", "422.3", "422.4"]) {
+      expect(core(NEW).get(n), n).toBeTypeOf("string");
+      expect(core(NEW).get(n), n).toBe(core(OLD).get(n.replace(/^422/, "421")));
+    }
+    expect(core(NEW).get("354")).toContain("Move the card from its current zone to the Chain.");
+    expect(core(NEW).get("355.17")).not.toBe(core(OLD).get("355.17"));
+    expect(core(NEW).get("355.17")).toContain("must be followed if possible");
+    expect(core(NEW).get("355.17.b")).toContain("will fail to finalize");
+    for (const n of ["355.17.a", "355.17.b"]) expect(core(OLD).get(n), n).toBeUndefined();
+    expect(read(WALK)).toContain("The Warden half is walked on 07-16 only.");
   });
 
   it("names the entry and its verdict in the walk", () => {

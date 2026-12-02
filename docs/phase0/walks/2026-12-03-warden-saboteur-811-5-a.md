@@ -172,18 +172,52 @@ here" still stop an opponent's facedown hidden card from being played at his bat
 
 - A' (holds): yes. "[Hidden] cards" names the hidden cards as the rules' own 468.5.c and 323.6.a do,
   and the literal reading makes the card dead letter, which 002 does not allow. R33 = A then applies
-  unchanged, and the entry moves to 10-09 with its walk.
+  unchanged, and the entry moves to 10-09 with its walk once the Warden half's own 10-09 question
+  (below) is settled too.
 - B' (fails): no. 10-09 811.5.a is explicit, the reveal of 422.4 is of a card still facedown, and Riot
   already distinguishes "[Hidden] card" from "facedown card" in printed text (the Pack of Wonders
   erratum, and "facedown card" printed on OGN-101 Mushroom Pouch and on the later UNL-014, UNL-053 and
   RAD-109). The entry then
-  collapses to its Warden half, as the R33 notable says a ruling against it would.
+  collapses to its Warden half, as the R33 notable says a ruling against it would, and that half is
+  itself open on 10-09 (below).
 
 ## The Warden half
 
-It stands on 811.1.d.1 and 054.2, the same text in both editions, and on no [Hidden] check: the
-Warden reads "play units", and the facedown unit is played by the permission 422.3 gives it. So it
-holds on 10-09 as walked on 07-16.
+It reads no [Hidden] check, so 811.5.a does not touch it. The Warden's text is "opponents can only
+play units to their base", and a card lying face down is not a unit: 422.3 gives it only the
+properties and permissions of the effect that hid it. The play is what makes it one. Step 1 of
+Playing Cards, 354: *"Move the card from its current zone to the Chain."* That is a zone change,
+so 422.4 reveals it as it leaves the Facedown Zone, and only after that does 355.2 choose where it
+enters: *"For Units, choose a valid Location where that Unit will enter upon being Played."* The
+choice the Warden restricts is made for a revealed unit card, so his text reaches it. 354, 355.2,
+422.3, 422.4, 811.1.d.1 (*"A hidden permanent must be played to that battlefield."*) and 054.2 read
+the same in both editions.
+
+That is the 07-16 walk, and it does not carry to 10-09 by itself, because 10-09 rewrote 355.17 and
+added 355.17.a and 355.17.b, all on the choices of that same step. 07-16 355.17 was another rule:
+*"If a spell or ability requires one or more players to make choices that are not outlined in this
+section, they are made on resolution."* 10-09 splits the constraints on a choice in two. 355.17:
+*"If a Game Effect has introduced a mandatory requirement on any of these choices, that mandatory
+requirement must be followed if possible. A mandatory requirement is one that specifies what choice
+can be made or how that choice is made, but doesn't specifically disallow other game states."* And
+355.17.b: *"If there are one or more restrictions on choices being made during this process, those
+restrictions must be followed. Failure to do so means the card will fail to finalize."* The Warden's
+"only" is a restriction on any reading (054.2: "it cannot be performed under any other
+circumstances"). What decides the Warden half on 10-09 is which kind 811.1.d.1 is:
+
+- As a restriction, the Warden half holds, now on a paragraph of its own. 811.1.d calls these choices
+  *"restricted to the battlefield where it was hidden"*. Two restrictions that no location meets
+  together leave the card unable to finalize (355.17.b), so it is not played.
+- As a mandatory requirement, the Warden half stops nothing. 811.1.d.1's wording is "must be played
+  to that battlefield", and 355.17.a's own example names "playing Dune Drake to Targon's Peak", the
+  battlefield Here to Help was played from facedown at, as one of "two competing mandatory
+  requirements". The example does not name the paragraph that puts the Drake there, so that it is the
+  hidden-location constraint is an inference. A mandatory requirement is followed only "if possible".
+  The Warden makes it impossible, so the unit would be played to base, for the [0] 422.3's example
+  gives it, and would reach their battlefield a turn late, like any unit played to base.
+
+This walk does not choose between them. The Warden half is walked on 07-16 only. The question is
+posted on #865 with the Saboteur's.
 
 One 10-09 addition was read for it. 811.1.d.3's third example lets a card's text send a unit played
 from facedown to *"a battlefield other than the one where it was hidden"*. That example grants a
