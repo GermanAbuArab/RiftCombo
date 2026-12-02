@@ -668,8 +668,8 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
 
   it("rewrites a quote of 381's clause alone in its 10-09 words, the row's `part`, and moves the entry (#715)", () => {
     const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
-    const [[was, now]] = Object.entries((REREADS.core!["381"]! as Row & { part: Record<string, string> }).part);
-    expect([core(OLD).get("381"), core(NEW).get("381")]).toEqual([expect.stringContaining(was!), expect.stringContaining(now!)]);
+    const [was, now] = Object.entries((REREADS.core!["381"]! as Row & { part: Record<string, string> }).part)[0]!;
+    expect([core(OLD).get("381"), core(NEW).get("381")]).toEqual([expect.stringContaining(was), expect.stringContaining(now)]);
     for (const id of ["eclipse-herald-thwonk-repeat-two-stuns", "vex-mocking-shadow-gloomist-relay", "solari-shrine-vi-peacekeeper-attack-draw", "seal-of-rage-baccai-reaper-finalization-power"]) {
       const e = onNew.find((x) => x.id === id);
       expect(e && JSON.stringify(e), id).toContain(`381 ${id === "eclipse-herald-thwonk-repeat-two-stuns" ? "pins" : "confines"} Activated Abilities to '${now}'`);
