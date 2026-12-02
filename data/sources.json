@@ -168,9 +168,9 @@
    "issue": null
   },
   "/en-us/news/rules-and-releases/vendetta-rules-faq-and-clarifications": {
-   "status": "unaccounted",
-   "read": "2026-11-27",
-   "issue": null
+   "status": "ingested",
+   "read": "2026-12-02",
+   "issue": 748
   }
  }
 }
