@@ -76,9 +76,10 @@ export const hash = (s) => crypto.createHash("sha256").update(skeleton(s)).diges
  * `as`; a changed extraction voids the verdict), and the issue that quotes both texts and gives the
  * reasoning (`by`). scripts/remap-rules.mjs moves a citation of one as it moves a renumbered paragraph
  * and rewrites the 07-16 words where a moved entry prints them; `was`, a regex, is the 07-16 form a
- * paraphrase can keep, which pins an entry that prints it next to the number. Two rows may share a `to`
- * (429.2 and 429.3.a both read into 430.2): `from` tells them apart, and an entry that cites both stays
- * pinned. A paragraph Riot split in two has `into` in place of `to` and `as`: per 10-09 half, its hash
+ * paraphrase can keep, which pins an entry that prints it next to the number; `part` pairs a 07-16
+ * sentence a quote prints without the rest of the paragraph with the 10-09 words for it (#714). Two
+ * rows may share a `to` (429.2 and 429.3.a both read into 430.2): `from` tells them apart, and an entry
+ * that cites both stays pinned. A paragraph Riot split in two has `into` in place of `to` and `as`: per 10-09 half, its hash
  * and the entries whose citation that half holds (`ids`); an entry neither lists stays pinned (#656).
  * test/rule-refs.test.ts accepts the 10-09 text at `to` for the 07-16 hash the ledger keeps.
  */
@@ -196,6 +197,38 @@ export const REREAD = {
     // 07-16 an entry that prints the 07-16 words outside a whole quote of the paragraph (#713).
     "190.3.a": { to: "190.3.a", from: "2e99f613096c96e0", as: "eebefb99c01abe5c", by: "#713", was: String.raw`applied to the battlefield` },
     "190.3.a.1": { to: "190.3.a.1", from: "1149c36fcbceccb7", as: "d2e3de2739ad2788", by: "#713", was: String.raw`that battlefield is not already` },
+    // "a spell or ability" is "a card or ability": 07-16 already paid every card's Base Costs and
+    // Additional Costs in the play process (356.1 "replace the card’s Base Costs", 356.2.a.1 "A unit has
+    // the passive ability 'As an additional cost to play me, …'"), and 206's Atakhan example is a unit
+    // with an additional cost. `was` keeps on 07-16 an entry that prints the 07-16 clause (#714).
+    "204.1": { to: "204.1", from: "325954318d8adf4f", as: "d70c9e3eb049969b", by: "#714", was: String.raw`finalize a spell or ability` },
+    "204.2": { to: "204.2", from: "ec0855e30adbe447", as: "3a978fcaf5255005", by: "#714", was: String.raw`base cost of the spell or ability` },
+    "204.2.a": { to: "204.2.a", from: "bdbed46557c7f2b1", as: "db983cafb4123b00", by: "#714", was: String.raw`finalize the spell or ability` },
+    // Moved under Base Costs, its number reused for 07-16 204.3.b (same text). A Cost within Instructions
+    // first in a triggered ability's effect is still its base cost, paid to finalize it ("if it is
+    // present" is the 07-16 "When … appear"); 740.4.a.2 and 383.3.b.1 say it in both editions word for
+    // word, and the example is the same. `was` keeps on 07-16 an entry that prints the 07-16 clause (#714).
+    "204.3.a": {
+      to: "204.1.c",
+      from: "b8d5e95efcc1c223",
+      as: "377c275578ec26ee",
+      by: "#714",
+      was: String.raw`taken to be the base cost|appear as the first part of the effect`,
+      part: { "When Costs within Instructions appear as the first part of the effect in triggered abilities, the cost is taken to be the base cost of the triggered ability": "On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect" },
+    },
+    // "card or token’s": 07-16 185.3.a.1 already gave a token a cost of 0 "for all purposes" and
+    // 185.3.a.2 a copied one (both word for word in 10-09), and this paragraph's own Atakhan example
+    // reads a Reflection token's copied cost. "printed—or if a copy effect is applied, copied—" is
+    // 477.1.b.1.b's "by default, those are the printed traits" (#654); the three examples are word for
+    // word. `was` keeps on 07-16 an entry that prints the 07-16 clause (#714).
+    "206": {
+      to: "206",
+      from: "33d230a622ae4801",
+      as: "488f49766da66841",
+      by: "#714",
+      was: String.raw`determine a card[’']s cost|its printed or copied cost`,
+      part: { "Effects that need to determine a card’s cost for any purpose always use its printed or copied cost, even if that cost is increased, decreased, or ignored as the card is played": "Effects that need to determine a card or token’s cost for any purpose always use its printed—or if a copy effect is applied, copied—cost, even if that cost is increased, decreased, or ignored as the card is played" },
+    },
   },
   tournament: {},
 };

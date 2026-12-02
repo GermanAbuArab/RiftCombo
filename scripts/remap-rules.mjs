@@ -13,7 +13,8 @@
 // 479.1.b, 477.2 to 479.3, 477.3 to 479.4; #655: 464.2.b to 466.2.b, 464.2.d to 466.2.c.1.a,
 // 464.2.e to 466.2.d; #656: 323.4 to 383.2.c.3, 323.5 to 323.4, 323.8 to 323.7, 323.9 to 323.8, and
 // 323.7 split, per citer, into 323.6 and 323.6.a; #658: 355.7, 355.10.d and 355.11.b; #657: 465.2.c.3 to 467.2.c.3, 465.2.c.5 to
-// 467.2.c.5; #659: 347.1.b, 347.2.b and 348; #713: 190.3.a and 190.3.a.1). The data marks the edition per ENTRY (`rulesVersion`), so
+// 467.2.c.5; #659: 347.1.b, 347.2.b and 348; #713: 190.3.a and 190.3.a.1; #714: 204.1, 204.2, 204.2.a
+// and 206, and 204.3.a to 204.1.c). The data marks the edition per ENTRY (`rulesVersion`), so
 // the pin is per entry: an entry that cites any paragraph Riot reworded or deleted keeps every number
 // and `rulesVersion: "2026-07-16"`, and an entry whose every citation kept its text moves whole.
 // data/synergies.json carries one `rulesVersion` for the file and stays on 07-16.
@@ -41,7 +42,7 @@
 // the old numbers it moved and, per cited number, the book and a hash of the 07-16 text it meant), and
 // docs/rules-diff/remap-2026-10-09.md, the record of every entry moved or pinned and why.
 import fs from "node:fs";
-import { citations, fates, hash, legs, parseText, EDITIONS, BOOKS, REREAD, HELD_ON_OLD } from "./rules-editions.mjs";
+import { citations, fates, hash, legs, parseText, EDITIONS, BOOKS, REF, REREAD, HELD_ON_OLD } from "./rules-editions.mjs";
 
 const FROM = "2026-07-16";
 const TO = "2026-10-09";
@@ -128,16 +129,17 @@ const RIOT_TITLE = {
 
 /**
  * A re-read paragraph's 07-16 words, as a quote may print them (any dash, any spacing, either apostrophe,
- * no final period), and the 10-09 words at its `to`; null for a split one, whose whole words no one 10-09
- * paragraph holds. A quote of 190.3.a.1 prints "Unit's" for the rules' "Unit’s" in 29 of the 32 the
- * catalogue held at #713, and `hash` folds the two already.
+ * no final period), and the 10-09 words at its `to`, then the same for each 07-16 sentence its row pairs
+ * with 10-09 words (`part`, for a quote that stops before the examples); none for a split one, whose
+ * whole words no one 10-09 paragraph holds. A quote of 190.3.a.1 prints "Unit's" for the rules' "Unit’s"
+ * in 29 of the 32 the catalogue held at #713, and `hash` folds the two already.
  */
 const wording = (book, id) => {
-  if (!REREAD[book][id].to) return null;
-  const r = F[book].get(id);
+  const row = REREAD[book][id];
+  if (!row.to) return [];
   const bare = (t) => t.replace(/\.$/, "");
-  const re = bare(r.old).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[‐-―−-]/g, "[‐-―−-]").replace(/[’']/g, "[’']").replace(/ /g, "\\s+");
-  return [new RegExp(re, "g"), bare(newText[book].get(REREAD[book][id].to))];
+  const re = (t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[‐-―−-]/g, "[‐-―−-]").replace(/[’']/g, "[’']").replace(/ /g, "\\s+"), "g");
+  return [[re(bare(F[book].get(id).old)), bare(newText[book].get(row.to))], ...Object.entries(row.part ?? {}).map(([was, now]) => [re(was), now])];
 };
 /**
  * Whether the string at `path` speaks for itself about the `book` rules: the entry's own prose, or a
@@ -153,11 +155,16 @@ const ownWords = (entry, path, book) => {
 const reword = (entry, path, s, rereads) => {
   for (const rr of rereads) {
     const [book, id] = rr.split(" ");
-    const w = wording(book, id);
-    if (!w || !ownWords(entry, path, book)) continue;
-    s = s.replace(w[0], (m) => (m.includes("'") ? w[1].replace(/’/g, "'") : w[1])); // the quote keeps its own apostrophe
+    if (!ownWords(entry, path, book)) continue;
+    for (const [re, now] of wording(book, id)) s = s.replace(re, (m) => (m.includes("'") ? now.replace(/’/g, "'") : now)); // the quote keeps its own apostrophe
   }
   return s;
+};
+/** The dotted numbers `t` cites more often than `s`, with how many more. */
+const brought = (s, t) => {
+  const n = new Map();
+  for (const [x, k] of [[t, 1], [s, -1]]) for (const m of x.matchAll(REF)) n.set(m[0], (n.get(m[0]) ?? 0) + k);
+  return [...n].filter(([, k]) => k > 0);
 };
 
 function plan(entry) {
@@ -228,7 +235,24 @@ function plan(entry) {
   // is either side: "the Attacker takes Focus at 464.2.d" states the deleted task before its number (#659).
   const reworded = new Set();
   for (const [path, s] of walkPaths(entry, "")) {
-    const t = reword(entry, path, s, rereads);
+    let t = s;
+    for (const rr of rereads) {
+      const u = reword(entry, path, t, [rr]);
+      // The 10-09 words may cite a paragraph themselves (204.1.c's "See rule 204.3."): one that kept its
+      // number and its text is one more citation for the ledger; any other would need a reading (#714).
+      const [book] = rr.split(" ");
+      for (const [tok, k] of brought(t, u)) {
+        if (F[book].get(tok)?.fate !== "same") {
+          pins.add(`${path}: the ${TO} words of ${rr} cite ${tok}, which is not the same paragraph in both editions`);
+          continue;
+        }
+        const row = ledger.get(tok) ?? [book, 0, hash(oldText[book].get(tok))];
+        if (row[0] !== book || row[2] !== hash(oldText[book].get(tok))) pins.add(`${tok} would stand for two different paragraphs`);
+        row[1] += k;
+        ledger.set(tok, row);
+      }
+      t = u;
+    }
     if (t !== s) reworded.add(path);
     for (const rr of rereads) {
       const [book, id] = rr.split(" ");
