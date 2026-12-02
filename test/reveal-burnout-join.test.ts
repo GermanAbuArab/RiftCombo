@@ -82,7 +82,8 @@ describe("an entry arguing 431.1.c owes 424, the mechanism under it", () => {
     // owe if it argued 431.1.c. One exists since #828 (RAD-060's [Show Off] reminder); none argues it.
     const reminderOnly = users.filter((c) => !c.uses.some((u) => revealsOperative(u.card)));
     expect(reminderOnly.map((c) => c.id)).toEqual(["empyrean-retreat-infinite-power"]);
-    expect(reminderOnly.filter((c) => CITES_431_1_C.test(prose(c))).map((c) => c.id)).toEqual([]);
+    // `arguers` reads 432.1.c for an entry on 10-09, as empyrean-retreat is.
+    expect(reminderOnly.filter((c) => arguers.includes(c)).map((c) => c.id)).toEqual([]);
   });
 
   it("demands a SUB-paragraph, and that costs nothing today", () => {
