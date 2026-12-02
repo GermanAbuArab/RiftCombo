@@ -38,14 +38,31 @@ describe("budgetMs (#765)", () => {
     expect(budgetMs(60000, [50, 50, 50], Number.NaN)).toBe(60000);
   });
 
-  it("samples this machine's load and core count into BUDGET_MS", async () => {
+  it("scales vitest's own 5 s test default the same way (#834)", () => {
+    expect(budgetMs(5000, [0.5, 0.5, 0.5], 12)).toBe(5000);
+    expect(budgetMs(5000, [0, 0, 0], 12)).toBe(5000);
+    expect(budgetMs(5000, [12, 12, 12], 12)).toBe(5000);
+    expect(budgetMs(5000, [57, 50, 40], 12)).toBe(23750);
+    expect(budgetMs(5000, [200, 200, 200], 12)).toBe(40000);
+  });
+
+  it("samples this machine's load and core count into BUDGET_MS and TEST_BUDGET_MS", async () => {
     vi.doMock("node:os", () => ({ default: { loadavg: () => [57, 50, 40], cpus: () => new Array(12).fill({}) } }));
     vi.resetModules();
     try {
-      expect((await import("./budget.js")).BUDGET_MS).toBe(285000);
+      const budget = await import("./budget.js");
+      expect(budget.BUDGET_MS).toBe(285000);
+      expect(budget.TEST_BUDGET_MS).toBe(23750);
     } finally {
       vi.doUnmock("node:os");
       vi.resetModules();
     }
+  });
+
+  it("is what vitest.config.ts gives every test and hook that names no budget (#834)", async () => {
+    const { default: config } = await import("../vitest.config.js");
+    const budget = await import("./budget.js");
+    expect(config.test?.testTimeout).toBe(budget.TEST_BUDGET_MS);
+    expect(config.test?.hookTimeout).toBe(budget.BUDGET_MS);
   });
 });
