@@ -14,7 +14,7 @@
 // 464.2.e to 466.2.d; #656: 323.4 to 383.2.c.3, 323.5 to 323.4, 323.8 to 323.7, 323.9 to 323.8, and
 // 323.7 split, per citer, into 323.6 and 323.6.a; #658: 355.7, 355.10.d and 355.11.b; #657: 465.2.c.3 to 467.2.c.3, 465.2.c.5 to
 // 467.2.c.5; #659: 347.1.b, 347.2.b and 348; #713: 190.3.a and 190.3.a.1; #714: 204.1, 204.2, 204.2.a
-// and 206, and 204.3.a to 204.1.c; #715: 378, 381, 383.2.c, 383.4.d.2.b, and 395 to 396). The data marks the edition per ENTRY (`rulesVersion`), so
+// and 206, and 204.3.a to 204.1.c; #715: 378, 381, 383.2.c, 383.4.d.2.b, and 395 to 396; #716: Tournament 402.1). The data marks the edition per ENTRY (`rulesVersion`), so
 // the pin is per entry: an entry that cites any paragraph Riot reworded or deleted keeps every number
 // and `rulesVersion: "2026-07-16"`, and an entry whose every citation kept its text moves whole.
 // data/synergies.json carries one `rulesVersion` for the file and stays on 07-16.
@@ -39,10 +39,11 @@
 // that moved it. Those are the entries a pin by a reworded paragraph can only leave through.
 //
 // Output: data/rules-remap-2026-10-09.json, the ledger test/rule-refs.test.ts reads (per remapped entry,
-// the old numbers it moved and, per cited number, the book and a hash of the 07-16 text it meant), and
+// the old numbers it moved and, per cited number, the book and a hash of the 07-16 text it meant, and
+// per declared paragraph new in 10-09 (CITE_NEW, #804) the book and a hash of its 10-09 text), and
 // docs/rules-diff/remap-2026-10-09.md, the record of every entry moved or pinned and why.
 import fs from "node:fs";
-import { citations, fates, hash, legs, parseText, EDITIONS, BOOKS, REF, REREAD, HELD_ON_OLD } from "./rules-editions.mjs";
+import { citations, fates, hash, legs, parseText, EDITIONS, BOOKS, REF, REREAD, HELD_ON_OLD, CITE_NEW } from "./rules-editions.mjs";
 
 const FROM = "2026-07-16";
 const TO = "2026-10-09";
@@ -134,11 +135,11 @@ const RIOT_TITLE = {
  * whole words no one 10-09 paragraph holds. A quote of 190.3.a.1 prints "Unit's" for the rules' "Unit’s"
  * in 29 of the 32 the catalogue held at #713, and `hash` folds the two already.
  */
+const re = (t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[‐-―−-]/g, "[‐-―−-]").replace(/[’']/g, "[’']").replace(/ /g, "\\s+"), "g");
 const wording = (book, id) => {
   const row = REREAD[book][id];
   if (!row.to) return [];
   const bare = (t) => t.replace(/\.$/, "");
-  const re = (t) => new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[‐-―−-]/g, "[‐-―−-]").replace(/[’']/g, "[’']").replace(/ /g, "\\s+"), "g");
   return [[re(bare(F[book].get(id).old)), bare(newText[book].get(row.to))], ...Object.entries(row.part ?? {}).map(([was, now]) => [re(was), now])];
 };
 /**
@@ -257,7 +258,15 @@ function plan(entry) {
     for (const rr of rereads) {
       const [book, id] = rr.split(" ");
       const was = REREAD[book][id].was;
-      if (!was || !ownWords(entry, path, book)) continue;
+      if (!ownWords(entry, path, book)) {
+        // A hand walk or a post is quoted as written, so where it prints the 07-16 words of a re-read
+        // paragraph they cannot become the 10-09 words, and the entry would print them on 10-09: a
+        // walk of 190.3.a.1 with "that battlefield" for 10-09's "that Battlefield" (#716).
+        const [[old, now] = []] = wording(book, id);
+        if (old && new RegExp(old.source).test(t.replace(re(now), ""))) pins.add(`${path} quotes ${book} ${id} in its ${FROM} words`);
+        continue;
+      }
+      if (!was) continue;
       const num = String.raw`(?<![0-9.])${id.replace(/\./g, "\\.")}(?![0-9a-z]|\.[0-9a-z])`;
       const near = new RegExp(String.raw`${num}[^]{0,120}?(?:${was})|(?:${was})[^]{0,120}?${num}`);
       if (near.test(t)) pins.add(`${path} prints ${book} ${id} in its ${FROM} form`);
@@ -334,10 +343,24 @@ db.combos = db.combos.map((e0) => {
   return apply(e, p);
 });
 
+// Paragraphs new in 10-09 that a moved entry may cite (CITE_NEW, #804): their own field of the row,
+// rebuilt on every run, never in `refs`, whose hashes are 07-16 text.
+for (const row of Object.values(LEDGER.entries)) delete row.added;
+for (const book of BOOKS)
+  for (const [num, { as, by, ids }] of Object.entries(CITE_NEW[book])) {
+    if (oldText[book].has(num)) throw new Error(`CITE_NEW ${book} ${num} (${by}) is a ${FROM} paragraph, not one new in ${TO}`);
+    if (!newText[book].has(num) || hash(newText[book].get(num)) !== as) throw new Error(`CITE_NEW ${book} ${num} (${by}) was read on another text than ${TO} ${num}`);
+    for (const id of ids) {
+      const row = LEDGER.entries[id];
+      if (!row) throw new Error(`CITE_NEW ${book} ${num} (${by}) names ${id}, which has no ledger row`);
+      (row.added ??= {})[num] = [book, as];
+    }
+  }
+
 const pinned = rows.filter((r) => r.pins.length);
 const reasons = new Map();
 for (const r of pinned) for (const x of r.pins) {
-  const k = x.replace(/^(core|tournament) \S+ (reworded|deleted).*/, "$1 paragraph $2 in " + TO).replace(/^\S+ is in both books.*/, "number in both books, sentence names neither, readings differ").replace(/^\S+ names .* a number that .*/, "a string names 07-16 next to a changing number").replace(/^\S+ names .* a quote that .*/, "a string names 07-16 next to a re-read quote").replace(/^\S+ prints .* form$/, "a string prints a re-read paragraph in its 07-16 form").replace(/^\S+ quotes a non-Riot source.*/, "a non-Riot quotation carries a number that would change").replace(/^\S+\.x: core \S+ (reworded|deleted).*/, "a block citation (NNN.x) covers a paragraph $1 in " + TO).replace(/^(core|tournament) \S+: its text sits at.*/, "text at several numbers in " + TO).replace(/^\S+, in the shorthand after .* and leaves it$/, "a slash shorthand member moves away from its head").replace(/^(core|tournament) \S+ split in .*/, "$1 paragraph split in " + TO + ", the entry listed under neither half");
+  const k = x.replace(/^(core|tournament) \S+ (reworded|deleted).*/, "$1 paragraph $2 in " + TO).replace(/^\S+ is in both books.*/, "number in both books, sentence names neither, readings differ").replace(/^\S+ names .* a number that .*/, "a string names 07-16 next to a changing number").replace(/^\S+ names .* a quote that .*/, "a string names 07-16 next to a re-read quote").replace(/^\S+ prints .* form$/, "a string prints a re-read paragraph in its 07-16 form").replace(/^\S+ quotes a non-Riot source.*/, "a non-Riot quotation carries a number that would change").replace(/^\S+ quotes (?:core|tournament) \S+ in its \S+ words$/, "a non-Riot quotation prints a re-read paragraph in its 07-16 words").replace(/^\S+\.x: core \S+ (reworded|deleted).*/, "a block citation (NNN.x) covers a paragraph $1 in " + TO).replace(/^(core|tournament) \S+: its text sits at.*/, "text at several numbers in " + TO).replace(/^\S+, in the shorthand after .* and leaves it$/, "a slash shorthand member moves away from its head").replace(/^(core|tournament) \S+ split in .*/, "$1 paragraph split in " + TO + ", the entry listed under neither half");
   reasons.set(k, (reasons.get(k) || new Set()).add(r.id));
 }
 for (const [k, ids] of reasons) reasons.set(k, ids.size);
@@ -360,7 +383,7 @@ if (DRY) {
 }
 
 LEDGER.note =
-  "Generated by scripts/remap-rules.mjs (#645). One key per catalogue entry moved from the 2026-07-16 rules to the 2026-10-09 rules by text identity, or across a reworded paragraph a re-read found to mean the same (`REREAD` in scripts/rules-editions.mjs). `moved`: the 07-16 numbers the move rewrote. `refs`: per number the entry cites after the move, [book, occurrences, hash of the 07-16 paragraph text it meant (`hash` in scripts/rules-editions.mjs: rule numbers replaced, quote characters, dashes and spacing folded)]. test/rule-refs.test.ts re-hashes each number in the 10-09 book and fails on a mismatch that no REREAD row reads from this hash to that text, fails when the entry cites a number fewer times than `occurrences` (a floor: an edit may add citations, and one that drops a citation lowers its count here), and fails on a `moved` number with no row, so a 07-16 number left in a moved entry goes red even where 10-09 reused it for other text. Rerunning the script considers only entries still on 2026-07-16 and keeps these rows; docs/rules-diff/remap-2026-10-09.md keeps each earlier move as the run that made it wrote it.";
+  "Generated by scripts/remap-rules.mjs (#645). One key per catalogue entry moved from the 2026-07-16 rules to the 2026-10-09 rules by text identity, or across a reworded paragraph a re-read found to mean the same (`REREAD` in scripts/rules-editions.mjs). `moved`: the 07-16 numbers the move rewrote. `refs`: per number the entry cites after the move, [book, occurrences, hash of the 07-16 paragraph text it meant (`hash` in scripts/rules-editions.mjs: rule numbers replaced, quote characters, dashes and spacing folded)]. test/rule-refs.test.ts re-hashes each number in the 10-09 book and fails on a mismatch that no REREAD row reads from this hash to that text, fails when the entry cites a number fewer times than `occurrences` (a floor: an edit may add citations, and one that drops a citation lowers its count here), and fails on a `moved` number with no row, so a 07-16 number left in a moved entry goes red even where 10-09 reused it for other text. `added` (#804): per paragraph new in 10-09 that `CITE_NEW` in scripts/rules-editions.mjs lets the entry cite, [book, hash of its 10-09 text]; the test accepts it only while that hash holds and 07-16 has no paragraph at that number. Rerunning the script considers only entries still on 2026-07-16 and keeps these rows; docs/rules-diff/remap-2026-10-09.md keeps each earlier move as the run that made it wrote it.";
 // The record lists each move's from -> to pairs, which only the run that made the move knows, so a
 // rerun carries the earlier runs' lines over from the record and adds its own under the run's name
 // (`--run '#<issue>'`, the cluster follow-up whose REREAD rows it applies). A named run that moves

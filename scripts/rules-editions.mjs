@@ -258,6 +258,39 @@ export const REREAD = {
     // No row for 383.4.b.2: 10-09 dropped "is Finalized", and whether a Targeting Effect is now put on the
     // chain before the spell's costs are paid is R37, open on #803. Its citers stay on 07-16 (#715).
   },
+  tournament: {
+    // "must register a Main Deck" became "must use a Main Deck": the composition (40 cards with the
+    // champion, 1 Legend, 12 runes, 3 battlefields of unique names) is word for word, and registering
+    // is still 401.1, word for word in both editions. `was` keeps on 07-16 an entry that prints the
+    // 07-16 clause (#716).
+    "402.1": { to: "402.1", from: "6be83075a0989d9b", as: "9929d2faca567a16", by: "#716", was: String.raw`must register a Main Deck` },
+    // No row for 505.2: 10-09 deleted it and its number now holds a longer rule (each iteration's
+    // actions "performed on the same set of cards", every step said "with certainty, not just the
+    // outcome", and 505.2.a's fully deterministic loops with an example of a recycle-and-draw loop that
+    // is not one). The meaning changed; its 14 citers stay on 07-16 until each loop is re-walked (#716).
+  },
+};
+
+/**
+ * Paragraphs new in 2026-10-09 that an entry moved by the remap may cite (#804). A moved entry's
+ * numbers each carry the hash of the 07-16 text they meant (the ledger's `refs`), and a new paragraph
+ * has none, so a citation of one is red by design (#698). A row here declares it, per book and 10-09
+ * number: the hash of its 10-09 text (`as`; a changed extraction voids it), the issue that reads it
+ * (`by`) and the moved entries allowed to cite it (`ids`). scripts/remap-rules.mjs writes each into
+ * those entries' ledger rows as `added`, apart from `refs`; test/rule-refs.test.ts accepts the citation
+ * only when the hash holds and the number has no paragraph in 07-16.
+ */
+export const CITE_NEW = {
+  core: {
+    // 381's "the appropriate Player's Turn" is defined by 381.1 for a controlled source: "that is the
+    // controller's Main Phase during an Open State". These seven conclude from 381 that the ability is
+    // your-turn only, which in 10-09 is 381.1's half (#715, #804).
+    "381.1": {
+      as: "cba02da566257806",
+      by: "#804",
+      ids: ["gutter-palace-reaction-dials", "jinx-rebel-unlicensed-armory-repeatable-shield", "vex-mocking-blast-cone-drag-and-tank", "master-yi-unstoppable-gardens-level-ladder", "udyr-wildman-pit-rookie-modes", "void-drone-sarcophagus-zone-discount", "flash-gem-jammer-move-both-ways"],
+    },
+  },
   tournament: {},
 };
 
@@ -513,6 +546,8 @@ export function catalogueText() {
       if (ids.length !== 1) throw new Error(`${e.id}: ${num} has ${ids.length} ${OLD} paragraphs with its text (${ids.join(", ")})`);
       map.set(num, ids[0]);
     }
+    // A paragraph new in 10-09 (CITE_NEW, #804) has no 07-16 paragraph to go back to.
+    for (const num of Object.keys(row.added ?? {})) map.set(num, `=${num}`);
     return back(e, map, "");
   });
   const synergies = read("data/synergies.json");
