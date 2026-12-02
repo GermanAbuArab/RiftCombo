@@ -43,7 +43,9 @@ const CEILING = 74;  // Unchanged by the 2026-09-19 widening: docs/plays added 2
 // scripts/check-walk-quotes.mjs: one standing flag was the instrument's own artifact, a passage whose
 // lead contained `#153` and was read as rule 153. Two lanes hit that trap independently and BOTH
 // REWORDED THEIR PROSE to get past it, which is the real cost - a false positive that teaches authors
-// to write around the checker rather than the checker to read the prose.
+// to write around the checker rather than the checker to read the prose. Held at 74 on 2026-12-02 when
+// the haystack widened from the 07-16 books to every edition in EDITIONS (#789): the same 74 passages
+// flag on both, and a verbatim quote of 10-09 190.3.a.1 in a scratch walk stopped flagging (75 -> 74).
 
 const out = execFileSync("node", ["scripts/check-walk-quotes.mjs", "--count"], { encoding: "utf8" });
 const { files, claiming, flagged } = JSON.parse(out) as { files: number; claiming: number; flagged: number };
