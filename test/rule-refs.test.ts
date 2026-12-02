@@ -62,20 +62,34 @@ const REF = /\b\d{3}\.(?:\d+[a-z]?|[a-z])(?:\.(?:\d+[a-z]?|[a-z]))*\b/g;
 
 const anchored = (ref: string) => new RegExp("^\\s*" + ref.replace(/\./g, "\\.") + "(\\.|\\s)", "m");
 /**
- * Memoised: each probe scans ~1 MB, and the catalogue cites ~900 distinct paragraphs across several
- * thousand mentions. Resolving per mention instead of per paragraph times the suite out.
+ * Every reference `anchored` matches in one rules text, collected in ONE pass over it. One `anchored`
+ * scan per distinct reference was ~1 MB each, ~900 of them: about 1 s alone and a 5 s timeout under
+ * tower load (#802). Same anchor, `^\s*`; a line's leading run of digits, letters and dots matches at
+ * every dot inside it (`485.4.a` makes `485` and `485.4` match, as `anchored` does) and whole when
+ * whitespace follows it. For a reference written in those characters, which is every token of REF,
+ * `heads(text).has(ref)` is `anchored(ref).test(text)`.
+ *
+ * Not `paragraphs()` from scripts/rules-editions.mjs: it keys whole paragraph ids only. The 10-09
+ * Tournament Rules print `702.13.d.2.a.` with no `702.13.d.2` heading, which `anchored` resolves and
+ * `paragraphs()` does not (measured 2026-12-02, the one id-shaped key the two sets disagree on).
  */
-const cache = new Map<string, boolean>();
+const heads = (text: string): Set<string> => {
+  const found = new Set<string>();
+  for (const [, run, space] of text.matchAll(/^\s*([0-9a-z.]+)(\s?)/gm)) {
+    for (let i = run!.indexOf("."); i >= 0; i = run!.indexOf(".", i + 1)) found.add(run!.slice(0, i));
+    if (space) found.add(run!);
+  }
+  return found;
+};
+const index = new Map<string, Set<string>>();
 const resolves = (ref: string, edition = OLD): boolean => {
-  const key = edition + " " + ref;
-  let hit = cache.get(key);
-  if (hit === undefined) {
+  let found = index.get(edition);
+  if (!found) {
     const t = TEXTS[edition];
     if (!t) throw new Error(`no rules text for edition ${edition}`);
-    hit = anchored(ref).test(t.core) || anchored(ref).test(t.tournament);
-    cache.set(key, hit);
+    index.set(edition, (found = new Set([...heads(t.core), ...heads(t.tournament)])));
   }
-  return hit;
+  return found.has(ref);
 };
 
 /**
