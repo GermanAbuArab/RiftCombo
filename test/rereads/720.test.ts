@@ -36,7 +36,7 @@ describe("466.3.c, 472, 457.1, 489.8.b, 468, 468.1 and 476: five re-read, 468 an
     for (const [was, now] of Object.entries((REREADS.core!["457.1"]! as Row & { part: Record<string, string> }).part)) expect([blade.includes(was), blade.includes(now)]).toEqual([false, true]);
   });
 
-  it("leaves 468 and 468.1 with no row, and their one citer each on 07-16 (#720)", () => {
+  it("leaves 468 and 468.1 with no row; their one citer each moved once #832 re-cited it", () => {
     for (const id of ["468", "468.1"]) {
       expect(id in REREADS.core!, id).toBe(false);
       expect(JSON.parse(read(`data/rereads/core/${id}.json`)).by, id).toBe("#720");
@@ -47,11 +47,16 @@ describe("466.3.c, 472, 457.1, 489.8.b, 468, 468.1 and 476: five re-read, 468 an
     expect(core(NEW).get("470.1")).toContain("the two are not intrinsically linked");
     expect(core(OLD).get("468.1")).toBe("Every instance of Scoring is also an instance of Gaining points");
     expect(core(NEW).get("473.1")).toBe(core(OLD).get("471.1"));
-    for (const [id, pin] of [["ahri-trinity-svellsongur-hold", "core 468 reworded in 2026-10-09"], ["baron-pit-illaoi-third-battlefield-holds", "core 468.1 deleted in 2026-10-09"]]) {
-      const e = byId(id!);
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-      expect(pinsOf(id!), id).toContain(pin);
+    // #832 swapped each citation for the 10-09 text that makes the same point (470.1 and 470.2 for
+    // Ahri, 473.1 for Baron Pit), so neither cites the two any more and both moved to 10-09.
+    for (const [id, added] of [["ahri-trinity-svellsongur-hold", ["470.1", "470.2"]], ["baron-pit-illaoi-third-battlefield-holds", ["470.1"]]] as const) {
+      const e = byId(id);
+      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([NEW, true]);
+      expect(pinsOf(id), id).toBeUndefined();
+      expect(Object.keys(ledger.entries[id]!.added ?? {}), id).toEqual(added);
+      expect(JSON.stringify(e), id).not.toMatch(/(?<![0-9.])468(?![0-9])/);
     }
+    expect((byId("baron-pit-illaoi-third-battlefield-holds") as Entry & { sources: { quote?: string }[] }).sources.map((s) => s.quote)).toContain(core(NEW).get("473.1"));
   });
 
   it("keeps on 07-16 an entry whose own words print 457.1 or 489.8.b in its 07-16 form, the rows' `was` (#720)", () => {
