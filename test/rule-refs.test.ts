@@ -339,7 +339,7 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     for (const b of BOOKS)
       for (const id of Object.keys(REREADS[b] ?? {})) {
         const was = (paragraphs(OLD, b) as Map<string, string>).get(id)!.replace(/\.$/, "");
-        const re = new RegExp(was.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[‐-―−-]/g, "[‐-―−-]").replace(/ /g, "\\s+"));
+        const re = new RegExp(was.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/[‐-―−-]/g, "[‐-―−-]").replace(/[’']/g, "[’']").replace(/ /g, "\\s+"));
         expect(onNew.filter((e) => strings(e).some((s) => re.test(s))).map((e) => e.id), `${b} ${id} in its ${OLD} words`).toEqual([]);
       }
   });
@@ -477,11 +477,14 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     expect(core(OLD).get("348")!.replace("without playing a spell", "without playing a card")).toBe(core(NEW).get("348"));
     expect([core(OLD).get("347.1"), core(OLD).get("347.2.a")]).toEqual([core(NEW).get("347.1"), core(NEW).get("347.2.a")]);
     expect(core(NEW).get("347.1")).toBe("Play a Card or Activated Ability that is legally timed.");
-    // Each is pinned by another paragraph: none of the five moves in #659.
-    for (const id of ["charm-evacuate-conquer", "isolate-deckhand-open-conquer", "bard-mercurial-mass-relocation", "amateur-recital-free-evacuation", "possession-action-defender-flip"]) {
+    // Each was pinned by another paragraph: none of the five moved in #659. isolate-deckhand moved when
+    // #713 re-read 190.3.a and 190.3.a.1, its bare 348 citations with it.
+    for (const id of ["charm-evacuate-conquer", "bard-mercurial-mass-relocation", "amateur-recital-free-evacuation", "possession-action-defender-flip"]) {
       const e = combos.combos.find((x) => x.id === id)!;
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
     }
+    const isolate = combos.combos.find((x) => x.id === "isolate-deckhand-open-conquer")!;
+    expect([isolate.rulesVersion, isolate.id in ledger.entries]).toEqual([NEW, true]);
   });
 
   it("keeps on 07-16 every entry that states 464.2.d's task, before the number or after it (#659)", () => {
@@ -492,6 +495,40 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
     expect(e.steps[1]).toContain("the Attacker takes Focus at 464.2.d");
     expect(form.find((l) => l.startsWith("- `radiant-dawn-stun-buff-free-glory`"))).toContain(".steps[1] prints core 464.2.d in its 2026-07-16 form");
+  });
+
+  it("moves 190.3.a and 190.3.a.1 citations, whose only change is an article and a capital (#713)", () => {
+    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
+    expect(core(OLD).get("190.3.a")!.replace("applied to the battlefield", "applied to a Battlefield")).toBe(core(NEW).get("190.3.a"));
+    expect(core(OLD).get("190.3.a.1")!.replace("if that battlefield is", "if that Battlefield is")).toBe(core(NEW).get("190.3.a.1"));
+    // A capital means nothing in these rules: the same 10-09 sentence keeps two lower-case battlefields.
+    expect(core(NEW).get("190.3.a.1")).toContain("being played to a battlefield");
+    expect(core(NEW).get("190.3.a.1")).toContain("does not already control that battlefield");
+    // 190.3.a.2 (a controller change) is new in 10-09, another paragraph, and no 07-16 text cites it.
+    expect([core(OLD).has("190.3.a.2"), core(NEW).has("190.3.a.2")]).toEqual([false, true]);
+    const citer = onNew.find((e) => e.id === "isolate-deckhand-open-conquer")!;
+    const row = ledger.entries[citer.id]!;
+    expect([row.refs["190.3.a"]?.[2], row.refs["190.3.a.1"]?.[2]]).toEqual([REREADS.core!["190.3.a"]!.from, REREADS.core!["190.3.a.1"]!.from]);
+    expect(ledgerFaults(citer, row)).toEqual([]);
+    for (const id of ["190.3.a", "190.3.a.1"]) {
+      const { [id]: _, ...rest } = REREADS.core!;
+      expect(ledgerFaults(citer, row, { core: rest, tournament: {} }), id).toContain(`${id} in the ${NEW} core rules is not the paragraph the entry meant`);
+    }
+  });
+
+  it("puts a whole quote of 190.3.a.1 in its 10-09 words whichever apostrophe it prints, and keeps that apostrophe (#713)", () => {
+    const now = (paragraphs(NEW, "core") as Map<string, string>).get("190.3.a.1")!.replace(/\.$/, "");
+    expect(now).toContain("Unit’s");
+    const ascii = JSON.stringify(onNew.find((e) => e.id === "isolate-deckhand-open-conquer")!);
+    const curly = JSON.stringify(onNew.find((e) => e.id === "yasuo-ride-the-wind-hold-curve-turn-five")!);
+    expect(ascii).toContain(now.replace(/’/g, "'"));
+    expect(curly).toContain(now);
+  });
+
+  it("keeps on 07-16 an entry that prints part of 190.3.a.1 in its 07-16 words (#713)", () => {
+    const e = combos.combos.find((x) => x.id === "on-the-hunt-yasuo-triple-third-move")!;
+    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
+    expect(JSON.stringify(e)).toContain("190.3.a.1 applies Contested only 'if that battlefield is not already Contested");
   });
 });
 
@@ -760,10 +797,11 @@ describe("the eleven Svellsongur ENGINEs re-walked at v + 1 under R36 = B (#724)
     "anivia-svellsongur-double-burn": { status: "verified", on: OLD, pins: ["#717", "#718"] },
     "svellsongur-apprentice-smith-gear-dig": { status: "candidate", on: OLD, pins: ["#718"] },
     "svellsongur-ava-achiever-hidden-flood": { status: "candidate", on: OLD, pins: ["#718"] },
-    "svellsongur-corrupt-enforcer-trash-fill": { status: "candidate", on: OLD, pins: ["#713"] },
-    "svellsongur-fae-porter-relay": { status: "candidate", on: OLD, pins: ["#713", "#717"] },
-    "svellsongur-faefolk-mass-evacuation": { status: "candidate", on: OLD, pins: ["#713"] },
-    "svellsongur-imposing-challenger-unstage": { status: "candidate", on: OLD, pins: ["#713"] },
+    // The #713 re-read of 190.3.a.1 moved the three it alone pinned; a candidate stays one (#713).
+    "svellsongur-corrupt-enforcer-trash-fill": { status: "candidate", on: NEW, pins: [] },
+    "svellsongur-fae-porter-relay": { status: "candidate", on: OLD, pins: ["#717"] },
+    "svellsongur-faefolk-mass-evacuation": { status: "candidate", on: NEW, pins: [] },
+    "svellsongur-imposing-challenger-unstage": { status: "candidate", on: NEW, pins: [] },
     "svellsongur-ivern-nurturer-optional-draw": { status: "candidate", on: OLD, pins: ["#719", "#718"] },
   };
   const batch = Object.keys(BATCH).map((id) => (combos.combos as Walked[]).find((e) => e.id === id));
@@ -833,8 +871,9 @@ describe("the last twelve Svellsongur ENGINEs re-walked at v + 1 under R36 = B (
     "yasuo-stellacorn-svellsongur-draw": { status: "verified", on: OLD, pins: ["#715"] },
     "svellsongur-kato-the-arm-keyword-spread": { status: "candidate", on: OLD, pins: ["#717"] },
     "svellsongur-teemo-strategist-defend-burst": { status: "candidate", on: OLD, pins: ["#719", "#718"] },
-    "svellsongur-treasure-hunter-gold": { status: "candidate", on: OLD, pins: ["#713"] },
-    "svellsongur-yasuo-remorseful-sweep": { status: "candidate", on: OLD, pins: ["#717", "#713"] },
+    // The #713 re-read of 190.3.a.1 moved the one it alone pinned; a candidate stays one (#713).
+    "svellsongur-treasure-hunter-gold": { status: "candidate", on: NEW, pins: [] },
+    "svellsongur-yasuo-remorseful-sweep": { status: "candidate", on: OLD, pins: ["#717"] },
   };
   const batch = Object.keys(BATCH).map((id) => (combos.combos as Walked[]).find((e) => e.id === id));
   const strings = (n: unknown): string[] => (typeof n === "string" ? [n] : n && typeof n === "object" ? Object.values(n).flatMap(strings) : []);

@@ -189,6 +189,13 @@ export const REREAD = {
     // editions, already said: a player who plays any card has not passed. Every citer's Showdown plays
     // nothing or a spell. `was` keeps on 07-16 an entry that prints the 07-16 clause (#659).
     "348": { to: "348", from: "79da6d92bbae68e0", as: "9b86c1d2c8a60862", by: "#659", was: String.raw`without playing a spell` },
+    // "the battlefield" is "a Battlefield": its "there" still names the one the Unit Moves to or becomes
+    // present at. 190.3.a.1's "that battlefield" is "that Battlefield": the rules give capitals no
+    // meaning (the same 10-09 sentence keeps "a battlefield" and "that battlefield" in lower case). New
+    // 190.3.a.2 (a controller change) is another paragraph, cited by no 07-16 entry. `was` keeps on
+    // 07-16 an entry that prints the 07-16 words outside a whole quote of the paragraph (#713).
+    "190.3.a": { to: "190.3.a", from: "2e99f613096c96e0", as: "eebefb99c01abe5c", by: "#713", was: String.raw`applied to the battlefield` },
+    "190.3.a.1": { to: "190.3.a.1", from: "1149c36fcbceccb7", as: "d2e3de2739ad2788", by: "#713", was: String.raw`that battlefield is not already` },
   },
   tournament: {},
 };
