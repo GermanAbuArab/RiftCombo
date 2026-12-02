@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { BUDGET_MS } from "../budget.js";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { hash } from "../../scripts/rules-editions.mjs";
 import { NEW, OLD, REREADS, type Entry, type Row, byId, combos, core, ledger, onNew, pinsOf } from "./shared.js";
@@ -50,5 +49,5 @@ describe("351 to 359: thirteen re-read, 358.3.a left open (#717)", () => {
     expect(new RegExp((REREADS.core!["359.3.e.11"]! as Row & { was: string }).was).test(e.name)).toBe(true);
     // Its other reasons (core 422.4 reworded, at #717) are another batch's to lift (#807).
     expect(pinsOf(e.id)).toContain(".name prints core 359.3.e.11 in its 2026-07-16 form");
-  }, BUDGET_MS); // pinsOf plans every 07-16 entry on first use: 5.7 s at load 62 on 12 cores (#720)
+  });
 });

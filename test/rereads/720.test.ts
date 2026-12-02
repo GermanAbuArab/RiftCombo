@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { hash } from "../../scripts/rules-editions.mjs";
-import { BUDGET_MS } from "../budget.js";
 import { NEW, OLD, REREADS, type Entry, type Row, byId, combos, core, ledger, onNew, pinsOf, read } from "./shared.js";
 
 const byNumber = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true });
@@ -53,7 +52,7 @@ describe("466.3.c, 472, 457.1, 489.8.b, 468, 468.1 and 476: five re-read, 468 an
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
       expect(pinsOf(id!), id).toContain(pin);
     }
-  }, BUDGET_MS); // pinsOf plans every 07-16 entry on first use: over 5 s at load 55 on 12 cores
+  });
 
   it("keeps on 07-16 an entry whose own words print 457.1 or 489.8.b in its 07-16 form, the rows' `was` (#720)", () => {
     const was = (id: string) => new RegExp((REREADS.core![id]! as Row & { was: string }).was);
@@ -71,7 +70,7 @@ describe("466.3.c, 472, 457.1, 489.8.b, 468, 468.1 and 476: five re-read, 468 an
     // The 10-09 words do not match it, so a quote reworded by the move does not pin.
     expect(was("457.1").test(core(NEW).get("459.1")!)).toBe(false);
     expect(was("489.8.b").test(core(NEW).get("491.8.b.1")!)).toBe(false);
-  }, BUDGET_MS);
+  });
 
   it("moves the theft entry conscription-forge with its walk against 10-09 190.3.a.2, status and walk kept (#720, #796)", () => {
     const e = byId("conscription-forge-of-the-fluft-equipment-outlives-the-theft") as Entry & { status: string; sources: { kind: string; title: string }[] };
