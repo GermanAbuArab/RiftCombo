@@ -7,6 +7,7 @@ import { NEW, OLD, REREADS, type Entry, type Row, byId, citersOn07, core, ledger
 // The ten of #721's twelve that kept their meaning, each at its own number in 10-09.
 const SAME = ["124.2", "149.3", "158.2", "317.1.a", "328", "337.4", "753.1", "754", "755", "755.1"];
 // The two whose meaning changed: a file with no row each, and their citers stay on 07-16 with a finding.
+// 763.1's one citer was restated on the 10-09 list and the paragraph given a row by #840 (test/rereads/840.test.ts).
 const CHANGED = ["751.1", "763.1"];
 // The five citers the ten held alone, by the paragraph they cite.
 const MOVED: Record<string, string[]> = {
@@ -44,8 +45,8 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
     expect(was("755.1").replace("The spell or ability", "The chain item")).toBe(now("755.1"));
   });
 
-  it("gives 751.1 and 763.1 no row: 10-09 reverses the one and adds ten tags to the other (#721)", () => {
-    for (const id of CHANGED) {
+  it("gives 751.1 and 763.1 no row: 10-09 reverses the one and adds ten tags to the other (#721; 763.1's row is #840's)", () => {
+    for (const id of ["751.1"]) {
       expect(id in REREADS.core!, id).toBe(false);
       const file = JSON.parse(read(`data/rereads/core/${id}.json`)) as Row & { why: string };
       expect([file.by, file.to, file.into, file.why.startsWith(`No row for ${id}: `)], id).toEqual(["#721", undefined, undefined, true]);
@@ -84,16 +85,15 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
     expect(text("dragons-rage-discipline-reflexive-double-kill").match(/\b3\d\d-3\d\d\b/g)).toEqual(["387-389", "387-389", "387-389"]);
   });
 
-  it("keeps on 07-16 the 6 citers that 751.1, 763.1, other paragraphs or their own 07-16 words still pin, none by the ten (#721)", () => {
+  it("keeps on 07-16 the 5 citers that 751.1, other paragraphs or their own 07-16 words still pin, none by the ten (#721; #840 moved 763.1's)", () => {
     const left = [...new Set([...SAME, ...CHANGED].flatMap((id) => citersOn07(`core ${id}`)))].sort();
-    expect(left).toEqual(["karthus-sacred-shears-blade-draw", "mirror-image-reflection-atakhan-printed-cost", "mystic-reversal-charm-free-reaim", "noxian-guillotine-recurve-bow-delayed-kill", "rell-magnetic-recurve-bow-per-attack", "the-list-mel-defiant-soul-named-tag-banish-gate"]);
+    expect(left).toEqual(["karthus-sacred-shears-blade-draw", "mirror-image-reflection-atakhan-printed-cost", "mystic-reversal-charm-free-reaim", "noxian-guillotine-recurve-bow-delayed-kill", "rell-magnetic-recurve-bow-per-attack"]);
     for (const id of left) {
       const e: Entry = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
       expect(pinsOf(id)!.filter((p) => SAME.some((n) => p === `core ${n} reworded in ${NEW}`)), id).toEqual([]);
     }
     expect(pinsOf("mystic-reversal-charm-free-reaim")).toEqual(["core 751.1 deleted in 2026-10-09"]);
-    expect(pinsOf("the-list-mel-defiant-soul-named-tag-banish-gate")).toEqual(["core 763.1 reworded in 2026-10-09"]);
     // Its own words say 158.2 ignores the delayed kill, the row's `was`: on 10-09 it is negated.
     const was = (REREADS.core!["158.2"]! as Row & { was?: string }).was;
     expect(was).toBe("(?:is|then) ignored");

@@ -1,4 +1,7 @@
 {
-  "by": "#721",
-  "why": "No row for 763.1: 10-09 adds ten tags (Bomb, Graves, Jarvan IV, K'Sante, Lulu, Mordekaiser, Neeko, Orianna, Seraphine, Ziggs) and prints \"Miss Fortune\" where the 07-16 extraction reads \"Miss, Fortune\", so 127 tags became 137 and 763 lets a player name ten more. Its one citer, the-list-mel-defiant-soul-named-tag-banish-gate, rests on the list being exactly the 127 tags the pool prints; data/cards.json prints 136 today, all in the 10-09 list, whose one other tag is Bomb, the 187.12 gear token. It stays on 07-16 with a finding (#721)."
+  "why": "10-09 adds ten tags (Bomb, Graves, Jarvan IV, K'Sante, Lulu, Mordekaiser, Neeko, Orianna, Seraphine, Ziggs) and prints \"Miss Fortune\" where the 07-16 extraction reads \"Miss, Fortune\", so the list went from 127 tags to 137. It still does what its one citer cites it for: it enumerates the tags 763 lets a player name, closed. #721 gave it no row because that citer, the-list-mel-defiant-soul-named-tag-banish-gate, rested on the list being exactly the 127 tags the pool printed. #840 restated the entry at 10-09: data/cards.json prints 136 tags, every one on the 10-09 list, whose one other tag is Bomb, a gear token's tag that 763 admits ('on cards or tokens'); the entry's conclusion, that 763 never binds UNL-138, holds on that list (#840).",
+  "to": "763.1",
+  "from": "2756152ad5c097b0",
+  "as": "faf0a7fdc3c965ee",
+  "by": "#840"
 }
