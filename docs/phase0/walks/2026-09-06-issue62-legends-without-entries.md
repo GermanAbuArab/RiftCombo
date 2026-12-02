@@ -22,7 +22,7 @@ carta que no aparecía en **ninguna** entrada: `VEN-092` Renekton, Brute.
 
 | regla | verbatim | qué decide |
 |---|---|---|
-| **185** | ***"Tokens are not cards."*** | mata la mitad de 2.3 |
+| **185** | ***"Tokens are not cards."*** | mata la mitad de 2.3 [2026-12-02, #799: it does not. 185.2.e, in the same edition, gives a token unit the Main Deck as its recycle destination, and the Spiritforged FAQ answers "Yes, he can." to Rumble, Hotheaded recycling a Mech token; re-walked in `2026-12-02-rumble-token-recycle.md`] |
 | **416.1** | *"Recycling cards is the action in which a player takes one or more **cards** from a specific zone…"* | ídem |
 | **416.3** | *"When Recycling is listed as a Cost, the action must be able to be completed for the cost to be paid."* | ídem |
 | **455** | *"A Recall is when a Permanent is relocated **from anywhere to its Base** without it being a Move."* | el defecto de 2.4 |
@@ -140,6 +140,8 @@ barato, y cada muerte suya paga dos cuerpos. El combustible tiene que ser una **
 descuento es su Might. Con eso el ciclo cuesta un cuerpo por pasada, necesita una muerte del Forerunner
 cada vez y un conquer cada vez — el *"basically infinitely"* de la fuente es falso, como el propio #62
 ya decía.
+
+[2026-12-02, #799: the token half of this section is wrong, and the source was right. Core 185.2.e ("Tokens inherit the recycle destination of their type.", in the 2026-07-16 edition this walk read) sends a token unit to the Main Deck, and the Spiritforged FAQ (2026-01-14, lines 486-492) answers "Yes, he can." to exactly this question. The Deathknell tokens are recycle fuel; the cycle costs one of them, not a unit card, and is bounded by conquers and Forerunner deaths. Still ENGINE. Re-walk: `2026-12-02-rumble-token-recycle.md`.]
 
 **Veredicto: entra reescrita en su motor, ENGINE.**
 
