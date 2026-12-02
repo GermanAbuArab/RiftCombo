@@ -2,6 +2,8 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { BOOKS, CITE_NEW, EDITIONS, HELD_ON_OLD, bornOnNew, catalogueText, citations, hash, paragraphs } from "../scripts/rules-editions.mjs";
+// @ts-expect-error plain .mjs, the remap's own reading of each entry (scripts/remap-rules.mjs).
+import { apply, plan } from "../scripts/lib/remap.mjs";
 import { NEW, OLD, REREADS, citersOn07, combos, ledger, ledgerFaults, legsOf, onNew, pinsOf, remapped, type Entry, type Half, type Leg, type Row } from "./rereads/shared.js";
 
 /**
@@ -483,18 +485,19 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     }
   });
 
-  it("reads 348's 'a card' as what 347.1 and 347.2.a already said, and moves none of its five citers for it (#659)", () => {
+  it("reads 348's 'a card' as what 347.1 and 347.2.a already said, and moves none of its citers for it (#659)", () => {
     const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
     expect(core(OLD).get("348")!.replace("without playing a spell", "without playing a card")).toBe(core(NEW).get("348"));
     expect([core(OLD).get("347.1"), core(OLD).get("347.2.a")]).toEqual([core(NEW).get("347.1"), core(NEW).get("347.2.a")]);
     expect(core(NEW).get("347.1")).toBe("Play a Card or Activated Ability that is legally timed.");
-    // Each was pinned by another paragraph: none of the five moved in #659. A re-read of that paragraph
-    // moves one with its bare 348 (isolate-deckhand when #713 re-read 190.3.a and 190.3.a.1,
+    // Each was pinned by another paragraph: none of the five #659 saw moved in it. A re-read of that
+    // paragraph moves one with its bare 348 (isolate-deckhand when #713 re-read 190.3.a and 190.3.a.1,
     // amateur-recital when #716 re-read Tournament Rules 402.1), so which edition each is on is read
-    // from the data, not listed here (#807).
+    // from the data, not listed here (#807). drag-under cites it only as the end of 341-348, which no
+    // tokenizer read until #843; #801 had moved it already, past a 348 its re-read holds.
     const held = citersOn07("core 348");
     const moved = remapped.filter((e) => (citations(e) as { kind: string; tok: string }[]).some((c) => c.kind === "bare" && c.tok === "348")).map((e) => e.id);
-    expect([...held, ...moved].sort()).toEqual(["amateur-recital-free-evacuation", "bard-mercurial-mass-relocation", "charm-evacuate-conquer", "isolate-deckhand-open-conquer", "possession-action-defender-flip"]);
+    expect([...held, ...moved].sort()).toEqual(["amateur-recital-free-evacuation", "bard-mercurial-mass-relocation", "charm-evacuate-conquer", "drag-under-attacker-focus-first-conquer", "isolate-deckhand-open-conquer", "possession-action-defender-flip"]);
     for (const id of held) expect((pinsOf(id) ?? []).filter((p) => !p.startsWith("core 348 ")), id).not.toEqual([]);
     for (const id of moved) expect(ledgerFaults(combos.combos.find((x) => x.id === id)!, ledger.entries[id]!), id).toEqual([]);
   });
@@ -579,6 +582,27 @@ describe("a slash shorthand cites its members too (#652)", () => {
     expect(text).not.toMatch(/434\.1\.[a-z](\/[a-z])*\/i(?![0-9a-z])/);
     expect(text).toContain("434.1.f/g/h");
     expect(text).toContain("434.1.c/d/f/g/h");
+  });
+});
+
+describe("a bare range cites its end too (#843)", () => {
+  const bare = (notes: string) => (citations({ id: "x", notes } as Entry) as { kind: string; tok: string }[]).filter((c) => c.kind === "bare").map((c) => c.tok);
+
+  it("reads both ends of 386-388, and no number after a card code, an issue path or a line label", () => {
+    expect(bare("rules 386-388 are cited")).toEqual(["386", "388"]);
+    expect(bare("OGN-304 Blind Monk")).toEqual([]);
+    expect(bare("issues/115")).toEqual([]);
+    expect(bare("Vendetta FAQ 2026-08-14, lines 452-455")).toEqual([]);
+    expect(bare("line 519")).toEqual([]);
+  });
+
+  it("moves both ends: 07-16 386-388 prints 387-389, where 10-09 puts 'Reflexive Triggers use the Chain.'", () => {
+    const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
+    expect([core(OLD).get("388"), core(NEW).get("389")]).toEqual(["Reflexive Triggers use the Chain.", "Reflexive Triggers use the Chain."]);
+    const entry = { id: "x", rulesVersion: OLD, notes: "rules 386-388 are cited" };
+    const p = plan(entry);
+    expect(p.pins).toEqual([]);
+    expect(apply(entry, p).notes).toBe("rules 387-389 are cited");
   });
 });
 
