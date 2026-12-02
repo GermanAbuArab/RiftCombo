@@ -261,6 +261,29 @@ export const REREAD = {
   tournament: {},
 };
 
+/**
+ * Paragraphs new in 2026-10-09 that an entry moved by the remap may cite (#804). A moved entry's
+ * numbers each carry the hash of the 07-16 text they meant (the ledger's `refs`), and a new paragraph
+ * has none, so a citation of one is red by design (#698). A row here declares it, per book and 10-09
+ * number: the hash of its 10-09 text (`as`; a changed extraction voids it), the issue that reads it
+ * (`by`) and the moved entries allowed to cite it (`ids`). scripts/remap-rules.mjs writes each into
+ * those entries' ledger rows as `added`, apart from `refs`; test/rule-refs.test.ts accepts the citation
+ * only when the hash holds and the number has no paragraph in 07-16.
+ */
+export const CITE_NEW = {
+  core: {
+    // 381's "the appropriate Player's Turn" is defined by 381.1 for a controlled source: "that is the
+    // controller's Main Phase during an Open State". These seven conclude from 381 that the ability is
+    // your-turn only, which in 10-09 is 381.1's half (#715, #804).
+    "381.1": {
+      as: "cba02da566257806",
+      by: "#804",
+      ids: ["gutter-palace-reaction-dials", "jinx-rebel-unlicensed-armory-repeatable-shield", "vex-mocking-blast-cone-drag-and-tank", "master-yi-unstoppable-gardens-level-ladder", "udyr-wildman-pit-rookie-modes", "void-drone-sarcophagus-zone-discount", "flash-gem-jammer-move-both-ways"],
+    },
+  },
+  tournament: {},
+};
+
 /** One book's REREAD rows as the 10-09 paragraphs they read into: a row, or each half of a split row with the entries it holds (`ids`). */
 export const legs = (rows) =>
   Object.entries(rows).flatMap(([id, { into, ...r }]) => (into ? Object.entries(into).map(([to, half]) => ({ id, ...r, to, ...half })) : [{ id, ...r }]));
@@ -513,6 +536,8 @@ export function catalogueText() {
       if (ids.length !== 1) throw new Error(`${e.id}: ${num} has ${ids.length} ${OLD} paragraphs with its text (${ids.join(", ")})`);
       map.set(num, ids[0]);
     }
+    // A paragraph new in 10-09 (CITE_NEW, #804) has no 07-16 paragraph to go back to.
+    for (const num of Object.keys(row.added ?? {})) map.set(num, `=${num}`);
     return back(e, map, "");
   });
   const synergies = read("data/synergies.json");

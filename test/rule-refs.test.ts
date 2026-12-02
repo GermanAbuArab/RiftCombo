@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
-import { BOOKS, EDITIONS, HELD_ON_OLD, REREAD, bornOnNew, catalogueText, citations, hash, legs, paragraphs } from "../scripts/rules-editions.mjs";
+import { BOOKS, CITE_NEW, EDITIONS, HELD_ON_OLD, REREAD, bornOnNew, catalogueText, citations, hash, legs, paragraphs } from "../scripts/rules-editions.mjs";
 
 /**
  * Every rule paragraph this catalogue cites has to exist in a rules document we ship.
@@ -187,9 +187,10 @@ describe("every rule paragraph the catalogue cites exists in a rules document we
 
 /**
  * The #645 ledger. Per entry moved to 2026-10-09: the 07-16 numbers the move rewrote (`moved`) and,
- * per number the entry cites after it, [book, occurrences, hash of the 07-16 text it meant].
+ * per number the entry cites after it, [book, occurrences, hash of the 07-16 text it meant], and per
+ * paragraph new in 10-09 it is declared to cite (`added`, CITE_NEW, #804), [book, hash of its 10-09 text].
  */
-type Ledger = { from: string; to: string; entries: Record<string, { moved: string[]; refs: Record<string, [string, number, string]> }> };
+type Ledger = { from: string; to: string; entries: Record<string, { moved: string[]; refs: Record<string, [string, number, string]>; added?: Record<string, [string, string]> }> };
 const ledger = JSON.parse(readFileSync(new URL("data/rules-remap-2026-10-09.json", root), "utf8")) as Ledger;
 
 /**
@@ -216,6 +217,8 @@ function ledgerFaults(entry: Entry, row: Ledger["entries"][string], rereads: Rer
     const r = row.refs[c.tok];
     if (r) seen.set(c.tok, (seen.get(c.tok) ?? 0) + 1);
     else if (moved.has(c.tok)) faults.push(`${c.tok} at ${c.path} is a 07-16 number the move rewrote`);
+    // A paragraph new in 10-09, declared in CITE_NEW (#804); its text and its absence from 07-16 are checked below.
+    else if (row.added?.[c.tok]) continue;
     // A dotted number with no row was never checked against the text it meant: the /h that #645 left
     // in 435.1.g/h, a shorthand member its reader did not see, names a new 10-09 paragraph (#698).
     else if (c.kind === "ref") faults.push(`${c.tok} at ${c.path} has no ledger row`);
@@ -225,6 +228,12 @@ function ledgerFaults(entry: Entry, row: Ledger["entries"][string], rereads: Rer
     if (text === undefined) faults.push(`${num} is not a ${NEW} ${book} paragraph`);
     else if (hash(text) !== h && !heldAs(rereads, book, num, h, hash(text), entry.id)) faults.push(`${num} in the ${NEW} ${book} rules is not the paragraph the entry meant`);
     if ((seen.get(num) ?? 0) < count) faults.push(`${num} cited ${seen.get(num) ?? 0} times, the ledger counts ${count}`);
+  }
+  for (const [num, [book, h]] of Object.entries(row.added ?? {})) {
+    const text = (paragraphs(NEW, book) as Map<string, string>).get(num);
+    if (text === undefined) faults.push(`${num} is not a ${NEW} ${book} paragraph`);
+    else if (hash(text) !== h) faults.push(`${num} in the ${NEW} ${book} rules is not the text declared new`);
+    if ((paragraphs(OLD, book) as Map<string, string>).has(num)) faults.push(`${num} is a ${OLD} ${book} paragraph, not one new in ${NEW}`);
   }
   return faults;
 }
@@ -285,6 +294,57 @@ describe("entries moved to the 2026-10-09 rules cite the paragraphs they meant (
       if (kind === "reused") expect(resolves(n, NEW)).toBe(true);
       else expect(resolves(n, NEW)).toBe(false);
     }
+  });
+});
+
+/** Paragraphs new in 10-09 a moved entry may cite, per book and number: the hash of the 10-09 text, the issue, the entries (#804). */
+type CiteNew = Record<string, Record<string, { as: string; by: string; ids: string[] }>>;
+const CITES_NEW = CITE_NEW as CiteNew;
+
+describe("a moved entry cites a paragraph new in 2026-10-09 only where it is declared (CITE_NEW, #804)", () => {
+  const byId = new Map(combos.combos.map((e) => [e.id, e]));
+  const decl = CITES_NEW.core!["381.1"]!;
+  const id = decl.ids[0]!;
+  const entry = byId.get(id)!;
+  const row = ledger.entries[id]!;
+  const cites = (e: Entry, n: string) => (citations(e) as { tok: string }[]).some((c) => c.tok === n);
+  /** The entry with one more note that cites `n`. */
+  const citing = (n: string) => ({ ...entry, notes: `${(entry as { notes?: string }).notes ?? ""} See ${n}.` }) as Entry;
+
+  it("writes every declaration into the ledger rows it names and no other, each entry citing it", () => {
+    const want: Record<string, Record<string, [string, string]>> = {};
+    for (const b of BOOKS) for (const [n, d] of Object.entries(CITES_NEW[b] ?? {})) for (const who of d.ids) (want[who] ??= {})[n] = [b, d.as];
+    const got = Object.fromEntries(Object.entries(ledger.entries).filter(([, r]) => r.added).map(([who, r]) => [who, r.added!]));
+    expect(got).toEqual(want);
+    expect(Object.keys(want).filter((who) => !Object.keys(want[who]!).every((n) => cites(byId.get(who)!, n)))).toEqual([]);
+  });
+
+  it("passes a declared new paragraph: 381.1 in the seven entries that conclude your-turn from 381", () => {
+    expect(decl.ids).toHaveLength(7);
+    expect(row.added?.["381.1"]).toEqual(["core", decl.as]);
+    expect(cites(entry, "381.1")).toBe(true);
+    expect(ledgerFaults(entry, row)).toEqual([]);
+  });
+
+  it("goes red when the declared hash is not the 10-09 text", () => {
+    expect(ledgerFaults(entry, { ...row, added: { "381.1": ["core", "0".repeat(16)] } })).toContain(`381.1 in the ${NEW} core rules is not the text declared new`);
+  });
+
+  it("goes red when the number declared new has a paragraph in 07-16", () => {
+    const old = paragraphs(OLD, "core") as Map<string, string>;
+    const now = paragraphs(NEW, "core") as Map<string, string>;
+    const n = [...now.keys()].find((k) => k.includes(".") && old.has(k) && !row.refs[k] && !row.moved.includes(k) && !JSON.stringify(entry).includes(k))!;
+    expect(n).toBeDefined();
+    const faults = ledgerFaults(citing(n), { ...row, added: { ...row.added, [n]: ["core", hash(now.get(n)!)] } });
+    expect(faults).toContain(`${n} is a ${OLD} core paragraph, not one new in ${NEW}`);
+  });
+
+  it("keeps an undeclared new paragraph red (#698): no ledger row", () => {
+    const { "381.1": _, ...rest } = row.added ?? {};
+    expect(ledgerFaults(entry, { ...row, added: rest }).some((f) => f.startsWith("381.1 at ") && f.endsWith("has no ledger row"))).toBe(true);
+    const old = paragraphs(OLD, "core") as Map<string, string>;
+    const fresh = [...(paragraphs(NEW, "core") as Map<string, string>).keys()].find((k) => k.includes(".") && !old.has(k) && !row.added?.[k])!;
+    expect(ledgerFaults(citing(fresh), row).some((f) => f.startsWith(`${fresh} at `) && f.endsWith("has no ledger row"))).toBe(true);
   });
 });
 
