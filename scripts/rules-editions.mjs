@@ -143,6 +143,20 @@ export const CITE_NEW = {
       by: "#809",
       ids: ["relentless-storm-grimwyrm-mighty-ramp"],
     },
+    // 10-09 rewords the definition of Scoring and deletes "Every instance of Scoring is also an
+    // instance of Gaining points": 470.1 makes the two distinct processes and 470.2 says card text's
+    // "Score X points" is not Scoring. The Ahri entry concludes that one of its eight points is scored
+    // from holding, and the Baron Pit entry that each Hold still gains a point (473.1) (#832).
+    "470.1": {
+      as: "41c9daa02e180bd1",
+      by: "#832",
+      ids: ["ahri-trinity-svellsongur-hold", "baron-pit-illaoi-third-battlefield-holds"],
+    },
+    "470.2": {
+      as: "74f51a38c8185732",
+      by: "#832",
+      ids: ["ahri-trinity-svellsongur-hold"],
+    },
   },
   tournament: {},
 };
