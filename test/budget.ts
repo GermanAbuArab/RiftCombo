@@ -20,6 +20,3 @@ export function budgetMs(baseMs: number, load: readonly number[], cores: number)
 
 /** Sampled once per importing module: once per vitest worker file, and once in the config process. */
 export const BUDGET_MS = budgetMs(60_000, os.loadavg(), os.cpus().length);
-
-/** Every other test's wall budget: vitest's 5 s default, scaled the same way (vitest.config.ts, #720). */
-export const TEST_MS = budgetMs(5_000, os.loadavg(), os.cpus().length);

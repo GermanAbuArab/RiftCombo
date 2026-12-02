@@ -38,12 +38,11 @@ describe("budgetMs (#765)", () => {
     expect(budgetMs(60000, [50, 50, 50], Number.NaN)).toBe(60000);
   });
 
-  it("samples this machine's load and core count into BUDGET_MS and TEST_MS", async () => {
+  it("samples this machine's load and core count into BUDGET_MS", async () => {
     vi.doMock("node:os", () => ({ default: { loadavg: () => [57, 50, 40], cpus: () => new Array(12).fill({}) } }));
     vi.resetModules();
     try {
-      const { BUDGET_MS, TEST_MS } = await import("./budget.js");
-      expect([BUDGET_MS, TEST_MS]).toEqual([285000, 23750]);
+      expect((await import("./budget.js")).BUDGET_MS).toBe(285000);
     } finally {
       vi.doUnmock("node:os");
       vi.resetModules();
