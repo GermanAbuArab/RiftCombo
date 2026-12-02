@@ -63,9 +63,10 @@ describe("Ten reworded Core paragraphs, 411.1 to 444.2, re-read (#719)", () => {
       expect(moved.some((s) => s.includes(now)), now).toBe(true);
   });
 
-  it("keeps on 07-16 the 21 citers that other paragraphs or their own 07-16 words still pin, none by the ten (#719)", () => {
+  it("keeps on 07-16 the 13 citers that other paragraphs or their own 07-16 words still pin, none by the ten (#719)", () => {
+    // 21 at #719; #718 moved eight of them, whose last pins were its own paragraphs (811.x, 805.2.b, 817.1.b).
     const left = [...new Set(Object.keys(TO).flatMap((id) => citersOn07(`core ${id}`)))].sort();
-    expect(left).toEqual(["ava-achiever-temporal-breach-trove-golem", "blind-fury-kennen-deck-theft", "crumbling-sands-decree-of-focus-conditional-reactions", "dark-child-abandon-guaranteed-counter", "dazzling-aurora-elder-dragon", "gardens-becoming-wuju-xp-faucet", "gemcraft-seer-nocturne-vision-replacement-deploy", "here-to-help-warden-fizzle-still-played", "iascylla-teemo-strategist-forced-defend", "ivern-nurturer-hold-tutor", "karma-double-trouble-repeat-two-buffs", "katarina-lotus-trap-sudden-storm-board-cap", "minah-ride-the-wind-mutual-discard", "mystic-poro-nocturne-mono-chaos-look-package", "ornn-blacksmith-late-may-resolution", "rell-magnetic-recurve-bow-per-attack", "svellsongur-ivern-nurturer-optional-draw", "svellsongur-teemo-strategist-defend-burst", "swain-svellsongur-conquer-burst", "teemo-strategist-swift-scout-hidden-flood", "undercover-agent-karthus-empty-hand-draw"]);
+    expect(left).toEqual(["ava-achiever-temporal-breach-trove-golem", "crumbling-sands-decree-of-focus-conditional-reactions", "dark-child-abandon-guaranteed-counter", "dazzling-aurora-elder-dragon", "gardens-becoming-wuju-xp-faucet", "gemcraft-seer-nocturne-vision-replacement-deploy", "here-to-help-warden-fizzle-still-played", "katarina-lotus-trap-sudden-storm-board-cap", "minah-ride-the-wind-mutual-discard", "rell-magnetic-recurve-bow-per-attack", "swain-svellsongur-conquer-burst", "teemo-strategist-swift-scout-hidden-flood", "undercover-agent-karthus-empty-hand-draw"]);
     for (const id of left) {
       const e: Entry = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);

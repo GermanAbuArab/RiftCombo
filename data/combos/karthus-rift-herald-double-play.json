@@ -29,11 +29,11 @@
     ],
     "notable": [
       "TWO UNITS FOR THEIR POWER COST ONLY, WHICH IS THE BIGGEST DEATHKNELL PAYLOAD IN THE POOL. 'Ignoring its Energy cost' and the reminder 'You must still pay its Power cost' - so two 8-Energy bodies cost you two Power, and the source calls this 'the big one' for that reason.",
-      "THE HERALD IS 8 ENERGY AND HAS TO DIE, so the entry is a late-game trade and not a curve play. What makes the cost bearable is its other half: 'When I move to a battlefield, look at the top 3, reveal a unit and draw it, recycle the rest' - a dig that also happens to be safe on an empty deck, because 431.1.c says looking or revealing past the deck 'does not Burn Out'.",
+      "THE HERALD IS 8 ENERGY AND HAS TO DIE, so the entry is a late-game trade and not a curve play. What makes the cost bearable is its other half: 'When I move to a battlefield, look at the top 3, reveal a unit and draw it, recycle the rest' - a dig that also happens to be safe on an empty deck, because 432.1.c says looking or revealing past the deck 'does not Burn Out'.",
       "R1 = A, ALREADY RULED: Karthus adds one extra instance of each Deathknell.",
       "THE FREE UNITS GO TO YOUR BASE, NOT TO A BATTLEFIELD, and they enter exhausted (143.4). Getting them where they matter is the same walk #48 measured, and nothing here shortens it.",
       "Karthus has to be on the board when the Herald dies (124).",
-      "424.1.a.2 is the MECHANISM under the 431.1.c protection this entry already cites, and the entry carries the consequence without it: \"Cards remain in the zone they are being Revealed from.\" Riot's own example is that a card Revealed from the top of the Main Deck \"is still the top card of that player's Main Deck.\" So revealing can never Burn Out because NOTHING LEAVES THE DECK, which 424.1.a states as the general fact: \"Revealed is a temporary state and is not a zone.\" Same shape this file records for 355.7 against 355.10.d and 811.6 against the tail of 811.1.b."
+      "425.1.a.2 is the MECHANISM under the 432.1.c protection this entry already cites, and the entry carries the consequence without it: \"Cards remain in the zone they are being Revealed from.\" Riot's own example is that a card Revealed from the top of the Main Deck \"is still the top card of that player's Main Deck.\" So revealing can never Burn Out because NOTHING LEAVES THE DECK, which 425.1.a states as the general fact: \"Revealed is a temporary state and is not a zone.\" Same shape this file records for 355.7 against 355.10.d and 811.6 against the tail of 811.1.b."
     ]
   },
   "steps": [
@@ -45,7 +45,7 @@
   ],
   "netPerIteration": "+2 units from hand for their Power cost only, per Rift Herald death",
   "terminatesIn": "engine only - two free bodies per Herald, once each time it dies",
-  "rulesVersion": "2026-07-16",
+  "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
   "sources": [
     {
@@ -57,9 +57,9 @@
       "accessed": "2026-09-06"
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16"
+      "date": "2026-10-09"
     },
     {
       "title": "Minería por leyenda — issue #62 (GitHub)",
@@ -74,5 +74,5 @@
       "date": "2026-09-06"
     }
   ],
-  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. UNL-179 Rift Herald appeared in no entry before this. One precision the walk adds over the source, which says 'ignoring its cost': the card says 'ignoring its ENERGY cost' and its own reminder text says 'You must still pay its Power cost'. Two 8-Energy units for two Power is still the largest Deathknell payload in the pool, so the correction costs the line nothing and keeps the entry honest. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; no recall; the dig is a look-and-reveal, which 431.1.c exempts from Burn Out. Depends on R1 (ruled A)."
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. UNL-179 Rift Herald appeared in no entry before this. One precision the walk adds over the source, which says 'ignoring its cost': the card says 'ignoring its ENERGY cost' and its own reminder text says 'You must still pay its Power cost'. Two 8-Energy units for two Power is still the largest Deathknell payload in the pool, so the correction costs the line nothing and keeps the entry honest. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; no recall; the dig is a look-and-reveal, which 432.1.c exempts from Burn Out. Depends on R1 (ruled A)."
 }

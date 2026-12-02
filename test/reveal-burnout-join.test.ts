@@ -54,10 +54,19 @@ const prose = (c: Combo) => [...c.steps, ...(c.prerequisites?.notable ?? []), c.
 const CITES_424_SUB = /(?<![-#0-9.])424\.[0-9a-z]+(?:\.[0-9a-z]+)*(?![0-9a-z.])/;
 const CITES_424_BARE = /(?<![-#0-9.])424(?![0-9a-z.])/;
 const CITES_431_1_C = /(?<![-#0-9.])431\.1\.c(?![0-9a-z])/;
+// An entry moved to the 2026-10-09 rules cites the same two paragraphs at their 10-09 numbers, the
+// same text at 425 and 432.1.c. Measured at #718: of the 26 arguers, 19 are on 10-09 (13 moved by
+// #718), so the floor below read 7 when only 431.1.c counted.
+const CITES_425_SUB = /(?<![-#0-9.])425\.[0-9a-z]+(?:\.[0-9a-z]+)*(?![0-9a-z.])/;
+const CITES_425_BARE = /(?<![-#0-9.])425(?![0-9a-z.])/;
+const CITES_432_1_C = /(?<![-#0-9.])432\.1\.c(?![0-9a-z])/;
+const onNew = (c: Combo) => c.rulesVersion === "2026-10-09";
+const citesSub = (c: Combo) => (onNew(c) ? CITES_425_SUB : CITES_424_SUB).test(prose(c));
+const citesBare = (c: Combo) => (onNew(c) ? CITES_425_BARE : CITES_424_BARE).test(prose(c));
 
 const users = live.filter((c) => c.uses.some((u) => reveals(u.card)));
-const arguers = users.filter((c) => CITES_431_1_C.test(prose(c)));
-const owed = arguers.filter((c) => !CITES_424_SUB.test(prose(c)));
+const arguers = users.filter((c) => (onNew(c) ? CITES_432_1_C : CITES_431_1_C).test(prose(c)));
+const owed = arguers.filter((c) => !citesSub(c));
 
 describe("an entry arguing 431.1.c owes 424, the mechanism under it", () => {
   it("measures a real population, so a tokenizer that matches nothing cannot pass green", () => {
@@ -73,13 +82,14 @@ describe("an entry arguing 431.1.c owes 424, the mechanism under it", () => {
     // owe if it argued 431.1.c. One exists since #828 (RAD-060's [Show Off] reminder); none argues it.
     const reminderOnly = users.filter((c) => !c.uses.some((u) => revealsOperative(u.card)));
     expect(reminderOnly.map((c) => c.id)).toEqual(["empyrean-retreat-infinite-power"]);
-    expect(reminderOnly.filter((c) => CITES_431_1_C.test(prose(c))).map((c) => c.id)).toEqual([]);
+    // `arguers` reads 432.1.c for an entry on 10-09, as empyrean-retreat is.
+    expect(reminderOnly.filter((c) => arguers.includes(c)).map((c) => c.id)).toEqual([]);
   });
 
   it("demands a SUB-paragraph, and that costs nothing today", () => {
     // A bare 424 would also match a prose quantity, so it is refused. Measured: no entry leans on
     // one, so the strict form removes no correct citation - which is what makes it safe to demand.
-    expect(arguers.filter((c) => !CITES_424_SUB.test(prose(c)) && CITES_424_BARE.test(prose(c)))).toEqual([]);
+    expect(arguers.filter((c) => !citesSub(c) && citesBare(c))).toEqual([]);
     // And the lookbehind really does exclude a hyphen and a hash, or a collector number and an
     // issue number would both read as citations. This is the counting trap CLAUDE.md records.
     expect(CITES_424_SUB.test("OGN-424.1")).toBe(false);

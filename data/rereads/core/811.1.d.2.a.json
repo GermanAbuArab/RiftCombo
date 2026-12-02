@@ -1,0 +1,7 @@
+{
+  "why": "Renumbered to 811.1.d.4. Its Smoke and Mirrors example says \"from facedown\" where it said \"from hidden\", which 811.1.c.3 (the same in both editions) makes one act. \"This rule\" is still the targeting rule above it; the example is a spell, so in 10-09 that is 811.1.d.2 (#718).",
+  "to": "811.1.d.4",
+  "from": "e9ac34c4536a6f6d",
+  "as": "329e9fb1afbf5243",
+  "by": "#718"
+}

@@ -1,0 +1,51 @@
+{
+  "why": "Split. 10-09 811.1.d.2 keeps the hidden-spell half (targets at \"the battlefield it was played from\") and 811.1.d.3 the permanent play-effect half (targets at \"the battlefield it was played to\"); 07-16 811.1.d.3 is now 811.1.d.5. Each half keeps its meaning. A hidden spell is played from where it was hidden. 811.1.d.1, the same in both editions, makes a hidden permanent \"be played to that battlefield\". Only RAD-154 Last Caress breaks that, and no entry uses it. No citer line has a source leave the board before its play effect resolves (10-09 811.1.d.3.a). Each citer takes the leg its hidden card names: a spell, or a unit or gear. A citer that states both halves, quotes the spell half with the permanent half's wording, or hides nothing is listed under neither. `was` keeps on 07-16 an entry that prints the 07-16 combined clause or its Blastcone Fae example (#718).",
+  "from": "77752578bdf053cf",
+  "by": "#718",
+  "was": "hidden spell or a play effect of a hidden permanent|options at that battlefield|Blastcone Fae[^]{0,300}?played from Hidden",
+  "into": {
+    "811.1.d.2": {
+      "as": "2d18068b736c8520",
+      "ids": [
+        "ahri-foxfire-might-threshold",
+        "ava-achiever-hostile-takeover-conquer",
+        "chemtech-cask-broker-double-gold",
+        "foxfire-unfloored-reduction-sweep",
+        "here-to-help-mountain-drake-showdown-unit",
+        "hwei-move-draw-ready-runes",
+        "jhin-emperors-divide-hidden",
+        "katarina-reckless-hidden-blade",
+        "lillia-smoke-mirrors-sprite-relay",
+        "lotus-trap-morgana-excess-damage",
+        "mushroom-pouch-smoke-and-mirrors-facedown-tenure",
+        "peak-guardian-stand-united-hidden-garrison-pump",
+        "radiant-dawn-stun-buff-free-glory",
+        "renata-time-warp-ekko-refresh",
+        "resonating-strike-sunlit-guardian-hidden-reinforcement",
+        "reveler-svellsongur-jhin-infinite-power",
+        "solari-chief-facebreaker-shrine-kill",
+        "svellsongur-ava-achiever-hidden-flood",
+        "threshold-reveler-infinite-energy",
+        "wages-of-pain-jeweled-colossus-hidden-defence"
+      ]
+    },
+    "811.1.d.3": {
+      "as": "dcd086bf7d721755",
+      "ids": [
+        "ava-achiever-mischievous-marai-attacking-reinforcement",
+        "bandle-tree-blastcone-fae-teemo-double-hidden",
+        "black-market-broker-windsinger-free-bounce",
+        "blade-dancer-tideturner-free-swap-and-ready",
+        "ember-monk-edge-of-night",
+        "faefolk-challenger-forced-attacker",
+        "katarina-mischievous-marai-facedown-four-damage",
+        "katarina-pyke-dockside-additional-cost-survives",
+        "pakaa-cub-determined-sentry-hidden-anchor",
+        "solari-shrine-kennen-hidden-defensive-draw",
+        "teemo-strategist-swift-scout-hidden-flood",
+        "tideturner-mega-mech-swap",
+        "towering-combatant-hidden-marai-grand-plaza"
+      ]
+    }
+  }
+}
