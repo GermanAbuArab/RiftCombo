@@ -25,36 +25,36 @@
   ],
   "prerequisites": {
     "easy": [
-      "Both cards are mono-Body, so 103.1.b.3 admits any legend with Body in its pair: SFD-203/SFD-250 Battle Mistress, OGN-257/OGN-304 Blind Monk, OGN-267/OGN-309 Bounty Hunter, VEN-141/VEN-190 Butcher of the Sands, VEN-149/VEN-194 Defender of Tomorrow, SFD-205/SFD-251 Grand Duelist, SFD-193/SFD-245 Grandmaster at Arms, UNL-203/UNL-237 Keeper of the Hammer, VEN-153/VEN-196 Matriarch of War, OGS-023 Might of Demacia - Starter, UNL-183/UNL-227 Pridestalker, SFD-183/SFD-241 Purifier, OGN-249/OGN-300 Relentless Storm, OGN-269/OGN-310 The Boss, UNL-201/UNL-236 Voidreaver, OGS-019 Wuju Bladesman - Starter, UNL-191/UNL-231 Wuju Master.",
+      "Both cards are mono-Body, so 103.2.b.3 admits any legend with Body in its pair: SFD-203/SFD-250 Battle Mistress, OGN-257/OGN-304 Blind Monk, OGN-267/OGN-309 Bounty Hunter, VEN-141/VEN-190 Butcher of the Sands, VEN-149/VEN-194 Defender of Tomorrow, SFD-205/SFD-251 Grand Duelist, SFD-193/SFD-245 Grandmaster at Arms, UNL-203/UNL-237 Keeper of the Hammer, VEN-153/VEN-196 Matriarch of War, OGS-023 Might of Demacia - Starter, UNL-183/UNL-227 Pridestalker, SFD-183/SFD-241 Purifier, OGN-249/OGN-300 Relentless Storm, OGN-269/OGN-310 The Boss, UNL-201/UNL-236 Voidreaver, OGS-019 Wuju Bladesman - Starter, UNL-191/UNL-231 Wuju Master.",
       "Neither card is banned or restricted in either format, and neither is a Signature card.",
       "A deck that never SPENDS XP. 824.1.d switches both rungs off the moment the counter drops below the threshold."
     ],
     "notable": [
       "'INSTEAD' IS THE WHOLE PRICE OF THE SECOND RUNG. Concentrate prints '[Level 6] This costs 2 less' and '[Level 11] This costs 4 less INSTEAD' - so at 11 XP the discount is 4, not 6. 356.4.b covers a card that 'costs [amount] less' and 356.6 floors it ('Energy and Power costs can't be reduced below 0'), so the ladder is 5 Energy, then 3, then 1. Five more XP for two more Energy is the honest trade, and it is worth stating because a reader adding the rungs would price the top of the ladder at 0.",
       "824.1.d IS WHY THE COUNTER HAS TO BE BANKED. 'The Dependent Ability will be Inactive as soon as the controlling player has less than [N] XP', with 730.2 ('To Spend XP, reduce the value of XP marked on the Player spending it'). So a list running this ladder cannot also run an XP sink - the same fork this project recorded on bandle-soldier-enthralling-protector-xp-floor (issue #180), and the exact opposite of wily-newtfish-gemhand-hunter-xp-turn from batch 1 of this walk, whose clause reads a turn rather than a threshold and does not care.",
-      "WHY GRIM RESOLVE IS THE FAUCET AND NOT A COMBAT TRICK. 2 XP is double what any [Hunt] card in the domain pays, and the +3 Might is the thing that MAKES the combat win: 465.2.c reads Might at assignment, and its [Action] permission (806.1.c.1) means it is bought inside the combat once both sides' summed Might is known. Three copies (103.2.b) are 6 XP if all three combats are won.",
-      "AND 'WINS A COMBAT' IS STRICTER THAN IT SOUNDS. 466.3.a: 'A Player has won a combat if they received either the attacker or defender designation and are the only Player that has units remaining at this battlefield during this step', 466.3.c passes the result to their units, and 466.3.d makes it 'No Result' if units were recalled in step 3d or if both players still have units present. Since 466.1.a.2 recalls surviving Attackers when Defenders remain, an attack that trades without clearing the garrison pays NO XP. The same paragraph governs nidalee-towering-combatant-ambush-draw in this walk, and both entries state it.",
+      "WHY GRIM RESOLVE IS THE FAUCET AND NOT A COMBAT TRICK. 2 XP is double what any [Hunt] card in the domain pays, and the +3 Might is the thing that MAKES the combat win: 467.2.c reads Might at assignment, and its [Action] permission (806.1.c.1) means it is bought inside the combat once both sides' summed Might is known. Three copies (103.3.b) are 6 XP if all three combats are won.",
+      "AND 'WINS A COMBAT' IS STRICTER THAN IT SOUNDS. 468.3.a: 'A Player has won a combat if they received either the attacker or defender designation and are the only Player that has units remaining at this battlefield during this step', 468.3.c passes the result to their units, and 468.3.d makes it 'No Result' if units were recalled in step 3d or if both players still have units present. Since 468.1.a.2 recalls surviving Attackers when Defenders remain, an attack that trades without clearing the garrison pays NO XP. The same paragraph governs nidalee-towering-combatant-ambush-draw in this walk, and both entries state it.",
       "THE LADDER, PRICED. 11 XP at 2 per won combat is six won combats, or fewer with the domain's other faucets (UNL-092 Demacian Diplomat, 1 XP on play; UNL-094 Gemhand Hunter, 1 XP per Hold). Until then the card is a 5-Energy Draw 2 and the deck is paying for a payoff it has not reached - which is why the entry is an ENGINE with its threshold named and not a plan.",
-      "WHAT IT IS NOT. Nothing here scores. 469 defines Scoring as Conquer or Hold, and neither card touches either; the XP is spent on nothing in this entry by design, because spending it is what switches the payoff off."
+      "WHAT IT IS NOT. Nothing here scores. 471 defines Scoring as Conquer or Hold, and neither card touches either; the XP is spent on nothing in this entry by design, because spending it is what switches the payoff off."
     ]
   },
   "steps": [
     "Play Grim Resolve (2 Energy) inside a combat you intend to win, under its [Action] permission (806.1.c.1), giving a friendly unit +3 Might.",
-    "Win the combat outright - 466.3.a needs you to be the ONLY player with units remaining there - and gain 2 XP.",
-    "Repeat with the second and third copies (103.2.b), and add UNL-092 Demacian Diplomat or UNL-094 Gemhand Hunter for 1 XP each if the ladder is slow.",
+    "Win the combat outright - 468.3.a needs you to be the ONLY player with units remaining there - and gain 2 XP.",
+    "Repeat with the second and third copies (103.3.b), and add UNL-092 Demacian Diplomat or UNL-094 Gemhand Hunter for 1 XP each if the ladder is slow.",
     "At 6 XP, Concentrate costs 3 Energy for Draw 2 (824.1.d keeps the Dependent Ability Active while the counter holds).",
     "At 11 XP it costs 1 - four less, not six, because the second rung says 'instead'.",
     "Never spend the XP: 730.2 reduces the counter and 824.1.d switches both rungs off the moment it drops below the threshold."
   ],
   "netPerIteration": "2 XP per combat won outright, and Draw 2 for 3 Energy at 6 XP or 1 Energy at 11",
-  "terminatesIn": "engine only - three of each card by 103.2.b, a ceiling of 1 Energy for Draw 2, and the whole ladder goes dark the moment anything spends the XP (824.1.d + 730.2); nothing here scores",
-  "rulesVersion": "2026-07-16",
+  "terminatesIn": "engine only - three of each card by 103.3.b, a ceiling of 1 Energy for Draw 2, and the whole ladder goes dark the moment anything spends the XP (824.1.d + 730.2); nothing here scores",
+  "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
   "sources": [
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16"
+      "date": "2026-10-09"
     },
     {
       "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
@@ -67,7 +67,7 @@
       "date": "2026-09-07"
     }
   ],
-  "notes": "HAND-WALKED 2026-09-07 (issue #186, batch 2). The first entry to use UNL-091 Concentrate or UNL-095 Grim Resolve. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.1.b.3, 103.2.b, 356.4.b, 356.6, 465.2.c, 466.1.a.2, 466.3.a, 466.3.c, 466.3.d, 469, 730.2, 806.1.c.1, 824.1.d. The entry is written around the word 'instead': the two rungs do NOT stack, so the top of the ladder is 1 Energy and not 0, and pricing it at 0 is exactly the kind of arithmetic error this project has recorded before. It is deliberately the third corner of an XP triangle with bandle-soldier-enthralling-protector-xp-floor (#180, threshold, needs banking) and wily-newtfish-gemhand-hunter-xp-turn (batch 1, per-turn gain, indifferent to spending); all three name each other. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading.",
+  "notes": "HAND-WALKED 2026-09-07 (issue #186, batch 2). The first entry to use UNL-091 Concentrate or UNL-095 Grim Resolve. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 356.4.b, 356.6, 467.2.c, 468.1.a.2, 468.3.a, 468.3.c, 468.3.d, 471, 730.2, 806.1.c.1, 824.1.d. The entry is written around the word 'instead': the two rungs do NOT stack, so the top of the ladder is 1 Energy and not 0, and pricing it at 0 is exactly the kind of arithmetic error this project has recorded before. It is deliberately the third corner of an XP triangle with bandle-soldier-enthralling-protector-xp-floor (#180, threshold, needs banking) and wily-newtfish-gemhand-hunter-xp-turn (batch 1, per-turn gain, indifferent to spending); all three name each other. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading.",
   "anyBodies": {
     "count": 1,
     "note": "Play Grim Resolve (2 Energy) inside a combat you intend to win, under its [Action] permission (806.1.c.1), giving a friendly unit +3 Might"
