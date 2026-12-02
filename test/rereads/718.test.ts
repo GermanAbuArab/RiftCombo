@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { BUDGET_MS } from "../budget.js";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { hash } from "../../scripts/rules-editions.mjs";
 import { NEW, OLD, REREADS, type Entry, type Row, byId, citersOn07, combos, core, ledger, legsOf, onNew, pinsOf, read } from "./shared.js";
@@ -122,4 +121,4 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     expect(citersOn07("core 811.5.a")).toEqual(["guerilla-warfare-ava-achiever-hidden-outside-facedown"]);
     expect(pinsOf("guerilla-warfare-ava-achiever-hidden-outside-facedown")).toContain("core 811.5.a deleted in 2026-10-09");
   });
-}, BUDGET_MS);
+});
