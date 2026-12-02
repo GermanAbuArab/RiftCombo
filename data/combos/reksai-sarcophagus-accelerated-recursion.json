@@ -25,13 +25,13 @@
   ],
   "prerequisites": {
     "easy": [
-      "Legend domains cover Fury and Chaos (103.1.b). Five legends do: OGN-251 Loose Cannon, OGS-017 Dark Child - Starter, SFD-185 Glorious Executioner, UNL-185 Bloodharbor Ripper, VEN-143 Master of Shadows."
+      "Legend domains cover Fury and Chaos (103.2.b). Five legends do: OGN-251 Loose Cannon, OGS-017 Dark Child - Starter, SFD-185 Glorious Executioner, UNL-185 Bloodharbor Ripper, VEN-143 Master of Shadows."
     ],
     "notable": [
       "ONE UNIT PER TURN, not a loop. The Sarcophagus's ability costs its own exhaust, and 315.1.b readies it in your Awaken, so it fires once per turn. 151.2 puts the activation in your Main Phase during an Open State.",
       "Units have to already be in the trash when the Sarcophagus is played — its banish clause is a play effect, so it snapshots the trash once and later arrivals are not added.",
       "WHY THIS RECURSION CARD AND NOT A CHEAPER ONE. UNL-142 Heedless Resurrection, OGN-198 The Harrowing and SFD-165 Glasc Mixologist all play the unit 'ignoring its cost', which runs into 356.5.a ('set the total cost to [0], including any non-standard costs') and would force an unruled question about whether an ignored cost can still carry an optional additional cost. Cursed Sarcophagus says 'You must pay its costs', so the question never arises. 805.2.a is satisfied either way — the Accelerate cost is paid 'as part of the steps of playing a card', and the Sarcophagus plays the card.",
-      "Cost per recursion: 1 Energy plus 1 Power of the recurred unit's own domain (805.1.a, 805.1.a.1). With two Ezreal, Prodigy on the board it is FREE — see ezreal-double-free-accelerate. Ezreal is deliberately not in this entry's uses, because he is a discount and not part of the mechanism: without him the line still works.",
+      "Cost per recursion: 1 Energy plus 1 Power of the recurred unit's own domain (805.1.b, 805.1.b.1). With two Ezreal, Prodigy on the board it is FREE — see ezreal-double-free-accelerate. Ezreal is deliberately not in this entry's uses, because he is a discount and not part of the mechanism: without him the line still works.",
       "What it buys: 143.4 makes units enter exhausted, so a recurred body normally does nothing until the next Awaken. Entering ready lets it Standard-Move the same turn (144.1.a, paying its own exhaust per 144.2) or pay an exhaust cost immediately.",
       "The reading this line deliberately avoids: whether Rek'Sai's grant reaches TOKENS, which are played from outside the game rather than from a hand. It is never needed — SFD-171 Renata Glasc, Industrialist makes tokens enter ready with no cost and no condition, so she strictly dominates Rek'Sai in that role. This entry stands only on the trash, where 'anywhere other than a player's hand' is literal.",
       "805.6.a: Accelerate 'will not interact with, or trigger, abilities that are affected by units becoming ready'. Nothing built on a becomes-ready trigger attaches to this."
@@ -56,9 +56,9 @@
       "accessed": "2026-09-09"
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16"
+      "date": "2026-10-09"
     },
     {
       "title": "Hand walk 2026-09-05 (docs/phase0/walks/2026-09-05-repeat-accelerate-add-candidates.md)",
@@ -67,7 +67,7 @@
       "quote": "Sarcophagus plays the unit - its own reminder text says 'You must pay its costs' - so 805.2.a is satisfied: the Accelerate cost is paid 'as part of the steps of playing a card.' The unit comes from banishment, which is 'anywhere other than a player's hand' literally, so Rek'Sai's grant attaches."
     }
   ],
-  "rulesVersion": "2026-07-16",
+  "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-repeat-accelerate-add-candidates.md), issue #32. Card text verbatim from data/corpus_flat.txt; 805.1.a, 805.1.a.1, 805.2, 805.2.a, 805.2.b, 805.6, 805.6.a, 356.5.a, 365.1, 151.2, 315.1.b, 143.4, 144.1.a and 144.2 all opened and read. REWRITTEN from the #32 candidate: the issue declared SFD-149 Ezreal, Prodigy x2 inside the combo, but Ezreal is a discount and not part of the mechanism — the line works without him at 1 Energy + 1 Power per unit, which the issue itself concedes — and declaring two copies would make src/plan.ts charge a deck for cards the engine does not need. The Ezreal upgrade is named in prerequisites instead. The issue's own card choice was right and its reasoning was checked and kept: picking Cursed Sarcophagus over the three 'ignoring its cost' recursion cards is exactly the try-another-ordering-before-filing-a-reading discipline, and it works. Trap check: no [Repeat]; no attack trigger; no [Temporary]; no recall; no rune recycled for Power; no battlefield used, so 485.4.a is moot; the Energy is spent in the Main Phase so 167 does not bite."
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-repeat-accelerate-add-candidates.md), issue #32. Card text verbatim from data/corpus_flat.txt; 805.1.b, 805.1.b.1, 805.2, 805.2.a, 805.2.b, 805.6, 805.6.a, 356.5.a, 365.1, 151.2, 315.1.b, 143.4, 144.1.a and 144.2 all opened and read. REWRITTEN from the #32 candidate: the issue declared SFD-149 Ezreal, Prodigy x2 inside the combo, but Ezreal is a discount and not part of the mechanism — the line works without him at 1 Energy + 1 Power per unit, which the issue itself concedes — and declaring two copies would make src/plan.ts charge a deck for cards the engine does not need. The Ezreal upgrade is named in prerequisites instead. The issue's own card choice was right and its reasoning was checked and kept: picking Cursed Sarcophagus over the three 'ignoring its cost' recursion cards is exactly the try-another-ordering-before-filing-a-reading discipline, and it works. Trap check: no [Repeat]; no attack trigger; no [Temporary]; no recall; no rune recycled for Power; no battlefield used, so 487.4.a is moot; the Energy is spent in the Main Phase so 167 does not bite."
 }
