@@ -58,4 +58,11 @@ describe("budgetMs (#765)", () => {
       vi.resetModules();
     }
   });
+
+  it("is what vitest.config.ts gives every test and hook that names no budget (#834)", async () => {
+    const { default: config } = await import("../vitest.config.js");
+    const budget = await import("./budget.js");
+    expect(config.test?.testTimeout).toBe(budget.TEST_BUDGET_MS);
+    expect(config.test?.hookTimeout).toBe(budget.BUDGET_MS);
+  });
 });
