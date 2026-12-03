@@ -1,6 +1,6 @@
 {
   "id": "here-to-help-warden-fizzle-still-played",
-  "name": "358.3.a: a prohibition does not make a card illegal to play, it makes the instruction fizzle - so a blanked spell is still a card played this turn, and Riot's example is Here to Help into a Mageseeker Warden",
+  "name": "355.17: Here to Help's 'to a battlefield you control' is a mandatory requirement followed only if possible, so into a Mageseeker Warden it still plays its unit, to base - two cards played for Battering Ram with or without the Warden",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
@@ -9,14 +9,14 @@
       "quantity": 3,
       "role": "engine",
       "zone": "HAND",
-      "note": "Body spell, E2 P1. '[Hidden] (Hide now for :rb_rune_rainbow: to react with later for :rb_energy_0:.) [Action] (Play on your turn or in showdowns.) You may play a unit from hand to a battlefield you control, reducing its cost by :rb_energy_3:.' Riot names it at 358.3.a as the card that is still legal to play into a Mageseeker Warden."
+      "note": "Body spell, E2 P1. '[Hidden] (Hide now for :rb_rune_rainbow: to react with later for :rb_energy_0:.) [Action] (Play on your turn or in showdowns.) You may play a unit from hand to a battlefield you control, reducing its cost by :rb_energy_3:.' Riot names it in the examples of 355.17 and 355.17.a, and pairs it with Mageseeker Warden in 355.17.b's."
     },
     {
       "card": "SFD-012",
       "quantity": 3,
       "role": "payoff",
       "zone": "HAND",
-      "note": "Fury unit, E5 M5. 'I cost :rb_energy_1: less for each card you've played this turn, to a minimum of :rb_energy_1:.' 419.4.b makes this kind of non-triggered check read whether cards have been FINALIZED, not whether they did anything."
+      "note": "Fury unit, E5 M5. 'I cost :rb_energy_1: less for each card you've played this turn, to a minimum of :rb_energy_1:.' 420.4.b makes this kind of non-triggered check read whether cards have been FINALIZED, not whether they did anything."
     }
   ],
   "needs": [],
@@ -25,57 +25,81 @@
   ],
   "prerequisites": {
     "easy": [
-      "Here to Help is mono-Body and Battering Ram is mono-Fury, so the identity is Fury/Body and 103.1.b.2 needs a legend covering both. Measured over data/cards.json those are OGN-249 / OGN-300 Relentless Storm, SFD-183 / SFD-241 Purifier, UNL-183 / UNL-227 Pridestalker and VEN-141 / VEN-190 Butcher of the Sands.",
-      "Neither is a Signature card (checked against data/cards.json), so 103.2.d.2 imposes no legend, and neither is banned or restricted in either format.",
-      "The [Hidden] mode needs a battlefield you control with no facedown card already hidden there (811.1.b), and 485.4 puts at most two battlefields on a Duel table - so at most two hidden cards exist at once."
+      "Here to Help is mono-Body and Battering Ram is mono-Fury, so the identity is Fury/Body and 103.2.b.2 needs a Champion Legend covering both. Measured over data/cards.json those are OGN-249 / OGN-300 Relentless Storm, SFD-183 / SFD-241 Purifier, UNL-183 / UNL-227 Pridestalker and VEN-141 / VEN-190 Butcher of the Sands.",
+      "Neither is a Signature card (checked against data/cards.json), so 103.3.d.2 imposes no legend, and neither is banned or restricted in either format.",
+      "The [Hidden] mode needs a battlefield you control with no facedown card already hidden there (811.1.b), and 487.4 puts two battlefields on a Duel table - so at most two hidden cards exist at once."
     ],
     "notable": [
-      "THE RULE, AND RIOT NAMES BOTH CARDS. 358.3.a: 'If a Game Effect prevents the performance of a game action, that effect doesn't prevent cards and abilities that instruct a player to perform that game action from being played or finalized. On resolution, that game action will be skipped as it is an impossible instruction.' Its worked example: 'A player plays Here to Help when their opponent controls a Mageseeker Warden at a battlefield. Here to Help is legal to play under these circumstances. On resolution, no unit will be played.' Rule 358 is cited by no entry and no synergy rule in this project.",
-      "SO A PROHIBITION IS NOT A COUNTERSPELL, AND THE DIFFERENCE IS WHERE IT BITES. The card is legal at the Check Legality step (358), it is FINALIZED onto the Chain, and only the instruction is skipped at resolution under 055. Everything that keys on the card having been played still happens - which is the constructive half and is why this is an entry rather than a note.",
-      "419.4.b IS THE PARAGRAPH THAT CASHES IT: 'Non-triggered abilities that check cards being played do so by means of referencing whether said cards have been Finalized', with its own worked example naming Battering Ram - 'A player plays a spell, which is countered by Defy. If that player plays Battering Ram and has played no other cards that turn, it will cost [4] Energy.' A COUNTERED spell still counts, so a merely fizzled one certainly does. Same paragraph, same card, from the other direction.",
-      "AND THE FIZZLED CARD IS FREE. 811.1.b plays a hidden card 'ignoring its base cost', so Here to Help from face down costs 0 Energy. Into a Mageseeker Warden it does nothing at all - and still takes Battering Ram from 5 Energy to 4 (356.6 floors nothing here; the card's own 'to a minimum of :rb_energy_1:' is the floor). Two zero-cost cards played this turn and the Ram is 3.",
-      "419.4.a IS THE OTHER HALF AND IT CUTS THE OTHER WAY. 'Any such triggered abilities trigger when the act of playing the card has been completed by the resolution of the card', and 419.4.a.1 adds that a COUNTERED card fires no play trigger at all. So a 'when you play a spell' payoff does NOT fire off a countered card, while [Legion] and every 'cards you've played this turn' count does. State the split: TRIGGERS need resolution, non-triggered CHECKS need only finalization.",
-      "THE FIZZLE IS NOT THE PLAN, IT IS THE FLOOR. In the ordinary case Here to Help does its job - a unit from hand to a battlefield you control at [Action] speed for 3 Energy less, which 464.2.c.3.a puts into an opened combat. What 358.3.a buys is that the card is never a brick: against the pool's biggest denial card it still pays Battering Ram, so the slot has no dead matchup.",
-      "AND THE WARDEN NEVER STOPS THE HIDE. 811.1.c.1 - 'Hide is not a subset of Play' - so the Warden's 'opponents can only play units to their base' cannot prevent hiding a card face down, and the whole [Hidden] package keeps functioning as a resource even while its payloads are blanked. That is the same asymmetry #100 recorded for the Warden and the Saboteur, reached from the legality step instead."
+      "THE RULE, AND RIOT NAMES BOTH CARDS. 355.17: 'If a Game Effect has introduced a mandatory requirement on any of these choices, that mandatory requirement must be followed if possible. A mandatory requirement is one that specifies what choice can be made or how that choice is made, but doesn't specifically disallow other game states.' Its first example is Here to Help: 'If its controller decides to play a unit, they must play it to a battlefield they control.' 355.17.b: 'If there are one or more restrictions on choices being made during this process, those restrictions must be followed. Failure to do so means the card will fail to finalize.' Its second example is the Mageseeker Warden, 'opponents can only play units to their base'. So with a plain unit the requirement cannot be met and the restriction can: the unit is played to its controller's base at the reduced cost. That is R38 = A (#815), a catalogue reading and not an official one.",
+      "NO FIZZLE ON 2026-10-09. 358.3.a now says only that a prevention effect 'doesn’t prevent cards and abilities that instruct a player to perform that game action from being played or finalized', and its example is Flash into Vilemaw's Lair. The Warden does not stop this play at all: base is open, so the instruction is performed. The 2026-07-16 sentence that skipped the play as impossible, and its example naming this exact pair, are gone from 10-09 (#815 pastes both editions).",
+      "THE HIDDEN COPY ADDS A SECOND REQUIREMENT AND THE ANSWER IS THE SAME. 811.1.d.5: 'If a hidden spell or a play effect of a hidden permanent causes you to play a unit, you must choose to play that unit at that battlefield.' 355.17.a's Targon's Peak example treats that as a mandatory requirement, and R40 (#868) reads it as one that governs a unit a hidden card's effect plays. Under the Warden both requirements give way to the restriction (355.17.b), and the unit goes to base. Played from hand at 2 Energy and 1 Power, Here to Help is exactly R38's case.",
+      "420.4.b IS THE PARAGRAPH THAT CASHES IT: 'Non-triggered abilities and conditional clauses that check cards being played do so by means of referencing whether said cards have been Finalized', with its own worked example naming Battering Ram - 'A player plays a spell, which is countered by Defy. If that player plays Battering Ram and has played no other cards that turn, it will cost [4] Energy.' And the unit Here to Help plays is a card played too: 420.3, 'Game effects may result in cards being Played as part of their resolution', and 420.3.b, 'Treat all steps of Play as normal, except as noted by the game effect instructing this Limited Play Effect.'",
+      "THE COUNT. 811.1.b plays a hidden card 'ignoring its base cost', which 356.1.b sets to zero, so Here to Help from face down costs 0. Its unit costs its Energy cost less 3, not below 0 (356.6), plus its full Power cost. One Here to Help and its unit are two cards played: Battering Ram goes from 5 Energy to 3. Two and their units are four: the Ram is at its own floor, 'to a minimum of :rb_energy_1:', and a fifth card adds nothing. A Here to Help whose controller chooses no unit ('You may') is one card, and so is a countered one: the unit is chosen on resolution (355.18), which a countered card never reaches.",
+      "420.4.a IS THE OTHER HALF AND IT CUTS THE OTHER WAY. 'Any such triggered abilities trigger when the act of playing the card has been completed by the resolution of the card', and 420.4.a.1 adds that a COUNTERED card fires no play trigger at all. So a 'when you play a spell' payoff does NOT fire off a countered card, while [Legion] and every 'cards you've played this turn' count does. TRIGGERS need resolution, non-triggered CHECKS need only finalization.",
+      "THE WARDEN COSTS THE COMBAT, NOT THE COUNT. In the ordinary case the unit lands at the battlefield where Here to Help was hidden, at [Reaction] speed for 3 Energy less, and 466.2.c.3.a puts it into a combat open there. Under the Warden it lands at base, so that designation is lost; the card count is not, and the slot has no dead matchup.",
+      "AND THE WARDEN NEVER STOPS THE HIDE. 811.1.c.1 - 'Hide is not a subset of Play' - so the Warden's 'opponents can only play units to their base' cannot prevent hiding a card face down. That is the same asymmetry #100 recorded for the Warden and the Saboteur."
     ]
   },
   "steps": [
-    "Hide SFD-111 Here to Help face down at a battlefield you control for one rainbow (811.1.b; one facedown per battlefield, so at most two in a Duel under 485.4).",
-    "From the following turn the hidden card has [Reaction] and can be played 'ignoring its base cost' - 0 Energy (811.1.b).",
-    "In the ordinary case, play it and put a unit from hand onto a battlefield you control for 3 Energy less; 464.2.c.3.a gives that body its designation at the next Cleanup if a combat is open there.",
-    "Against an opponent holding OGN-070 Mageseeker Warden at a battlefield, play it anyway. 358 finds it legal, it is finalized onto the Chain, and 358.3.a skips the instruction at resolution: no unit is played.",
-    "Either way, 419.4.b has the card counted as played this turn by every non-triggered check that reads finalization.",
-    "Play SFD-012 Battering Ram. It costs 1 Energy less for each card played this turn, floored by its own text at 1 Energy - two free hidden plays take it from 5 to 3.",
-    "Do not expect a 'when you play a spell' trigger from a countered card: 419.4.a.1 says those do not fire. Only the non-triggered counts survive."
+    "Hide SFD-111 Here to Help face down at a battlefield you control for one rainbow (811.1.b; one facedown per battlefield, so at most two in a Duel under 487.4).",
+    "From the following turn the hidden card has [Reaction] and can be played 'ignoring its base cost' - 0 Energy and 0 Power (811.1.b, 356.1.b).",
+    "In the ordinary case, play it and choose a unit from hand: 811.1.d.5 plays it at the battlefield where Here to Help was hidden, for its Energy cost less 3 (not below 0, 356.6) plus its full Power cost, and 466.2.c.3.a gives that body its designation at the next Cleanup if a combat is open there.",
+    "Against an opponent holding OGN-070 Mageseeker Warden at a battlefield, play it anyway and still choose the unit. Here to Help's 'to a battlefield you control' and 811.1.d.5's 'that battlefield' are 355.17 mandatory requirements, followed only if possible; the Warden's 'can only play units to their base' is a 355.17.b restriction, which base satisfies. So a plain unit is played to its controller's base at the same reduced cost (R38 = A, #815). A unit with a placement restriction of its own, such as Perched Grimwyrm, fails to finalize instead (355.17.b).",
+    "Either way the unit is a card played (420.3, 420.3.b), and 420.4.b counts Here to Help and the unit for every non-triggered check that reads finalization: two cards played this turn for each Here to Help whose controller chooses a unit. The unit is chosen on resolution (355.18), so a Here to Help that is countered, or that plays no unit, is one card.",
+    "Play SFD-012 Battering Ram. It costs 1 Energy less for each card played this turn, floored by its own text at 1 Energy - one Here to Help with its unit takes it from 5 to 3, and two with their units take it from 5 to 1, with or without the Warden. Two hidden copies need both battlefields (107.3.c), and outside a combat there the Warden's controller holds the battlefield the Warden stands at (190.4.a), so the second copy may have to come from hand at 2 Energy and 1 Power; it counts the same.",
+    "Do not expect a 'when you play a spell' trigger from a countered card: 420.4.a.1 says those do not fire. Only the non-triggered counts survive a counter."
   ],
-  "netPerIteration": "a 0-Energy card that counts toward every 'cards played this turn' check whether or not its instruction can be performed",
-  "terminatesIn": "engine only - nothing here scores. Bounded by 103.2.b's three copies, by 811.1.b's one facedown per battlefield and by Battering Ram's own 1-Energy floor",
-  "rulesVersion": "2026-07-16",
-  "walkedVersion": "2026-07-16",
+  "netPerIteration": "a 0-Energy card that plays a unit - at a battlefield, or at base under a Mageseeker Warden - so each copy that resolves with a unit puts two cards toward every 'cards played this turn' check",
+  "terminatesIn": "engine only - nothing here scores. Bounded by 103.3.b's three copies, by 811.1.b's one facedown per battlefield and by Battering Ram's own 1-Energy floor, which two Here to Help and their units reach",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
   "sources": [
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt), 358.3.a",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 355.17",
       "kind": "riot",
-      "date": "2026-07-16",
-      "quote": "If a Game Effect prevents the performance of a game action, that effect doesn’t prevent cards and abilities that instruct a player to perform that game action from being played or finalized. On resolution, that game action will be skipped as it is an impossible instruction."
+      "date": "2026-10-09",
+      "quote": "If a Game Effect has introduced a mandatory requirement on any of these choices, that mandatory requirement must be followed if possible. A mandatory requirement is one that specifies what choice can be made or how that choice is made, but doesn't specifically disallow other game states."
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt), 358.3.a worked example",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 355.17 worked example",
       "kind": "riot",
-      "date": "2026-07-16",
-      "quote": "A player plays Here to Help when their opponent controls a Mageseeker Warden at a battlefield. Here to Help is legal to play under these circumstances. On resolution, no unit will be played."
+      "date": "2026-10-09",
+      "quote": "If its controller decides to play a unit, they must play it to a battlefield they control."
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt), 419.4.b",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 355.17.b",
       "kind": "riot",
-      "date": "2026-07-16",
-      "quote": "Non-triggered abilities that check cards being played do so by means of referencing whether said cards have been Finalized."
+      "date": "2026-10-09",
+      "quote": "If there are one or more restrictions on choices being made during this process, those restrictions must be followed. Failure to do so means the card will fail to finalize."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 811.1.d.5",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "If a hidden spell or a play effect of a hidden permanent causes you to play a unit, you must choose to play that unit at that battlefield."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 420.3.b",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Treat all steps of Play as normal, except as noted by the game effect instructing this Limited Play Effect."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 420.4.b",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Non-triggered abilities and conditional clauses that check cards being played do so by means of referencing whether said cards have been Finalized."
     },
     {
       "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
       "kind": "manual-walk",
       "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-12-03 (docs/phase0/walks/2026-12-03-r38-here-to-help-warden.md)",
+      "kind": "manual-walk",
+      "date": "2026-12-03"
     }
   ],
-  "notes": "HAND-WALKED 2026-09-07 (issue #187, uncited-rules-blocks slice: 349-358 Playing Cards, specifically 358 Check Legality). Rule 358 is cited by no entry and no synergy rule in this project, and its worked example names two pool cards - SFD-111 Here to Help and OGN-070 Mageseeker Warden - by name. Card text verbatim from data/corpus_flat.txt. Citations opened: 055, 103.1.b.2, 103.2.b, 103.2.d.2, 356.6, 358, 358.3, 358.3.a, 419.4.a, 419.4.a.1, 419.4.b, 464.2.c.3.a, 485.4, 811.1.b, 811.1.c.1. REPORT TO THE MANAGER: 358.3.a is a real refinement to the #100 Mageseeker Warden theory - the Warden does not make a blocked card ILLEGAL, it makes the instruction fizzle at resolution, so the card is still finalized and still counts for [Legion] and every 'cards you've played this turn' check under 419.4.b (whose own worked example is Battering Ram, and which counts a COUNTERED spell too). The split worth carrying: a TRIGGER needs the card to resolve (419.4.a, 419.4.a.1 - a countered card fires no play trigger), a non-triggered CHECK needs only finalization (419.4.b). Distinct from here-to-help-mountain-drake-showdown-unit and from battering-ram-undying-legion-cards-played, neither of which cites 358 or 419.4.b. Trap check: the entry states plainly that the fizzle is the floor and not the plan; the hidden play is free only from the turn after the hide (811.1.b); 811.1.c.1 keeps the hide itself legal under the Warden; no unruled reading."
+  "notes": "RE-WALKED 2026-12-03 on the 2026-10-09 rules (issue #818, docs/phase0/walks/2026-12-03-r38-here-to-help-warden.md), and every number here is the 2026-10-09 one. R38 = A (#815, a catalogue reading, not official; panel 5/5, ruled by the Mac thinker 2026-12-02 and recorded on #11): Here to Help into an opponent's Mageseeker Warden at a battlefield plays the chosen plain unit to its controller's base at the reduced cost, because its battlefield is a 355.17 mandatory requirement and the Warden a 355.17.b restriction that base satisfies. The hidden copy adds 811.1.d.5's 'that battlefield', a second mandatory requirement (355.17.a's Targon's Peak example; R40, #868), and it gives way the same way. The unit is a card played (420.3, 420.3.b), so each Here to Help whose controller chooses a unit is two cards played for Battering Ram: 5 to 3 with one, 5 to 1 with two. [2026-12-03, #818: until this walk the entry was named '358.3.a: a prohibition does not make a card illegal to play, it makes the instruction fizzle - so a blanked spell is still a card played this turn, and Riot's example is Here to Help into a Mageseeker Warden', and it said that under the Warden no unit is played. That was the 2026-07-16 358.3.a and its example, both deleted at 2026-10-09, and its count of two free hidden plays taking the Ram from 5 to 3 left out the units. The id is kept.] HAND-WALKED 2026-09-07 (issue #187, uncited-rules-blocks slice: 349-358 Playing Cards, specifically 358 Check Legality), whose rules then named SFD-111 Here to Help and OGN-070 Mageseeker Warden in one worked example. Card text verbatim from data/corpus_flat.txt. Citations opened at the 2026-12-03 walk: 055, 103.2.b.2, 103.3.b, 103.3.d.2, 107.3.c, 190.4.a, 355.17, 355.17.a, 355.17.b, 355.18, 356.1.b, 356.6, 358, 358.3, 358.3.a, 420.3, 420.3.b, 420.4.a, 420.4.a.1, 420.4.b, 466.2.c.3.a, 487.4, 811.1.b, 811.1.c.1, 811.1.d.5. The split worth carrying: a TRIGGER needs the card to resolve (420.4.a, 420.4.a.1 - a countered card fires no play trigger), a non-triggered CHECK needs only finalization (420.4.b). Distinct from here-to-help-mountain-drake-showdown-unit and from battering-ram-undying-legion-cards-played, neither of which cites 355.17 or 420.4.b. Trap check: the hidden play is free only from the turn after the hide (811.1.b); 811.1.c.1 keeps the hide itself legal under the Warden; the unit is not free (its Energy cost less 3, not below 0, plus its Power); a second hidden copy needs the second battlefield (107.3.c); the Warden outcome is R38 = A and no other reading is assumed."
 }

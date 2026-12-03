@@ -31,13 +31,14 @@ describe("351 to 359: thirteen re-read, 358.3.a left open (#717)", () => {
     }
   });
 
-  it("leaves 358.3.a with no row while R38 is open (#815), and its three citers on 07-16 (#717)", () => {
+  it("leaves 358.3.a with no row, and the two citers #818 did not re-walk on 07-16 (#717, #815, #818)", () => {
     expect("358.3.a" in REREADS.core!).toBe(false);
     // 10-09 drops the skipped-as-impossible sentence and the Here to Help example, and new 355.17 reads such a play anew.
     expect(core(OLD).get("358.3.a")).toContain("On resolution, that game action will be skipped as it is an impossible instruction.");
     expect(core(NEW).get("358.3.a")).not.toContain("impossible instruction");
     expect(core(NEW).get("358.3.a")).toContain("the move instruction will be negated");
-    for (const id of ["here-to-help-warden-fizzle-still-played", "rell-magnetic-recurve-bow-per-attack", "karthus-glasc-mixologist-double-reanimate"]) {
+    // R38 = A (#815): 355.17 sends the unit to base, so no row; #818 re-walked here-to-help-warden-fizzle-still-played by hand at 10-09.
+    for (const id of ["rell-magnetic-recurve-bow-per-attack", "karthus-glasc-mixologist-double-reanimate"]) {
       const e = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries, JSON.stringify(e).includes("358.3.a")], id).toEqual([OLD, false, true]);
     }
