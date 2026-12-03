@@ -85,9 +85,9 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
     expect(text("dragons-rage-discipline-reflexive-double-kill").match(/\b3\d\d-3\d\d\b/g)).toEqual(["387-389", "387-389", "387-389"]);
   });
 
-  it("keeps on 07-16 the 5 citers that 751.1, other paragraphs or their own 07-16 words still pin, none by the ten (#721; #840 moved 763.1's)", () => {
+  it("keeps on 07-16 the 4 citers that 751.1, other paragraphs or their own 07-16 words still pin, none by the ten (#721; #840 moved 763.1's, #856 Mirror Image's)", () => {
     const left = [...new Set([...SAME, ...CHANGED].flatMap((id) => citersOn07(`core ${id}`)))].sort();
-    expect(left).toEqual(["karthus-sacred-shears-blade-draw", "mirror-image-reflection-atakhan-printed-cost", "mystic-reversal-charm-free-reaim", "noxian-guillotine-recurve-bow-delayed-kill", "rell-magnetic-recurve-bow-per-attack"]);
+    expect(left).toEqual(["karthus-sacred-shears-blade-draw", "mystic-reversal-charm-free-reaim", "noxian-guillotine-recurve-bow-delayed-kill", "rell-magnetic-recurve-bow-per-attack"]);
     for (const id of left) {
       const e: Entry = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);

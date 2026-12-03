@@ -9,14 +9,14 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BATTLEFIELD",
-      "note": "Fury unit, E5 P1 M5. 'When you hide a card, ready me. When you play a card from face down, deal 2 to an enemy unit.' The only card in the pool that pays for the ACT of hiding, which 421.1/421.2 make a Discretionary Action distinct from playing (811.1.c.1: 'Hide is not a subset of Play')."
+      "note": "Fury unit, E5 P1 M5. 'When you hide a card, ready me. When you play a card from face down, deal 2 to an enemy unit.' The only card in the pool that pays for the ACT of hiding, which Core 422.1/422.2 make a Discretionary Action distinct from playing (811.1.c.1: 'Hide is not a subset of Play')."
     },
     {
       "card": "SFD-121",
       "quantity": 3,
       "role": "engine",
       "zone": "BOARD",
-      "note": "Chaos unit, E3 M3. 'When you play a card from face down, play a Gold gear token exhausted.' Three separate permanents fire three times per flip. The Gold enters exhausted here: Renata Glasc, Industrialist is Order and cannot join a Fury/Chaos deck (103.1.b.4), so it readies at your Awaken (315.1.b)."
+      "note": "Chaos unit, E3 M3. 'When you play a card from face down, play a Gold gear token exhausted.' Three separate permanents fire three times per flip. The Gold enters exhausted here: Renata Glasc, Industrialist is Order and cannot join a Fury/Chaos deck (103.2.b.4), so it readies at your Awaken (315.1.b)."
     },
     {
       "card": "OGN-278",
@@ -33,18 +33,18 @@
   ],
   "prerequisites": {
     "easy": [
-      "Legend domains cover Fury and Chaos (103.1.b.4). Five do: OGN-251 Loose Cannon, OGS-017 Dark Child - Starter, SFD-185 Glorious Executioner, UNL-185 Bloodharbor Ripper, VEN-143 Master of Shadows.",
+      "Legend domains cover Fury and Chaos (103.2.b.4). Five do: OGN-251 Loose Cannon, OGS-017 Dark Child - Starter, SFD-185 Glorious Executioner, UNL-185 Bloodharbor Ripper, VEN-143 Master of Shadows.",
       "Cards with [Hidden] to cycle, and a battlefield you control to hide at."
     ],
     "notable": [
       "THE 'READY ME' IS THE STRONG HALF, NOT THE WEAK ONE, AND IT IS AN ORDERING TRICK. 144.2 makes exhausting the unit the COST of a Standard Move, and 811.1.b lets you hide 'on your turn during an Open State', which the Main Phase is. So: Standard Move Katarina to a battlefield (she exhausts), THEN hide a card, and the trigger readies her. She lands at a battlefield ready, the same turn, with no [Accelerate] and nothing extra paid. Issue #40 filed this as the weak half; the order is what makes it the strong one.",
-      "THE BURN IGNORES 811.1.d. 'Deal 2 to an enemy unit' is KATARINA'S triggered ability, not the flipped card's. 811.1.d.2 restricts 'a hidden spell or a play effect of a hidden permanent', and Katarina is neither, so the 2 damage can go to any enemy unit anywhere.",
+      "THE BURN IGNORES 811.1.d. 'Deal 2 to an enemy unit' is KATARINA'S triggered ability, not the flipped card's. 811.1.d: 'Some choices made while playing a card from facedown are restricted to the battlefield where it was hidden. A card cannot be played from facedown if it is a spell with no valid targets under these restrictions. See rule 355.6. Targeting for more information.' Katarina's trigger is not a choice made while playing the facedown card, so the 2 damage can go to any enemy unit anywhere.",
       "IT ARRIVES IN THE OPPONENT'S WINDOW. 811.6 gives a facedown card [Reaction], and 811.1.b opens the window 'beginning on the next turn' — which is the opponent's. Two flips there are 4 free damage at Reaction speed, on top of whatever the flipped cards do.",
-      "419.4.a.1 is the fine print: if the flipped card is countered, neither Katarina's second trigger nor the Brokers fire, because a play trigger waits for the card to resolve.",
+      "420.4.a.1 is the fine print: if the flipped card is countered, neither Katarina's second trigger nor the Brokers fire, because a play trigger waits for the card to resolve.",
       "The hide cost is 1 rainbow Power per card (811.1.b), so two hides a turn is 2 Power out. Fury/Chaos has no way to make hiding free — OGN-263 Swift Scout and OGN-264 Guerilla Warfare are both Mind/Chaos.",
-      "Battlefield entries: a player provides three battlefields and only one is used (485.4.a) — randomly in Duel (485.5) and Skirmish (487.5), chosen in Match (486.5) — and 103.4.c plus Tournament Rules 402.1 forbid bringing two of the same name, so there is no way to raise the odds.",
-      "A battlefield you provide starts UNCONTROLLED (190.1) and 190.6.d switches its text off while it has no Controller: \"If the battlefield has no Controller, 'you' refers to no one, and all such instructions are ignored.\" Walking a body there and establishing Control (466.5) is part of this entry's cost, and 811.1.b only lets you hide at a battlefield you control.",
-      "323.7 IS THE REAL PRICE OF HIDING. A Cleanup step 5 reads \"Remove all Hidden cards from all Battlefields that are not controlled by the same player and place them in their owner's Trash\", and 466.5.c repeats it the instant somebody establishes Control. Losing the battlefield does not put the hidden card on hold — it TRASHES it."
+      "Battlefield entries: a player provides three battlefields and only one is used (487.4.a) — randomly in Duel (487.5) and Skirmish (489.5), chosen in Match (488.5) — and 103.5.c plus Tournament Rules 402.1 forbid bringing two of the same name, so there is no way to raise the odds.",
+      "A battlefield you provide starts UNCONTROLLED (190.1) and 190.6.d switches its text off while it has no Controller: \"If the battlefield has no Controller, 'you' refers to no one, and all such instructions are ignored.\" Walking a body there and establishing Control (468.5) is part of this entry's cost, and 811.1.b only lets you hide at a battlefield you control.",
+      "323.6.a IS THE REAL PRICE OF HIDING. A Cleanup step 5 reads \"Remove all Hidden cards from all Battlefields that are not controlled by the same player and place them in their owner's Trash\", and 468.5.c repeats it the instant somebody establishes Control. Losing the battlefield does not put the hidden card on hold — it TRASHES it."
     ]
   },
   "steps": [
@@ -66,9 +66,9 @@
       "accessed": "2026-09-09"
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16"
+      "date": "2026-10-09"
     },
     {
       "title": "Hand walk 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md)",
@@ -77,7 +77,7 @@
       "quote": "144.2 makes exhausting the unit the cost of a Standard Move and 811.1.b lets you hide during an Open State on your turn. Move first, hide second, and 'When you hide a card, ready me' gives you a ready 5 Might body at a battlefield the turn it arrives."
     }
   ],
-  "rulesVersion": "2026-07-16",
+  "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md), issue #40 candidate 7. Card text verbatim from data/corpus_flat.txt. REWRITTEN from the #40 candidate on its central claim: #40 calls the 'ready me' half weak because readying a ready unit does nothing, and that is true only if you hide before you move. Move first (144.2 makes the exhaust the cost) and hide second, both inside the same Main Phase Open State (811.1.b), and the trigger buys a ready body at a battlefield on arrival. The burn's free targeting was checked against 811.1.d.2 word for word: it restricts a hidden spell or a hidden permanent's play effect, and Katarina's trigger is neither. Depends on no unruled reading."
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md), issue #40 candidate 7. Card text verbatim from data/corpus_flat.txt. REWRITTEN from the #40 candidate on its central claim: #40 calls the 'ready me' half weak because readying a ready unit does nothing, and that is true only if you hide before you move. Move first (144.2 makes the exhaust the cost) and hide second, both inside the same Main Phase Open State (811.1.b), and the trigger buys a ready body at a battlefield on arrival. The burn's free targeting was checked word for word against the targeting clause under 811.1.d: it restricts a hidden spell or a hidden permanent's play effect, and Katarina's trigger is neither. Depends on no unruled reading. [2026-12-03, #845: re-cited by hand to the 2026-10-09 rules (docs/phase0/walks/2026-12-03-811-1-d-2-split-recite.md). The second notable quoted a paraphrase of the earlier edition's targeting clause for a hidden spell or a hidden permanent's play effect, which is two clauses now; neither half names this burn. It cites their parent 811.1.d instead, quoted whole: the burn is Katarina's own trigger, not a choice made while playing the facedown card, so nothing in 811.1.d restricts where it goes. No step, count or class changed.]"
 }
