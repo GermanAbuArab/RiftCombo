@@ -30,7 +30,7 @@
       "quantity": 3,
       "role": "payoff",
       "zone": "HAND",
-      "note": "Order spell, E3, [Hidden]. 'Play a 2 Might Sand Soldier unit token. Then do this: You may pay 1 Order Power to ready it.' Flipped from hidden it costs 0 (811.1.b), 811.1.d.3 sends the token to the battlefield it was hidden at, and Renata makes it enter ready so the ready clause is never paid. Any card with [Hidden] feeds the Brokers; Guards! is the one that pays a body on top."
+      "note": "Order spell, E3, [Hidden]. 'Play a 2 Might Sand Soldier unit token. Then do this: You may pay 1 Order Power to ready it.' Flipped from hidden it costs 0 (811.1.b), 811.1.d.5 sends the token to the battlefield it was hidden at, and Renata makes it enter ready so the ready clause is never paid. Any card with [Hidden] feeds the Brokers; Guards! is the one that pays a body on top."
     }
   ],
   "needs": [],
@@ -46,12 +46,12 @@
       "Cards with [Hidden] in hand to feed the slots. Order/Chaos has 15 legal names (16 print [Hidden]; OGN-168 Fight or Flight is banned in constructed and 2v2)."
     ],
     "notable": [
-      "Battlefield entries: a player provides three battlefields and only one is used (485.4.a) — randomly in Duel (485.5) and Skirmish (487.5), chosen in Match (486.5) — and 103.4.c plus Tournament Rules 402.1 forbid bringing two of the same name, so there is no way to raise the odds. Bandle Tree and The Grand Plaza are both yours, so this entry and spiderling-swarm-grand-plaza cannot share a board.",
-      "A battlefield you provide starts UNCONTROLLED (190.1) and 190.6.d switches its text off while it has no Controller: \"If the battlefield has no Controller, 'you' refers to no one, and all such instructions are ignored.\" Walking a body there and establishing Control (466.5) is part of this entry's cost, and 811.1.b only lets you hide at a battlefield you control. Until you control the Tree there is no first slot either, let alone the additional one.",
-      "323.7 IS THE REAL PRICE OF HIDING. A Cleanup step 5 reads \"Remove all Hidden cards from all Battlefields that are not controlled by the same player and place them in their owner's Trash\", and 466.5.c repeats it the instant somebody establishes Control. Losing the battlefield does not put the hidden card on hold — it TRASHES it. Lose the Bandle Tree and both facedown cards go to the trash, so the engine does not merely stall — it eats two cards.",
-      "THE SCARCE RESOURCE IS THE CARD, NOT THE SLOT. Every flip consumes one card with [Hidden]; 811.1.b's \"Beginning on the next turn\" caps flips at the number of slots you control, and there are only two battlefields on the table in a Duel (485.4). The engine runs while [Hidden] cards last — it is not perpetual, and that is why it is not INFINITE.",
+      "Battlefield entries: a player provides three battlefields and only one is used (487.4.a) — randomly in Duel (487.5) and Skirmish (489.5), chosen in Match (488.5) — and 103.5.c plus Tournament Rules 402.1 forbid bringing two of the same name, so there is no way to raise the odds. Bandle Tree and The Grand Plaza are both yours, so this entry and spiderling-swarm-grand-plaza cannot share a board.",
+      "A battlefield you provide starts UNCONTROLLED (190.1) and 190.6.d switches its text off while it has no Controller: \"If the battlefield has no Controller, 'you' refers to no one, and all such instructions are ignored.\" Walking a body there and establishing Control (468.5) is part of this entry's cost, and 811.1.b only lets you hide at a battlefield you control. Until you control the Tree there is no first slot either, let alone the additional one.",
+      "323.6.a IS THE REAL PRICE OF HIDING. A Cleanup step 5 reads \"Remove all Hidden cards from all Battlefields that are not controlled by the same player and place them in their owner's Trash\", and 468.5.c repeats it the instant somebody establishes Control. Losing the battlefield does not put the hidden card on hold — it TRASHES it. Lose the Bandle Tree and both facedown cards go to the trash, so the engine does not merely stall — it eats two cards.",
+      "THE SCARCE RESOURCE IS THE CARD, NOT THE SLOT. Every flip consumes one card with [Hidden]; 811.1.b's \"Beginning on the next turn\" caps flips at the number of slots you control, and there are only two battlefields on the table in a Duel (487.4). The engine runs while [Hidden] cards last — it is not perpetual, and that is why it is not INFINITE.",
       "THE FLIP CAN LAND ON THE OPPONENT'S TURN. 811.1.b opens the window \"beginning on the next turn\" and 811.6 gives the facedown card [Reaction], so you do not have to wait for your own turn. With Renata the Gold enters ready either way, so this just moves the Power a turn earlier, into the opponent's window.",
-      "419.4.a is the fine print: a trigger on playing a card fires \"when the act of playing the card has been completed by the resolution of the card\", and 419.4.a.1 kills it outright if the flipped card is countered. No Gold from a countered flip.",
+      "Core 420.4.a is the fine print: a trigger on playing a card fires \"when the act of playing the card has been completed by the resolution of the card\", and 420.4.a.1 kills it outright if the flipped card is countered. No Gold from a countered flip.",
       "Neighbouring values, written out: 1 Broker nets 0 per turn (2 Gold for 2 hides — the engine only pays for itself), 2 Brokers net +2, 3 Brokers net +4, and 3 Brokers on 3 slots (the enemy battlefield conquered too) net +6."
     ]
   },
@@ -74,9 +74,9 @@
       "accessed": "2026-09-09"
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16"
+      "date": "2026-10-09"
     },
     {
       "title": "Hand walk 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md)",
@@ -85,7 +85,7 @@
       "quote": "The scarce resource of this lens is the card with [Hidden] in hand, not the slot: every flip consumes one, and Order/Chaos has 15 legal names once OGN-168 Fight or Flight is removed as banned."
     }
   ],
-  "rulesVersion": "2026-07-16",
+  "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md), issue #40 candidate 1. Card text verbatim from data/corpus_flat.txt. REWRITTEN from the #40 candidate in three places: (1) the ceiling is the [Hidden] card count, not the slot count — #40 wrote the cycle as a perpetual steady state and it is not; (2) the flip can be taken on the opponent's turn (811.1.b + 811.6), which #40 never says; (3) Bandle Tree and The Grand Plaza exclude each other by 485.4.a, so this entry and spiderling-swarm-grand-plaza are alternatives. Stands on R25 = A only, already ruled. Distinct from treasure-hunter-industrialist-gold and yeti-brambleback-renata-gold, which share Renata but make their Gold off a move and off a conquer respectively."
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md), issue #40 candidate 1. Card text verbatim from data/corpus_flat.txt. REWRITTEN from the #40 candidate in three places: (1) the ceiling is the [Hidden] card count, not the slot count — #40 wrote the cycle as a perpetual steady state and it is not; (2) the flip can be taken on the opponent's turn (811.1.b + 811.6), which #40 never says; (3) Bandle Tree and The Grand Plaza exclude each other by 487.4.a, so this entry and spiderling-swarm-grand-plaza are alternatives. Stands on R25 = A only, already ruled. Distinct from treasure-hunter-industrialist-gold and yeti-brambleback-renata-gold, which share Renata but make their Gold off a move and off a conquer respectively."
 }

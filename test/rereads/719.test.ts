@@ -63,13 +63,14 @@ describe("Ten reworded Core paragraphs, 411.1 to 444.2, re-read (#719)", () => {
       expect(moved.some((s) => s.includes(now)), now).toBe(true);
   });
 
-  it("keeps on 07-16 the 10 citers that other paragraphs or their own 07-16 words still pin, none by the ten (#719)", () => {
+  it("keeps on 07-16 the 9 citers that other paragraphs or their own 07-16 words still pin, none by the ten (#719)", () => {
     // 21 at #719; #718 moved eight of them, whose last pins were its own paragraphs (811.x, 805.2.b, 817.1.b),
     // and #845 one more, katarina-lotus-trap-sudden-storm-board-cap, re-cited to 811.1.d.2's spell half.
     // #859 moved two more, crumbling-sands-decree-of-focus-conditional-reactions and swain-svellsongur-conquer-burst,
-    // whose last pin was a 07-16 date in their prose.
+    // whose last pin was a 07-16 date in their prose. #858 moved gardens-becoming-wuju-xp-faucet, whose
+    // last pin was 411.1 in a sentence that named neither book: it is Core 411.1 now.
     const left = [...new Set(Object.keys(TO).flatMap((id) => citersOn07(`core ${id}`)))].sort();
-    expect(left).toEqual(["ava-achiever-temporal-breach-trove-golem", "dark-child-abandon-guaranteed-counter", "dazzling-aurora-elder-dragon", "gardens-becoming-wuju-xp-faucet", "gemcraft-seer-nocturne-vision-replacement-deploy", "here-to-help-warden-fizzle-still-played", "minah-ride-the-wind-mutual-discard", "rell-magnetic-recurve-bow-per-attack", "teemo-strategist-swift-scout-hidden-flood", "undercover-agent-karthus-empty-hand-draw"]);
+    expect(left).toEqual(["ava-achiever-temporal-breach-trove-golem", "dark-child-abandon-guaranteed-counter", "dazzling-aurora-elder-dragon", "gemcraft-seer-nocturne-vision-replacement-deploy", "here-to-help-warden-fizzle-still-played", "minah-ride-the-wind-mutual-discard", "rell-magnetic-recurve-bow-per-attack", "teemo-strategist-swift-scout-hidden-flood", "undercover-agent-karthus-empty-hand-draw"]);
     for (const id of left) {
       const e: Entry = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
