@@ -29,11 +29,13 @@ describe("Tournament 402.1, re-read, and 505.2, re-read once each loop was re-wa
     expect([...row.ids, "lux-infinite-power"].sort()).toEqual([...citers].sort());
   });
 
-  it("keeps on 07-16 an entry whose hand-walk quote prints a re-read paragraph's 07-16 words (#716)", () => {
-    // The walk is quoted as written, so its "that battlefield" cannot become 10-09 190.3.a.1's "that Battlefield".
+  it("moves an entry whose hand-walk quote printed a re-read paragraph's 07-16 words once the rule left the walk's quote (#716, #861)", () => {
+    // The walk is quoted as written, so its "that battlefield" could not become 10-09 190.3.a.1's "that Battlefield".
+    // #861 moved the rule sentence to the entry's Riot source, which the remap rewords, and left the walk its own sentence.
     const e = byId("karthus-machine-evangel-renata-plaza") as Entry & { sources: { kind: string; quote?: string }[] };
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
-    expect(e.sources.some((s) => s.kind === "manual-walk" && s.quote?.includes("if that battlefield is not already Contested"))).toBe(true);
-    expect(pinsOf(e.id)).toContain(".sources[2].quote quotes core 190.3.a.1 in its 2026-07-16 words");
+    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([NEW, true]);
+    expect(e.sources.filter((s) => s.quote?.includes("not already Contested")).map((s) => s.kind)).toEqual(["riot"]);
+    expect(e.sources.find((s) => s.kind === "riot")!.quote).toContain("if that Battlefield is not already Contested");
+    expect(e.sources.find((s) => s.kind === "manual-walk")!.quote).toBe("With the Plaza already yours the nine Recruits walk in without opening a Showdown.");
   });
 });

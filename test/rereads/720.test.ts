@@ -59,18 +59,17 @@ describe("466.3.c, 472, 457.1, 489.8.b, 468, 468.1 and 476: five re-read, 468 an
     expect((byId("baron-pit-illaoi-third-battlefield-holds") as Entry & { sources: { quote?: string }[] }).sources.map((s) => s.quote)).toContain(core(NEW).get("473.1"));
   });
 
-  it("keeps on 07-16 an entry whose own words print 457.1 or 489.8.b in its 07-16 form, the rows' `was` (#720)", () => {
+  it("moves the entries whose own words printed 457.1 or 489.8.b in its 07-16 form, the rows' `was`, once #861 put them in the 10-09 words (#720, #861)", () => {
     const was = (id: string) => new RegExp((REREADS.core![id]! as Row & { was: string }).was);
-    for (const [id, num, at] of [
-      ["card-sharp-renata-industrialist-gold-asymmetry", "457.1", 5],
-      ["conscription-signpost-empty-garrison", "489.8.b", 5],
-      ["vex-apathetic-gloomist-play-tax", "489.8.b", 5],
-      ["renata-time-warp-ekko-refresh", "489.8.b", 11],
+    for (const [id, num, to, at] of [
+      ["card-sharp-renata-industrialist-gold-asymmetry", "457.1", "459.1", 5],
+      ["conscription-signpost-empty-garrison", "489.8.b", "491.8.b.1", 5],
+      ["vex-apathetic-gloomist-play-tax", "489.8.b", "491.8.b.1", 5],
+      ["renata-time-warp-ekko-refresh", "489.8.b", "491.8.b.1", 11],
     ] as const) {
       const e = byId(id) as Entry & { prerequisites: { notable: string[] } };
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-      expect(was(num).test(e.prerequisites.notable[at]!), id).toBe(true);
-      expect(pinsOf(id), id).toContain(`.prerequisites.notable[${at}] prints core ${num} in its 2026-07-16 form`);
+      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([NEW, true]);
+      expect([was(num).test(e.prerequisites.notable[at]!), e.prerequisites.notable[at]!.includes(to)], id).toEqual([false, true]);
     }
     // The 10-09 words do not match it, so a quote reworded by the move does not pin.
     expect(was("457.1").test(core(NEW).get("459.1")!)).toBe(false);

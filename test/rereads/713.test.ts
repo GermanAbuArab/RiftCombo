@@ -30,9 +30,12 @@ describe("190.3.a and 190.3.a.1, re-read (#713)", () => {
     expect(curly).toContain(now);
   });
 
-  it("keeps on 07-16 an entry that prints part of 190.3.a.1 in its 07-16 words (#713)", () => {
+  it("moves an entry that printed part of 190.3.a.1 in its 07-16 words once #861 put them in the 10-09 words (#713, #861)", () => {
+    // It printed "that battlefield", which held it on 07-16; 10-09 capitalises "that Battlefield".
     const e = byId("on-the-hunt-yasuo-triple-third-move");
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
-    expect(JSON.stringify(e)).toContain("190.3.a.1 applies Contested only 'if that battlefield is not already Contested");
+    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([NEW, true]);
+    expect(JSON.stringify(e)).toContain("190.3.a.1 applies Contested only 'if that Battlefield is not already Contested");
+    expect(core(NEW).get("190.3.a.1")).toContain("if that Battlefield is not already Contested");
+    expect(ledgerFaults(e, ledger.entries[e.id]!)).toEqual([]);
   });
 });

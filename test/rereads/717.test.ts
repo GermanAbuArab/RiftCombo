@@ -43,11 +43,11 @@ describe("351 to 359: thirteen re-read, 358.3.a left open (#717)", () => {
     }
   });
 
-  it("keeps on 07-16 an entry whose own words print 359.3.e.11 in its 07-16 form, the row's `was` (#717)", () => {
+  it("moves an entry whose own words printed 359.3.e.11 in its 07-16 form once #861 said negated, the 10-09 word (#717, #861)", () => {
     const e = byId("undercover-agent-karthus-empty-hand-draw") as Entry & { name: string };
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
-    expect(new RegExp((REREADS.core!["359.3.e.11"]! as Row & { was: string }).was).test(e.name)).toBe(true);
-    // Its other reasons (core 422.4 reworded, at #717) are another batch's to lift (#807).
-    expect(pinsOf(e.id)).toContain(".name prints core 359.3.e.11 in its 2026-07-16 form");
+    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([NEW, true]);
+    const was = new RegExp((REREADS.core!["359.3.e.11"]! as Row & { was: string }).was);
+    expect([was.test(e.name), e.name]).toEqual([false, expect.stringContaining("an empty hand negates it")]);
+    expect([was.test(core(OLD).get("359.3.e.11")!), was.test(core(NEW).get("359.3.e.11")!)]).toEqual([true, false]);
   });
 });

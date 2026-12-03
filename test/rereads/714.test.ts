@@ -13,7 +13,8 @@ describe("204.1 to 204.3.b and 206, re-read (#714)", () => {
     expect(core(OLD).get("356.2.a.1")).toContain(`Example: A unit has the passive ability "As an additional cost to play me, kill a friendly unit."`);
     // #714 moved neither of the two citers: each was held by another paragraph. One still held stays on
     // 07-16 with its reasons; one a later re-read freed carries these numbers in its ledger row
-    // (academy, when #717 re-read 359.3.f.2). Which is which is read from the data (#807).
+    // (academy, when #717 re-read 359.3.f.2; katarina, when #861 put its 204.2 quote in the 10-09 words).
+    // Which is which is read from the data (#807).
     const nums = ["204.1", "204.2", "204.2.a"];
     const held = [...new Set(nums.flatMap((n) => citersOn07(`core ${n}`)))];
     const moved = Object.keys(ledger.entries).filter((id) => nums.some((n) => ledger.entries[id]!.refs[n]));
@@ -69,12 +70,14 @@ describe("204.1 to 204.3.b and 206, re-read (#714)", () => {
     expect(core(OLD).get("206")).toContain("a Reflection token that is currently a copy of Noxus Hopeful");
   });
 
-  it("keeps on 07-16 an entry that prints 204.2 in its 07-16 words (#714)", () => {
-    for (const [id, path, num] of [["katarina-pyke-dockside-additional-cost-survives", ".sources[1].quote", "204.2"]] as const) {
-      const e = byId(id);
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-      expect(pinsOf(id), id).toContain(`${path} prints core ${num} in its ${OLD} form`);
-    }
+  it("moves the entries that printed 206 or 204.2 in its 07-16 words once their words were 10-09's (#714, #859, #861)", () => {
+    // katarina-pyke-dockside-additional-cost-survives quoted 204.2's "spell or ability" in its Riot source; #861 put it in
+    // 10-09's "card or ability", and the remap moved it.
+    const kat = byId("katarina-pyke-dockside-additional-cost-survives") as Entry & { sources: { quote?: string }[] };
+    expect([kat.rulesVersion, kat.id in ledger.entries]).toEqual([NEW, true]);
+    expect(kat.sources[1]!.quote).toContain("the base cost of the card or ability");
+    expect(core(NEW).get("204.2")).toContain("the base cost of the card or ability");
+    expect(ledgerFaults(kat, ledger.entries[kat.id]!)).toEqual([]);
     // helm-empowered-spell-tax printed 206 in its 07-16 words too; #859 put its notable in 206's 10-09 words, and the remap moved it.
     const helm = byId("helm-empowered-spell-tax") as Entry & { prerequisites: { notable: string[] } };
     expect([helm.rulesVersion, helm.id in ledger.entries]).toEqual([NEW, true]);

@@ -85,9 +85,9 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
     expect(text("dragons-rage-discipline-reflexive-double-kill").match(/\b3\d\d-3\d\d\b/g)).toEqual(["387-389", "387-389", "387-389"]);
   });
 
-  it("keeps on 07-16 the 3 citers that other paragraphs or their own 07-16 words still pin, none by the ten (#721; #840 moved 763.1's, #856 Mirror Image's, #839 re-walked 751.1's)", () => {
+  it("keeps on 07-16 the 2 citers that other paragraphs still pin, none by the ten (#721; #840 moved 763.1's, #856 Mirror Image's, #839 re-walked 751.1's, #861 158.2's)", () => {
     const left = [...new Set([...SAME, ...CHANGED].flatMap((id) => citersOn07(`core ${id}`)))].sort();
-    expect(left).toEqual(["karthus-sacred-shears-blade-draw", "noxian-guillotine-recurve-bow-delayed-kill", "rell-magnetic-recurve-bow-per-attack"]);
+    expect(left).toEqual(["karthus-sacred-shears-blade-draw", "rell-magnetic-recurve-bow-per-attack"]);
     for (const id of left) {
       const e: Entry = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
@@ -95,11 +95,13 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
     }
     // 751.1's one citer is outside the remap: re-walked on 10-09 by hand (#839), so nothing pins it.
     expect([byId("mystic-reversal-charm-free-reaim").walkedVersion, pinsOf("mystic-reversal-charm-free-reaim")]).toEqual([NEW, undefined]);
-    // Its own words say 158.2 ignores the delayed kill, the row's `was`: on 10-09 it is negated.
+    // Its own words said 158.2 ignores the delayed kill, the row's `was`: on 10-09 it is negated, the word
+    // #861 gave those three strings and its two quotes of 158.2's example, and the remap moved it.
     const was = (REREADS.core!["158.2"]! as Row & { was?: string }).was;
     expect(was).toBe("(?:is|then) ignored");
     const noxian = byId("noxian-guillotine-recurve-bow-delayed-kill") as Entry & { prerequisites: { notable: string[] }; steps: string[]; notes: string };
-    expect([noxian.prerequisites.notable[7], noxian.steps[5], noxian.notes].map((s) => typeof s === "string" && new RegExp(was!).test(s))).toEqual([true, true, true]);
-    expect(pinsOf("noxian-guillotine-recurve-bow-delayed-kill")).toEqual([".prerequisites.notable[7] prints core 158.2 in its 2026-07-16 form", ".steps[5] prints core 158.2 in its 2026-07-16 form", ".notes prints core 158.2 in its 2026-07-16 form"]);
+    expect([noxian.rulesVersion, noxian.id in ledger.entries]).toEqual([NEW, true]);
+    expect(strings(noxian).filter((s) => new RegExp(was!).test(s))).toEqual([]);
+    expect([noxian.prerequisites.notable[7], noxian.steps[5], noxian.notes].map((s) => /(?:is|then) negated/.test(s!))).toEqual([true, true, true]);
   }, BUDGET_MS); // the first remap read (remapRows, ~2.4 s CPU alone) timed out at vitest's 5 s default at load 49 on the tower (#719)
 });
