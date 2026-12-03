@@ -468,9 +468,15 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
   it("keeps on 07-16 an entry that prints 355.7 in its 07-16 words next to the number (#658)", () => {
     const near = new RegExp(String.raw`355\.7(?![0-9a-z]|\.[0-9a-z])[^]{0,120}?(?:${(REREADS.core!["355.7"]! as Row & { was: string }).was})`);
     const strings = (n: unknown): string[] => (typeof n === "string" ? [n] : n && typeof n === "object" ? Object.values(n).flatMap(strings) : []);
+    const old = "355.7: 'When a card Chooses one or more specific Game Objects to affect, it is Targeted'";
+    expect(near.test(old)).toBe(true);
+    expect(plan({ id: "x", rulesVersion: OLD, notes: old }).pins).toContain(`.notes prints core 355.7 in its ${OLD} form`);
+    // The two entries that printed it so, blade-dancer-caitlyn-choose-ready and jae-medarda-repulse-counter-that-pays-for-itself,
+    // print 10-09's "Game Objects, Players, or Zones to affect, they are Targeted" since #861, and moved.
     for (const id of ["blade-dancer-caitlyn-choose-ready", "jae-medarda-repulse-counter-that-pays-for-itself"]) {
       const e = combos.combos.find((x) => x.id === id)!;
-      expect([e.rulesVersion, id in ledger.entries, strings(e).some((s) => near.test(s))], id).toEqual([OLD, false, true]);
+      expect([e.rulesVersion, id in ledger.entries, strings(e).some((s) => near.test(s))], id).toEqual([NEW, true, false]);
+      expect(JSON.stringify(e), id).toContain("Game Objects, Players, or Zones to affect, they are Targeted");
     }
   });
 
@@ -560,12 +566,16 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
   });
 
   it("keeps on 07-16 every entry that states 464.2.d's task, before the number or after it (#659)", () => {
-    const form = combos.combos.filter((e) => pinsOf(e.id)?.some((p) => p.endsWith("prints core 464.2.d in its 2026-07-16 form")));
-    expect(form.map((e) => e.id)).toEqual(["leona-zealot-stun-lethal-spread", "possession-action-defender-flip", "radiant-dawn-stun-buff-free-glory"]);
+    for (const notes of ["the Attacker takes Focus at 464.2.d.", "464.2.d giving the Attacker Focus."])
+      expect(plan({ id: "x", rulesVersion: OLD, notes }).pins, notes).toContain(`.notes prints core 464.2.d in its ${OLD} form`);
+    expect(combos.combos.filter((e) => pinsOf(e.id)?.some((p) => p.endsWith(`prints core 464.2.d in its ${OLD} form`)))).toEqual([]);
+    // The three that stated it, leona-zealot-stun-lethal-spread, possession-action-defender-flip and
+    // radiant-dawn-stun-buff-free-glory, say since #861 that the attacking player gains Focus as the showdown
+    // begins, which is 466.2.c.1.a, the paragraph the row moves 464.2.d to.
     const e = combos.combos.find((x) => x.id === "radiant-dawn-stun-buff-free-glory")! as Entry & { steps: string[] };
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
-    expect(e.steps[1]).toContain("the Attacker takes Focus at 464.2.d");
-    expect(pinsOf(e.id)).toContain(".steps[1] prints core 464.2.d in its 2026-07-16 form");
+    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([NEW, true]);
+    expect(e.steps[1]).toContain("the attacking player, who gained Focus as the showdown began (466.2.c.1.a), passes it to you");
+    for (const id of ["leona-zealot-stun-lethal-spread", "possession-action-defender-flip"]) expect(combos.combos.find((x) => x.id === id)!.rulesVersion, id).toBe(NEW);
   });
 });
 
