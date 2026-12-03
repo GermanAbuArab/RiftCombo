@@ -279,7 +279,7 @@ describe("a moved entry cites a paragraph new in 2026-10-09 only where it is dec
     const want: Record<string, Record<string, [string, string]>> = {};
     // An entry still on 07-16 has no row until it moves; the block below checks those (#816).
     for (const b of BOOKS) for (const [n, d] of Object.entries(CITES_NEW[b] ?? {})) for (const who of d.ids) if (who in ledger.entries) (want[who] ??= {})[n] = [b, d.as];
-    const got =Object.fromEntries(Object.entries(ledger.entries).filter(([, r]) => r.added).map(([who, r]) => [who, r.added!]));
+    const got = Object.fromEntries(Object.entries(ledger.entries).filter(([, r]) => r.added).map(([who, r]) => [who, r.added!]));
     expect(got).toEqual(want);
     expect(Object.keys(want).filter((who) => !Object.keys(want[who]!).every((n) => cites(byId.get(who)!, n)))).toEqual([]);
   });
