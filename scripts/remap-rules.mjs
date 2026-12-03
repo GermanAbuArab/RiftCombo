@@ -72,7 +72,8 @@ db.combos = db.combos.map((e0) => {
 });
 
 // Paragraphs new in 10-09 that a moved entry may cite (CITE_NEW, #804): their own field of the row,
-// rebuilt on every run, never in `refs`, whose hashes are 07-16 text.
+// rebuilt on every run, never in `refs`, whose hashes are 07-16 text. An entry still on FROM that
+// cites one ahead of its move (#816) has no row yet: its row gets it when it moves.
 for (const row of Object.values(LEDGER.entries)) delete row.added;
 for (const book of BOOKS)
   for (const [num, { as, by, ids }] of Object.entries(CITE_NEW[book])) {
@@ -80,6 +81,7 @@ for (const book of BOOKS)
     if (!newText[book].has(num) || hash(newText[book].get(num)) !== as) throw new Error(`CITE_NEW ${book} ${num} (${by}) was read on another text than ${TO} ${num}`);
     for (const id of ids) {
       const row = LEDGER.entries[id];
+      if (!row && db.combos.some((e) => e.id === id && e.rulesVersion === FROM)) continue;
       if (!row) throw new Error(`CITE_NEW ${book} ${num} (${by}) names ${id}, which has no ledger row`);
       (row.added ??= {})[num] = [book, as];
     }

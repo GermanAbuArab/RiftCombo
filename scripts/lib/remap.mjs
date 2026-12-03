@@ -2,7 +2,7 @@
 // and by the readers that need its verdicts without writing anything (#807): `pinnedEntries()` for the
 // tests that used to read the pinned list out of the remap record, and scripts/citers.mjs. The rules
 // and reasons are in scripts/remap-rules.mjs's header.
-import { citations, fates, hash, legs, parseText, EDITIONS, BOOKS, REF, REREAD, HELD_ON_OLD } from "../rules-editions.mjs";
+import { citations, fates, hash, legs, parseText, EDITIONS, BOOKS, REF, REREAD, HELD_ON_OLD, CITE_NEW } from "../rules-editions.mjs";
 import { loadCombos } from "./combos.mjs";
 import fs from "node:fs";
 
@@ -159,6 +159,9 @@ export function plan(entry) {
       else if (sec.to !== c.tok) edits.push({ path: c.path, at: c.at, len: c.tok.length, from: c.tok, to: sec.to });
       continue;
     }
+    // A paragraph new in 10-09 the entry is declared to cite ahead of its move (CITE_NEW, #816) is no
+    // 07-16 citation: its ledger row gets it as `added` when the entry moves.
+    if (c.kind === "ref" && BOOKS.some((b) => CITE_NEW[b][c.tok]?.ids.includes(entry.id))) continue;
     ({ book, guessed, pin } = bookOf(c, entry));
     if (pin) pins.add(pin);
     if (!book) {

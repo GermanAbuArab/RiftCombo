@@ -123,9 +123,10 @@ export const REREAD = Object.fromEntries(BOOKS.map((b) => [b, readRereads(b)]));
  * numbers each carry the hash of the 07-16 text they meant (the ledger's `refs`), and a new paragraph
  * has none, so a citation of one is red by design (#698). A row here declares it, per book and 10-09
  * number: the hash of its 10-09 text (`as`; a changed extraction voids it), the issue that reads it
- * (`by`) and the moved entries allowed to cite it (`ids`). scripts/remap-rules.mjs writes each into
- * those entries' ledger rows as `added`, apart from `refs`; test/rule-refs.test.ts accepts the citation
- * only when the hash holds and the number has no paragraph in 07-16.
+ * (`by`) and the entries allowed to cite it (`ids`): moved ones, or ones still on 07-16 that cite it
+ * ahead of their move (#816). scripts/remap-rules.mjs writes each into those entries' ledger rows as
+ * `added`, apart from `refs`, an entry still on 07-16 getting it when it moves; test/rule-refs.test.ts
+ * accepts the citation only when the hash holds and the number has no paragraph in 07-16.
  */
 export const CITE_NEW = {
   core: {
@@ -136,6 +137,14 @@ export const CITE_NEW = {
       as: "cba02da566257806",
       by: "#804",
       ids: ["gutter-palace-reaction-dials", "jinx-rebel-unlicensed-armory-repeatable-shield", "vex-mocking-blast-cone-drag-and-tank", "master-yi-unstoppable-gardens-level-ladder", "udyr-wildman-pit-rookie-modes", "void-drone-sarcophagus-zone-discount", "flash-gem-jammer-move-both-ways"],
+    },
+    // 355.17.a's two examples finalize a Dune Drake, a unit with no [Reaction], as Here to Help
+    // resolves, which carries the point 07-16 358.3.a's deleted Here to Help example made for these
+    // two. Both are still on 07-16 (358.3.a), so they cite it ahead of their move (#816).
+    "355.17.a": {
+      as: "0615f688c46b6d88",
+      by: "#816",
+      ids: ["rell-magnetic-recurve-bow-per-attack", "karthus-glasc-mixologist-double-reanimate"],
     },
     // 355.17.b makes a play restriction binding at Finalization and takes Perched Grimwyrm as its own
     // example; 07-16 has no such paragraph. The Grimwyrm entry plays it only to a battlefield conquered
@@ -423,7 +432,11 @@ export function catalogueText() {
   };
   const born = bornOnNew(db, ledger);
   db.combos = db.combos.map((e) => {
-    if (e.rulesVersion === OLD) return e;
+    if (e.rulesVersion === OLD) {
+      // A paragraph new in 10-09 it cites ahead of its move (CITE_NEW, #816) is no 07-16 rule.
+      const ahead = BOOKS.flatMap((b) => Object.entries(CITE_NEW[b]).filter(([, d]) => d.ids.includes(e.id)).map(([num]) => [num, `=${num}`]));
+      return ahead.length ? back(e, new Map(ahead), "") : e;
+    }
     if (e.walkedVersion === NEW || born.has(e.id)) return rewalked(e);
     const row = ledger[e.id];
     if (!row) throw new Error(`${e.id} is on ${e.rulesVersion} with no row in the ledger`);
