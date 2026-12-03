@@ -211,9 +211,13 @@ one Rearguard.
 **The clock's baseline is a turn late here.** `node scripts/adversarial-check.mjs --price OGN-010:2`
 prints `price OGN-010x2: all T2, last unit T2, unitLast false, pays T2, income 0`: the clock itself
 lands two Rearguards ready by T2. Its baseline still says *"Everything else is turn 6"*, because it
-counts only Energy-1 bodies. The pool's [Accelerate] units at Energy 3 or less, the most T2's four
-runes pay with the extra Energy and one Power, are Fury `OGN-010 Legion Rearguard` (E2), Chaos
-`UNL-127 Mister Root` (E2) and Mind `UNL-082 Lillia, Fae Fawn` (E3), and none in Order or Calm. Every
+counts only Energy-1 bodies. The units with their own [Accelerate] at Energy 3 or less, which T2's four runes
+pay (Energy by exhausting, the Power by recycling, 164.2.a/b), are ten (`data/cards.json`, type
+`unit`, an `[Accelerate]` keyword line, Energy 3 or less): Fury `OGN-010 Legion Rearguard` (E2),
+`RAD-008 War Scout`, `SFD-029 Rek'Sai, Breacher`, `UNL-006 Sharkling` and `OGN-030 Jinx,
+Demolitionist` (E3); Chaos `UNL-127 Mister Root` (E2) and `RAD-105 Reckless Innovator` (E3); Mind
+`UNL-082 Lillia, Fae Fawn` (E3), its only one; Body `OGN-150 Kraken Hunter` and `UNL-115 Nilah,
+Joyful Ascetic` (E3); none in Order or Calm. Every
 pair the coverage table prices at T6 (chaos/fury, chaos/mind, chaos/order, fury/mind, fury/order,
 mind/order) holds Fury, Chaos or Mind, so **each one's free curve is T5 by hand**. Body and Calm stay
 at T5: a turn-1 Conquer would need an Energy-1 unit with [Accelerate], and the pool has none.
