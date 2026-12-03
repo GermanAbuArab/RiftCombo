@@ -28,7 +28,9 @@ describe("Here to Help into a Mageseeker Warden re-walked on 10-09 under R38 = A
     for (const gone of ["fizzle", "no unit is played", "358.3.a"]) expect(said, gone).not.toContain(gone);
     expect(e.name).toContain("355.17");
     expect(e.steps.find((s) => s.includes("Mageseeker Warden"))).toMatch(/355\.17 mandatory requirements.*355\.17\.b restriction.*base/);
-    expect(e.steps.find((s) => s.includes("SFD-012 Battering Ram"))).toMatch(/from 5 to 3.*from 5 to 1/);
+    // The unit is a card played, so a copy that resolves with a unit is two; one that never resolves is one (355.18).
+    expect(e.steps.find((s) => s.includes("420.4.b"))).toMatch(/unit is a card played \(420\.3, 420\.3\.b\).*two cards played this turn for each Here to Help whose controller chooses a unit.*355\.18.*countered.*is one card/);
+    expect(e.steps.find((s) => s.includes("SFD-012 Battering Ram"))).toMatch(/one Here to Help with its unit takes it from 5 to 3, and two with their units take it from 5 to 1/);
   });
 
   it("keeps 358.3.a with no row, its stub naming the re-walk", () => {

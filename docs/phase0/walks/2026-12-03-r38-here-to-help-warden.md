@@ -79,7 +79,7 @@ The hidden copy adds 811.1.d.5's requirement. Is that "must" a mandatory require
 
 10-09 358.3.a does not change this. It says a prevention effect does not stop the card being played or finalized. The Warden prevents no action here, because base is open, so the instruction is performed.
 
-**`steps[4]`, the card count.** Is the unit itself a card played? 420.3 says game effects *"may result in cards being Played as part of their resolution"*, and 420.3.b says *"Treat all steps of Play as normal"*. Here to Help's "You may play a unit from hand" is such an effect, so the unit is played and finalized like any card played from hand, and 420.4.b counts it. Here to Help is finalized too, whatever happens to its unit. So each Here to Help whose controller chooses a unit is **two** cards played this turn, with or without the Warden. A Here to Help that chooses no unit ("You may") is one. A unit that fails to finalize (Perched Grimwyrm under the Warden) is not counted, so that copy is one.
+**`steps[4]`, the card count.** Is the unit itself a card played? 420.3 says game effects *"may result in cards being Played as part of their resolution"*, and 420.3.b says *"Treat all steps of Play as normal"*. Here to Help's "You may play a unit from hand" is such an effect, so the unit is played and finalized like any card played from hand, and 420.4.b counts it. Here to Help is finalized too, whatever happens to its unit. So each Here to Help whose controller chooses a unit is **two** cards played this turn, with or without the Warden. A Here to Help that chooses no unit ("You may") is one. So is a countered Here to Help: it was finalized, so 420.4.b counts it, but 355.18 says *"If a spell or ability requires one or more players to make choices that are not outlined in this section, they are made on resolution."*, and a countered card never resolves, so no unit is chosen or played. A unit that fails to finalize (Perched Grimwyrm under the Warden) is not counted, so that copy is one.
 
 **`steps[5]`, Battering Ram.** The count under A:
 
@@ -113,7 +113,7 @@ One limit on "two hidden copies". 107.3.c: *"Cards can only be placed in or occu
 | 464.2.c.3.a | 466.2.c.3.a | `steps[2]`, `prerequisites.notable[6]` |
 | 485.4 | 487.4 | `prerequisites.easy[2]`, `steps[0]` |
 
-New citations: 107.3.c, 190.4.a, 355.17, 355.17.a, 355.17.b, 356.1.b, 420.3, 420.3.b and 811.1.d.5.
+New citations: 107.3.c, 190.4.a, 355.17, 355.17.a, 355.17.b, 355.18, 356.1.b, 420.3, 420.3.b and 811.1.d.5.
 
 The two legend and Signature claims were re-measured over `data/cards.json`: the Fury/Body Champion Legends are
 OGN-249 / OGN-300 Relentless Storm, SFD-183 / SFD-241 Purifier, UNL-183 / UNL-227 Pridestalker and VEN-141 / VEN-190
@@ -139,12 +139,13 @@ come from this walk (#708). The id is kept; the old name is in a dated note. Wha
 - `steps[2]`: 811.1.d.5 places the unit at the battlefield where Here to Help was hidden, and the unit's cost is
   stated: Energy less 3, not below 0, plus Power.
 - `steps[3]`: R38 = A. The unit goes to base; Perched Grimwyrm is named as the unit that fails to finalize instead.
-- `steps[4]`: 420.3 and 420.3.b make the unit a card played, so each copy counts two.
+- `steps[4]`: 420.3 and 420.3.b make the unit a card played, so each copy that resolves with a unit counts two; a
+  countered copy, or one that plays no unit, counts one (355.18).
 - `steps[5]`: the Ram goes 5 to 3 with one copy and 5 to 1 with two, and the second copy may come from hand.
 - `steps[6]`: 420.4.a.1.
 - `prerequisites.notable`: 355.17 and 355.17.b replace 358.3.a as the rule; 10-09 358.3.a is read; 811.1.d.5 and
   355.17.a are added; 420.4.b is quoted in its 10-09 words with 420.3 and 420.3.b; the count is restated.
-- `netPerIteration` and `terminatesIn`: two cards per copy, and the floor two copies reach.
+- `netPerIteration` and `terminatesIn`: two cards per copy that resolves with a unit, and the floor two copies reach.
 - `sources`: the three 07-16 Riot quotes are replaced by 10-09 355.17, its example, 355.17.b, 811.1.d.5, 420.3.b and
   420.4.b, and this walk is added.
 - `notes`: a dated line records the re-walk, R38 and the old name.
