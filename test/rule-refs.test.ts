@@ -133,6 +133,17 @@ const hits = [
   ...collect("synergies.json", synergies.synergies, synergies.rulesVersion),
 ];
 
+/** Paragraphs new in 10-09 an entry may cite, per book and number: the hash of the 10-09 text, the issue, the entries (#804, #816). */
+type CiteNew = Record<string, Record<string, { as: string; by: string; ids: string[] }>>;
+const CITES_NEW = CITE_NEW as CiteNew;
+/**
+ * A number an entry still on 2026-07-16 cites ahead of its move (CITE_NEW, #816): new in 10-09 and
+ * declared for that entry by id, so it resolves in the 10-09 book. The same number in any other
+ * 07-16 entry stays red.
+ */
+const citedAhead = (h: Pick<Hit, "ref" | "id" | "edition">) =>
+  h.edition === OLD && BOOKS.some((b: string) => CITES_NEW[b]?.[h.ref]?.ids.includes(h.id)) && resolves(h.ref, NEW);
+
 describe("every rule paragraph the catalogue cites exists in a rules document we ship", () => {
   it("resolves every reference, and checks enough of them to be meaningful", () => {
     const distinct = [...new Set(hits.map((h) => h.ref))];
@@ -141,13 +152,23 @@ describe("every rule paragraph the catalogue cites exists in a rules document we
     expect(distinct.length).toBeGreaterThan(800);
 
     const unresolved = hits.filter(
-      (h) => !BLOCK_WILDCARD.test(h.ref) && h.id !== OLD_NUMBERING_ENTRY && !resolves(h.ref, h.edition),
+      (h) => !BLOCK_WILDCARD.test(h.ref) && h.id !== OLD_NUMBERING_ENTRY && !resolves(h.ref, h.edition) && !citedAhead(h),
     );
     // Name the offenders in the failure message: "3 unresolved" sends the next reader hunting.
     expect(
       unresolved.map((h) => `${h.ref} in ${h.id} at ${h.path}`),
       "rule references that resolve in neither rules document of the entry's edition",
     ).toEqual([]);
+  });
+
+  it("resolves a 10-09-only number in an entry on 07-16 only where CITE_NEW names that entry (#816)", () => {
+    const ahead = hits.filter((h) => !resolves(h.ref, h.edition) && citedAhead(h)).map((h) => `${h.ref} ${h.id}`);
+    expect([...new Set(ahead)].sort()).toEqual(["355.17.a karthus-glasc-mixologist-double-reanimate", "355.17.a rell-magnetic-recurve-bow-per-attack"]);
+    // The same number in a 07-16 entry the row does not name, and an undeclared one in an entry it names.
+    const other = combos.combos.find((e) => e.rulesVersion === OLD && !CITES_NEW.core!["355.17.a"]!.ids.includes(e.id))!;
+    const red = collect("combos", [{ id: other.id, rulesVersion: OLD, notes: "See 10-09 Core 355.17.a." } as Entry]);
+    expect(red.filter((h) => !resolves(h.ref, h.edition) && !citedAhead(h)).map((h) => `${h.ref} in ${h.id}`)).toEqual([`355.17.a in ${other.id}`]);
+    expect(citedAhead({ ref: "358.3.b", id: "rell-magnetic-recurve-bow-per-attack", edition: OLD })).toBe(false);
   });
 
   it("names a shipped edition on every entry", () => {
@@ -244,10 +265,6 @@ describe("entries moved to the 2026-10-09 rules cite the paragraphs they meant (
   });
 });
 
-/** Paragraphs new in 10-09 a moved entry may cite, per book and number: the hash of the 10-09 text, the issue, the entries (#804). */
-type CiteNew = Record<string, Record<string, { as: string; by: string; ids: string[] }>>;
-const CITES_NEW = CITE_NEW as CiteNew;
-
 describe("a moved entry cites a paragraph new in 2026-10-09 only where it is declared (CITE_NEW, #804)", () => {
   const byId = new Map(combos.combos.map((e) => [e.id, e]));
   const decl = CITES_NEW.core!["381.1"]!;
@@ -260,7 +277,8 @@ describe("a moved entry cites a paragraph new in 2026-10-09 only where it is dec
 
   it("writes every declaration into the ledger rows it names and no other, each entry citing it", () => {
     const want: Record<string, Record<string, [string, string]>> = {};
-    for (const b of BOOKS) for (const [n, d] of Object.entries(CITES_NEW[b] ?? {})) for (const who of d.ids) (want[who] ??= {})[n] = [b, d.as];
+    // An entry still on 07-16 has no row until it moves; the block below checks those (#816).
+    for (const b of BOOKS) for (const [n, d] of Object.entries(CITES_NEW[b] ?? {})) for (const who of d.ids) if (who in ledger.entries) (want[who] ??= {})[n] = [b, d.as];
     const got = Object.fromEntries(Object.entries(ledger.entries).filter(([, r]) => r.added).map(([who, r]) => [who, r.added!]));
     expect(got).toEqual(want);
     expect(Object.keys(want).filter((who) => !Object.keys(want[who]!).every((n) => cites(byId.get(who)!, n)))).toEqual([]);
@@ -292,6 +310,38 @@ describe("a moved entry cites a paragraph new in 2026-10-09 only where it is dec
     const old = paragraphs(OLD, "core") as Map<string, string>;
     const fresh = [...(paragraphs(NEW, "core") as Map<string, string>).keys()].find((k) => k.includes(".") && !old.has(k) && !row.added?.[k])!;
     expect(ledgerFaults(citing(fresh), row).some((f) => f.startsWith(`${fresh} at `) && f.endsWith("has no ledger row"))).toBe(true);
+  });
+});
+
+describe("an entry still on 2026-07-16 cites a declared paragraph new in 2026-10-09 ahead of its move (CITE_NEW, #816)", () => {
+  const byId = new Map(combos.combos.map((e) => [e.id, e]));
+  const cites = (e: Entry, n: string) => (citations(e) as { tok: string }[]).some((c) => c.tok === n);
+  const decl = CITES_NEW.core!["355.17.a"]!;
+
+  it("names only 07-16 entries outside the ledger, each citing it: 355.17.a in the two whose 358.3.a Here to Help example it replaces", () => {
+    const held = BOOKS.flatMap((b: string) => Object.entries(CITES_NEW[b] ?? {}).flatMap(([n, d]) => d.ids.filter((who) => !(who in ledger.entries)).map((who) => `${b} ${n} ${who}`)));
+    expect(held).toEqual(["core 355.17.a rell-magnetic-recurve-bow-per-attack", "core 355.17.a karthus-glasc-mixologist-double-reanimate"]);
+    for (const who of decl.ids) expect([byId.get(who)!.rulesVersion, cites(byId.get(who)!, "355.17.a")], who).toEqual([OLD, true]);
+  });
+
+  it("holds every declaration to the 10-09 text it was read on, at a number 07-16 does not have", () => {
+    for (const b of BOOKS)
+      for (const [n, d] of Object.entries(CITES_NEW[b] ?? {}))
+        expect([(paragraphs(OLD, b) as Map<string, string>).has(n), hash((paragraphs(NEW, b) as Map<string, string>).get(n) ?? "")], `${b} ${n}`).toEqual([false, d.as]);
+  });
+
+  it("is no 07-16 citation to the remap: no pin and no ledger number, where an entry it does not name is pinned on it", () => {
+    for (const who of decl.ids) {
+      const p = plan(byId.get(who)!) as { pins: string[]; ledger: Map<string, unknown> };
+      expect([p.pins.filter((x) => x.includes("355.17")), p.ledger.has("355.17.a")], who).toEqual([[], false]);
+    }
+    expect(plan({ id: "x", rulesVersion: OLD, notes: "See 10-09 Core 355.17.a." }).pins).toEqual([`355.17.a resolves in neither ${OLD} book`]);
+  });
+
+  it("is counted as no 07-16 rule by the notes readers", () => {
+    const text = catalogueText();
+    expect(text).toContain("=355.17.a");
+    expect(text).not.toMatch(/(?<![=0-9.])355\.17\.a/);
   });
 });
 
