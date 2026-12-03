@@ -270,7 +270,9 @@ Fury/Mind wins at the start of T5 unopposed, both with Renata Glasc, Mastermind 
 with the free curve once one Legion Rearguard pays its [Accelerate]. Renata adds one point of margin
 and no turn. Against Radiant Dawn the line is at 6 after T5, because Renata dies in their T3 trade.
 **It beats the clock's T6 baseline only because that baseline ignores [Accelerate], so no entry is
-promoted.** The counter of slices without a new line rises to 1.
+promoted.** The counter of slices without a new line rises to 1. [2026-12-03, #879: the tower
+thinker's ruling on the issue confirms the call: Fury/Mind is judged against the hand-walked T5, not
+the clock's T6, so a Fury/Mind line has to pay by T4 to count.]
 
 ## 8. Not verified
 
@@ -287,6 +289,9 @@ promoted.** The counter of slices without a new line rises to 1.
 - **The Hold baseline ignores [Accelerate]** (`baselineTurn` in `scripts/adversarial-check.mjs`, out of
   this slice's scope). The T6 rows of the coverage table are T5 by hand for every pair with Fury, Chaos
   or Mind. A finisher the clock prints at T5 against T6 ties the free curve in those pairs, so their
-  "pays by T5" count overstates what beats doing nothing.
-- **For `docs/rules-notes/combos.md`, staged here:** before promoting a line in a pair without an
-  Energy-1 unit, walk the free curve with its cheapest [Accelerate] body on T2.
+  "pays by T5" count overstates what beats doing nothing. No issue is filed for the clock: the finding
+  is recorded in the tower thinker's ruling on #879 (2026-12-03).
+- **For `docs/rules-notes/combos.md`, staged here:** a pair holding Fury, Chaos or Mind is judged
+  against the hand-walked accelerated free curve, T5, not the clock's T6, with this play's §2 and §6
+  as the reference walk; a line in such a pair counts only if it pays by T4. Before promoting a line in
+  a pair without an Energy-1 unit, walk the free curve with its cheapest [Accelerate] body on T2.

@@ -77,16 +77,23 @@ lux-infinite-energy is banned since 2026-11-23 (#669), would read as paying T4 i
 | fury/order | T6 | 2 | 2 | 0 | 1 (jhin-fiora-facebreaker-recall T4) | 5 | 2 | 9 |
 | mind/order | T6 | 8 | 2 | 10 | 0 | 12 | 5 | 32 (lady-luminosity-loop-comet banned, lux-infinite-energy banned, renata-time-warp-ekko-refresh banned) |
 
+[2026-12-03, #879: the six T6 rows (chaos/fury, chaos/mind, chaos/order, fury/mind, fury/order,
+mind/order) are T5 by hand. The Hold baseline column is the clock's, as §7 prints it, and the clock
+counts only Energy-1 bodies. Each of the six pairs holds Fury, Chaos or Mind, and each of those has an
+[Accelerate] body: OGN-010 Legion Rearguard (E2), UNL-127 Mister Root (E2) or UNL-082 Lillia, Fae Fawn
+(E3). One of them paid on T2 enters ready and takes the second battlefield that turn, so the free curve
+is 2, 4, 6, 8 and wins at the start of T5. Walked for Fury/Mind in
+[slice 9's play](2026-12-03-one-accelerated-legion-rearguard-puts-the-fury-mind-hold-curve-at-turn-five-so-renata-glasc-only-ties-it-and-radiant-dawn-trades-her-away-on-turn-three.md),
+§2 and §6. A line in one of these pairs counts only if it pays by T4.]
+
 The order, (clocked by T4, all four): chaos/fury (0, 4), chaos/order (0, 11), fury/mind (0, 15),
 chaos/mind (0, 17), mind/order (0, 32), body/chaos (1, 8), calm/chaos (1, 8), body/fury (1, 9),
 body/order (1, 9), fury/order (1, 9), calm/order (1, 10), body/mind (1, 16), calm/mind (1, 21),
 body/calm (2, 6), calm/fury (3, 10). Slices 1 to 9 worked Chaos/Fury, Body/Calm, Body/Chaos, Body/Fury,
 Body/Order, Chaos/Order, Calm/Order, Body/Mind and Fury/Mind, so the first pair not yet worked is
 **Chaos/Mind** (0, 17), baseline T6 on the clock. §4 lists the entries whose priced set is wider than
-their own cards, now one of 89; eleven of 89 are unpriced (§4). [2026-12-03, #879: the T6 in the Hold
-baseline column is the clock's, which counts only Energy-1 bodies. Slice 9's walk shows that one
-[Accelerate] body paid on T2 takes the second battlefield that turn, so by hand every T6 pair, each of
-which holds Fury, Chaos or Mind, has a free curve that wins T5; see slice 9 below.]
+their own cards, now one of 89; eleven of 89 are unpriced (§4). Chaos/Mind's T6 is T5 by hand (the
+note under the table).
 
 **Changelog, one line per slice.** Each line is the same command at the sha named, before that slice
 added anything, and what moved since the line above. The earlier tables are in git history
@@ -246,7 +253,7 @@ beats its baseline.
 | #537 | Chaos/Order | yes: yasuo-ride-the-wind-hold-curve-turn-five, T5 against T6 on the clock (walked: T6) | 0 |
 | #553 | Calm/Order | yes: ahri-alluring-power-nexus-hold-curve-turn-four, T4 against T5 on the clock (walked: T5) | 0 |
 | #712 | Body/Mind | yes: two-sentries-trinity-force-turn-two-hold-curve-turn-four, T3 against T5 on the clock (hand count T4, walked: T5) | 0 |
-| #879 | Fury/Mind | no: Renata Glasc, Mastermind on the Hold curve pays T4 on the clock against its T6 and wins T5 by the hand count, but one Accelerated Legion Rearguard puts the free curve at T5 too (walked: 6 after T5); no entry | 1 |
+| #879 | Fury/Mind | no: Renata Glasc, Mastermind on the Hold curve, T4 on the clock (hand count T5, walked: 6 after T5), against a free curve that is T6 on the clock and T5 by hand once one Legion Rearguard pays [Accelerate] ([walk](2026-12-03-one-accelerated-legion-rearguard-puts-the-fury-mind-hold-curve-at-turn-five-so-renata-glasc-only-ties-it-and-radiant-dawn-trades-her-away-on-turn-three.md), §2 and §6); no entry | 1 |
 
 The next pair in the order is **Body/Calm** (baseline T5). [2026-10-27, #496: Body/Calm was slice 2;
 the next pair not yet worked is **Body/Chaos** (baseline T5), §2.] [2026-10-27, #512: Body/Chaos was slice 3; the next
