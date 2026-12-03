@@ -63,7 +63,7 @@ describe("Ten reworded Core paragraphs, 411.1 to 444.2, re-read (#719)", () => {
       expect(moved.some((s) => s.includes(now)), now).toBe(true);
   });
 
-  it("keeps on 07-16 the 4 citers that other paragraphs or their own 07-16 words still pin, none by the ten (#719)", () => {
+  it("keeps on 07-16 the 3 citers that other paragraphs or their own 07-16 words still pin, none by the ten (#719)", () => {
     // 21 at #719; #718 moved eight of them, whose last pins were its own paragraphs (811.x, 805.2.b, 817.1.b),
     // and #845 one more, katarina-lotus-trap-sudden-storm-board-cap, re-cited to 811.1.d.2's spell half.
     // #859 moved two more, crumbling-sands-decree-of-focus-conditional-reactions and swain-svellsongur-conquer-burst,
@@ -72,8 +72,9 @@ describe("Ten reworded Core paragraphs, 411.1 to 444.2, re-read (#719)", () => {
     // own words printed a paragraph in its 07-16 form: dark-child-abandon-guaranteed-counter (164.2.a),
     // dazzling-aurora-elder-dragon and teemo-strategist-swift-scout-hidden-flood (431.1.c.1),
     // minah-ride-the-wind-mutual-discard and undercover-agent-karthus-empty-hand-draw (422.4).
+    // #818 re-walked here-to-help-warden-fizzle-still-played by hand at 10-09 under R38 = A (#815).
     const left = [...new Set(Object.keys(TO).flatMap((id) => citersOn07(`core ${id}`)))].sort();
-    expect(left).toEqual(["ava-achiever-temporal-breach-trove-golem", "gemcraft-seer-nocturne-vision-replacement-deploy", "here-to-help-warden-fizzle-still-played", "rell-magnetic-recurve-bow-per-attack"]);
+    expect(left).toEqual(["ava-achiever-temporal-breach-trove-golem", "gemcraft-seer-nocturne-vision-replacement-deploy", "rell-magnetic-recurve-bow-per-attack"]);
     for (const id of left) {
       const e: Entry = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
