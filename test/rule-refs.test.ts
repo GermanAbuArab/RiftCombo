@@ -352,8 +352,15 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
         const re = loose((paragraphs(OLD, b) as Map<string, string>).get(id)!);
         // 07-16 323.9 is 10-09 323.8 cut short before ", and that has no ongoing Combat.", so a quote of
         // the 10-09 words holds the 07-16 words: drop the 10-09 words of each `to` before looking (#714).
-        const now = legsOf(REREADS[b]!).filter((r) => r.id === id).map((r) => loose((paragraphs(NEW, b) as Map<string, string>).get(r.to)!, "g"));
-        expect(onNew.filter((e) => strings(e).some((s) => re.test(now.reduce((t, n) => t.replace(n, ""), s)))).map((e) => e.id), `${b} ${id} in its ${OLD} words`).toEqual([]);
+        const rows = legsOf(REREADS[b]!).filter((r) => r.id === id);
+        const now = rows.map((r) => loose((paragraphs(NEW, b) as Map<string, string>).get(r.to)!, "g"));
+        // A row that lists `ids` reads the paragraph for those entries only, so an entry walked by hand on
+        // 10-09 outside that list may quote the 07-16 words it was walked against (#868: 811.5.a's row lists
+        // the Warden-Saboteur entry, and #844's hand-walked Guerilla Warfare entry quotes both editions).
+        // Every entry the remap moved is still checked.
+        const reads = rows.every((r) => r.ids) ? new Set(rows.flatMap((r) => r.ids!)) : null;
+        const walkedOutside = (e: Entry) => !!reads && !reads.has(e.id) && e.walkedVersion === NEW;
+        expect(onNew.filter((e) => !walkedOutside(e) && strings(e).some((s) => re.test(now.reduce((t, n) => t.replace(n, ""), s)))).map((e) => e.id), `${b} ${id} in its ${OLD} words`).toEqual([]);
       }
   });
   it("moves a deleted 07-16 323.4 citation to 383.2.c.3, which takes a death trigger before the zone change (#656)", () => {
