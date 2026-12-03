@@ -56,25 +56,21 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     for (const id of permanent!) if (id !== "faefolk-challenger-forced-attacker") expect(types(id).filter((t) => t === "unit" || t === "gear").length, id).toBeGreaterThan(0);
     expect(hidden.get("UNL-141")).toEqual(["unit"]);
     expect(JSON.stringify(byId("faefolk-challenger-forced-attacker"))).toContain("When you play me from face down on your turn, you may move an enemy unit at a different location");
-    expect([spell!.length, permanent!.length]).toEqual([20, 13]);
+    expect([spell!.length, permanent!.length]).toEqual([26, 13]);
   });
 
-  it("keeps on 07-16 the ten citers of 811.1.d.2 listed under neither half (#718)", () => {
+  it("lists no citer of 811.1.d.2 under neither half: #845 re-cited by hand the nine #718 left there (#718; the tenth re-walked by #844)", () => {
     const listed = new Set(legsOf(REREADS.core!).filter((l) => l.id === SPLIT).flatMap((l) => l.ids!));
-    const neither = citersOn07(`core ${SPLIT}`).filter((id) => !listed.has(id)).sort();
-    expect(neither).toEqual([
-      "bone-skewer-pairofant-stunned-attacker-execution",
-      "bone-skewer-vex-opponent-play-scheduler",
-      "bushwhack-ferrous-forerunner-mechs-enter-ready",
-      "guerilla-warfare-ava-achiever-hidden-outside-facedown",
-      "katarina-lotus-trap-sudden-storm-board-cap",
-      "katarina-reckless-hidden-burn",
-      "monster-harpoon-bushwhack-facedown-enabler",
-      "switcheroo-pouty-poro-tryndamere-excess-swing",
-      "teemo-strategist-rabadons-deathcrown-bonus-kill",
-      "vex-radiant-dawn-stun-redeploy",
-    ]);
-    for (const id of neither) expect(pinsOf(id), id).toContain(`core ${SPLIT} split in ${NEW} into 811.1.d.2 and 811.1.d.3, and its row lists ${id} under neither`);
+    expect(citersOn07(`core ${SPLIT}`).filter((id) => !listed.has(id))).toEqual([]);
+    // Six now give the spell half in its 10-09 words and joined its leg.
+    const [spell] = legsOf(REREADS.core!).filter((l) => l.id === SPLIT).map((l) => l.ids!);
+    for (const id of ["bone-skewer-pairofant-stunned-attacker-execution", "bone-skewer-vex-opponent-play-scheduler", "bushwhack-ferrous-forerunner-mechs-enter-ready", "katarina-lotus-trap-sudden-storm-board-cap", "monster-harpoon-bushwhack-facedown-enabler", "switcheroo-pouty-poro-tryndamere-excess-swing"])
+      expect([spell!.includes(id), byId(id).rulesVersion], id).toEqual([true, NEW]);
+    // The burn cites the parent 811.1.d instead; the last two hide nothing and dropped the citation.
+    for (const id of ["katarina-reckless-hidden-burn", "teemo-strategist-rabadons-deathcrown-bonus-kill", "vex-radiant-dawn-stun-redeploy"]) {
+      const e = JSON.stringify(byId(id));
+      expect([listed.has(id), byId(id).rulesVersion, /811\.1\.d\.\d/.test(e)], id).toEqual([false, NEW, false]);
+    }
   });
 
   it("moves a permanent-half citer to 811.1.d.3 and leaves a spell-half citer on 811.1.d.2 (#718)", () => {
@@ -85,18 +81,14 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     expect([byId("jhin-emperors-divide-hidden").rulesVersion, divide.includes("811.1.d.2")]).toEqual([NEW, true]);
   });
 
-  it("keeps on 07-16 an entry whose own words print 811.1.d.2 or 811.6 in its 07-16 form, the rows' `was` (#718)", () => {
+  it("keeps on 07-16 an entry whose own words print 811.6 in its 07-16 form, the rows' `was` (#718; #845 re-cited the three 811.1.d.2 held)", () => {
     const was = (id: string) => new RegExp(row(id).was!);
-    for (const [id, num, path] of [
-      ["ahri-foxfire-might-threshold", SPLIT, ".prerequisites.notable[3]"],
-      ["tideturner-mega-mech-swap", SPLIT, ".prerequisites.notable[1]"],
-      ["bandle-tree-blastcone-fae-teemo-double-hidden", SPLIT, ".sources[1].quote"],
-      ["mystic-vortex-overt-operation-taxes-the-answer", "811.6", ".steps[8]"],
-    ] as const) {
+    for (const [id, num, path] of [["mystic-vortex-overt-operation-taxes-the-answer", "811.6", ".steps[8]"]] as const) {
       const e = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
       expect(pinsOf(id), id).toContain(`${path} prints core ${num} in its 2026-07-16 form`);
     }
+    for (const id of ["ahri-foxfire-might-threshold", "tideturner-mega-mech-swap", "bandle-tree-blastcone-fae-teemo-double-hidden"]) expect([byId(id).rulesVersion, id in ledger.entries], id).toEqual([NEW, true]);
     expect(was(SPLIT).test(core(OLD).get(SPLIT)!)).toBe(true);
     expect(was("811.6").test((byId("mystic-vortex-overt-operation-taxes-the-answer") as Entry & { steps: string[] }).steps[8]!)).toBe(true);
     // The 10-09 words do not match it.
@@ -112,13 +104,30 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     expect(herald).toContain('817.1.b: \'It is functionally short for "When this is played, [Predict]."\'');
   });
 
-  it("leaves 811.5.a with no row, and its one citer on 07-16: 10-09 says the opposite (#718)", () => {
+  it("leaves 811.5.a with no row, 10-09 saying the opposite for a facedown card, and its one citer re-walked by hand to 10-09 (#718, #844)", () => {
+    const GUERILLA = "guerilla-warfare-ava-achiever-hidden-outside-facedown";
     expect("811.5.a" in REREADS.core!).toBe(false);
-    expect(JSON.parse(read("data/rereads/core/811.5.a.json")).by).toBe("#718");
+    expect(JSON.parse(read("data/rereads/core/811.5.a.json")).by).toBe("#844");
     expect(core(OLD).get("811.5.a")).toBe("This is independent of the state of being facedown.");
     expect(core(NEW).get("811.5.a")).toBe("This is true as long as the card is not facedown. A facedown card is not a card with Hidden.");
     expect(core(NEW).get("811.5")).toBe(core(OLD).get("811.5"));
-    expect(citersOn07("core 811.5.a")).toEqual(["guerilla-warfare-ava-achiever-hidden-outside-facedown"]);
-    expect(pinsOf("guerilla-warfare-ava-achiever-hidden-outside-facedown")).toContain("core 811.5.a deleted in 2026-10-09");
+    // Facedown is a Board state, so the trash and the hand the line reads keep [Hidden]; the same in both editions.
+    for (const n of ["129.4", "355.9.a.3", "130.6"]) {
+      expect(core(NEW).get(n), n).toBeDefined();
+      expect(core(NEW).get(n), n).toBe(core(OLD).get(n));
+    }
+    expect(core(NEW).get("129.4")).toContain("having a card's back side presented on the Board");
+    expect(core(NEW).get("422.2.a")).toContain("any time they have a Hidden card in their hand");
+    // #865 put the Warden-Saboteur entry back on 07-16 with an 811.5.a citation; the no-row record holds it.
+    expect(citersOn07("core 811.5.a")).toEqual(["warden-saboteur-hidden-lock"]);
+    const e = byId(GUERILLA) as Entry & { status: string; prerequisites: { notable: string[] } };
+    expect([e.status, e.rulesVersion, e.walkedVersion, pinsOf(GUERILLA)]).toEqual(["verified", NEW, NEW, undefined]);
+    const text = JSON.stringify(e);
+    expect(text).toContain("A facedown card is not a card with Hidden.");
+    expect(text).toContain("docs/phase0/walks/2026-12-03-guerilla-warfare-811-5-a.md");
+    // The 07-16 811.1.d.2 Ava's notable cited is both 10-09 halves, since her payload may be a spell or a permanent.
+    const ava = e.prerequisites.notable.filter((s) => s.startsWith("AVA IS THE HALF"));
+    expect(ava.length).toBe(1);
+    expect([/811\.1\.d\.2(?![.\d])/.test(ava[0]!), ava[0]!.includes("811.1.d.3")]).toEqual([true, true]);
   });
 });

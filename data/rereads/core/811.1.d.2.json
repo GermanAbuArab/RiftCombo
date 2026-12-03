@@ -1,5 +1,5 @@
 {
-  "why": "Split. 10-09 811.1.d.2 keeps the hidden-spell half (targets at \"the battlefield it was played from\") and 811.1.d.3 the permanent play-effect half (targets at \"the battlefield it was played to\"); 07-16 811.1.d.3 is now 811.1.d.5. Each half keeps its meaning. A hidden spell is played from where it was hidden. 811.1.d.1, the same in both editions, makes a hidden permanent \"be played to that battlefield\". Only RAD-154 Last Caress breaks that, and no entry uses it. No citer line has a source leave the board before its play effect resolves (10-09 811.1.d.3.a). Each citer takes the leg its hidden card names: a spell, or a unit or gear. A citer that states both halves, quotes the spell half with the permanent half's wording, or hides nothing is listed under neither. `was` keeps on 07-16 an entry that prints the 07-16 combined clause or its Blastcone Fae example (#718).",
+  "why": "Split. 10-09 811.1.d.2 keeps the hidden-spell half (targets at \"the battlefield it was played from\") and 811.1.d.3 the permanent play-effect half (targets at \"the battlefield it was played to\"); 07-16 811.1.d.3 is now 811.1.d.5. Each half keeps its meaning. A hidden spell is played from where it was hidden. 811.1.d.1, the same in both editions, makes a hidden permanent \"be played to that battlefield\". Only RAD-154 Last Caress breaks that, and no entry uses it. No citer line has a source leave the board before its play effect resolves (10-09 811.1.d.3.a). Each citer takes the leg its hidden card names: a spell, or a unit or gear. #718 listed nine citers under neither; #845 re-cited them by hand: six now quote or paraphrase the spell half in its 10-09 words and joined its leg, katarina-reckless-hidden-burn cites the parent 811.1.d instead (her burn is her own trigger, not a choice made while playing the facedown card), and teemo-strategist-rabadons-deathcrown-bonus-kill and vex-radiant-dawn-stun-redeploy hide nothing and dropped the citation. `was` keeps on 07-16 an entry that prints the 07-16 combined clause or its Blastcone Fae example (#718).",
   "from": "77752578bdf053cf",
   "by": "#718",
   "was": "hidden spell or a play effect of a hidden permanent|options at that battlefield|Blastcone Fae[^]{0,300}?played from Hidden",
@@ -9,14 +9,19 @@
       "ids": [
         "ahri-foxfire-might-threshold",
         "ava-achiever-hostile-takeover-conquer",
+        "bone-skewer-pairofant-stunned-attacker-execution",
+        "bone-skewer-vex-opponent-play-scheduler",
+        "bushwhack-ferrous-forerunner-mechs-enter-ready",
         "chemtech-cask-broker-double-gold",
         "foxfire-unfloored-reduction-sweep",
         "here-to-help-mountain-drake-showdown-unit",
         "hwei-move-draw-ready-runes",
         "jhin-emperors-divide-hidden",
+        "katarina-lotus-trap-sudden-storm-board-cap",
         "katarina-reckless-hidden-blade",
         "lillia-smoke-mirrors-sprite-relay",
         "lotus-trap-morgana-excess-damage",
+        "monster-harpoon-bushwhack-facedown-enabler",
         "mushroom-pouch-smoke-and-mirrors-facedown-tenure",
         "peak-guardian-stand-united-hidden-garrison-pump",
         "radiant-dawn-stun-buff-free-glory",
@@ -25,6 +30,7 @@
         "reveler-svellsongur-jhin-infinite-power",
         "solari-chief-facebreaker-shrine-kill",
         "svellsongur-ava-achiever-hidden-flood",
+        "switcheroo-pouty-poro-tryndamere-excess-swing",
         "threshold-reveler-infinite-energy",
         "wages-of-pain-jeweled-colossus-hidden-defence"
       ]
