@@ -25,25 +25,25 @@
   ],
   "prerequisites": {
     "easy": [
-      "Any legend with Chaos among its two domains (103.1.b.3) — 16 names: Loose Cannon (OGN-251), Unforgiven (OGN-259), Swift Scout (OGN-263), Bounty Hunter (OGN-267), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Blade Dancer (SFD-195), Prodigal Explorer (SFD-199), Battle Mistress (SFD-203), Bloodharbor Ripper (UNL-185), Gloomist (UNL-193), Scorn of the Moon (UNL-197), Voidreaver (UNL-201), Master of Shadows (VEN-143), Soul's Reflection (VEN-151), Heart of the Tempest (VEN-155).",
+      "Any legend with Chaos among its two domains (103.2.b.3) — 16 names: Loose Cannon (OGN-251), Unforgiven (OGN-259), Swift Scout (OGN-263), Bounty Hunter (OGN-267), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Blade Dancer (SFD-195), Prodigal Explorer (SFD-199), Battle Mistress (SFD-203), Bloodharbor Ripper (UNL-185), Gloomist (UNL-193), Scorn of the Moon (UNL-197), Voidreaver (UNL-201), Master of Shadows (VEN-143), Soul's Reflection (VEN-151), Heart of the Tempest (VEN-155).",
       "1 Energy available on the opponent's turn, off a rune held ready (164.2.a) — the Wheel's cost is paid to finalize its trigger, not on resolution.",
-      "One of your three battlefields is Fortified Position; 485.5 selects one of the three at random, so it is on the table one time in three."
+      "One of your three battlefields is Fortified Position; 487.5 selects one of the three at random, so it is on the table one time in three."
     ],
     "notable": [
-      "THE ONLY CHOOSER IN THE POOL THAT COSTS NOTHING AND REPEATS. Every other partner in the Spirit Wheel's row of twenty-seven is a spell you cast (a card and Energy) or a unit or gear whose choose is tied to a play or an activation. Fortified Position's 'When you defend here, choose a unit' fires by itself whenever the opponent attacks that battlefield, spends no card, and lives in the battlefield zone — 103.4.c and Tournament Rules 402.1 keep battlefields out of the Main Deck entirely, so it costs no deck slot either.",
-      "THE DRAW LANDS ON THE OPPONENT'S TURN, AND 381 IS WHY THAT IS NOT OBVIOUS. 381 confines Activated Abilities to 'the Controlling Player's Turn and during an Open State', and the Wheel's text looks like one — 'pay :rb_energy_1: and exhaust this to draw 1'. It is not: the cost hangs off 'When you choose a friendly unit', so it is a Triggered Ability, and 383.3.c lets a Triggered Ability go on the Chain 'during Closed States or Open States on any [player's] turn'. Two gears can print the same words and only the one attached to a trigger works inside the opponent's combat.",
-      "THE CAP IS THE WHEEL'S OWN EXHAUST, AND IT IS ONE DRAW A TURN. 415.3.a readies it 'during the Awakening Phase on their turn' — yours — so however many friendly units get chosen, the Wheel draws once per turn. Three copies (103.2.b) is three draws a turn but three cards and 6 Energy of setup; one copy is the honest build, and the entry is priced at one.",
-      "204.3.a is what makes the 1 Energy a commitment rather than an option: 'When Costs within Instructions appear as the first part of the effect in triggered abilities, the cost is taken to be the base cost of the triggered ability. It must be paid to finalize the triggered ability.' On the opponent's turn that Energy comes from a rune held ready through your own turn (167, 415.3.a, 164.2.a).",
-      "The battlefield's own payoff is not nothing: [Shield 2] is 814.1.c's 'While I am a defender, I have +X [M]', so the chosen body defends at +2 and 465.2.b sums it. Choose a friendly unit — the Wheel needs a FRIENDLY one, and the [Shield] is wasted on an enemy anyway.",
-      "190.6.d does not bite: it blanks a battlefield's 'you' only while the battlefield has no Controller, and 464.2.c.2 makes the Defender 'the player who did not apply the Contested status' — the one who already controls it (323.11.a). You are defending there, so you control it, so 'you' resolves to you."
+      "THE ONLY CHOOSER IN THE POOL THAT COSTS NOTHING AND REPEATS. Every other partner in the Spirit Wheel's row of twenty-seven is a spell you cast (a card and Energy) or a unit or gear whose choose is tied to a play or an activation. Fortified Position's 'When you defend here, choose a unit' fires by itself whenever the opponent attacks that battlefield, spends no card, and lives in the battlefield zone — 103.5.c and Tournament Rules 402.1 keep battlefields out of the Main Deck entirely, so it costs no deck slot either.",
+      "THE DRAW LANDS ON THE OPPONENT'S TURN, AND 381 IS WHY THAT IS NOT OBVIOUS. 381 confines Activated Abilities to 'the appropriate Player's Turn and during an Open State', and the Wheel's text looks like one — 'pay :rb_energy_1: and exhaust this to draw 1'. It is not: the cost hangs off 'When you choose a friendly unit', so it is a Triggered Ability, and 383.3.c lets a Triggered Ability go on the Chain 'during Closed States or Open States on any [player's] turn'. Two gears can print the same words and only the one attached to a trigger works inside the opponent's combat.",
+      "THE CAP IS THE WHEEL'S OWN EXHAUST, AND IT IS ONE DRAW A TURN. Core 416.3.a readies it 'during the Awakening Phase on their turn' — yours — so however many friendly units get chosen, the Wheel draws once per turn. Three copies (103.3.b) is three draws a turn but three cards and 6 Energy of setup; one copy is the honest build, and the entry is priced at one.",
+      "Core 204.1.c is what makes the 1 Energy a commitment rather than an option: 'On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect. It must be paid to finalize the triggered ability.' On the opponent's turn that Energy comes from a rune held ready through your own turn (167, Core 416.3.a, 164.2.a).",
+      "The battlefield's own payoff is not nothing: [Shield 2] is 814.1.c's 'While I am a defender, I have +X [M]', so the chosen body defends at +2 and 467.2.b sums it. Choose a friendly unit — the Wheel needs a FRIENDLY one, and the [Shield] is wasted on an enemy anyway.",
+      "190.6.d does not bite: it blanks a battlefield's 'you' only while the battlefield has no Controller, and 466.2.c.2 makes the Defender 'the player who did not apply the Contested status' — the one who already controls it (323.10.a). You are defending there, so you control it, so 'you' resolves to you."
     ]
   },
   "steps": [
-    "Bring Fortified Position as one of your three battlefields (485.5 selects one at random at setup) and take control of it in play.",
+    "Bring Fortified Position as one of your three battlefields (487.5 selects one at random at setup) and take control of it in play.",
     "Play Spirit Wheel (2 Energy) at your base.",
     "Keep one rune ready when you pass the turn.",
     "The opponent attacks Fortified Position. Its trigger fires: choose a friendly unit there; it gains [Shield 2] this combat (814.1.c).",
-    "The Spirit Wheel's trigger fires on that choice. Tap the ready rune (164.2.a) and pay 1 Energy, exhausting the Wheel, to finalize it (204.3.a).",
+    "The Spirit Wheel's trigger fires on that choice. Tap the ready rune (164.2.a) and pay 1 Energy, exhausting the Wheel, to finalize it (Core 204.1.c).",
     "Draw 1 — on the opponent's turn, which 383.3.c permits and 381 would have forbidden had the same cost sat in an Activated ability."
   ],
   "terminatesIn": "engine — one card per turn the opponent attacks that battlefield, for 1 Energy and no card spent; capped at one draw a turn by the Wheel's own exhaust. Nothing here scores.",
@@ -55,17 +55,17 @@
       "date": "2026-09-07"
     },
     {
-      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
       "kind": "riot",
-      "date": "2026-07-16",
-      "quote": "381: 'All Activated Abilities can only be activated on the Controlling Player's Turn and during an Open State.' 383.3.c: 'Triggered Abilities can be put on the Chain during Closed States or Open States on any player's turn.' 204.3.a: 'When Costs within Instructions appear as the first part of the effect in triggered abilities, the cost is taken to be the base cost of the triggered ability. It must be paid to finalize the triggered ability.' 415.3.a: 'A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn.' 814.1.c: 'While I am a defender, I have +X [M].' 464.2.c.2: 'The Defender is the player who did not apply the Contested status to the Battlefield.' 190.6.d: '\"You\" in a battlefield's abilities refers to the battlefield's Controller...' 103.4.c: 'Cannot include more than one of a Battlefield of the same name...' 485.5: 'Each player randomly selects one (1) of their three (3) Battlefields.'"
+      "date": "2026-10-09",
+      "quote": "381: 'All Activated Abilities can only be activated on the appropriate Player's Turn and during an Open State.' 383.3.c: 'Triggered Abilities can be put on the Chain during Closed States or Open States on any player's turn.' 204.1.c: 'On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect. It must be paid to finalize the triggered ability.' 416.3.a: 'A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn.' 814.1.c: 'While I am a defender, I have +X [M].' 466.2.c.2: 'The Defender is the player who did not apply the Contested status to the Battlefield.' 190.6.d: '\"You\" in a battlefield's abilities refers to the battlefield's Controller...' 103.5.c: 'Cannot include more than one of a Battlefield of the same name...' 487.5: 'Each player randomly selects one (1) of their three (3) Battlefields.'"
     }
   ],
-  "rulesVersion": "2026-07-16",
+  "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "AUTHORED 2026-09-07, issue #169, second pass over matrix row 14 (trigger card SFD-144 Spirit Wheel, 27 partners, 2 entries before this walk). OGN-279 Fortified Position was in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.1.b.3, 103.2.b, 103.4.c, 164.2.a, 167, 190.6.d, 204.3.a, 381, 383.3.c, 415.3.a, 464.2.c.2, 465.2.b, 485.5, 814.1.c opened in the Core Rules file. Both cards legal in both formats; neither is Signature. Card set SFD-144 + OGN-279 is not an existing uses[] set. No unruled reading. The third notable states the entry's own ceiling — the Wheel exhausts, so it is ONE draw a turn no matter how many choosers the deck runs, which is the number a reader will otherwise assume scales.",
+  "notes": "AUTHORED 2026-09-07, issue #169, second pass over matrix row 14 (trigger card SFD-144 Spirit Wheel, 27 partners, 2 entries before this walk). OGN-279 Fortified Position was in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.3, 103.3.b, 103.5.c, 164.2.a, 167, 190.6.d, Core 204.1.c, 381, 383.3.c, Core 416.3.a, 466.2.c.2, 467.2.b, 487.5, 814.1.c opened in the Core Rules file. Both cards legal in both formats; neither is Signature. Card set SFD-144 + OGN-279 is not an existing uses[] set. No unruled reading. The third notable states the entry's own ceiling — the Wheel exhausts, so it is ONE draw a turn no matter how many choosers the deck runs, which is the number a reader will otherwise assume scales.",
   "anyBodies": {
     "count": 1,
-    "note": "Bring Fortified Position as one of your three battlefields (485.5 selects one at random at setup) and take control of it in play"
+    "note": "Bring Fortified Position as one of your three battlefields (487.5 selects one at random at setup) and take control of it in play"
   }
 }
