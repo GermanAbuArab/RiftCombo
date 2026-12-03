@@ -51,8 +51,10 @@ finishers of all four classes, then alphabetically.
 ## 2. The table
 
 One current table (#537 collapsed the five that slices 1 to 5 appended here). It is the command of §7
-run on this PR's tree: master `cd80f1e` (`scripts/` byte-identical to it) plus slice 8's entry in
-`data/combos.json`. 88 finishers. [2026-12-02, #712: §7's command now marks a row the clock could not
+run on this PR's tree: master `93ee976` (`scripts/` and `data/combos/` byte-identical to it; slice 9
+adds no entry). 89 finishers. [2026-12-03, #879: the entry ids inside a cell now come in id order,
+because §7 reads the entries through `loadCombos()`, which sorts them; that is the only change in
+calm/fury's cell and in the order of mind/order's banned list.] [2026-12-02, #712: §7's command now marks a row the clock could not
 fully price (its fuel or payoff is missing, `NEEDS UNSATISFIABLE` or `no legal consumer` on the clock
 line) and never counts it as paying by T4; without that, renata-bubble-bot-ready, whose Mind/Order fuel
 lux-infinite-energy is banned since 2026-11-23 (#669), would read as paying T4 in every Mind pair.]
@@ -65,7 +67,7 @@ lux-infinite-energy is banned since 2026-11-23 (#669), would read as paying T4 i
 | body/mind | T5 | 2 | 2 | 7 | 1 (two-sentries-trinity-force-turn-two-hold-curve-turn-four T3) | 5 | 2 | 16 |
 | body/order | T5 | 0 | 1 | 1 | 1 (two-sentries-trinity-force-turn-two-hold-curve-turn-four T3) | 7 | 3 | 9 |
 | calm/chaos | T5 | 0 | 0 | 4 | 1 (ahri-alluring-power-nexus-hold-curve-turn-four T4) | 4 | 3 | 8 |
-| calm/fury | T5 | 2 | 4 | 1 | 3 (threshold-reveler-infinite-energy T4, reveler-loop-nasus-brambleback-conquer T4, ahri-alluring-power-nexus-hold-curve-turn-four T4) | 3 | 2 | 10 (desert-call-vi-sand-soldier-plaza banned) |
+| calm/fury | T5 | 2 | 4 | 1 | 3 (ahri-alluring-power-nexus-hold-curve-turn-four T4, reveler-loop-nasus-brambleback-conquer T4, threshold-reveler-infinite-energy T4) | 3 | 2 | 10 (desert-call-vi-sand-soldier-plaza banned) |
 | calm/mind | T5 | 2 | 3 | 7 | 1 (ahri-alluring-power-nexus-hold-curve-turn-four T4) | 9 | 6 | 21 |
 | calm/order | T5 | 0 | 0 | 1 | 1 (ahri-alluring-power-nexus-hold-curve-turn-four T4) | 9 | 5 | 10 |
 | chaos/fury | T6 | 0 | 1 | 1 | 0 | 2 | 1 | 4 |
@@ -73,15 +75,18 @@ lux-infinite-energy is banned since 2026-11-23 (#669), would read as paying T4 i
 | chaos/order | T6 | 1 | 0 | 3 | 0 | 7 | 4 | 11 (pursuer-herald-recruits banned) |
 | fury/mind | T6 | 3 | 2 | 6 | 0 | 4 | 2 | 15 (jhin-virtuoso-ekko-malzahar-vi banned) |
 | fury/order | T6 | 2 | 2 | 0 | 1 (jhin-fiora-facebreaker-recall T4) | 5 | 2 | 9 |
-| mind/order | T6 | 7 | 2 | 10 | 0 | 12 | 5 | 31 (lux-infinite-energy banned, renata-time-warp-ekko-refresh banned, lady-luminosity-loop-comet banned) |
+| mind/order | T6 | 8 | 2 | 10 | 0 | 12 | 5 | 32 (lady-luminosity-loop-comet banned, lux-infinite-energy banned, renata-time-warp-ekko-refresh banned) |
 
 The order, (clocked by T4, all four): chaos/fury (0, 4), chaos/order (0, 11), fury/mind (0, 15),
-chaos/mind (0, 17), mind/order (0, 31), body/chaos (1, 8), calm/chaos (1, 8), body/fury (1, 9),
+chaos/mind (0, 17), mind/order (0, 32), body/chaos (1, 8), calm/chaos (1, 8), body/fury (1, 9),
 body/order (1, 9), fury/order (1, 9), calm/order (1, 10), body/mind (1, 16), calm/mind (1, 21),
-body/calm (2, 6), calm/fury (3, 10). Slices 1 to 8 worked Chaos/Fury, Body/Calm, Body/Chaos, Body/Fury,
-Body/Order, Chaos/Order, Calm/Order and Body/Mind, so the first pair not yet worked is **Fury/Mind**
-(0, 15), baseline T6. §4 lists the entries whose priced set is wider than their own cards, now one of
-88; ten of 88 are unpriced (§4).
+body/calm (2, 6), calm/fury (3, 10). Slices 1 to 9 worked Chaos/Fury, Body/Calm, Body/Chaos, Body/Fury,
+Body/Order, Chaos/Order, Calm/Order, Body/Mind and Fury/Mind, so the first pair not yet worked is
+**Chaos/Mind** (0, 17), baseline T6 on the clock. §4 lists the entries whose priced set is wider than
+their own cards, now one of 89; eleven of 89 are unpriced (§4). [2026-12-03, #879: the T6 in the Hold
+baseline column is the clock's, which counts only Energy-1 bodies. Slice 9's walk shows that one
+[Accelerate] body paid on T2 takes the second battlefield that turn, so by hand every T6 pair, each of
+which holds Fury, Chaos or Mind, has a free curve that wins T5; see slice 9 below.]
 
 **Changelog, one line per slice.** Each line is the same command at the sha named, before that slice
 added anything, and what moved since the line above. The earlier tables are in git history
@@ -96,6 +101,7 @@ added anything, and what moved since the line above. The earlier tables are in g
 - 2026-11-16, `9c11e01`, #553 (slice 7): no row moved from `aec0933` to `9c11e01` (the table at `9c11e01` is byte-identical to the one above it); 91 finishers; Calm/Order (0, 12) worked. Then slice 7's own entry, ahri-alluring-power-nexus-hold-curve-turn-four (mono-Calm plus a colourless battlefield, CHAIN, T4), adds one CHAIN, one clocked by T4 and one to "all four" in every Calm pair (body/calm, calm/chaos, calm/fury, calm/mind, calm/order): the table above, 92 finishers.
 - 2026-11-16, `b6086e9`, #639 (no slice): at `b6086e9` the command still printed the slice 7 table byte for byte (backticks aside). #639 gives the turn clock a points-at-turn-start precondition (`pointsAtStart` in `data/combos.json`), and yasuo-windrider-ride-the-wind-chain, corrected by #551 to win only from 5 at the start of its turn, declares 5: it clocks T5 (tying the Calm/Chaos baseline), not T4, so calm/chaos goes from 2 to 1 clocked by T4 and moves from (2, 10) to (1, 10) in the order; no other row moved; 92 finishers; Body/Mind is still the first pair not yet worked. #552's spell sequencing is not what moved it.
 - 2026-12-02, `cd80f1e`, #712 (slice 8): from `b6086e9` to `cd80f1e`, six Svellsongur BURSTs left the class, re-classed ENGINE by the R36 = B re-walks (#722, #766, #776, #778, #779: draven-svellsongur-bloodless-combat-burst, ivern-svellsongur-four-tags-hold, nasus-svellsongur-conquer-burst, shen-kinkou-svellsongur-hold, swain-svellsongur-conquer-burst, tryndamere-svellsongur-excess-burst), so BURST falls in body/calm (2 to 1), calm/chaos (2 to 0), calm/fury (6 to 4), calm/mind (5 to 3) and calm/order (3 to 0); evelynn-in-control-blue-sentinel-hold (Chaos/Mind BURST, T6) was added; the Constructed bans of 2026-11-23 (#669: OGN-110 and SFD-048) mark desert-call-vi-sand-soldier-plaza, gutter-palace-keeper-time-warp, jhin-virtuoso-ekko-malzahar-vi, lady-luminosity-loop-comet, lux-infinite-energy and renata-time-warp-ekko-refresh banned; with lux-infinite-energy banned, the rows it fuelled lose their Mind/Order closure, and time-warp-hold-burst (T4 to T9) and bottled-constellation-time-warp (T4 to T10) no longer pay by T4, so mind/order goes from 2 to 0 clocked by T4; §7's command now leaves the ten unpriced rows uncounted (§2's note); 87 finishers; Body/Mind (0, 15) worked, still first not yet worked. Then slice 8's own entry, two-sentries-trinity-force-turn-two-hold-curve-turn-four (mono-Body CHAIN, T3 on the clock, T4 by the hand count), adds one CHAIN, one clocked by T4 and one to "all four" in every Body pair (body/calm, body/chaos, body/fury, body/mind, body/order): the table above, 88 finishers.
+- 2026-12-03, `93ee976`, #879 (slice 9): from `cd80f1e` to `93ee976`, #851 (`1d3268c`) added empyrean-retreat-infinite-power (Mind/Order INFINITE, candidate, T6 on the clock and unpriced), so mind/order goes from 7 to 8 INFINITEs and from 31 to 32 in "all four", and the unpriced rows go from ten to eleven; #851 also demoted lux-infinite-power from verified to candidate, which moves no count; #807's split of `data/combos.json` into `data/combos/<id>.json` (`c995f6f`) made §7's command read `loadCombos()`, which lists the ids inside a cell in id order (calm/fury's cell and mind/order's banned list reorder); no other row moved; 89 finishers; Fury/Mind (0, 15) worked, first not yet worked. Slice 9 adds no entry, so the table above is the command on `93ee976` unchanged.
 
 ### Why each slice took its pair
 
@@ -160,6 +166,15 @@ bottled-constellation-time-warp T10 and swain-double-conquer T7, both unpriced) 
 of them paying by T4. No legal, priced INFINITE, BURST or CHAIN of the pair paid by T4, so the issue
 asked for a BURST or CHAIN shape (§5).
 
+**Slice 9 (#879, at `93ee976`): Fury/Mind,** at (0, 15), the first pair not yet worked. Its fifteen:
+three INFINITEs (jhin-virtuoso-ekko-malzahar-vi T5, banned; jayce-mesmerize-renata T5 and
+renata-bubble-bot-ready T4, both unpriced), two BURSTs (swain-brambleback-conquer-burst and
+tryndamere-brambleback-conquer, both T7), six CHAINs (power-nexus-atlas-sentinel-time-warp,
+power-nexus-sentinel-renata-time-warp-chain and power-nexus-sentinel-three-time-warps at T6;
+swain-bard-brambleback-double-conquer-chain T7; bottled-constellation-time-warp T10 and
+swain-double-conquer T7, both unpriced) and four ALT_WINs, two of them paying by T4. No legal, priced
+INFINITE, BURST or CHAIN of the pair paid by T5, so the issue asked for a BURST or CHAIN shape (§5).
+
 ## 3. The two Chaos/Fury lines
 
 | line | class | pays | Chaos/Fury Hold baseline | beats it | catalogue |
@@ -213,6 +228,8 @@ wider, one of 88. The four Mind rows lost their Mind/Order fuel when lux-infinit
 (OGN-110, #669) and now print a turn for their own cards only: renata-bubble-bot-ready T4,
 swain-double-conquer T7, bottled-constellation-time-warp T10, jayce-mesmerize-renata T5. §7's command
 lists them with six more as unpriced (ten of 88) and never counts an unpriced row as paying by T4.]
+[2026-12-03, #879: at `93ee976` dragonstorm-confront-grand-plaza is still the only wider row, one of
+89; #851's empyrean-retreat-infinite-power (Mind/Order, T6) is the eleventh unpriced row.]
 
 ## 5. Stop rule
 
@@ -229,6 +246,7 @@ beats its baseline.
 | #537 | Chaos/Order | yes: yasuo-ride-the-wind-hold-curve-turn-five, T5 against T6 on the clock (walked: T6) | 0 |
 | #553 | Calm/Order | yes: ahri-alluring-power-nexus-hold-curve-turn-four, T4 against T5 on the clock (walked: T5) | 0 |
 | #712 | Body/Mind | yes: two-sentries-trinity-force-turn-two-hold-curve-turn-four, T3 against T5 on the clock (hand count T4, walked: T5) | 0 |
+| #879 | Fury/Mind | no: Renata Glasc, Mastermind on the Hold curve pays T4 on the clock against its T6 and wins T5 by the hand count, but one Accelerated Legion Rearguard puts the free curve at T5 too (walked: 6 after T5); no entry | 1 |
 
 The next pair in the order is **Body/Calm** (baseline T5). [2026-10-27, #496: Body/Calm was slice 2;
 the next pair not yet worked is **Body/Chaos** (baseline T5), §2.] [2026-10-27, #512: Body/Chaos was slice 3; the next
@@ -237,7 +255,9 @@ not yet worked is **Body/Order** (baseline T5), §2.] [2026-10-31, #529: Body/Or
 pair not yet worked is **Chaos/Order** (baseline T6), §2.] [2026-10-31, #537: Chaos/Order was slice 6; the next pair not
 yet worked is **Calm/Order** (baseline T5), §2.] [2026-11-16, #553: Calm/Order was slice 7; the next
 pair not yet worked is **Body/Mind** (baseline T5), §2.] [2026-12-02, #712: Body/Mind was slice 8;
-the next pair not yet worked is **Fury/Mind** (baseline T6), §2.]
+the next pair not yet worked is **Fury/Mind** (baseline T6), §2.] [2026-12-03, #879: Fury/Mind was slice 9;
+the next pair not yet worked is **Chaos/Mind** (baseline T6 on the clock, T5 by hand with Mister Root
+or Lillia, Fae Fawn), §2.]
 
 **Slice 2, Body/Calm (#496).** One line was walked:
 [two Frisky Hunters on the Plaza](2026-10-27-two-frisky-hunters-put-seven-on-the-plaza-by-turn-three-a-tank-raises-the-free-answer-to-three-might-and-their-six-still-kill-four.md).
@@ -359,6 +379,25 @@ Harvest on the carrier on their T2, one Power and two Energy in their own identi
 hand in 1.15% of deals going first. The entry is mono-Body and adds a CHAIN, and one clocked by T4, to
 every Body pair, so **Body/Mind's clocked count goes from 0 to 1**.
 
+**Slice 9, Fury/Mind (#879).** One line was walked:
+[one Accelerated Legion Rearguard puts the Fury/Mind Hold curve at turn five](2026-12-03-one-accelerated-legion-rearguard-puts-the-fury-mind-hold-curve-at-turn-five-so-renata-glasc-only-ties-it-and-radiant-dawn-trades-her-away-on-turn-three.md).
+The slice had to search a BURST or CHAIN shape. **No BURST in the pair reaches 8 by T5:** both need
+Red Brambleback's doubled Conquer plus Swain (E6) or two Tryndamere (E7 + 2 each), and clock T7. The
+pair's priced CHAINs clock T6 (three Power Nexus and Time Warp lines) or T7 (Swain). The synthesized
+CHAIN is Renata Glasc, Mastermind on the Hold curve: two Energy-2 bodies take both battlefields, Renata
+(E5) lands on A on T3, and her E4 + four Mind Power point on T4 makes the Hold at the start of T5 the
+ninth. `--price SFD-088:1 --bodies 2` pays it on T4, against the clock's T6. But the walk found that
+`OGN-010 Legion Rearguard` paid with its [Accelerate] on T2 (E3 and one recycled Fury rune) enters
+ready and conquers B the same turn, so **the free Fury/Mind curve is 2, 4, 6, 8 and wins at the start
+of T5 as well**; Renata adds one point of margin and no turn. The clock's own `--price OGN-010:2` pays
+both bodies on T2, while its baseline counts only Energy-1 bodies. Against the same deck and draws as
+slices 7 and 8, their T3 attack trades Ramhound and Sunlit Guardian for Renata and a Rearguard, and the
+line stands at 6 after T5. **No entry is promoted, and the count of pairs without a line that beats
+its baseline goes from 0 to 1.** The same reading puts every T6 pair's free curve at T5 by hand, since
+each holds Fury, Chaos (`UNL-127 Mister Root`, E2) or Mind (`UNL-082 Lillia, Fae Fawn`, E3); slice 6's
+yasuo-ride-the-wind-hold-curve-turn-five (Chaos/Order, T5 on the clock) ties that curve rather than
+beating it. Neither the slice 1 nor the slice 6 row above is rewritten here.
+
 ## 6. Not verified
 
 The table counts entries, not decks. An entry fits a pair if its cards do; whether a real list in that
@@ -377,7 +416,10 @@ command on `9c11e01` printed the §2 table of #537 byte for byte; the table now 
 on `9c11e01` plus slice 7's entry.] [2026-12-02, #712: the command below now reads the rest of each clock line and
 marks a row unpriced when it says `NEEDS UNSATISFIABLE` or `no legal consumer`; such a row is never
 counted as paying by T4, and a last line lists them. The table in §2 is this command on `cd80f1e` plus
-slice 8's entry.]
+slice 8's entry.] [2026-12-03, #879: #807 (`c995f6f`) split `data/combos.json` into one file per entry
+under `data/combos/`, and on `93ee976` the command stopped with `ENOENT` on `data/combos.json`. It now
+reads the entries through `loadCombos()` from `scripts/lib/combos.mjs`, which returns the old file's
+`{ notes, combos }` shape sorted by id. The table in §2 is this command on `93ee976`.]
 
 ```
 npm run -s adversarial -- --turns | node coverage.mjs
@@ -386,6 +428,9 @@ npm run -s adversarial -- --turns | node coverage.mjs
 ```js
 // #491: finishers by legend domain pair. stdin = `npm run adversarial -- --turns`.
 import { readFileSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+// #879: #807 split data/combos.json into data/combos/<id>.json; loadCombos() returns the old file's shape.
+const { loadCombos } = await import(pathToFileURL(`${process.cwd()}/scripts/lib/combos.mjs`).href);
 const read = (f) => JSON.parse(readFileSync(f, "utf8"));
 const dom = new Map(read("data/cards.json").cards.map((c) => [c.base.toUpperCase(), c.domains || []]));
 const banned = new Set(read("data/legality.json").entries
@@ -398,7 +443,7 @@ for (const l of readFileSync(0, "utf8").split("\n")) {
     unpriced: /NEEDS UNSATISFIABLE|no legal consumer/.test(m[4]) });
 }
 const F = ["INFINITE", "BURST", "CHAIN", "ALT_WIN"];
-const fin = read("data/combos.json").combos.filter((e) => F.includes(e.class)).map((e) => ({
+const fin = loadCombos().combos.filter((e) => F.includes(e.class)).map((e) => ({
   id: e.id, cls: e.class, ...clock.get(e.id),
   own: [...new Set(e.uses.flatMap((u) => dom.get(u.card.toUpperCase())))],
   banned: e.uses.some((u) => banned.has(u.card.toUpperCase())) }));
