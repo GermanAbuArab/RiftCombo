@@ -104,10 +104,12 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     expect(herald).toContain('817.1.b: \'It is functionally short for "When this is played, [Predict]."\'');
   });
 
-  it("leaves 811.5.a with no row, 10-09 saying the opposite for a facedown card, and its one citer re-walked by hand to 10-09 (#718, #844)", () => {
+  it("gave 811.5.a no row, 10-09 saying the opposite for a facedown card, its one citer re-walked by hand to 10-09, and R39 a row for the Warden-Saboteur entry only (#718, #844, #868)", () => {
     const GUERILLA = "guerilla-warfare-ava-achiever-hidden-outside-facedown";
-    expect("811.5.a" in REREADS.core!).toBe(false);
-    expect(JSON.parse(read("data/rereads/core/811.5.a.json")).by).toBe("#844");
+    // #868: R39 reads 811.5.a into 10-09 for the one entry that walk re-walked; its `ids` hold every other citer.
+    const r39 = JSON.parse(read("data/rereads/core/811.5.a.json"));
+    expect([r39.by, r39.to, r39.ids]).toEqual(["#868", "811.5.a", ["warden-saboteur-hidden-lock"]]);
+    expect(r39.why).toContain("#844");
     expect(core(OLD).get("811.5.a")).toBe("This is independent of the state of being facedown.");
     expect(core(NEW).get("811.5.a")).toBe("This is true as long as the card is not facedown. A facedown card is not a card with Hidden.");
     expect(core(NEW).get("811.5")).toBe(core(OLD).get("811.5"));
@@ -118,8 +120,8 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     }
     expect(core(NEW).get("129.4")).toContain("having a card's back side presented on the Board");
     expect(core(NEW).get("422.2.a")).toContain("any time they have a Hidden card in their hand");
-    // #865 put the Warden-Saboteur entry back on 07-16 with an 811.5.a citation; the no-row record holds it.
-    expect(citersOn07("core 811.5.a")).toEqual(["warden-saboteur-hidden-lock"]);
+    // #865 put the Warden-Saboteur entry back on 07-16 with an 811.5.a citation; #868 moved it on R39, which leaves no 07-16 citer.
+    expect(citersOn07("core 811.5.a")).toEqual([]);
     const e = byId(GUERILLA) as Entry & { status: string; prerequisites: { notable: string[] } };
     expect([e.status, e.rulesVersion, e.walkedVersion, pinsOf(GUERILLA)]).toEqual(["verified", NEW, NEW, undefined]);
     const text = JSON.stringify(e);

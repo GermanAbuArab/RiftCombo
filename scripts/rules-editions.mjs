@@ -148,11 +148,12 @@ export const CITE_NEW = {
     },
     // 355.17.b makes a play restriction binding at Finalization and takes Perched Grimwyrm as its own
     // example; 07-16 has no such paragraph. The Grimwyrm entry plays it only to a battlefield conquered
-    // this turn by it (#809).
+    // this turn by it (#809). The Warden-Saboteur entry's Warden half stands on it through R40 (#868):
+    // 811.1.d.1 is a restriction, so a face-down unit the Warden also restricts fails to finalize.
     "355.17.b": {
       as: "89d6484cd68a4214",
       by: "#809",
-      ids: ["relentless-storm-grimwyrm-mighty-ramp"],
+      ids: ["relentless-storm-grimwyrm-mighty-ramp", "warden-saboteur-hidden-lock"],
     },
     // 10-09 rewords the definition of Scoring and deletes "Every instance of Scoring is also an
     // instance of Gaining points": 470.1 makes the two distinct processes and 470.2 says card text's
