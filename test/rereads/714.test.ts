@@ -69,12 +69,16 @@ describe("204.1 to 204.3.b and 206, re-read (#714)", () => {
     expect(core(OLD).get("206")).toContain("a Reflection token that is currently a copy of Noxus Hopeful");
   });
 
-  it("keeps on 07-16 an entry that prints 206 or 204.2 in its 07-16 words (#714)", () => {
-    for (const [id, path, num] of [["helm-empowered-spell-tax", ".prerequisites.notable[2]", "206"], ["katarina-pyke-dockside-additional-cost-survives", ".sources[1].quote", "204.2"]] as const) {
+  it("keeps on 07-16 an entry that prints 204.2 in its 07-16 words (#714)", () => {
+    for (const [id, path, num] of [["katarina-pyke-dockside-additional-cost-survives", ".sources[1].quote", "204.2"]] as const) {
       const e = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
       expect(pinsOf(id), id).toContain(`${path} prints core ${num} in its ${OLD} form`);
     }
+    // helm-empowered-spell-tax printed 206 in its 07-16 words too; #859 put its notable in 206's 10-09 words, and the remap moved it.
+    const helm = byId("helm-empowered-spell-tax") as Entry & { prerequisites: { notable: string[] } };
+    expect([helm.rulesVersion, helm.id in ledger.entries]).toEqual([NEW, true]);
+    expect(helm.prerequisites.notable[2]).toContain("its printed—or if a copy effect is applied, copied—cost, even if that cost is increased");
   });
 
   it("does not read a whole quote of 10-09 323.8 as 07-16 323.9, which is its first words (#714)", () => {
