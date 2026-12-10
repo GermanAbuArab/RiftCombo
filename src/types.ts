@@ -392,7 +392,7 @@ export interface SynergyPartner {
  * rule key carried only by a rule whose anchor a dated ban retires, and its 2 keys.
  */
 export const SYNERGY_KEYS = [
-  "id", "name", "anchor", "partner", "why", "basis", "status", "reviewed", "reviewedCount", "reviewedSet", "retired",
+  "id", "name", "anchor", "partner", "why", "basis", "rulesVersion", "walkedVersion", "status", "reviewed", "reviewedCount", "reviewedSet", "retired",
 ] as const;
 export const SYNERGY_PARTNER_KEYS = [
   "textMatches", "textExcludes", "types", "tags", "minMightBonus", "minEnergy", "minPower", "excludes",
@@ -404,7 +404,7 @@ export const SYNERGY_RETIRED_KEYS = ["since", "why"] as const;
 export interface SynergyBasis {
   /** Rules readings from issue #11 this rule leans on, e.g. "R1". */
   readings?: string[];
-  /** Core Rules paragraph numbers, in the edition synergies.json's `rulesVersion` names (2026-07-16). */
+  /** Core Rules paragraph numbers, in the edition the rule's own `rulesVersion` names (#847). */
   rules: string[];
   /** Ids in the combo catalogue this pattern was extracted from. Empty means it stands on the rules alone. */
   combos: string[];
@@ -425,6 +425,14 @@ export interface Synergy {
   /** What the pair does, in one sentence. */
   why: string;
   basis: SynergyBasis;
+  /**
+   * The rules edition the rule's paragraph NUMBERS follow, per rule as on a Combo (#847): a rule whose
+   * every cited paragraph kept its text in 2026-10-09, or was re-read to mean the same, was renumbered
+   * to it by scripts/remap-rules.mjs, with its ledger row in data/rules-remap-2026-10-09/synergies/.
+   */
+  rulesVersion: string;
+  /** The rules edition the rule was hand-walked against; a renumbering is not a walk (`Combo.walkedVersion`). */
+  walkedVersion: string;
   status: SynergyStatus;
   /** Date somebody on this project read this rule's whole match list, card by card. */
   reviewed: string;

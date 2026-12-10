@@ -96,6 +96,10 @@ export function validateSynergies(synergies: Synergy[], cards: CardIndex, opts: 
       else if (c.base !== x.card) errors.push(`${s.id}: excludes ${x.card}, not a base code (use ${c.base})`);
       if (!x.why.trim()) errors.push(`${s.id}: excludes ${x.card} with no reason`);
     }
+    // Each rule names the edition its paragraph numbers follow and the one it was walked on (#847), as
+    // `validateCombos` holds an entry to.
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s.rulesVersion ?? "")) errors.push(`${s.id}: rulesVersion must be a rules edition date`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s.walkedVersion ?? "")) errors.push(`${s.id}: walkedVersion must be a rules edition date`);
     // The whole guarantee is that a human read the match list, so the rule has to say when.
     if (!/^\d{4}-\d{2}-\d{2}$/.test(s.reviewed)) errors.push(`${s.id}: reviewed must be a YYYY-MM-DD date`);
     if (s.basis.rules.length === 0) errors.push(`${s.id}: basis.rules is empty`);

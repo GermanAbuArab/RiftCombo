@@ -139,7 +139,7 @@ const EXCLUDED = new Map<string, string>([
   ["synergies[].partner.textExcludes", "regular expression"],
   ["synergies[].partner.types[]", "enum"], ["synergies[].partner.tags[]", "tag"],
   ["synergies[].partner.excludes[].card", "base code"],
-  ["rulesVersion", "date"],
+  ["synergies[].rulesVersion", "date"], ["synergies[].walkedVersion", "date"],
 ]);
 
 function proseStrings(): { paths: number; strings: string[] } {

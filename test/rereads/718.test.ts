@@ -98,7 +98,8 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
 
   it("puts the moved quotes of 811.1.d, 811.6 and 817.1.b in their 10-09 words, the rows' `part` (#718)", () => {
     const parts = ["811.1.d", "811.6", "817.1.b"].flatMap((id) => Object.entries(row(id).part!));
-    expect(parts.length).toBe(4);
+    // The fifth is 817.1.b's single-quoted fragment, for the synergy rule karma-channeler-vision-recycle (#847).
+    expect(parts.length).toBe(5);
     for (const [was] of parts) expect(onNew.filter((e) => JSON.stringify(e).includes(was.replace(/"/g, '\\"'))).map((e) => e.id), was).toEqual([]);
     const herald = (byId("gemcraft-karma-herald-buff-faucet") as Entry & { sources: { quote?: string }[] }).sources.map((s) => s.quote ?? "").join(" ");
     expect(herald).toContain('817.1.b: \'It is functionally short for "When this is played, [Predict]."\'');
