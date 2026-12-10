@@ -1,0 +1,22 @@
+{
+  "id": "steel-paws-yasuo-power-nexus-calm-chaos-turn-four",
+  "name": "draft",
+  "class": "CHAIN",
+  "status": "candidate",
+  "uses": [
+    {"card": "OGN-259", "quantity": 1, "role": "legend", "zone": "LEGEND", "note": "draft"},
+    {"card": "VEN-043", "quantity": 2, "role": "enabler", "zone": "BOARD", "note": "draft"},
+    {"card": "OGN-205", "quantity": 1, "role": "payoff", "zone": "CHAMPION", "note": "draft"},
+    {"card": "OGN-173", "quantity": 1, "role": "payoff", "zone": "HAND", "note": "draft"},
+    {"card": "SFD-214", "quantity": 1, "role": "payoff", "zone": "BATTLEFIELD", "note": "draft"}
+  ],
+  "needs": [],
+  "produces": ["ability-points"],
+  "prerequisites": {"easy": [], "notable": []},
+  "steps": ["T4: hold here"],
+  "terminatesIn": "draft",
+  "sources": [],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "draft"
+}
