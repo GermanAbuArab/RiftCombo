@@ -96,3 +96,12 @@ export function devListenArgs(argv) {
   }
   return [...out, "--listen", "127.0.0.1:3000"];
 }
+
+// The vercel dev arguments with the project named: a worktree has no .vercel/project.json (.gitignore ignores
+// .vercel, so `git worktree add` never brings the link), and vercel dev 65.11.0 then stops on "requires
+// confirmation. Use option --yes" (#888). `--project` (name or ID) comes before VERCEL_PROJECT_ID and the link
+// in Vercel's precedence (https://vercel.com/docs/cli/global-options, "Project"), so the router starts with no
+// link and no prompt. A caller's own `--project` stays.
+export function devProjectArgs(argv) {
+  return argv.some((a) => a === "--project" || a.startsWith("--project=")) ? [...argv] : [...argv, "--project", "riftcombo"];
+}

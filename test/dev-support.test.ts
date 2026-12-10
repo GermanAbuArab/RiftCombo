@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs, imported by the two node-run dev scripts, which cannot import TypeScript.
-import { devListenArgs, devNodeOptions, headerRules, headersFor, requestPath } from "../scripts/dev-support.mjs";
+import { devListenArgs, devNodeOptions, devProjectArgs, headerRules, headersFor, requestPath } from "../scripts/dev-support.mjs";
 import { readFileSync } from "node:fs";
 
 // vercel dev applies the /decks/:path* rewrite, then appends the unused capture as a query ENCODED into the
@@ -168,5 +168,21 @@ describe("dev router bound to loopback (#605)", () => {
   it("keeps an address the caller named with a host", () => {
     expect(devListenArgs(["--listen", "0.0.0.0:4000"])).toEqual(["--listen", "0.0.0.0:4000"]);
     expect(devListenArgs(["--listen=localhost:4000"])).toEqual(["--listen=localhost:4000"]);
+  });
+});
+
+// A worktree has no .vercel/project.json (.gitignore ignores .vercel), and vercel dev 65.11.0 then stops on
+// "Command vercel dev requires confirmation. Use option --yes to confirm." (#888). Naming the project needs no
+// link and no prompt; a caller's own --project wins.
+describe("dev project named without a link (#888)", () => {
+  it("adds --project riftcombo once", () => {
+    expect(devProjectArgs(["--listen", "127.0.0.1:3850"])).toEqual(["--listen", "127.0.0.1:3850", "--project", "riftcombo"]);
+    expect(devProjectArgs([])).toEqual(["--project", "riftcombo"]);
+    expect(devProjectArgs(devProjectArgs([])).filter((a: string) => a === "--project")).toHaveLength(1);
+  });
+
+  it("keeps a caller's own --project", () => {
+    expect(devProjectArgs(["--project", "other"])).toEqual(["--project", "other"]);
+    expect(devProjectArgs(["--project=other", "--listen", "3000"])).toEqual(["--project=other", "--listen", "3000"]);
   });
 });
