@@ -48,6 +48,7 @@ export async function fetchAll() {
   // Step by the limit the page was read at (the API echoes it), so a --from directory saved at
   // another page size is still read whole.
   const step = first.metadata.limit;
+  if (!Number.isInteger(step) || step <= 0) throw new Error(`gallery: page 0 echoes limit ${JSON.stringify(step)}, cannot page`);
   for (let from = step; from < total; from += step) {
     const page = await fetchPage(from);
     items.push(...page.data);
