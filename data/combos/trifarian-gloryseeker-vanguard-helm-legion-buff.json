@@ -1,0 +1,71 @@
+{
+  "id": "trifarian-gloryseeker-vanguard-helm-legion-buff",
+  "name": "The cheapest body in Order that arrives already buffed, which is the only thing Vanguard Helm is short of",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-228",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Order gear, E2. 'When a buffed friendly unit dies, buff another friendly unit.' Swept over the whole corpus: the only card whose trigger turns a death back into a buff."
+    },
+    {
+      "card": "OGN-217",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Order unit, E2 M2. '[Legion] - When you play me, buff me. (If I don't have a buff, I get a +1 :rb_might: buff. Get the effect if you've played another card this turn.)' A 3 Might body for 2 Energy that needs no buffer, because it buffs itself as it lands."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Order, so 103.2.b.3 admits any legend with Order in its pair: SFD-201/SFD-249 Chem-Baroness, UNL-199/UNL-235 Deceiver, SFD-197/SFD-247 Emperor of the Sands, VEN-147/VEN-193 Eye of Twilight, SFD-205/SFD-251 Grand Duelist, UNL-195/UNL-233 Green Father, OGN-253/OGN-302 Hand of Noxus, VEN-155/VEN-197 Heart of the Tempest, OGN-265/OGN-308 Herald of the Arcane, UNL-203/UNL-237 Keeper of the Hammer, OGS-021 Lady of Luminosity - Starter, VEN-153/VEN-196 Matriarch of War, OGS-023 Might of Demacia - Starter, UNL-187/UNL-229 Piltover Enforcer, OGN-261/OGN-306 Radiant Dawn, OGN-269/OGN-310 The Boss, SFD-187/SFD-243 Void Burrower. OGN-269/OGN-310 The Boss is legal and is the one name to avoid - see the notables.",
+      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "Any other card finalized earlier in the same turn, which is what [Legion] asks for; the Helm itself at 2 Energy does it on turn one of the package."
+    ],
+    "notable": [
+      "WHY A BUFF IS THE SCARCE THING. 702.2.a: 'To Buff a Unit, a player chooses a Unit and then places a buff on it.' 703: 'Each Buff individually contributes +1 Might to a Unit.' 702.3: 'There can only be one Buff on a Unit at a time', and 702.3.a: a buff added to a unit that already has one 'is not placed instead'. So a buffer is a one-time placement per body, and the Helm - which needs a BUFFED body to die - is always short of buffed bodies rather than of deaths. Trifarian Gloryseeker is the answer that costs no second card: it arrives buffed for 2 Energy.",
+      "812 IS WHY THE [LEGION] GATE IS FREE HERE, AND 812.2 IS CITED FOR THE FIRST TIME IN THIS CATALOGUE. 812.1.b.1: 'Legion is functionally short for \"If you have played another card this turn, this card gains [Text].\"' 812.1.c: 'As long as a card different than the one with the Legion ability has been Finalized by you on the same turn then the Dependent Ability is Active' - finalized, so a spell that is later countered still switches it on. And 812.2: 'All instances of Legion on cards a player controls are satisfied by that player playing a single card.' Playing the Helm (2 Energy) first satisfies the gate on the same turn, and from turn two onward any card does.",
+      "THE HELM PLACES ONE BUFF AND WASTES IT ON A BUFFED BODY. Its text is 'buff another friendly unit' - a single placement - and 702.3.a means it is thrown away if the chosen body already carries a buff. So the honest bound is min(deaths of buffed bodies, unbuffed bodies remaining), and a second Gloryseeker on the board is NOT a legal recipient: it already has its own buff. The recipients are the rest of your board.",
+      "THE LEGEND THAT SWITCHES IT OFF, BY NAME. OGN-269 The Boss (Body/Order) reads 'If a buffed unit you control would die, you may pay :rb_rune_rainbow:, exhaust me, and spend its buff to heal it, exhaust it, and recall it instead.' 808.1.d.1: 'If the Permanent with the effect is not sent to the Trash, for example because its \"killed\" event was replaced with a recall, the triggered ability will be removed from the chain.' The save is exactly that replacement, and it also SPENDS the buff (702.2.b), so The Boss takes both halves. A mono-Order legend avoids the fork entirely.",
+      "DISTINCT FROM THE TWO EXISTING HELM ENTRIES, AND THE DIFFERENCE IS WHICH SIDE IS SCARCE. vanguard-helm-kinkou-monk-buff-conservation pairs the Helm with a Body mass-placer (OGN-141, two buffs on one card) and is bounded by unbuffed bodies; vanguard-helm-baited-hook-buff-ladder pairs it with a repeatable sacrifice engine and is bounded by the sacrifice rate. This is the third case: the buff and the corpse are THE SAME CARD, so nothing has to be spent placing it and nothing has to be spent killing it - a Gloryseeker that trades in combat has already done the whole job.",
+      "THE ARITHMETIC WITH THE QUANTITIES DECLARED. Helm 2 Energy once. Three Gloryseekers at 2 Energy each (103.3.b) are three buffed 3 Might bodies for 6 Energy total and three guaranteed Helm triggers when they die, each moving a +1 onto a body that had none. Nothing in the package pays Power.",
+      "WHAT IT IS NOT. Nothing here scores; 471 defines Scoring as Conquer or Hold only, and neither card touches either."
+    ]
+  },
+  "steps": [
+    "Play Vanguard Helm (2 Energy). It is a standing permanent with no exhaust in its trigger, so it fires on every qualifying death.",
+    "Play Trifarian Gloryseeker (2 Energy). 812.1.c is already satisfied by the Helm finalized earlier this turn, so [Legion] is Active and the play trigger buffs the Gloryseeker itself.",
+    "Send it to a battlefield and let it trade. 467.2.c reads its Might at assignment, so the buff is +1 in the damage step as well.",
+    "When it dies the Helm triggers and places a buff on another friendly unit - one that does not already have one, since 702.3.a would otherwise waste it.",
+    "Repeat with the second and third Gloryseekers (103.3.b). Each is a self-contained buffed corpse; no buffer is ever spent on them."
+  ],
+  "netPerIteration": "one buff moved onto a fresh body per Gloryseeker that dies, with no second card spent placing it",
+  "terminatesIn": "engine only - three Gloryseekers by 103.3.b, and each recovery is wasted once every remaining body is buffed (702.3.a); nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-order.md, batch 5)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #180, batch 5). The first entry to use OGN-217 Trifarian Gloryseeker. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 467.2.c, 471, 702.2.a, 702.2.b, 702.3, 702.3.a, 703, 808.1.d.1, 812.1.b.1, 812.1.c, 812.2. FIRST CITE IN THIS CATALOGUE: 812.2 (0 prior hits in data/combos.json). The Helm's uniqueness claim is inherited from the sweep recorded in vanguard-helm-kinkou-monk-buff-conservation (`grep -inE \"dies.*buff|buff.*dies\"`, one hit) and re-run for this walk. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading."
+}

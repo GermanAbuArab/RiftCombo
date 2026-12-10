@@ -1,0 +1,83 @@
+{
+  "id": "karthus-leblanc-fragmented-temporary-draw",
+  "name": "Karthus × LeBlanc, Fragmented — Shadow's Call turns [Temporary] into six cards",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-236",
+      "quantity": 2,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "'Your [Deathknell] effects trigger an additional time.' Two copies make every Deathknell run three times (R1 = A with stacking; 808.1.b.1 gives 'the Deathknell effect' a referent, and the seven 'redundant' clauses in the Core Rules are all keyword-specific, so no general rule collapses repeated passives). 365.1 requires Karthus to be on the Board at the instant of the kill. Not [Unique] — only SFD-190/191/192 are."
+    },
+    {
+      "card": "UNL-172",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Order unit, E3 P1 M3. '[Deathknell][>] Draw 1. If it's your Beginning Phase, draw 2 instead.' The only Deathknell in the pool with a bonus conditioned on your Beginning Phase."
+    },
+    {
+      "card": "UNL-165",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Order spell, E2. 'Choose a friendly unit without [Temporary]. Give it [Temporary]. Draw 2.' The [Temporary] kill is what pays LeBlanc's condition."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mono-Order: any legend whose Domain Identity covers Order (103.2.b)."
+    ],
+    "notable": [
+      "The timing is the whole entry and every step is printed: 816.1.b kills the [Temporary] unit 'at the start of this permanent's controller's Beginning Phase, before scoring'; 315.2.a.1 puts start-of-Beginning-Phase effects in the Beginning Step and 315.2.b is the Scoring Step after it, both inside the Beginning Phase (315.2). So when the Deathknell resolves it IS your Beginning Phase and 'draw 2 instead' is live.",
+      "Gross is 8 cards for 5 Energy + 1 Power; NET is +6, because LeBlanc and Shadow's Call are the two cards you spent. Neighbours: one Karthus gives 4 from the Deathknell (net +4), zero gives 2 (net 0 and there is no line). The jump is the second Karthus.",
+      "ANTI-SYNERGY with UNL-090 LeBlanc, Everywhere at Once, and they are two different LeBlanc: 'Your [Temporary] effects at my battlefield don't trigger' plus R10 = A means the kill never fires at her battlefield, so there is no Deathknell and no cards. Two catalogued entries want that other LeBlanc on the board.",
+      "Burn Out is the real ceiling. The six cards land in the Beginning Phase, BEFORE the Draw Phase (315.4.b), and 432.1.a makes you draw what is left, Burn Out, and keep drawing."
+    ]
+  },
+  "steps": [
+    "Turn N: play LeBlanc, Fragmented (3 Energy + 1 Power). Play Shadow's Call on her (2 Energy): she gains [Temporary] and you draw 2.",
+    "Turn N+1, Beginning Step: 816.1.b kills her before scoring.",
+    "Her Deathknell goes on the chain as a Pending Item before she reaches the trash (429.1.a.1.b, 808.1.d.2), and Karthus ×2 makes it trigger three times (R1 = A).",
+    "Each instance reads 'If it's your Beginning Phase, draw 2 instead': six cards."
+  ],
+  "netPerIteration": "8 cards drawn for 5 Energy + 1 Power, net +6 cards; one-shot per LeBlanc",
+  "terminatesIn": "engine — one burst of six cards per LeBlanc killed by [Temporary], bounded by the 3 copies of each piece and by Burn Out (432.1.a)",
+  "sources": [
+    {
+      "title": "Hunt lens — issue #36 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/36",
+      "date": "2026-09-05",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Hand walk 2026-09-05 (docs/phase0/walks/2026-09-05-death-and-return-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-05",
+      "quote": "816.1.b kills at the start of the Beginning Phase and 315.2.b puts the Scoring Step after it, so the Deathknell resolves inside the Beginning Phase and 'draw 2 instead' is the live clause."
+    },
+    {
+      "title": "YouTube - MoreThatMillGuy, \"The Best Unleashed Combos You Don't Know About!\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=Ns_hcbulnIs&t=373",
+      "date": "2026-04-15",
+      "quote": "[6:13] draw two. Combo that with something like [6:15] Karthus Eternal. ... [6:21] additional time. Now that the that token [6:25] that you have that you made is now going [6:27] to be drawing you four cards.",
+      "accessed": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-death-and-return-candidates.md), issue #36. All card text verbatim from data/corpus_flat.txt; every rule opened in the Core Rules file. FIRST ENTRY IN THE CATALOGUE ON OGN-236 Karthus, Eternal, which had zero appearances before today. The [Temporary] authoring trap from CLAUDE.md is used FORWARDS here rather than avoided: the start-of-Beginning-Phase kill is the condition LeBlanc is paid for. REWRITE against the issue: it quoted 8 cards without netting the two cards spent, so the entry states both. Trap check: no attack, so 807.1.d/383.4.e/463 cannot bite; every payment is a Main Phase cost so 167 does not bite; no [Repeat]; no recall; no rune recycled for Power. No new rules reading filed — the Karthus stack rides on R1 = A with stacking, already ruled 2026-09-03 for Blue Sentinel's identical 'trigger an additional time' wording."
+}

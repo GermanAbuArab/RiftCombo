@@ -1,0 +1,84 @@
+{
+  "id": "ravenborn-tome-falling-star-two-deal-actions",
+  "name": "Bonus Damage is paid per DEAL ACTION, so a spell that says 'Deal 3. Deal 3.' collects it twice — the Tome's +1 is worth +2",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-032",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Fury gear, E3. ':rb_exhaust:: The next spell you play this turn deals 1 Bonus Damage. (Each instance of damage the spell deals is increased by 1.)' Its own reminder says 'each instance', which is 715.2 written on the card; the cost is its own exhaust, so 416.3.a returns it every Awakening and it is free forever at one spell a turn."
+    },
+    {
+      "card": "OGN-029",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Fury spell, E2 P2. 'Deal 3 to a unit. Deal 3 to a unit.' Two sentences, therefore two separate Deal actions with independent choices — which is exactly the shape Bonus Damage is paid on twice."
+    },
+    {
+      "card": "OGS-001",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E5 P1 M4. 'Your spells and abilities deal 1 Bonus Damage.' A static second source; 714 sums it with the Tome rather than doubling, so the pair is +2 per Deal action, not x2."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "All three cards are mono-Fury, so 103.2.b.1 is satisfied by any legend with Fury as one of its two domains. None of them is Signature, so 103.3.d.2 imposes nothing."
+    ],
+    "notable": [
+      "715.2 IS THE ARITHMETIC, AND ITS WORKED EXAMPLE IS IN THIS DOMAIN: 'If the Deal action has multiple targets, the amount of Damage dealt to each target is increased by Bonus Damage individually and separately.' The example given is Singularity ('Deal 6 to each of up to two units') under Annie, Fiery, dealing 7 to each. So the payoff scales with how many Deal ACTIONS or targets a spell has, never with how big each one is.",
+      "AND FALLING STAR IS THE SHAPE THAT PAYS. 'Deal 3 to a unit. Deal 3 to a unit.' is two instructions, so the Tome's +1 lands on both: 4 and 4 for 2 Energy and 2 Fury Power. That kills two Might-4 bodies where the printed card kills two Might-3 bodies, and 467.2.c reads the survivors' Might at assignment.",
+      "714 IS WHY A SECOND SOURCE IS ADDITIVE AND NOT MULTIPLICATIVE: 'If more than one instance of Bonus Damage is applied or granted to a Deal action, all instances are summed and applied once.' Tome plus Annie, Fiery is +2 per action — 5 and 5 — and a third source would be +3, never x3.",
+      "THE TOME IS ONE SPELL A TURN AND THAT IS ITS REAL CAP. 'The next spell you play this turn', and its cost is an exhaust, which 416.3.a returns only at your own Awakening. Annie is the static half: it pays on every spell and ability you play, every turn, with no cost at all.",
+      "IT IS DISJOINT FROM EXCESS DAMAGE, WHICH IS WORTH SAYING BECAUSE THE TWO LOOK ALIKE. 713 scopes Bonus Damage to Deal actions and 418.6.c makes combat damage come from the units themselves, so none of this ever feeds `OGN-034 Tryndamere, Barbarian` or the rest of the excess-damage family.",
+      "AND IT NEVER TOUCHES THE CHALLENGE FAMILY EITHER: 418.6.b.3 makes damage a spell instructs UNITS to deal come from those units, not from the spell, so a Bonus Damage source adds nothing to it.",
+      "IT DOES NOT SCORE. Fury converts Might and damage into points only through excess damage, which this is not; what the line buys is removal at two bodies per card."
+    ]
+  },
+  "steps": [
+    "Play Ravenborn Tome (E3). It is gear, so it is usable the turn it lands.",
+    "If Annie, Fiery is also on the board (E5 + 1 Fury Power), her static already gives every spell you play 1 Bonus Damage.",
+    "In your Main Phase, exhaust the Tome. The next spell you play this turn deals 1 more Bonus Damage; 714 sums it with Annie's for +2 per Deal action.",
+    "Play Falling Star (E2 + 2 Fury Power). Its first instruction deals 3 + 2 = 5 to one unit; its second is a separate Deal action with its own choice and deals 3 + 2 = 5 to another.",
+    "143.2.b kills each body whose Might the damage equals or exceeds, and 143.3.b.1 heals whatever survives at the end of the turn.",
+    "416.3.a readies the Tome at your next Awakening, so the +1 is available for one spell every turn for the rest of the game."
+  ],
+  "terminatesIn": "engine only — +1 per Deal action from the Tome on one spell a turn forever, +2 with Annie, Fiery; on Falling Star that is 5 and 5 for E2 + 2 Fury Power, three castings a game (103.3.b). Nothing here scores",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "715.2. \"If the Deal action has multiple targets, the amount of Damage dealt to each target is increased by Bonus Damage individually and separately.\" Example: \"Singularity is a spell that says 'Deal 6 to each of up to two units.' A player plays Singularity while they also control Annie, Fiery, a unit that says 'Your spells and abilities deal 1 Bonus Damage.' Singularity deals 1 Bonus Damage to both of its targets, dealing 7 to each.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "714. \"If more than one instance of Bonus Damage is applied or granted to a Deal action, all instances are summed and applied once.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "416.3.a. \"A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn\""
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-rules-second-pass.md), issue #170",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #170, from the sweep of cards named in the Core Rules and in no entry; OGN-032 Ravenborn Tome and OGN-029 Falling Star were both uncatalogued, and the pool's whole Bonus Damage family is six rows (Ravenborn Tome, Void Gate, Annie Fiery, Rabadon's Deathcrown, Dancing Grenade, Consuming Curse). Card text verbatim from data/corpus_flat.txt. The content is 715.2 read constructively: the payoff is per Deal ACTION, so the right partner is a spell with two of them rather than a big one, and 714 caps a second source at additive. Trap check: the disjointness from excess damage (713 + 418.6.c) and from the Challenge family (418.6.b.3) is stated so the entry is not mistaken for a Tryndamere feeder; the Tome's one-spell-a-turn wording and its exhaust are named as the cap; 103.3.b bounds Falling Star."
+}

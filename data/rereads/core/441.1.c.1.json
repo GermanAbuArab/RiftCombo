@@ -1,0 +1,7 @@
+{
+  "why": "Word for word, plus \"For these Game Objects, Empowered is not a binary state but a stacking status.\" The diff's nearest match, 427.1.b.2, is Buff's sentence (\"permission to be Buffed multiple times\"); the successor is 442.1.c.1, under Empower as 441.1.c.1 was. The new sentence states what the one citer already counts: Kayle, Justified is Empowered up to three times and reads +2 for each, and Aurok General counts Empowered units, not statuses (#719).",
+  "to": "442.1.c.1",
+  "from": "4b3688ad16a80fb2",
+  "as": "a9a782d1fd1c847e",
+  "by": "#719"
+}

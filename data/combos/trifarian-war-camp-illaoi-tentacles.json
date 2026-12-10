@@ -1,0 +1,75 @@
+{
+  "id": "trifarian-war-camp-illaoi-tentacles",
+  "name": "Trifarian War Camp is the Colorless answer to the 1-Might problem, and Illaoi's tokens are born at the battlefield rather than walked to it",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-294",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BATTLEFIELD",
+      "state": "controlled, to receive the tokens",
+      "note": "Colorless battlefield. 'Units here have +1 :rb_might:. (This includes attackers.)' No 'you' in the sentence, so 190.6.d never blanks it and it is live from turn one. It is the only COLORLESS way in the pool to lift a 1-Might token to 2 — UNL-077 Soul Shepherd is Mind and narrows the shell, and VEN-159 Kinkou Temple needs [Tank] — which matters because 1 Might is the line every sweeper in the pool is drawn at."
+    },
+    {
+      "card": "VEN-109",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BOARD",
+      "state": "standing at the War Camp",
+      "note": "Chaos unit, E6 M4. 'When you play me or when I score, play a :rb_energy_1: :rb_might: Tentacle unit token from Bilgewater. I have +1 :rb_might: for each token unit you control.' The token names no destination, so 355.2.a lets it be played to a battlefield you control — it is born AT the War Camp, with no Standard Move and no exhaust, which is the bottleneck the project has measured on every other token line."
+    },
+    {
+      "card": "VEN-100",
+      "quantity": 3,
+      "role": "resource",
+      "zone": "HAND",
+      "note": "Chaos spell, E3. 'Play two 1 :rb_might: Tentacle unit tokens from Bilgewater. [Flow] :rb_energy_3: (You may play this from your trash for its Flow cost. Then banish it.)' Two more bodies per casting, and 829.1.b gives each copy exactly one replay from the trash before banishing it — three copies are six castings and twelve tokens in a game, no more (108.6.c: nothing returns from Banishment)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "token-body-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Illaoi and Up from the Deep are both mono-Chaos and the War Camp is Colorless, so 103.2.b.3 admits any legend with Chaos in its pair: SFD-195/SFD-246 Blade Dancer, UNL-185/UNL-228 Bloodharbor Ripper, OGN-267/OGN-309 Bounty Hunter, SFD-203/SFD-250 Battle Mistress, OGS-017 Dark Child - Starter, UNL-193/UNL-232 Gloomist, SFD-185/SFD-242 Glorious Executioner, VEN-155/VEN-197 Heart of the Tempest, OGN-251/OGN-301 Loose Cannon, VEN-143/VEN-191 Master of Shadows, SFD-199/SFD-248 Prodigal Explorer, UNL-197/UNL-234 Scorn of the Moon, VEN-151/VEN-195 Soul's Reflection, OGN-263/OGN-307 Swift Scout, OGN-259/OGN-305 Unforgiven, UNL-201/UNL-236 Voidreaver."
+    ],
+    "notable": [
+      "STAND ILLAOI AT THE WAR CAMP AND SCORE THE WAR CAMP, WHICH MAKES A READING UNNECESSARY. 'When I score' is unusual wording — 471 defines Scoring as something a PLAYER does — and 473.2 says 'Trigger Score abilities at the Battlefield that Scored', with 473.2.b for Hold abilities. Both readings of the clause (the controller scores anywhere, or the battlefield she stands at scores) are satisfied when she is standing at the battlefield you hold, so the line files no reading and needs none.",
+      "THE TOKENS ARE BORN WHERE THEY ARE NEEDED. Neither Illaoi's clause nor Up from the Deep names a destination, so 355.2.a applies — 'the controller's Base or a Battlefield the controller controls' — and the tokens can be played straight to the War Camp. That is the difference between this and every token line the project has priced as bottlenecked on the walk.",
+      "AND AT THE WAR CAMP A TENTACLE IS 2 MIGHT, WHICH IS THE WHOLE POINT. 143.2.b kills on nonzero damage equalling or exceeding Might, so a 1-Might body dies to a single point — OGN-133 Flurry of Blades ('Deal 1 to all units at battlefields', E1, [Reaction]) clears any number of them simultaneously. At 2 Might none of them does.",
+      "ILLAOI GROWS WITH THE SWARM AND THE COUNT IS NOT LOCATION-BOUND: '+1 :rb_might: for each token unit you control', so tokens standing anywhere count. With T tokens she is Might 4 + T, and 5 + T while she stands at the War Camp. 185.1 + 185.2.b are the pair that make a token unit a unit for that count.",
+      "TWO SCORES A TURN IS THE CEILING ON THE ILLAOI HALF. 472 caps Scoring at once per battlefield per turn and 487.4 puts two battlefields on a Duel table, so her trigger pays at most twice a turn however the deck is built.",
+      "IT CANNOT BE COMBINED WITH THE GRAND PLAZA, AND THAT IS WORTH SAYING BECAUSE THE PLAZA IS THE OBVIOUS PAYOFF FOR A SWARM: 487.4.a puts exactly one of your three battlefields into a Duel and 103.5.c forbids two of a name, so a deck brings the War Camp or the Plaza, never both.",
+      "THE TOKENS ARE TOKENS: 185 keeps them out of every 'cards' count, 186.1 makes them cease to exist on entering any Non-Board Zone, a recycle from the board sends one toward the Main Deck like any unit (185.2.e, 417.1) and it ends there [2026-12-02, #799: this said no recycle could take one], and 143.4 has them enter exhausted so the first move is after your next Awakening."
+    ]
+  },
+  "steps": [
+    "Bring Trifarian War Camp as one of your three battlefields and take it. Its own text needs no Control, but 355.2.a does: the tokens can only be played there while you control it.",
+    "Play Illaoi, Prophet of the Great Kraken (E6) to the War Camp. Her play trigger makes the first 1-Might Tentacle, which 355.2.a lets you put at the War Camp beside her — 2 Might there.",
+    "Play Up from the Deep (E3) for two more Tentacles, again straight to the War Camp. 829.1.b will let each copy be replayed once from the trash for its Flow cost before banishing it.",
+    "At your Beginning Phase, 315.2.b.2 Holds the War Camp: that is a Score, so Illaoi's trigger fires and makes another Tentacle. 473.2 / 473.2.b put Score abilities at the battlefield that Scored, and she is standing there.",
+    "Illaoi reads +1 Might for each token unit you control, so she is Might 5 + T at the War Camp. Every Tentacle stands at 2, above the single point of damage that every sweeper in the pool deals.",
+    "Repeat every turn. 472 and 487.4 cap the Illaoi half at two Scores a turn."
+  ],
+  "netPerIteration": "one Tentacle per Score, born at the battlefield rather than walked to it, each standing at 2 Might, with Illaoi growing +1 per token",
+  "terminatesIn": "engine only — a swarm that grows by one body per Score (two a turn at most, 472 + 487.4) plus twelve from six castings of Up from the Deep (103.3.b + 829.1.b); nothing here scores by itself",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "473.2. Trigger Score abilities at the Battlefield that Scored. 473.2.a. Conquer abilities trigger at a Battlefield that was Conquered. 473.2.b. Hold abilities trigger at a Battlefield that was Held."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-cards.md), issue #171",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #171 — the first entry to use OGN-294, VEN-109 or VEN-100. Card text verbatim from data/corpus_flat.txt. Illaoi's 'when I score' is unusual wording and the line is deliberately built so that BOTH readings of it give the same answer, rather than filing a reading — the same discipline used for prodigal-explorer-two-choices-draw earlier in this walk. Trap check: 355.2.a is cited so the tokens' birthplace is a rule and not an assumption, which is the whole reason this beats a walked swarm; 143.2.b and Flurry of Blades are named so the 2-Might threshold is justified rather than asserted; the Grand Plaza exclusion is stated with 487.4.a + 103.5.c because a swarm's obvious payoff is a battlefield this one displaces; 185 / 185.1 / 185.2.b / 186.1 / 417.1 / 143.4 are all cited so the tokens are counted, and limited, correctly."
+}

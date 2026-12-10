@@ -1,0 +1,69 @@
+{
+  "id": "field-musicians-fiora-worthy-self-pump-arrival",
+  "name": "359.2 - a permanent is a Game Object BEFORE its own rules text runs, so the Musicians pump themselves across Mighty and Fiora readies them onto a battlefield the turn they land",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-026",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Calm unit, E4 M3. 'When you play me, give a unit +3 :rb_might: this turn.' Riot's worked example at 710 is this effect with these numbers: 'A unit with a base Might of 3 is targeted by a spell that reads \"A unit gets +3 [M] this turn.\" As that spell resolves, its Might changes from 3 to 6, and it becomes Mighty. When that effect expires at the end of the turn, it will no longer be Mighty.' He was in zero entries before this one."
+    },
+    {
+      "card": "SFD-180",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Order unit, E3 M3. 'When a unit you control becomes [Mighty], you may pay :rb_rune_order: to ready it.' One copy is enough: the trigger watches every crossing, and a second Fiora adds a second trigger per crossing that has nothing left to ready (416.1 performs no ready on a ready unit)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "unit-delivery"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Field Musicians is mono-Calm and Fiora, Worthy is mono-Order, so 103.2.b.1 forces a Calm/Order legend. The census against data/cards.json returns four names and eight base codes: OGN-261/OGN-306 Radiant Dawn, SFD-197/SFD-247 Emperor of the Sands, UNL-195/UNL-233 Green Father, VEN-147/VEN-193 Eye of Twilight.",
+      "Fiora already on the board and READY is not required - her trigger costs Power, not an exhaust - but one Order Power must be available at the moment the trigger finalizes."
+    ],
+    "notable": [
+      "359.2 IS THE PARAGRAPH AND ALL THREE ROWS WERE UNCITED: '359.2. A Permanent leaves the Chain and becomes a Game Object.' '359.2.a. Any passive abilities become active.' '359.2.b. Execute all rules text on the card, from top to bottom.' So the body is ON THE BOARD before its own rules text runs, which is the mechanism behind the consequence 355.5.b states from the other side - 'The target will be chosen when the ability triggers.' The Musicians are therefore a legal choice for their own play trigger, and the pump can go on the card that just arrived.",
+      "709 MAKES IT AN EVENT AND THAT DICTATES THE AIM: 'A Unit \"becomes Mighty\" at the moment its Might changes from being less than 5 to being 5 or greater', with the second worked example spelling out that 'A Unit with Might 5 that gets +1 [M] does not become Mighty, because it was already Mighty.' So the +3 is wasted on anything already at 5, and the Musicians' own printed 3 is the cheapest legal crossing on the board.",
+      "THE POINT IS ARRIVAL, NOT MIGHT, AND THE MIGHT EXPIRING COSTS NOTHING. 143.4 makes units enter the board exhausted and 144.2 with 421.3.a put the exhaust on the Standard Move, so a body played this turn normally cannot walk to a battlefield until your next Awakening (416.3.a). Fiora's ready is a REAL ready - 416.1 is marking a Game Object already on the board, which is exactly what an 'enters ready' grant is not (805.6, 805.6.a) - so for one Order Power the Musicians walk in the turn they are played. 710's own sentence then retires the Might: 'When that effect expires at the end of the turn, it will no longer be Mighty.' That is free here, because the Might was only ever transport; at your next Beginning Phase a plain 3 Might body is standing at the battlefield and 315.2.b.2 Holds it.",
+      "WHAT THIS ADDS TO THE THIRTEEN OTHER FIORA ENTRIES: it is the only one in which a single card supplies the crossing AND is the body that walks, so nothing else on the board has to be arranged first, and the only one in which the pump expiring is not a loss. Fiora is the most partner-rich trigger card in the pool - a coverage matrix once showed her with 117 uncovered partners while she sat in thirteen entries - which this project records as a warning flag rather than a prize: the MECHANISM is catalogued many times over and what is worth a row is a partner that changes the shape.",
+      "702.3 NEVER ENGAGES. '+3 Might this turn' is a continuous modifier, not a 702 buff counter, so the one-buff-per-unit cap is silent and the pump stacks with a real buff. It also means no buff-spender can take it away.",
+      "FIORA'S 'you may pay' IS A BLIND COMMITMENT, which is the honest cost of the line. 383.3.e.2.a puts the decision at FINALIZATION of her trigger and 383.3.e.2.b removes the trigger from the chain if you decline, while 204.1.c makes the Power due there too - and 312.2.c hands out no priority until every pending chain item has finished finalizing. So you commit the Order Power before the opponent has acted. 445.2.c is the relief: a Basic Rune's two abilities both carry [Reaction] (164.2), so the Power can be found at the instant of payment rather than banked.",
+      "AIM IT ELSEWHERE WHEN THE BOARD IS BETTER. 'Give A unit' names no controller, so the +3 can go on any body under 5 Might you control - a token engine's 2 Might Sand Soldier, a 4 Might body about to fight - and 467.2.c reads current Might at assignment, so a crossing aimed at a combatant is also three more damage in that combat. The Musicians' self-pump is the floor, not the ceiling.",
+      "IT SCORES NOTHING: the class is ENGINE. Nothing here Conquers or Holds by itself; it delivers a body to a battlefield a turn earlier than the rules otherwise allow."
+    ]
+  },
+  "steps": [
+    "Have Fiora, Worthy on the board and one Order Power available.",
+    "Play VEN-026 Field Musicians for 4 Energy. 359.2 makes them a Game Object and 359.2.b then executes their rules text, so they are standing on the board before the trigger chooses anything.",
+    "The play trigger finalizes and, under 355.5.b, chooses now: name the Musicians themselves, or any friendly body under 5 Might that you would rather move.",
+    "The trigger resolves: +3 Might this turn. A printed 3 becomes 6, which 709 makes a crossing from below 5 to 5 or more.",
+    "Fiora's trigger goes on the chain. Decide at ITS finalization (383.3.e.2.a) and pay one Order Power there (204.1.c), finding it with a rune at that instant if needed (445.2.c).",
+    "The body is readied (416.1). Spend that readiness on the Standard Move (144.2) and walk it to a battlefield.",
+    "At the end of the turn the +3 expires (710) and you are left with the printed body standing where you put it; 315.2.b.2 Holds the battlefield at your next Beginning Phase."
+  ],
+  "netPerIteration": "one body delivered to a battlefield on the turn it was played, for 4 Energy (Musicians) plus 1 Order Power (Fiora's ready)",
+  "terminatesIn": "engine only - it scores nothing, 103.3.b caps the Musicians at three copies, and 709 refuses the crossing on any body already at 5 Might",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "A Permanent leaves the Chain and becomes a Game Object."
+    },
+    {
+      "title": "Hand walk 2026-09-12, uncited Core Rules sub-rules 300-499, batch 11 (docs/phase0/walks/2026-09-09-uncited-rules-300-499.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-12"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-12 (docs/phase0/walks/2026-09-09-uncited-rules-300-499.md, batch 11), issue #187, lane rc-walk-mid. Card text verbatim from data/corpus_flat.txt; the Calm/Order legend census was run against data/cards.json. Opens 359.2, 359.2.a and 359.2.b, cited by nothing before this entry, and uses 710's worked example, which happens to be this card's effect with this card's numbers. Closes one of the eleven walkable uncatalogued deckable cards. Fiora, Worthy's thirteen other entries are acknowledged rather than ignored: what this one adds is that a single card supplies the crossing and is the body that walks."
+}

@@ -1,0 +1,78 @@
+{
+  "id": "malzahar-gate-sprite-fountain-power",
+  "name": "Acceleration Gate readies three Malzahars - 13 Power in a turn off Sprite Fountains",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-113",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Kill a friendly unit or gear, exhaust: [Action] - [Add] 2 rainbow. The kill is taken as a COST, which 429.1.a.1 makes an Active Kill, so a Deathknell on what it eats still fires. 430.2 resolves the [Add] as soon as it is finalized."
+    },
+    {
+      "card": "VEN-150",
+      "quantity": 2,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "3 Energy + 1 Power: Ready up to 4 units, gear, and/or runes (416.1). Three exhausted Malzahars plus one exhausted rune is the whole payload; the rune pays 1 Energy back (164.2.a)."
+    },
+    {
+      "card": "UNL-078",
+      "quantity": 3,
+      "role": "resource",
+      "zone": "HAND",
+      "note": "2 Energy + 1 Mind, [Temporary] gear: a ready 3 Might Sprite token with [Temporary] to your base, and [Deathknell] Repeat this gear's play effect. One card, three bodies - the gear itself plus two Sprites - which is exactly three Malzahar activations."
+    },
+    {
+      "card": "VEN-149",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Legend, Mind/Body - the ONLY Mind/Body legend in the pool, so it is the forced shell for Acceleration Gate. Its own '1 Energy, exhaust: Ready a gear' never reaches Malzahar, who is a unit; it is here for the Domain Identity."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend is Defender of Tomorrow (VEN-149, Mind/Body). Acceleration Gate is Mind/Body, so 103.2.b.1 forces it: all 49 legends in the pool were swept and exactly one carries both domains."
+    ],
+    "notable": [
+      "Three Malzahars on the board from earlier turns - 12 Energy of setup - and all three ready from the Awaken (315.1.b). Each activation exhausts one and eats one friendly unit or gear.",
+      "The Power is Added in the Main Phase, so it lasts the turn and is lost at its end (316.3). Nothing here scores: the turn has to hold its own sink.",
+      "Bounded by copies, not by fuel: 103.3.b caps Acceleration Gate at 3 and Sprite Fountain at 3, and nothing in Mind/Body brings a spell back from the trash for free or readies a unit repeatably inside one turn. That is why this is an ENGINE and not the INFINITE its source gestured at."
+    ]
+  },
+  "steps": [
+    "Round 1, off the Awaken readies. Play Sprite Fountain (2 Energy + 1 Mind): a ready 3 Might Sprite token with [Temporary] at your base.",
+    "Malzahar #1 kills the Fountain as the ability's cost and exhausts: [Add] 2 rainbow. The kill as a cost is an Active Kill (429.1.a.1), and Deathknell is present on Permanents (808.1.a) with its trigger added to the chain before the card reaches the trash (808.1.d.2), so the Fountain's 'Repeat this gear's play effect' still fires and makes a second ready Sprite.",
+    "Malzahar #2 eats one Sprite, Malzahar #3 eats the other: [Add] 2 rainbow each. Round net: -2 Energy -1 Power +6 rainbow = -2 Energy, +5 Power.",
+    "Round 2: Acceleration Gate (3 Energy + 1 Power) readies the three exhausted Malzahars plus one exhausted rune; exhaust that rune back for 1 Energy (164.2.a). Play the second Sprite Fountain and repeat the round. Net -4 Energy, +4 Power.",
+    "Round 3: the second Gate, the third Fountain, the same round. Net -4 Energy, +4 Power.",
+    "Turn total: -10 Energy and +13 Power, against a catalogue whose standing rate is 9 Energy per Power. Spend it the same turn - 316.3 empties the pool at the end of it."
+  ],
+  "netPerIteration": "-2 Energy +5 Power per un-Gated Fountain round; -4 Energy +4 Power per Gated round; -10 Energy +13 Power for a maximal turn of 3 Fountains and 2 Gates",
+  "terminatesIn": "engine only - up to 13 Power in one Main Phase, lost at the end of that turn (316.3); nothing here scores",
+  "sources": [
+    {
+      "title": "YouTube - Riftbound legend roundtable, the Jayce segment: the 'infinite combo' with Acceleration Gate and Malzahar, named and dismissed without a fuel",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=5__EMKuKkTE&t=763",
+      "date": "2026-08",
+      "quote": "[12:43] There's also like an infinite combo because of his signature spell. It like untaps up to uh four gears or like runes and units. So, like there's some cute infinites you can do, but they all require you to like untap with a Malzahar on board, which almost never happens in competitive.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Hand walk against Core Rules 2026-07-16 (docs/phase0/walks/2026-09-06-issue85-three-loose-ends.md, section 2)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "Walked for issue #85. THE SOURCE'S 'INFINITE' IS REFUTED and this is what the mechanism closes as. Two independent reasons, both measured inside Mind/Body, which 103.2.b.1 forces because VEN-149 is the only Mind/Body legend in the pool. (a) The Gate does not come back: every Mind or Body card touching the trash was read and none is a free repeatable spell recursion - OGN-112 is once per conquer, VEN-049/051/081 are [Flow] and banish themselves, OGN-099 Garbage Grabber carries an exhaust in its cost, SFD-061 returns a gear, OGN-109 recycles once a turn in the Beginning Phase, VEN-089 reads the deck and not the trash - so 103.3.b caps the Gate at 3 copies. The Order and Fury engines the catalogue usually leans on, OGN-212 Forge of the Future and OGN-036 Vi, Destructive, are both illegal here. (b) Malzahar does not come back either: the legend readies GEAR and he is a unit, VEN-068 fires on the first non-token gear each turn, UNL-109 needs 3 XP and an exhaust, OGN-132 and SFD-062 ready once per play, and OGN-146/OGN-153 are spells capped at 3 copies. NOT A DUPLICATE of sprite-fountain-malzahar-jayce: that entry is Calm/Mind, its third card is VEN-068 Jayce Brilliant Inventor, and it KEEPS the Sprites (produces temporary-body-engine, '18 Might of ready bodies'); this one is Mind/Body, its extra cards are the Gate and the Jayce legend, and it EATS them for Power (produces resource-engine). Same two-card core, opposite payload - said out loud so nobody re-merges them. TRAPS CHECKED AND CLEAR: 185/186.1 do not bite because Malzahar KILLS and never recycles - killing a token is legal and 186.1 only means the dead Sprite ceases to exist instead of sitting in the trash, which this line never wanted; 816.1.b does not bite because every [Temporary] body here is eaten in the same Main Phase it is made; 167 does not bite (the Power is Added in the Main Phase) but 316.3 does, which is why it is ENGINE. The Gate's rune readies are worth little for the reason platewyrm-egg-defender-gate already records: 164.2.a gives Energy by exhausting and 164.2.b gives Power only by recycling, and a recycled rune leaves the board. CITATION REFINED: sprite-fountain-malzahar-jayce cites 429.1.a.1.b for a GEAR Deathknell firing on a cost-kill and that rule's own sentence says 'a unit'; 808.1.a ('present on Permanents') plus 808.1.d.2 ('the card with an ability that triggers on its own death') covers gear on its face and is the citation used here."
+}

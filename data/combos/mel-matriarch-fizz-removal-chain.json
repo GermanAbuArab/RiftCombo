@@ -1,0 +1,85 @@
+{
+  "id": "mel-matriarch-fizz-removal-chain",
+  "name": "One Empower pays three times — the legend, Fizz out of the trash, and a spell out of the trash behind him",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-104",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E4 M4. '[Empower] 2 Energy + Chaos. When I become [Empowered], you may choose a unit in your trash with Energy cost no more than 3 and Power cost no more than 1 rainbow. Play it to your base, ignoring its cost.' Fizz is E3 P1 - inside both bars, to the digit."
+    },
+    {
+      "card": "SFD-140",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "TRASH",
+      "note": "Chaos unit, E3 P1 M3. 'When you play me, you may play a spell from your trash with Energy cost no more than 3, ignoring its Energy cost. Then recycle it. (You must still pay its Power cost.)' The Matriarch's 'ignoring its cost' covers his Power too, so he arrives free and brings a spell with him."
+    },
+    {
+      "card": "VEN-069",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Mind unit, E4 P1 M4. '[Empowered] If a spell or ability you control would give -Might to a unit it chooses, it gives an additional -1 Might.' It turns the legend's -2 into -3, and its own Empower is another trigger for the legend."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Mind and Chaos: VEN-151 Soul's Reflection (Mel). 'When you empower something else, empower me' plus 'Disempower me, exhaust: Give a unit at a battlefield -2 Might this turn' is the engine half; the three cards above are the payoff half."
+    ],
+    "notable": [
+      "THE LEGEND IS THE ONLY REPEATABLE PART, AND THE ENTRY IS SCOPED TO IT. The Matriarch's Empower reads 'Use only if not Empowered', and nothing here disempowers HER - the legend's cost disempowers the LEGEND - so each Matriarch fires her trash-recursion exactly once. What recurs is the removal: every Empower you pay anywhere re-Empowers the legend for free, and the legend converts it into -2 Might, once a turn because the cost carries an exhaust (315.1.b readies it in the next Awaken).",
+      "THE THREE PAYOUTS COME OFF ONE PAYMENT AND THE ORDER IS FIXED. Paying 2 Energy + 1 Chaos to Empower the Matriarch (a) empowers the legend for free, (b) plays Fizz from the trash for free, (c) lets Fizz replay a spell from the trash for its Power cost only. Three effects, one bill.",
+      "FIZZ FITS THE BARS EXACTLY. 'no more than 3 Energy and no more than 1 rainbow Power' against E3 P1. A single point more on either axis and the Matriarch cannot choose him.",
+      "'IGNORING ITS COST' IS BROADER THAN FIZZ'S OWN WORDING, and the difference is real: the Matriarch says 'ignoring its cost', so Fizz's Power is waived too, while Fizz himself says 'ignoring its Energy cost' and his reminder text spells out 'You must still pay its Power cost' for the spell he brings back.",
+      "Mel, Newly Awakened must be [Empowered] for the -1, which is its own 3 Energy - and that payment is itself another 'you empower something else' for the legend."
+    ]
+  },
+  "steps": [
+    "Fizz is in the trash and the Matriarch is on the board, not yet Empowered.",
+    "Pay [Empower] 2 Energy + 1 Chaos on the Matriarch.",
+    "The legend triggers first-class: 'When you empower something else, empower me' - it is now [Empowered] for nothing.",
+    "The Matriarch's own trigger: choose Fizz in the trash (E3, P1 - inside both bars) and play him to your base ignoring his cost.",
+    "Fizz's play trigger: play a spell from the trash with Energy cost 3 or less, ignoring its Energy cost, paying only its Power. Then recycle it.",
+    "Any turn after: 'Disempower me, exhaust: Give a unit at a battlefield -2 Might this turn' - and -3 while Mel, Newly Awakened is [Empowered]. Any later Empower you pay re-arms the legend."
+  ],
+  "netPerIteration": "one Empower payment buys a free legend Empower, a free Fizz and a free spell replay; then -2 (or -3) Might a turn, refuelled by any Empower",
+  "terminatesIn": "engine only - one removal a turn, and one three-for-one per Matriarch",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — GG Haven, \"Everyone Underestimated Mel... Until Now | Mel Beginners Guide\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=C1ISYwpVGvA&t=646",
+      "date": "2026-07-24",
+      "quote": "[10:46] Tail-Clo[ake]d Matriarch. I hope you guys got that. We were looking to pay Fizz with it. But with it, if you empower it, your legend gets empowered, you then play out Fizz, and then with Fizz, you can combo off any of these decks. So, you can use your legend Mel to make give something on a battlefield minus two, and maybe now it's in range of a gust. So, you can gust it away.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-legends-without-entries.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-legends-without-entries.md), issue #62 section 2.5. VEN-151 Soul's Reflection had no entry. SCOPED DOWNWARD ON PURPOSE: #62 presents the whole thing as one engine. It is two halves with different tempos, and the entry says which is which - the Matriarch's three-for-one is once per copy, because her own Empower reads 'Use only if not Empowered' and nothing in these domains disempowers her; the legend's removal is what actually repeats, because every Empower anywhere re-arms it for free and the exhaust cost resets in the Awaken (315.1.b). Calling the whole package repeatable would have been the same mistake #34 made with matriarch-of-war-empower-ready, where 'six in a whole game' was being sold as a motor. Card text verbatim from data/corpus_flat.txt. The two cost bars were checked against Fizz's printed cost digit by digit. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; no recall; the recycle Fizz performs is of a CARD from the trash, so 185 never comes up. Depends on no unruled reading."
+}

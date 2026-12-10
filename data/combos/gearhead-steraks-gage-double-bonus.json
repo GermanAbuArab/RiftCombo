@@ -1,0 +1,66 @@
+{
+  "id": "gearhead-steraks-gage-double-bonus",
+  "name": "Gearhead doubles the BASE Might Bonus, so the right Equipment is the biggest printed one — and Quick-Draw lands it mid-combat",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-068",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E5 M3. '[Accelerate] … Each Equipment attached to me gives double its base Might bonus.' The pool's only Might-Bonus doubler. In no entry before this."
+    },
+    {
+      "card": "SFD-056",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Calm Equipment, E3 P2, M+3. '[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.) [Equip] :rb_rune_calm:'. The largest printed Might Bonus in Calm or Mind, and the only one that attaches at Reaction speed with no [Equip] payment. In no entry before this."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Calm + Mind: Sterak's Gage is mono-Calm and Gearhead mono-Mind (103.2.b.3), so the legend must hold both and the pool prints exactly four names — OGN-255 Nine-Tailed Fox, SFD-189 Fire Below the Mountain, UNL-189 Bashful Bloom and VEN-145 Curator of the Sands (103.2.b.2).",
+      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "Gearhead has to be on the board when the Gage lands; the doubling is his static, not the Equipment's."
+    ],
+    "notable": [
+      "'BASE MIGHT BONUS' IS THE PRINTED NUMBER, WHICH IS WHY THE BIGGEST ONE WINS. 137.3: 'A card's Might Bonus modulates the Might of the card to which the card that has the Might Bonus is Attached', and 479.4.d applies it in the Might layer. Gearhead doubles the BASE value, so nothing that modifies the bonus afterwards is doubled with it — the way to make him bigger is a larger printed M+, not a stack of modifiers. Sterak's Gage's M+3 is the largest in Calm or Mind, so Gearhead stands at 3 + 6 = 9.",
+      "[Quick-Draw] IS WHY IT COSTS NO ATTACH. 'This has [Reaction]. When you play it, attach it to a unit you control.' The attach is part of PLAYING the card, not an [Equip] activation, so the one Calm rune printed on its [Equip] line is never paid on the first landing — and 435.1.g ('Attaching a card to its current Top-Most Card will not have any effect') never comes up, because the Gage is arriving from hand rather than being shuffled between hosts.",
+      "AND IT LANDS AFTER THE OPPONENT HAS COMMITTED. 813.1.c.1: on cards, Reaction is 'This can be played during Closed States on any player's turn.' 467.2.c reads Might when damage is assigned, so a Gearhead who looked like a 3 while they were choosing their attack is a 9 when the bill is calculated. On your own turn the same play makes an unimpressive body into a real attacker for one card.",
+      "ARITHMETIC WITH THE QUANTITIES DECLARED. Gearhead is 5 Energy for a Might 3 body, or 6 Energy + 1 Mind Power with [Accelerate] to enter ready (143.4.a). Sterak's Gage is 3 Energy + 2 Calm Power and attaches itself on play: Gearhead becomes 9. A second Equipment is doubled too — SFD-073 Experimental Hexplate is M+1 for 1 Energy and one Mind rune, so it is +2, taking him to 11; the ceiling is how much Equipment you can afford, not a cap on the card.",
+      "718.4 KEEPS IT HONEST ABOUT WHERE THE MIGHT LIVES. 'While in this state, the card's Might Bonus modulates the Top-Most Card's Might by the value listed' — the bonus is a property of the attachment, so moving the Gage to another body takes all six points with it and leaves Gearhead at 3. It is not a buff (702.3 never applies) and it is not a 'this turn' effect (317.2.c never expires it), which makes it the rare Might in Calm or Mind that survives to the next turn.",
+      "THE DOUBLER IS UNIQUE AND THAT IS THE REASON TO BUILD AROUND IT. Swept for the wording: Gearhead is the only card in the pool that doubles a Might Bonus. Every other way of turning Equipment into Might in these two domains adds the printed value once."
+    ]
+  },
+  "steps": [
+    "Play Gearhead for 5 Energy — or 6 Energy + 1 Mind Power to use [Accelerate] and have him enter ready (143.4.a).",
+    "Hold Sterak's Gage in hand.",
+    "When the fight is open — your own attack, or the opponent's, since [Quick-Draw] carries [Reaction] (813.1.c.1) — play the Gage for 3 Energy + 2 Calm Power. Its own text attaches it to a unit you control as it is played, so choose Gearhead and pay no [Equip] cost.",
+    "Gearhead's static doubles the Gage's base Might Bonus of 3: he is Might 9 (137.3, 479.4.d).",
+    "Assign combat damage with the raised Might (467.2.c). Nothing here expires — 718.4 keeps the bonus for as long as the Gage stays attached.",
+    "Add further Equipment for double their printed bonuses; moving the Gage elsewhere takes all six points with it."
+  ],
+  "netPerIteration": "+6 Might on Gearhead from one 3-Energy Equipment, at Reaction speed and with no attach cost, and it does not expire",
+  "terminatesIn": "engine only — the Might is bounded by how much Equipment you own, and it moves with the Equipment rather than expiring; Calm and Mind convert none of it into points, so nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-calm-mind-order.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #174, the Calm/Mind lane). SFD-068 Gearhead and SFD-056 Sterak's Gage were both in NO entry before this. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.2, 103.2.b.3, 103.3.d.2, 137.3, 143.4.a, 317.2.c, 435.1.g, 467.2.c, 479.4.d, 702.3, 718.4, 813.1.c.1. Uniqueness swept, not assumed: Gearhead is the only card in the pool that doubles a Might Bonus. Ban check: neither card is banned or restricted. Trap check: 'base' Might Bonus means the printed number, so the way to scale is a bigger M+ and not a stack of modifiers, stated first; [Quick-Draw]'s attach is part of playing the card, so the [Equip] cost is not paid and 435.1.g never bites; the bonus travels with the Equipment (718.4) rather than staying on the body; it is neither a Buff nor a 'this turn' effect; no unruled reading."
+}

@@ -1,0 +1,77 @@
+{
+  "id": "mageseeker-warden-vengeance-base-kill",
+  "name": "The Warden herds every enemy unit into their base, and Vengeance is the only SINGLE-TARGET kill in the pool with neither a location clause nor any other gate (swept 2026-09-07 at merge: UNL-180 The Ruination also omits 'at a battlefield' but is a sweeper, 'Kill all units', and VEN-131 Decree of Unity omits it but gates on an enemy CHAOS unit or gear)",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-070",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E6 P1 M5. 'While I'm at a battlefield, opponents can only play units to their base. While I'm at a battlefield, spells and abilities can't ready enemy units and gear.' 054.1 makes a card that forbids beat one that permits, so this bites through 355.2.a and 355.2.b alike."
+    },
+    {
+      "card": "OGN-229",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Order spell, E4 P2. 'Kill a unit.' Four words and no qualifier: no Might threshold, no 'enemy', and — uniquely among the pool's kill spells — no 'at a battlefield'."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mageseeker Warden is mono-Calm and Vengeance mono-Order, so 103.2.b.1 needs a Calm/Order legend: OGN-261 / OGN-306 Radiant Dawn, SFD-197 / SFD-247 Emperor of the Sands, UNL-195 / UNL-233 Green Father, or VEN-147 / VEN-193 Eye of Twilight. Neither card is Signature."
+    ],
+    "notable": [
+      "THE SWEEP THAT MAKES THIS A PAIR AND NOT A COINCIDENCE. Every other 'kill a unit' spell in the pool prints the location: `OGN-213 Hidden Blade`, `OGS-012 Blast of Power`, `SFD-164 Drag Under` and `UNL-186 Death from Below` all say 'Kill a unit at a battlefield', and `UNL-159 Soul Harvest` adds a Might threshold on top. `OGN-229 Vengeance` says only 'Kill a unit'. The two unit-based kills that also omit the clause are `OGN-234 Harnessed Dragon` ('kill an enemy unit', E8 + 2 Power) and `SFD-158 Sandshifter` (Might 3 or less) — so Vengeance is the only SINGLE-TARGET, UNGATED kill spell with no location clause. Two more cards also omit the clause and are named here because the first sweep missed them: UNL-180 The Ruination (\"Kill all units\", E9 + 3 Power) reaches the base too and clears the whole pile - a real alternative to this line, not a counterexample to it - and VEN-131 Decree of Unity omits it while gating on an enemy CHAOS unit or gear. Added 2026-09-07 after another lane refuted the first sweep in one grep.",
+      "WHICH IS EXACTLY THE ZONE THE WARDEN CREATES. 'Opponents can only play units to their base' means every body they deploy while she stands arrives in a zone most of the format's removal cannot see. Three cards in the pool name that zone as a target at all (`SFD-077 Rocket Barrage`, `SFD-116 Yone, Blademaster`, `UNL-182 Curtain Call`), and none of them is an unconditional kill.",
+      "THE WARDEN'S REAL DELTA IS THREE ROUTES CLOSED WITH ONE NAMED LEAK. 054.2 with 355.2.a / 355.2.b kills the 15 [Hidden] units outright, switches off the seven cards that grant a non-standard play location, and forbids reinforcing an own battlefield; the leak is the 26 [Accelerate] units, which enter ready at the base (805.1.b with 143.4.a) and can Standard-Move in the same turn.",
+      "AND HER SECOND SENTENCE IS THE HALF PEOPLE FORGET: 'spells and abilities can't ready enemy units and gear', which is a separate lock on every readier in their deck and on every Gold token they make (187.5's ability needs an exhaust).",
+      "VENGEANCE IS MAIN-PHASE ONLY. It carries neither [Action] nor [Reaction], so 155 bars it from a Showdown — this is a proactive answer played on your own turn into the pile the Warden has built, not a response.",
+      "SHE HAS TO STAND AT A BATTLEFIELD FOR ANY OF IT. Both clauses open 'While I'm at a battlefield', so 323.5 taking your Control away, or her death, ends the lock at once; and a heal / exhaust / RECALL save switches it off for a turn as well (457 sends her to base), which is the same trap `counter-strike-tianna-crownguard-in-place-save` is built around.",
+      "IT DOES NOT SCORE. What the pair buys is a board the opponent cannot deploy onto usefully and a kill that follows them into the one zone they are allowed."
+    ]
+  },
+  "steps": [
+    "Play Mageseeker Warden (E6 + 1 Calm Power) and move her to a battlefield you control. Both of her clauses go live.",
+    "From now on the opponent's units can only be played to their base (054.1 makes the prohibition beat every permission), and no spell or ability of theirs can ready a unit or gear.",
+    "They accumulate bodies at the base, where most of the format's removal — every 'kill a unit at a battlefield' — cannot reach.",
+    "In your Main Phase, play Vengeance (E4 + 2 Order Power) and kill any one of them. No Might threshold and no location clause applies.",
+    "Repeat with the other copies; 103.3.b caps it at three, which is why the Warden's lock rather than the removal is what wins the exchange.",
+    "Keep her alive AT the battlefield: both clauses read 'While I'm at a battlefield', and a Recall-based save (457) would switch them off for a turn."
+  ],
+  "terminatesIn": "engine only — the opponent's deployment confined to their base for as long as the Warden stands, plus three unconditional kills that reach it (103.3.b); nothing here scores",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "054.1. \"Cards that forbid actions or effects, as a broad method of determination, supersede cards that allow or permit that same action or effect.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "355.2.b. \"Some Game Effects may grant players permission to play Units to locations that are not normally Valid. Such locations become Valid for the purposes of Playing the Unit.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "155. \"A spell can be played during an Open State outside of Showdowns on its controller's turn.\""
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-rules-second-pass.md), issue #170",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #170, from the Core-Rules-named sweep; OGN-229 Vengeance was in zero entries. Card text verbatim from data/corpus_flat.txt, and the 'kill a unit' family was swept over the corpus (OGN-213, OGS-012, SFD-164, UNL-159, UNL-186 all print 'at a battlefield' or a Might threshold; OGN-234 and SFD-158 are units, one at E8 + 2 Power and one gated at Might 3). The content is that the Warden manufactures the one zone most removal cannot see, and Vengeance is the only single-target ungated spell that sees it, with UNL-180 The Ruination as the sweeper alternative at E9 + 3 Power. Trap check: the sweep is stated with its members so the next reader can refute it in one grep; Vengeance is stated as Main-Phase only (155); the Warden's [Accelerate] leak is named rather than hidden; and the Recall trap on her own two clauses is cited, which is the same 457 fact the Counter Strike entry stands on."
+}

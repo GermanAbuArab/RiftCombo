@@ -1,0 +1,8 @@
+{
+  "why": "Start of combat effects still happen at task 1. Start of showdown effects happen there only when the Combat opened with a Combat Showdown, so a showdown already ongoing does not start again. `was` keeps on 07-16 an entry that prints \"combat or showdown\" next to the number (#655).",
+  "to": "466.2.b",
+  "from": "c59037f9bea97d1d",
+  "as": "048c04ca0397ed51",
+  "by": "#655",
+  "was": "combat or showdown"
+}

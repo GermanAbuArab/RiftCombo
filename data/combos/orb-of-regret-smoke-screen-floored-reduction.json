@@ -1,0 +1,71 @@
+{
+  "id": "orb-of-regret-smoke-screen-floored-reduction",
+  "name": "479.4.b snapshots a floored reduction at the size of the body you aim it at - so shrink AFTER their pump, never before",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-093",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Mind spell, E2 P1. '[Reaction] ... Give a unit -4 :rb_might: this turn, to a minimum of 1 :rb_might:.' The biggest floored reduction in the domain, and [Reaction] is what lets it be aimed last."
+    },
+    {
+      "card": "OGN-090",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Mind gear, E1. ':rb_exhaust:: Give a unit -1 :rb_might: this turn, to a minimum of 1 :rb_might:.' One Energy for a repeatable point of reduction every turn - 416.3.a readies it at every Awakening."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "tempo-denial"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Mind, so 103.2.b.3 admits any legend with Mind in its pair.",
+      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "A target worth shrinking. Both reductions are floored at 1, so neither can kill on its own."
+    ],
+    "notable": [
+      "THE SNAPSHOT IS THE ENTRY, AND RIOT'S EXAMPLE IS THIS EXACT WORDING. 479.4.b: 'When an arithmetic effect from a source that is not a passive ability has a limitation that applies, it is limited at the time of its application, and is \"remembered\" at that limited level for the duration of its effect. This process is called \"snapshotting.\" Example: If an effect gives a unit \"-4 [M] to a min of 1 this turn\" choosing a unit with 2 [M], then the effect will generate -1 [M] this turn.' So Smoke Screen aimed at a 2 Might body generates -1 and STAYS -1 for the turn even if that body is later pumped to 10. Aim a floored reduction at the biggest version of the target, which means after their pumps, not before - and [Reaction] is exactly the permission that lets you (813.1.c.1).",
+      "AND THE ORDER OF OPERATIONS IS FIXED THE OTHER WAY. 479.4.e.2.a: 'Negative values, or decreases, to Might are applied last.' So within one evaluation every increase lands first and your reduction is measured against the pumped number - which is the same conclusion from the other direction, and it is why a floored reducer is never worse for waiting.",
+      "FLOORED AND UNFLOORED ARE DIFFERENT CARDS, AND THE POOL SPLITS BY SET. The nine Origins reductions carry a 'to a minimum of 1' floor and the fourteen from Spiritforged, Unleashed and Vendetta do not. Both cards here are Origins and both are floored, so neither can kill: 143.2.b needs marked damage at or above Might and a body at 1 Might still needs 1 damage. What they do is move a target under somebody else's threshold.",
+      "WHICH IS WHERE THE VALUE IS, AND IT IS TWO DIFFERENT THRESHOLDS. A Might gate - 'kill an enemy unit with 3 :rb_might: or less' and its siblings - becomes reachable; and 467.2.c.4 caps combat assignment at 'the minimum required to constitute lethal damage', so a shrunk defender costs less of your attacking Might and the remainder is excess damage. Shrinking the defender is the cheaper of the two levers on excess: a buff is fixed at +1 by 703, and Smoke Screen is -4 for 2 Energy and a Power.",
+      "THE FLOORS DO NOT STACK INTO SOMETHING WORSE. Each reduction is snapshotted separately at its own moment of application, so an Orb (-1) followed by a Smoke Screen (-4) on a 10 Might body is 10 - 1 - 4 = 5, and the same pair on a 3 Might body is 3 - 1 = 2 and then -1 more (snapshotted, since 2 - 4 would breach the floor) = 1. Read the floor as capping the REDUCTION, never the result.",
+      "AND THE GEAR IS THE REPEATABLE HALF. The Orb's cost is an exhaust and nothing else, and 416.3.a readies all non-spell Game Objects you control in your own Awakening Phase, so it is -1 Might every turn for one Energy paid once. 149.1 has gear enter ready, so it is live the turn it lands.",
+      "WHAT IT IS NOT. Nothing here scores; 471 defines Scoring as Conquer or Hold. And 143.2.c is why a reduction is not damage: negative Might READS as 0 for spells, abilities and combat damage but IS NOT 0, so nothing here generates a kill event."
+    ]
+  },
+  "steps": [
+    "Play Orb of Regret (1 Energy) early. Its cost is an exhaust, so from your next Awakening (416.3.a) it is -1 Might every turn for free.",
+    "Hold Smoke Screen. Its [Reaction] permission (813.1.c.1) lets you cast it after the opponent has finished pumping.",
+    "Aim it at the body at its LARGEST: 479.4.b snapshots the reduction at the moment of application, so -4 on a 2 Might body is worth -1 forever this turn.",
+    "479.4.e.2.a applies decreases last within an evaluation, so a pump that resolves after yours does not undo it.",
+    "Use the smaller number for what it unlocks - a Might-gated kill, or a cheaper combat assignment under 467.2.c.4 - because neither card can kill on its own."
+  ],
+  "netPerIteration": "-1 Might every turn from the gear and -4 once per Smoke Screen, both floored at 1 and both aimed after the opponent has committed",
+  "terminatesIn": "engine only - one repeatable point of reduction a turn plus three Smoke Screens by 103.3.b; both are floored so neither kills, and nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-calm-mind-order.md, batch 4)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #188). The first entry to use OGN-090 Orb of Regret or OGN-093 Smoke Screen. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 143.2.b, 143.2.c, 143.4, 416.3.a, 467.2.c.4, 471, 479.4.b, 479.4.e.2.a, 703, 813.1.c.1. 479.4.b's own worked example is a '-4 to a min of 1' effect, i.e. this exact card, and the consequence it states - the reduction is remembered at the limited level for the duration - is the play instruction the entry is built on. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading."
+}

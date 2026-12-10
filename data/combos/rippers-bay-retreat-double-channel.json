@@ -1,0 +1,75 @@
+{
+  "id": "rippers-bay-retreat-double-channel",
+  "name": "Ripper's Bay pays even while nobody controls it — two runes off one Retreat",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-214",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Colorless battlefield. 'When a unit here is returned to a player's hand, that player may pay 1 Energy to channel 1 rune exhausted.' It says THAT PLAYER, not 'you' — which is why 190.6.d never blanks it."
+    },
+    {
+      "card": "OGN-104",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Mind spell, E1, [Reaction]. 'Return a friendly unit to its owner's hand. Its owner channels 1 rune exhausted.' The only card in the pool that both bounces and channels, so at the Bay it channels twice off one cast."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Retreat is mono-Mind and the Bay is Colorless, so 103.2.b.1 admits the pair under any Mind legend.",
+      "A friendly unit standing AT Ripper's Bay to be returned — the Bay's trigger is 'a unit HERE'."
+    ],
+    "notable": [
+      "THE FINDING IS THAT THIS BATTLEFIELD WORKS WHILE UNCONTROLLED, WHICH ALMOST NONE DO. 190.6.d is the paragraph the catalogue leans on everywhere else: '\"You\" in a battlefield's abilities refers to the battlefield's Controller ... If the battlefield has no Controller, \"you\" refers to no one, and all such instructions are ignored.' Ripper's Bay never says 'you' — it says 'that player may pay 1 Energy'. 190.6.b covers the rest: an uncontrolled battlefield's abilities still go on the Chain, with the Turn Player taking responsibility where no player is indicated. So the Bay pays from turn one, before anybody has walked a unit in, and it pays the OPPONENT too on their own bounces. That is unusual enough to be the entry.",
+      "Two runes for two Energy off one card. Retreat's own second sentence channels 1 rune exhausted (431.2's worked example is this exact wording); the Bay offers a second channel for 1 Energy. Total E2 for two runes, plus the unit back in hand.",
+      "The runes enter EXHAUSTED, so they are not this turn's Energy — 315.1.b readies them at your next Awaken. What they are worth immediately is 1 Power each: 164.2.b is '[Reaction][>] Recycle this: Add [C]' with no exhaust in its cost, so an exhausted rune still recycles for Power (161.2.b then sends it to the Rune Deck).",
+      "431.3 is the ceiling and it is real: 'If there aren't sufficient runes in the Rune Deck, channel as many as possible.' A deck that has been channelling 2 a turn (315.3.b) runs the Rune Deck down, so this is early-game ramp, not a late-game engine.",
+      "The bounce is to HAND and is therefore NOT a Recall (457 defines a Recall as relocation to the Base), so the returned unit can be replayed for its own 'when you play me' trigger — the same reason retreat-sprite-mother-rebuy works.",
+      "It is symmetric and it is a 1-in-3 draw: 487.4.a puts one of your three battlefields into play, randomly in Duel (487.5) and Skirmish (489.5), chosen in Match (488.5); 103.5.c and Tournament Rules 402.1 forbid a second copy by name. And because the Bay names 'that player' rather than 'you', an opponent bouncing their own unit there gets the same channel."
+    ]
+  },
+  "steps": [
+    "Bring Ripper's Bay as one of your three battlefields and get a friendly unit to it — or do not, since the Bay's text is live even while uncontrolled (190.6.b, 190.6.d).",
+    "Cast Retreat for E1 returning that unit to your hand. It is a [Reaction], so 813.1.c.1 allows it on either player's turn.",
+    "Retreat's own clause channels 1 rune exhausted (431.2).",
+    "The Bay's trigger sees a unit here returned to a player's hand and offers that player a second channel: pay E1, channel 1 more rune exhausted.",
+    "Both runes ready at your next Awaken (315.1.b), or recycle either now for 1 Power (164.2.b). Replay the returned unit for its play trigger."
+  ],
+  "terminatesIn": "engine only — two runes channelled for 2 Energy per Retreat, three casts a game (103.3.b), bounded by the Rune Deck (431.3). Nothing here scores.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06, issue #161 — the CAUSE/TRIGGER pair matrix (docs/phase0/walks/2026-09-06-finisher-feeders.md §16)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "190.6.b: 'While a Battlefield is Uncontrolled, its Abilities are also Uncontrolled unless that ability indicates a player controls it.' 190.6.d: '\"You\" in a battlefield's abilities refers to the battlefield's Controller ... If the battlefield has no Controller, \"you\" refers to no one, and all such instructions are ignored.' 431.2: 'The Game Effect that instructs a player to channel 1 or more runes may specify the conditions ... Example: A spell reads \"Channel 1 rune exhausted.\"' 431.3: 'If there aren't sufficient runes in the Rune Deck, channel as many as possible.'"
+    },
+    {
+      "title": "Issue #161 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/161",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-finisher-feeders.md §16), issue #161, from the CAUSE/TRIGGER matrix: the bounce-to-hand event, the rarest event with an uncatalogued trigger card. Card set checked first (UNL-214 + OGN-104: no exact match; UNL-214 Ripper's Bay appears in NO catalogued entry). Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.1, 103.3.b, 103.5.c, 161.2.b, 164.2.b, 190.6.b, 190.6.d, 315.1.b, 315.3.b, 431.2, 431.3, 457, 487.4.a, 487.5, 488.5, 489.5, 813.1.c.1. The finding is the 'that player' wording: the catalogue has cited 190.6.d repeatedly to show that a battlefield you bring starts switched off, and this is the first entry to note that the blanking is scoped to the word 'you' and does not reach a battlefield that names its beneficiary. Trap check: no attack; no [Repeat]; no [Temporary]; no token; the bounce is to hand, so 457 does not apply and no Deathknell is erased (808.1.d.1 is about a would-die shield, which this is not); the channelled runes are stated as exhausted rather than assumed to be Energy, so 167 is not misread.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Cast Retreat for E1 returning that unit to your hand"
+  }
+}

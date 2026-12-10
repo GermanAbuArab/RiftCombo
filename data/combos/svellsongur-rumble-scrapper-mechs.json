@@ -1,0 +1,64 @@
+{
+  "id": "svellsongur-rumble-scrapper-mechs",
+  "name": "Rumble, Scrapper × three Svellsongur — four Mechs a Hold, at seven Might each",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-089",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E5 P1 M4, tags Mech/Yordle/Rumble/Bandle City. 'Your Mechs have +1 Might (including me). When I hold, play a 3 Might Mech unit token to your base.' BOTH sentences are copied."
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm gear, E3 P1, M+0, [Equip] 1 Energy + 1 Calm Power. Three on Rumble give 3 + 1 = 4 instances of his whole text (R36 = B, #706)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "token-body-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm and Mind — OGN-255 Nine-Tailed Fox, SFD-189 Fire Below the Mountain, UNL-189 Bashful Bloom, VEN-145 Curator of the Sands."
+    ],
+    "notable": [
+      "SVELLSONGUR COPIES THE WHOLE TEXT, AND RUMBLE'S OTHER SENTENCE IS A STATIC. This is the entry's real content: the four instances are four of 'Your Mechs have +1 Might (including me)' as well as four of the hold trigger. 478.2 applies each of the four exactly once (there is no recursion), so the static stacks to +4 Might on every Mech you control. 187.4 gives the token 'the Mech tag' by rule, so it reaches all of them with no play trigger and no cost, and Rumble carries the Mech tag himself.",
+      "The board it produces: four 3-Might Mech tokens per Hold, each standing at 3 + 4 = 7 Might, with Rumble himself at 4 + 4 = 8. Against rumble-scrapper-sentinel-mechs, which is the same card under the OTHER multiplier — Blue Sentinel gives 1 + K executions and its static is nothing, so two Sentinels make three Mechs at 4 Might and add 6 rainbow Power. This gives four at 7 and no Power. Neither dominates; the identities are different (mono-Mind there, Calm/Mind here) and so are the products.",
+      "It is a continuous modifier, NOT a buff, so 702.3's one-per-unit cap never touches it — the same distinction CLAUDE.md draws for Lee Sin, Centered and for UNL-077 Soul Shepherd's 'Your token units have +1 Might'. A real buff can still be placed on top of it.",
+      "The Mechs are born at your BASE and enter exhausted (143.4), so they cannot pay 144.2's exhaust to walk on the turn they appear; they move at the NEXT Main Phase, all at once as one game action (144.3, shared destination 144.3.a). SFD-171 Renata Glasc, Industrialist would remove that delay (R25 = A) but she is mono-Order and 103.2.b.1 bars her from a Calm/Mind deck. The delay is priced, not hidden.",
+      "Rumble is the single point of failure and he is standing on a battlefield to Hold it. He defends at 8, which is not nothing — but 137.3.a detaches every Svellsongur the moment he dies, and the +4 goes with them: the Mechs already on the board drop from 7 Might to 3 in the same instant.",
+      "Cost, counted whole: Rumble 5 Energy + 1 Mind Power; each Svellsongur is 3 Energy + 1 Calm Power to play PLUS its [Equip] of 1 Energy + 1 Calm Power. 17 Energy and 7 Power, once."
+    ]
+  },
+  "steps": [
+    "Play Rumble, Scrapper (5 Energy + 1 Mind Power) to a battlefield and establish Control of it.",
+    "Attach Svellsongur A, B and C to him. 136.2.c appends each copied text, both sentences, to his Rules Text, 136.2.d makes the copied 'I' and 'me' mean Rumble, and 435.1.c gives him ALL the Effect Text of ALL three; each copies only his printed text in the copy layer (479.1.d, 479.1.b.1), never the Effect Text another Svellsongur appended (479.1.c, 479.3.c), and 478.2 applies each copy once, so in any attach order (482.3) 2, then 3, then 4 instances of his whole text (435.1.c; R36 = B; R6 = A as R36 narrows it).",
+    "Every friendly Mech is now at +4 Might from the four statics, Rumble included (8).",
+    "Survive to your Beginning Phase. Scoring Step (315.2.b.2): you Hold, scoring the ordinary 1 point (473.1, capped by 472).",
+    "The hold trigger fires four times: four 3-Might Mech unit tokens to your base, each standing at 7 Might.",
+    "They ready at your next Awaken (315.1.b) and walk wherever you need them as one action (144.3). Repeat every Hold."
+  ],
+  "netPerIteration": "+4 Mech unit tokens at 7 Might per Hold",
+  "terminatesIn": "engine — an unbounded army of 7-Might bodies; it scores nothing beyond the ordinary Hold point",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #725 - the R36 re-walk 4/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "notes": "AUTHORED 2026-09-06 from issue #160. SFD-089 was an uncatalogued partner of svellsongur-copy. Card text verbatim from data/corpus_flat.txt; 136.2.c, 136.2.d, 143.4, 144.2, 144.3, 144.3.a, 187.4, 315.1.b, 315.2.b.2, 435.1.c, 478.2, 479.1.b.1, 479.1.c, 479.1.d, 479.3.c, 481.1, 482.3, 702.3, 137.3.a and 103.2.b.1 opened in the Core Rules file. Stands on R6 = A (ruled 2026-09-04); no new reading. The point the walk had to check and that no previous Svellsongur entry raised: the copy carries a STATIC as well as a trigger, and 478.2 makes four statics four applications rather than one. Trap check: a Hold needs no Attacker designation (807.1.d / 383.4.e / 463); no token recycled (185 / 417.1) and none asked to reach the trash (186.1); no [Temporary]; no [Repeat]; nothing added in Awaken so 167 does not bite; the [Equip] costs are counted. [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on Rumble give four instances of his whole text, not eight: four copies of the static, so every Mech is at +4 Might (Rumble at 8), and four 3-Might Mech tokens a Hold standing at 7 (was eight at 11, Rumble at 12). The static still stacks once per instance (478.2), so the line holds at four and the class stays ENGINE. steps[1] no longer places the append in Layer 2 or orders the copies by Timestamp, which was the 2026-07-16 layering. Moved to the 2026-10-09 rules: every other number it cites kept its words, and the walk re-read each on that text. R6 = A stands as R36 narrows it.]"
+}

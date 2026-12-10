@@ -1,0 +1,88 @@
+{
+  "id": "sky-splitter-volibear-free-removal",
+  "name": "A nine Might body makes Sky Splitter cost zero — 356.6 is the floor, and the Power is the only thing left to pay",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-014",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Fury spell, E8 P1. '[Action] This spell's Energy cost is reduced by the highest Might among units you control. Deal 5 to a unit at a battlefield.' The reduction is read as the spell is played, so the big body has to be alive then."
+    },
+    {
+      "card": "OGN-041",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E10 P2 M9. '[Deflect 2] When I attack, deal 5 damage split among any number of enemy units here.' Nine Might is one more than Sky Splitter's printed Energy cost."
+    },
+    {
+      "card": "OGN-249",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Fury/Body legend. 'When you play a [Mighty] unit, you may exhaust me to channel 1 rune exhausted.' The Fury/Body twin of Grand Duelist, and it is in no other entry."
+    },
+    {
+      "card": "OGN-038",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Fury unit, E9 P2 M9. 'When you play me, draw 1 for each of your [Mighty] units.' The other nine Might body, and the one that pays a card rider for the same job."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Fury and Body; eleven legends do, and Relentless Storm is the one this line wants.",
+      "The whole line is gated on landing a 9 Might unit: 10 Energy + 2 Power for Volibear, 9 Energy + 2 Power for Kadregrin."
+    ],
+    "notable": [
+      "356.6 IS THE FLOOR AND IT IS THE ONLY REASON THIS IS NOT NEGATIVE: 'Energy and Power costs can't be reduced below 0.' With a 9 Might unit on the board, Sky Splitter's E8 is reduced by 9 and lands at 0. THE POWER IS UNTOUCHED: the reduction says 'this spell's ENERGY cost', so the 1 Power is still paid every time. A repeatable 5 damage for one Power.",
+      "THE REDUCTION IS READ WHEN THE SPELL IS PLAYED, WHICH IS THE RISK THE HUNT NAMED AND IT IS REAL. 'The highest Might among units you control' is a cost calculation, so it happens at the moment of playing; if the 9 Might body dies first, the next Sky Splitter costs 8 Energy again. The entry's price of 0 Energy is conditional on the body being alive, and that is stated rather than assumed.",
+      "IT KILLS EXACTLY WHAT IT SAYS. 'Deal 5 to a unit at a battlefield' — 710 evaluates units on the board by their CURRENT Might, so this kills anything at 5 Might or less standing at a battlefield, and nothing at the base.",
+      "RELENTLESS STORM CHANNELS EXHAUSTED, WHICH IS NEXT TURN'S POWER, NOT THIS TURN'S ENERGY. 'You may exhaust me to channel 1 rune exhausted' — the rune arrives already exhausted, so it adds nothing to the current Main Phase; what it adds is a permanent rune on the board. The exhaust is in the cost, so it is one rune per turn, and 416.3.a gives the legend back at the Awakening Phase.",
+      "MEASURE IT AGAINST THE FREE FLOOR, NOT AGAINST ZERO. Every deck already gets 2 Power a turn for nothing (164.2.b's '[Reaction][>] Recycle this: Add [C]' has no exhaust in its cost, 161.2.b sends the rune to the Rune Deck, and 315.3.b / 431.4.a channel 2 back each Channel Phase). So a Sky Splitter a turn is inside the floor: the line costs no Energy and no card the deck was not going to have. CORRECTED 2026-10-24 (#456): not at the next Channel Phase. 417.1 puts a recycled rune on the bottom of the Rune Deck (417.1.b) and 431.1 channels from the top, so 315.3.b's two a turn are the runes above it, which the board gets whether or not anything was recycled. With only those two a turn (161.2.a, 315.3.b, 487.7), a rune recycled on any of T1 to T6 is back on T7 going first; going second the first one recycled by T5 is back on T6 and the second on T7; each two more recycled push it a turn later, and a card that channels more (431.2) brings it back sooner. Only once the Rune Deck is empty (all twelve out, T6 at the earliest from either seat) does the next Channel Phase give a recycled rune back; before that a recycle is a rune short on every turn until the deck runs dry, and two recycled every turn hold the board flat at two going first. So a Sky Splitter a turn is inside the rate that keeps the board flat, but it is not free before the Rune Deck is empty: each Power it costs is a rune short on every turn until the deck runs dry. The card cost is still zero; the Energy is not, from the next turn on. Status unchanged: the 356.6 floor this entry is about does not move.",
+      "KADREGRIN IS THE SAME BODY WITH A CARD RIDER. Both are M9; Kadregrin costs 1 Energy less and draws 1 for each of your [Mighty] units on the play, Volibear brings [Deflect 2] and a 5 damage split on the attack. Kadregrin is already in gemdragon-henge-vi-blind-fury and pridestalker-mighty-draw; Volibear, Sky Splitter and Relentless Storm are in no entry at all, which is why they are the named ingredients.",
+      "OGN-250 STORMBRINGER IS THE OTHER HALF OF THIS BOARD AND IT BELONGS TO ANOTHER ENTRY. 'Choose a friendly unit in your base. Deal damage equal to its Might to all enemy units at a battlefield, then move your unit there' — with a 9 Might body that is a wipe followed by a landing, and because both happen inside ONE resolution the enemies are gone before your unit arrives, so 323.8 ('Mark a Combat as Staged at each Battlefield … that have Units present controlled by OPPOSING players') never stages a Combat and 468.5.d / 348.2.a.1 give the Conquer with no damage step. That is #58's axis reached from the damage side. confront-vi-stormbringer already runs the spell, so this entry names it here instead of claiming it.",
+      "THE CEILING IS THREE SPELLS. 103.3.b caps Sky Splitter at 3 and each copy is consumed; nothing in the line returns a spell from the trash.",
+      "A SPLIT IS N CHOICES, SO IT PAYS THE [DEFLECT] TAX ONCE PER BODY — AND THIS ENTRY IS PRICED WITHOUT IT (upgrade 2026-09-12, #187 batch 28). **355.14.a** — *\"If a card specifies that an amount of damage may be split among some number of Units, then each Unit chosen is Targeted\"* — with **355.14.d**, *\"Each Target is valid, and contributes to Targeting Effects individually\"*, cited once and zero against 355.14.h`s sixteen. Read with 809.1.c, which charges Power equal to the Deflect Value *\"for each time they choose\"*: **47 printings carry Deflect, and 187.7 gives it to a Bird token BY RULE**, so `UNL-044 Flurry of Feathers` — four Birds at [Reaction] speed — taxes an incoming split **four rainbow**. 355.14.c caps targets at the damage available and permits taking fewer, so the mitigation is to spread LESS: Deflect converts a split from a free spread into a rainbow per body. **It reaches the trigger and not only the spell** (809.1.c and 809.1.d both say *\"spells and abilities\"*), and batch 21`s asymmetry then bites: the tax is paid at step 405, where 405.2 lets you DECLINE — and declining removes the whole trigger, so against a Bird garrison it is pay-per-body or nothing."
+    ]
+  },
+  "steps": [
+    "Land a 9 Might unit: Volibear, Furious for 10 Energy + 2 Power, or Kadregrin the Infernal for 9 Energy + 2 Power.",
+    "Relentless Storm sees a [Mighty] unit played: exhaust it to channel 1 rune exhausted, once per turn.",
+    "With that body alive, play Sky Splitter: its E8 is reduced by 9, and 356.6 stops the cost at 0. Pay the 1 Power.",
+    "Deal 5 to a unit at a battlefield — enough for anything at 5 Might or less (710).",
+    "Repeat next turn with the next copy while the big body lives. If it dies, Sky Splitter costs 8 Energy again."
+  ],
+  "netPerIteration": "5 damage to a unit at a battlefield for 0 Energy and 1 Power, once per copy, for as long as a 9 Might unit is on the board",
+  "terminatesIn": "engine only — three Sky Splitters, each consumed, and the discount dies with the body that grants it",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Corpus de 8.307 listas de torneo — issue #89 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/89",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue89-tournament-corpus.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue89-tournament-corpus.md), issue #89 candidate 5 (84-93 registered lists). OGN-014 Sky Splitter, OGN-041 Volibear, Furious and OGN-249 Relentless Storm appeared in NO entry before this; OGN-038 Kadregrin is in two and OGN-250 Stormbringer in confront-vi-stormbringer, and both overlaps are declared. THE WALK'S ADDITIONS: 356.6 caps the reduction at 0 but says nothing about Power, so the 1 Power is paid on every copy and the entry prices it; the reduction is a cost calculation read at the moment of playing, so the '0 Energy' is conditional on the body surviving, which the entry states instead of assuming; and the Stormbringer question the hunt left open is answered — the wipe and the move are one resolution, so no units of two opposing players are ever present and 323.8 stages no Combat, which is why that half belongs to a Conquer entry and not to this one. The rate is also measured against the free floor of 2 Power a turn (164.2.b, 161.2.b, 315.3.b, 431.4.a) rather than against zero. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.3.b, 161.2.b, 164.2.b, 315.3.b, 323.8, 348.2.a.1, 356.6, 416.3.a, 431.4.a, 468.5.d, 710. Ban check: none of the five carries a [BANNED marker. Trap check: no attack designation is claimed for Sky Splitter (Volibear's own 'when I attack' is named but not counted); no [Repeat]; no [Temporary]; no token; no recall; no Gold; no battlefield of its own. Depends on no unruled reading."
+}

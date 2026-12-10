@@ -1,0 +1,73 @@
+{
+  "id": "decree-sabotage-hand-strip",
+  "name": "Decree of Strength and Sabotage — three cards off the opponent's hand for 3 Energy and a Power",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-085",
+      "quantity": 2,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Body spell, E1. 'Choose an opponent. They reveal their hand and you choose a Mind card from it. They recycle that card.' Only sees Mind cards."
+    },
+    {
+      "card": "OGN-156",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Body spell, E1 P1. 'Choose an opponent. They reveal their hand. Choose a non-unit card from it, and recycle that card.' Only sees non-units."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "strip-opponent-hand"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mono-Body: any Body legend."
+    ],
+    "notable": [
+      "Arithmetic against the declared quantities: 2 Decree + 1 Sabotage = 3 Energy + 1 Power for three cards off a hand, which is the source's own count on a five-card hand.",
+      "BOTH ARE CONDITIONAL ON THE OTHER PLAYER'S HAND, in opposite directions: Decree only sees Mind cards, Sabotage only sees non-units. Against a deck with no Mind in its identity, Decree is a one-Energy look at the hand and nothing else - which the source says is worth it on its own, and which is a claim about a metagame, not about the cards.",
+      "RECYCLE IS NOT DISCARD. 417.1 puts the card on the BOTTOM of the Main Deck, not in the trash. You are delaying it about forty turns, not removing it - and against a deck that draws itself out (Lux, the Jayce shells) that delay is worth much less.",
+      "Distinct from ashe-retreat-hand-strip, which BANISHES and lives inside the Lux loop. This is a two-card mono-Body pair playable on turn two, with no engine behind it."
+    ]
+  },
+  "steps": [
+    "Play Decree of Strength (1 Energy): the opponent reveals; recycle their best Mind card.",
+    "Repeat with the second Decree.",
+    "Play Sabotage (1 Energy + 1 Power): recycle their best non-unit card — the one Decree could not touch if it was not Mind."
+  ],
+  "terminatesIn": "engine only — three cards sent to the bottom of the opponent's deck, and full information on the rest of their hand",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube - Zelonius, \"The MOST BROKEN Card Combos in Riftbound Vendetta!\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ftJBJZFevI0&t=827",
+      "date": "2026-08-01",
+      "quote": "[13:47] recycle any card from their hand. Now, [13:50] this combined with sabotage, [13:53] I had two Decree of Strength in hand and [13:55] a sabotage. So, if their hand is five [13:58] cards, all of a sudden, for five for [14:01] three energy and one power, their hand",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Internet mining lens — issue #46 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/46",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md), issue #46 section 3. The arithmetic is the source's and it holds. What the walk added is the two limits it does not state: the two spells look at disjoint and conditional slices of the hand, and 417.1 makes this a delay rather than a removal, which matters against exactly the decks this catalogue is full of. Card text verbatim from data/corpus_flat.txt. Depends on no unruled reading."
+}

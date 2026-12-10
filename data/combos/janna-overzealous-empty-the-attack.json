@@ -1,0 +1,79 @@
+{
+  "id": "janna-overzealous-empty-the-attack",
+  "name": "Janna and the Overzealous Fan — cancel the Combat Damage Step by emptying the attackers",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-128",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E2 M2. 'When I defend, you may kill me to move an attacking unit to its base.' The pool's only free evacuation, paid for with its own body. 383.4.f is the trigger category."
+    },
+    {
+      "card": "SFD-053",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Calm unit, E3 P1 M3, [Reaction]. 'When you play me, heal your units here, then move up to one enemy unit from here to its base.' The pool's only evacuation at Reaction speed now that OGN-168 Fight or Flight is banned."
+    },
+    {
+      "card": "SFD-123",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E3 P1 M4. 'When I move to a battlefield, discard 1. When I win a combat, draw 1.' A UNIT winning a combat is defined by Riot's own reminder text on the same wording — UNL-114 Nidalee, Cat Form prints '(I win if I remain after combat.)' — and with the damage step cancelled the Enforcer always remains. See the notable on why Voidreaver cannot be the payoff."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "tempo-denial"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm and Chaos: OGN-259 Unforgiven, SFD-195 Blade Dancer or UNL-193 Gloomist. None carries a ban marker.",
+      "You are the Defender — this line runs on the opponent's turn, at a battlefield you already control."
+    ],
+    "notable": [
+      "THE DEFENDER'S TRIGGER RESOLVES FIRST, AND THAT IS A RULE. 383.4.f defines Defend Triggers as firing 'when a Unit or Player gains the Defender designation for the first time during a combat'; 466.2.d.1 puts the Defending player's triggers on the Combat Chain LAST ('The Attacking player, who has Focus, places Triggered Abilities on the Chain first, followed by all non-Defender players in Turn Order, followed by the Defending Player'); and 340.1 resolves 'The newest Finalized Chain Item' first. So the Fan's evacuation happens before the attacker's own 'When I attack' triggers resolve, and by 359.3.f.2 those then read 'here' on an attacker that has already gone home.",
+      "AND THEN THERE IS NO DAMAGE STEP AT ALL. 467.1: 'If both Attacking and Defending units remain at this battlefield, the following Tasks become Outstanding' — with the single attacker gone the condition fails and 467.3 cancels the outstanding tasks. 468.3.b makes the attacker the loser and 468.3.a makes you the winner. There is no Conquer: you already controlled the battlefield.",
+      "WHAT IT DOES NOT BUY, AND THIS IS THE ENTRY'S OWN LIMIT. 468.1.a.2 inserts '3d. Recall Attackers present at the Battlefield if Defenders are still present' into the Combat Cleanup, so surviving attackers go home anyway. The evacuation removes nothing the cleanup was not already going to send back; what it buys is taking NO DAMAGE. And against two or more attackers, removing one leaves 467.1 satisfied and the damage happens as normal.",
+      "JANNA'S SPEED IS THE HALF THAT IS HARD TO REPLACE. 813.1 makes Reaction a Permissive keyword, 813.1.b grants 'all abilities and permissions of Action', and 806.1.b gives permission 'to be played or activated during Showdowns, even when it is not the Controlling player's turn'. 355.2.a already makes a battlefield you control a valid location, which is what her reminder text restates. She costs 3 Energy + 1 Calm Power and leaves a 3 Might body; the Fan costs 2 Energy and dies.",
+      "THE PAYOFF CORRECTION. Issue #58 offered UNL-201 Voidreaver ('When you win a combat, gain 1 XP') as a payoff — but Voidreaver is a LEGEND (Body/Chaos), so it cannot sit in a Calm/Chaos deck and be its payoff at the same time (103.2.b.1). SFD-123 Corrupt Enforcer is the Chaos unit that does the same job, and its own 'When I move to a battlefield, discard 1' is a real cost that the entry declares rather than hides. The card says 'When I win a combat', which 468.3.a only defines for a PLAYER — Riot supplies the unit-level reading in its own reminder text on the identical wording: UNL-114 Nidalee, Cat Form prints '(I win if I remain after combat.)' and SFD-185 Glorious Executioner prints '(You win if only your units remain after combat.)'. With 467.1 failing, the Enforcer remains and the attacker does not, so both readings pay.",
+      "THE ARITHMETIC WITH THE QUANTITIES DECLARED. ONE evacuation per card. With the maximum 3 Janna + 3 Fan (103.3.b) the ceiling is six evacuations across a game, one per attacker per combat — it is a tempo line, never a lock."
+    ]
+  },
+  "steps": [
+    "On the opponent's turn a single attacker moves into a battlefield you control. 452 and 190.3.a.1 make them apply Contested; 466.2.c.1 and 466.2.c.2 make them the Attacker and you the Defender.",
+    "466.2.c.3 designates your units; the Fan's 'When I defend' trigger becomes pending and 466.2.d.1 puts it on the Chain after theirs.",
+    "It resolves first (340.1): kill the Fan, move the attacking unit to its base. Or, instead, play Janna at Reaction speed to that battlefield (813.1.b, 806.1.b) and use her trigger.",
+    "467.1 no longer holds, so no combat damage is dealt in either direction (467.3).",
+    "468.3.b makes the attacker the loser and 468.3.a makes you the winner; Corrupt Enforcer's 'When I win a combat' draws a card.",
+    "468.1.a.2 would have recalled the attacker anyway — what you bought is that nothing of yours took damage."
+  ],
+  "netPerIteration": "one attacker removed from the damage step per card, no damage taken, and a card off the win-a-combat payoff",
+  "terminatesIn": "engine only — it wins combats without damage; it scores nothing by itself, because you already control the battlefield",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Movement lens — issue #58 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/58",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-movement-lens-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-movement-lens-candidates.md), issue #58 candidate 4, with TWO corrections. (1) The candidate's payoff UNL-201 Voidreaver is a LEGEND and cannot coexist with a Calm/Chaos identity, so the entry uses SFD-123 Corrupt Enforcer and names the three legal legends. (2) The candidate's own caveat about 468.1.a.2 is promoted into the entry as its stated limit rather than left as a footnote: the evacuation buys no damage, not removal. Card text verbatim from data/corpus_flat.txt. Riot's own reminder text on UNL-114 and SFD-185 supplies the unit-level meaning of 'win a combat', which 468.3.a defines only for a player. Citations opened: 103.2.b.1, 103.3.b, 340.1, 355.2.a, 359.3.f.2, 383.4.f, 452, 190.3.a.1, 466.2.c.1, 466.2.c.2, 466.2.c.3, 466.2.d, 466.2.d.1, 467.1, 467.3, 468.1.a.2, 468.3.a, 468.3.b, 806.1.b, 813.1, 813.1.b. Ban check: SFD-053, SFD-128 and SFD-123 carry no [BANNED marker; OGN-168 Fight or Flight, named only as the banned alternative, does. Arithmetic: one evacuation per card, ceiling six at 3 + 3 copies. Trap check: the combat is opened by the OPPONENT against a garrison, so no empty-battlefield attack is claimed; no [Repeat]; no [Temporary]; no recall used as a move (468.1.a.2's recall is explicitly NOT a move, 458.1); no Awaken Energy carried. Depends on no unruled reading."
+}

@@ -1,0 +1,67 @@
+{
+  "id": "ashe-focused-scuttle-crab-hand-snapshot",
+  "name": "425.3.a.1 - a hand reveal is a SNAPSHOT that never updates, so Ashe's banish is confined to it, and the one hole it leaves is the facedown card exactly one card in the pool can see",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-169",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Order unit, E5 P1 M4. 'When you play me, choose an opponent. They reveal their hand. Choose a card revealed this way and banish it. When they hold, return it to their hand (even if I'm no longer on the board).' The banish reads 'revealed this way', which 425.3.a.1 pins to the cards that were in hand at that instant."
+    },
+    {
+      "card": "UNL-053",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "BOARD",
+      "note": "Calm unit, E2 M0. '(Units with 0 :rb_might: can conquer and hold.) When you play me, draw 1. [Deathknell] - Choose an opponent. They reveal their hand. You can look at their facedown cards this turn. Gain 1 XP. (When I die, get the effects.)' The only card in the pool that opens a facedown card, which is the one zone a hand reveal can never reach."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "strip-opponent-hand"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Scuttle Crab is mono-Calm and Ashe, Focused is mono-Order, so 103.2.b.1 forces a legend carrying both. The census run against data/cards.json on 2026-09-09 returns FOUR names for Calm+Order: Radiant Dawn (OGN-261), Emperor of the Sands (SFD-197), Green Father (UNL-195) and Eye of Twilight (VEN-147).",
+      "Neither card is Signature (data/cards.json, signature=false on both) and neither appears in data/legality.json in either format - checked 2026-09-09."
+    ],
+    "notable": [
+      "425.3.a AND 425.3.a.1 WERE BOTH UNCITED, AND THE SECOND IS WHAT BOUNDS ASHE. 425.3.a: 'When the zone is instructed to be Revealed without indicating a number of cards, that refers to \"All cards currently in the specified zone.\"' 425.3.a.1: 'The Revealed state is applied to those cards. Any further cards added to that zone after the instruction has been executed do not become Revealed.' So 'a card revealed this way' is a snapshot of the hand at that instant and never widens - a card drawn afterwards is not Revealed and can never be the banish target. The strip is exactly one card and cannot be re-aimed later.",
+      "AND IT SETS THE TIMING. 315.4 gives them a Draw Phase, so a hand emptied by the strip refills before their Main Phase; the reveal is worth most against a hand they have already committed from, and worth least immediately after their draw. That is a scheduling fact about the whole family, not about Ashe.",
+      "425.3'S OWN EXAMPLE SAYS A REVEAL COSTS THE REVEALER NOTHING. 'Reveal 2 cards from the top of your Main Deck' would be executed by taking the two cards from the top of your Main Deck, and then presenting them to all players to clearly read and understand at the table. Then, when all players have had a chance to understand the revealed information, return them to the top of the Main Deck in the same order.' A reveal is non-destructive AND order-preserving; it is not a mill, not a shuffle, and 432.1.c keeps it clear of Burn Out. What Ashe adds to a bare reveal is the banish, and that is the only part with a price.",
+      "THE HOLE, AND THE ONE CARD THAT FILLS IT. 425.1: 'Revealing is the act of presenting a card to all players from a zone that one or more players do not have access to the information of.' 811.1.b hides a card at a battlefield, not in the hand, so NO hand reveal in the pool ever shows a facedown card. Swept over data/corpus_flat.txt on 2026-09-09, six cards reveal an opponent's hand - OGN-156 Sabotage, OGN-192 Mindsplitter, UNL-053 Scuttle Crab, UNL-135 Insightful Investigator, UNL-169 Ashe, Focused and VEN-085 Decree of Strength - and exactly ONE of them also opens the facedown: Scuttle Crab. The other facedown rows in the pool are OGN-101 Mushroom Pouch and UNL-014 Monster Harpoon, which read or hit YOUR OWN facedown card, and OGN-181 Pack of Wonders, which returns one to hand without looking.",
+      "THE FACEDOWN INFORMATION IS BOUNDED AND SMALL, WHICH IS WHY IT IS WORTH ONE CARD. 811.1.b hides 'at a battlefield you control that doesn't already have a facedown card hidden there', and 487.4 puts two battlefields on a Duel table, so an opponent can hold at most two facedown cards at once. Scuttle Crab sees both, and its clause lasts 'this turn', which is exactly the window in which you would spend removal into them.",
+      "THE SHORTFALL. Ashe's banish is not permanent by its own text - 'When they hold, return it to their hand' - and 471.2 ('Hold: A player maintains Control of a Battlefield they did not yet Score this turn during their Beginning Phase') is the only thing that makes it so: against an opponent with no battlefield the return clause never fires. That is a board state you have to create, not one the pair supplies. And Scuttle Crab has to DIE for its half, so the information arrives on a schedule you do not fully control. Nothing here scores; the class is ENGINE.",
+      "393 IS THE PARAGRAPH BEHIND THIS CARD`S OWN REMINDER TEXT AND THE ENTRY CITED NOTHING FOR IT (upgrade 2026-09-12, #187 batch 8, applied to this lane`s own batch-1 entry). `UNL-169 Ashe, Focused` prints *\"(even if I`m no longer on the board)\"*, which is reminder text for **393**: Delayed Abilities *\"are executed when their condition and/or specified time occurs regardless of whether the source of the Delayed Ability is still on the board or not.\"* This entry cites 425.1 through 425.4.a for the reveal and nothing at all for the delayed return, which is half the card. **391.5.c.1 supplies the zone**: if the linked ability moved the object to a non-board zone, that is where the delayed ability`s window lives - so a delayed ability follows what it affected into Banishment. The whole 391.5 block, 392 and 393 were cited by nothing, and 392`s two worked examples are Ravenborn Tome and Noxian Guillotine, both printed in this pool."
+    ]
+  },
+  "steps": [
+    "Play Scuttle Crab for 2 Energy. It draws 1 on play, so the body replaces itself, and its own parenthetical lets a Might 0 unit conquer and hold.",
+    "When Scuttle Crab dies, its [Deathknell] reveals the opponent's hand and opens their facedown cards for the turn, and gains 1 XP.",
+    "425.3.a makes that reveal ALL the cards then in their hand, and 425.3.a.1 applies the Revealed state to those cards only.",
+    "Play Ashe, Focused for 5 Energy + 1 Order Power in the same turn while the information is live. Her play trigger reveals the hand again and banishes one card revealed this way.",
+    "425.3.a.1 confines the choice to that second snapshot: anything they draw afterwards is never Revealed and is not a legal choice for her banish.",
+    "Hold their battlefields. 471.2 defines Hold on a battlefield the player controls, so an opponent who controls none never triggers Ashe's return clause and the banish stands."
+  ],
+  "terminatesIn": "engine - one card banished from a hand you have already read in full, plus a turn in which both of their facedown cards are open to you, for 7 Energy + 1 Order Power across two bodies; the banish returns the moment they hold, so it is permanent only against a board they cannot hold. Nothing here scores",
+  "netPerIteration": "one full read of the opponent's hand and both facedown cards, and one card of that hand banished",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-09, issue #187 - uncited Core Rules sub-rules 300-499 (docs/phase0/walks/2026-09-09-uncited-rules-300-499.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "RULE 425.1: 'Revealing is the act of presenting a card to all players from a zone that one or more players do not have access to the information of.' RULE 425.3: 'This action is formatted as \"Reveal cards from [zone].\" or \"Reveal [Zone].\"' EXAMPLE under 425.3: '\"Reveal 2 cards from the top of your Main Deck\" would be executed by taking the two cards from the top of your Main Deck, and then presenting them to all players to clearly read and understand at the table. Then, when all players have had a chance to understand the revealed information, return them to the top of the Main Deck in the same order.' RULE 425.3.a: 'When the zone is instructed to be Revealed without indicating a number of cards, that refers to \"All cards currently in the specified zone.\"' EXAMPLE under 425.3.a: 'A card reads \"Choose an opponent and reveal your hand. That player picks a card in your hand. You may play the rest this turn, ignoring their costs.\" When instructed to reveal their hand, that player reveals the cards currently in their hand.' RULE 425.3.a.1: 'The Revealed state is applied to those cards. Any further cards added to that zone after the instruction has been executed do not become Revealed.' RULE 471.2: 'Hold: A player maintains Control of a Battlefield they did not yet Score this turn during their Beginning Phase.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-09, issue #187, session rc-walk-mid, batch 1. 425.2.b, 425.3, 425.3.a, 425.3.a.1 and 425.4.a were all cited by nothing in data/combos.json or data/synergies.json before this entry. The six-row hand-reveal census and the facedown census were both swept over data/corpus_flat.txt on 2026-09-09 and their members are named above, so the uniqueness claim about Scuttle Crab is refutable in one grep. The Calm+Order legend census was RUN against data/cards.json, not typed. Card text verbatim from data/corpus_flat.txt. No unruled reading. Companion already in the catalogue: ashe-retreat-hand-strip and ashe-fallen-feline-named-lock use the same body for the rebuy and the name lock; this entry is the information half and duplicates neither."
+}

@@ -1,0 +1,66 @@
+{
+  "id": "twilight-step-shadow-order-disciple-move-burn",
+  "name": "A Might gate read at execution that the payoff's own trigger climbs out of, on a mover that pays no exhaust and needs no [Ganking]",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-105",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Chaos spell, E2 P1. 'Move a unit with 3 :rb_might: or less. [Flow] :rb_energy_4::rb_rune_chaos:'. A bare 'a unit', so it reaches an enemy. In zero entries before this walk."
+    },
+    {
+      "card": "VEN-095",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E2 M2. 'When I move, you may [Burn 1] to give me +1 :rb_might: this turn. (To Burn 1, put the top card of your Main Deck into your trash.)' In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mono-Chaos, so any of the sixteen legend names carrying Chaos holds it (103.2.b.1): Loose Cannon (OGN-251), Unforgiven (OGN-259), Swift Scout (OGN-263), Bounty Hunter (OGN-267), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Blade Dancer (SFD-195), Prodigal Explorer (SFD-199), Battle Mistress (SFD-203), Bloodharbor Ripper (UNL-185), Gloomist (UNL-193), Scorn of the Moon (UNL-197), Voidreaver (UNL-201), Master of Shadows (VEN-143), Soul's Reflection (VEN-151), Heart of the Tempest (VEN-155).",
+      "A Main Deck with cards left in it — every Burn is a mill (432.1.b) and the deck is the clock."
+    ],
+    "notable": [
+      "THE MOVE IS AN EFFECT MOVE, WHICH IS WHY IT COSTS NOTHING AND GOES ANYWHERE. 451: 'Spells, Abilities, or other effects may cause a Move to occur', and 421.2.b makes the Standard Move merely one thing that 'may ALSO cause Movement'. 421.3.a puts the exhaust on the Standard Move alone (144.2), and 144.4's base-to-battlefield restriction is written for it too — so Twilight Step moves an already-exhausted body, battlefield to battlefield, with no [Ganking].",
+      "THE GATE IS READ AT EXECUTION AND THE PAYOFF CLIMBS OUT OF IT. 359.3.f.2: 'Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect.' The Disciple is Might 2, so the first Step is legal; his own trigger then puts him at 3, which is still 'or less'; a second Burn puts him at 4 and NO further Twilight Step can move him this turn. The engine has a printed stop at two uses per turn, and it is the payoff that closes it, not the spell.",
+      "'A UNIT' IS BARE, SO IT REACHES AN ENEMY, AND THE PRECEDENT IS A BANNED CARD. `OGN-168 Fight or Flight` prints the same unqualified 'a unit' in a move instruction and is banned in both formats — evidence that the wording is not read as friendly-only. So Twilight Step doubles as an evacuation of any enemy body at 3 Might or less, which 323.5 then turns into a lost battlefield for them if it was their last unit there.",
+      "THE BURN IS OPTIONAL AND IT IS A REAL MILL. 432.1.b puts '[Burn N]' and every 'put cards from your Main Deck' effect on the Burn Out side of the line, unlike looking and revealing (432.1.c) — so each +1 Might costs a card off the top and, past the last card, a point to the opponent (194.1.d). And 432.2.b is the perverse relief: a Burn Out 'Recycles their trash into their Main Deck', which hands back everything you milled and erases whatever trash payoff you were building.",
+      "SO IT IS A CONTROLLED SELF-MILL, NOT A COST YOU MUST PAY: 'you may [Burn 1]' — decline it whenever the deck matters more than the Might, which is most turns in a list that is not built to use the trash.",
+      "[FLOW] IS SIX PLAYS A GAME, NOT AN ENGINE. 829.1.b: 'You may play this from your trash for its flow cost. Then banish it.' Three copies plus one replay each, and 108.6.c makes each replay final — and the Disciple's own Burn is one of the things that puts a Twilight Step in the trash to be replayed from."
+    ]
+  },
+  "steps": [
+    "Play Shadow Order Disciple (2 Energy).",
+    "Play Twilight Step (2 Energy + 1 Chaos Power) naming the Disciple — Might 2, inside the gate.",
+    "He moves for free: no exhaust (421.3.a), any battlefield including one a Standard Move could not reach (144.4).",
+    "His trigger offers a Burn: put the top card of your Main Deck into your trash for +1 Might this turn. He is now Might 3.",
+    "A second Twilight Step still finds him inside the gate at 3 (359.3.f.2). A second Burn puts him at 4 and closes it for the turn.",
+    "Later, replay a Twilight Step from the trash for its [Flow] cost of 4 Energy + 1 Chaos Power; 829.1.b banishes it."
+  ],
+  "terminatesIn": "engine — two free repositionings a turn and up to +2 Might on the Disciple, at one milled card each; six Twilight Steps a game across three copies and their [Flow] replays. Nothing here scores.",
+  "netPerIteration": "one free move of any unit at 3 Might or less, friendly or enemy, plus an optional card off your deck for +1 Might",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "451: 'Spells, Abilities, or other effects may cause a Move to occur.' 421.2.b: 'The Standard Move inherent to Units may also cause Movement.' 421.3.a: 'The Cost is Exhausting one or more Units.' 144.2: 'Exhausting the Unit is the Cost for this action.' 144.4: 'The Destinations where Units can Move to with their Standard Move are restricted:' 359.3.f.2: 'Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect.' 432.1.b (milling past the deck Burns Out). 432.1.c: 'If an instruction directs a player to look at or reveal cards in excess to the number of cards in a player's Main Deck, that player looks at or Reveals as many as possible, but does not Burn Out...' 432.2.b: 'Recycles their trash into their Main Deck.' 323.5: 'Players lose control of any controlled Battlefields without their Units occupying them if the turn is in an Open State and there is no Showdown or Combat ongoing there.' 829.1.b: 'It is functionally short for \"You may play this from your trash for its flow cost. Then banish it.\"' 108.6.c: 'Represents cards that have been removed from play in a more difficult-to-recover way, or a temporary space to hold cards while effects are being processed.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. VEN-105 Twilight Step and VEN-095 Shadow Order Disciple were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.1, 103.3.b, 108.6.c, 144.2, 144.4, 194.1.d, 323.5, 359.3.f.2, 421.2.b, 421.3.a, 432.1.b, 432.1.c, 432.2.b, 451, 829.1.b opened in the Core Rules file. The second notable is the entry's own cap and is stated as such: the payoff's Burn raises it out of the spell's Might gate after two uses in a turn. No unruled reading."
+}

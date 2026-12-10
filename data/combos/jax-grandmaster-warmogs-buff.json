@@ -1,0 +1,81 @@
+{
+  "id": "jax-grandmaster-warmogs-buff",
+  "name": "The Grandmaster reattaches Warmog's for free, so one Equipment buffs a different unit every turn",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-193",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Calm/Body legend (Jax). 'exhaust: Attach an attached Equipment you control to a unit you control.' Note the second ability has NO Energy in its cost - moving an already-attached gear is free."
+    },
+    {
+      "card": "SFD-108",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Body gear, E1 M+1, [Equip] 1 Body. '[Effect] When I conquer, buff me.' A 1-Energy card that turns every conquer into a permanent +1 Might buff on whoever is holding it."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Calm and Body: SFD-193 Grandmaster at Arms IS the legend, and Warmog's Armor is Body."
+    ],
+    "notable": [
+      "THE FREE HALF OF THE LEGEND IS THE ENGINE, AND IT IS EASY TO MISREAD. The Grandmaster prints two abilities: '1 Energy, exhaust: attach a DETACHED Equipment' and 'exhaust: attach an ATTACHED Equipment'. The second costs nothing but the exhaust, so once the armour is on somebody, moving it is free forever.",
+      "IN ANY OTHER DECK THE BUFF IS STUCK ON ONE UNIT. That is the source's point in its own words, and it is what makes this a combo rather than a good card: the buff Warmog's grants on a conquer stays on the unit that had it, and the armour moves on to buff the next one.",
+      "ONE MOVE A TURN. The legend's cost carries an exhaust, so 315.1.b readies it in your Awaken and there is no second reattachment however much Energy you have.",
+      "A BUFF IS A STATUS, NOT DAMAGE OR A COUNTER, AND IT STAYS. 124.2 lists Buffed among the statuses an object can carry, and 124.1 only clears them when the object changes zones to or from a Non-Board Zone - a unit that keeps standing there keeps its buff after the armour leaves.",
+      "It needs conquers, which is the throttle: 471.1 is one Conquer per battlefield you take, so a turn where you take nothing buffs nobody."
+    ]
+  },
+  "steps": [
+    "Equip Warmog's Armor to a unit (1 Body Power, or 1 Energy + exhaust through the legend's first ability).",
+    "Conquer with that unit: '[Effect] When I conquer, buff me' gives it a +1 Might buff.",
+    "Exhaust the legend - its second ability, no Energy - to attach the already-attached Warmog's to a DIFFERENT unit you control.",
+    "That unit conquers next turn and gets its own buff, while the first one keeps the buff it already has (124.1, 124.2).",
+    "Repeat every turn."
+  ],
+  "netPerIteration": "+1 permanent Might buff on a new unit per turn, for one exhaust of the legend and nothing else",
+  "terminatesIn": "engine only - one reattachment a turn, throttled by how often you conquer",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Treehouse TCG, \"Jax Deck Profile | Dalian and Bologna Regional decklists\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=99HJZfrIicE&t=100",
+      "date": "2026-03-02",
+      "quote": "[1:46] W[ar]mog's armor is a one-cost equipment that gives one might and gives the ability when I conquer buff me. W[ar]mog's has more or less replaced arena bar as the go-to buff engine. However, it synergizes with [Jax] particularly well. In most decks, the unit holding warmogs can get a buff, but you can't get a buff [elsewhere]",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3, and the source is a regional decklist rather than theorycraft. SFD-108 Warmog's Armor was in the catalogue only as a passenger in jhin-relentless-pursuit-wallop; this is the first entry about what it does. The distinction the walk insists on is between the legend's two abilities: the DETACHED one costs 1 Energy and the ATTACHED one costs only the exhaust, and it is the free one this engine runs on. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation is needed for a Conquer; no [Repeat]; no [Temporary]; no token; no recall; 435.1.f handles the detach half of a reattachment automatically. Depends on no unruled reading.",
+  "anyBodies": {
+    "count": 2,
+    "note": "Exhaust the legend - its second ability, no Energy - to attach the already-attached Warmog's to a DIFFERENT unit you control"
+  }
+}

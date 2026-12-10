@@ -1,0 +1,11 @@
+{
+  "why": "\"card or token’s\": 07-16 185.3.a.1 already gave a token a cost of 0 \"for all purposes\" and 185.3.a.2 a copied one (both word for word in 10-09), and this paragraph's own Atakhan example reads a Reflection token's copied cost. \"printed—or if a copy effect is applied, copied—\" is 477.1.b.1.b's \"by default, those are the printed traits\" (#654); the three examples are word for word. `was` keeps on 07-16 an entry that prints the 07-16 clause (#714).",
+  "to": "206",
+  "from": "33d230a622ae4801",
+  "as": "488f49766da66841",
+  "by": "#714",
+  "was": "determine a card[’']s cost|its printed or copied cost",
+  "part": {
+    "Effects that need to determine a card’s cost for any purpose always use its printed or copied cost, even if that cost is increased, decreased, or ignored as the card is played": "Effects that need to determine a card or token’s cost for any purpose always use its printed—or if a copy effect is applied, copied—cost, even if that cost is increased, decreased, or ignored as the card is played"
+  }
+}

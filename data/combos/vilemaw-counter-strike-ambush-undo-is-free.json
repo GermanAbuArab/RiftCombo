@@ -1,0 +1,115 @@
+{
+  "id": "vilemaw-counter-strike-ambush-undo-is-free",
+  "name": "813.4.b makes an [Ambush] combat trick FREE TO ATTEMPT - if the Task already running kills your garrison first, the play is UNDONE and the card comes back - and a heal-and-recall save is the one rescue that breaks it",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-060",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Calm unit, E8 + 2 Calm Power, M8. '[Ambush] (You may play me as a [Reaction] to a battlefield where you have units.) Enemy units here with less Might than me don't deal combat damage. When I hold, draw 1.' Arriving mid-combat he is the biggest fizzle in the domain: every attacker under Might 8 at that battlefield assigns damage under 467.2.c and then deals none."
+    },
+    {
+      "card": "SFD-194",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Calm/Body spell, E2 + 1 Power, [Reaction], and a Signature card tagged Jax. 'Choose a unit. The next time that unit would be dealt damage this turn, prevent it. Draw 1.' It is in this entry because it is the ONLY shape of save that keeps the Ambush condition true: 438.4 prevents the damage in place, where every heal-exhaust-recall save relocates the body to the base under 457 and takes your last unit off the battlefield."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "board-protection"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Counter Strike is a SIGNATURE card tagged Jax, so 103.3.d.2 forces the legend: measured over data/cards.json on 2026-09-12, the only legend NAME carrying the Jax tag is Grandmaster at Arms, which is Calm/Body and covers Vilemaw's mono-Calm as well. This is a one-legend line and not a domain choice.",
+      "103.3.d.1 caps a deck at three Signature cards in all, and three Counter Strike spend the whole budget.",
+      "Neither card appears in data/legality.json in any format - checked 2026-09-12.",
+      "You must control at least one unit at the battlefield when Vilemaw's location is chosen at step 2, and still control one when step 5 checks legality. Those are two different moments and the whole entry lives between them."
+    ],
+    "notable": [
+      "THE KEYWORD'S REACTION IS CONDITIONAL, WHICH IS WHY 813.4 GOVERNS IT AT ALL. 822.1.b is functionally 'I may be played to a battlefield where you control Units' AND 'I have [Reaction] as long as I'm being played to a battlefield where you control Units.' The second half is a passive grant with a condition, so 813.4 applies: 'Some passive abilities may grant a card or ability Reaction under certain conditions. The card or ability does not have the Reaction keyword unless and until those circumstances are true.' 822.1.b is cited 61 times in this catalogue; 813.4, 813.4.a and 813.4.b are cited ZERO times (measured 2026-09-12). The keyword has been used everywhere and the paragraph that governs its grant has never been opened.",
+      "THE ORDERING QUESTION, SETTLED FROM THE TEXT AND NOT FILED AS A READING. The open question this lane inherited was whether any window exists between step 1 and step 5 in which the condition can fail. It does, and there are exactly two: 354.3 ('If another Card Effect or ability is currently resolving, continue resolving it before proceeding with any further steps of this process') and 354.4 ('If there are Tasks outstanding or currently being handled, finish those Tasks before continuing this process'). Neither is a priority window - nobody gets priority in either - which is why it is easy to miss. 333.1 is what makes 354.4 bite: 'Tasks include, but are not limited to: Cleanups, the actions performed during the Start of Turn Process, throughout Combat in its various steps, and the actions performed during the End of Turn Process.' A COMBAT IS A TASK. And 320 confirms the card just sits there: 'While a Cleanup is occurring, Chain Items cannot be Finalized or Resolved.'",
+      "SO THE FAILURE MODE IS REAL AND IT IS THE COMBAT YOU AMBUSHED INTO. Play Vilemaw as a Reaction while the combat you are defending is mid-flight; 354.1 moves him to the Chain and closes the state, 319.1 makes a Cleanup an Outstanding Task after a transition to or from a Closed state, and 354.4 runs the outstanding combat steps and that Cleanup before your play continues. If your garrison at that battlefield dies in it, then at step 5 you no longer control units there, the Reaction grant is false, and 813.4.b fires.",
+      "AND 813.4.b IS WHY THE GAMBLE IS FREE. 'If the chain item does not fulfill the conditions by the time step 5: check legality has been reached, the actions taken while playing it are undone and it is returned to the zone it was played from if it is a card.' The actions taken while playing it INCLUDE the costs, so a failed Ambush costs nothing: 8 Energy and 2 Calm Power come back and Vilemaw returns to hand. 813.4.a is the permission that makes the attempt legal in the first place - 'it can still be played or activated at the appropriate timing as long as doing so could fulfill the conditions.' Every other Reaction play in the pool is spent whether or not it lands; an Ambush is the exception, and no entry has said so.",
+      "WHAT LANDS WHEN IT DOES LAND. A body entering mid-combat takes the Defender designation at the very next Cleanup (319.6 with 323.2.a), before 467.2 resolves, and 143.4's entering exhausted costs nothing on defence because neither 466.2.c.3 nor 467.2.b filters by state. Vilemaw's static then reads on every enemy unit there with less Might than his 8. 418.1.a is the nuance worth stating: 'Assigning Damage during the Combat Damage Step is not Dealing Damage, but will cause Damage to be Dealt when assignment is complete' - so they still ASSIGN under 467.2.c and 467.2.c.4, and then deal none of it. Nothing of yours is damaged at all.",
+      "THE ANTI-SYNERGY, AND IT IS THE WHOLE REASON COUNTER STRIKE IS THE PARTNER. The obvious way to keep your garrison alive through that interposed Task is a would-die save - and every one of the heal-exhaust-recall family is 457, 'A Recall is when a Permanent is relocated from anywhere to its Base without it being a Move.' Saving your last body at that battlefield therefore TAKES IT OFF the battlefield, the Ambush condition is false at step 5, and 813.4.b sends Vilemaw home. OGN-077 Zhonya's Hourglass, the pool's standard answer, breaks this line by rescuing you. Counter Strike does not: 438.4 - 'Damage dealt to a Unit that has that all of that damage Prevented is not considered to have been dealt to it at all' (the doubled 'that all of that' is Riot's own wording, pasted) - generates no kill event and no relocation, so the body is still standing exactly where it was when step 5 asks.",
+      "AND IT CANTRIPS, WHICH MATTERS BECAUSE THE GAMBLE MAY NOT NEED TO BE TAKEN. Counter Strike draws 1, so on a turn where the garrison was never in danger it is a 2 Energy Reaction cantrip rather than a dead card - the same argument that makes the Ambush attempt free, applied to the enabler. Both halves of this line are refundable in their own way, which is unusual enough to be the reason to build it.",
+      "IT IS NOT THE SAME LINE AS counter-strike-tianna-crownguard-in-place-save, WHICH USES THE SAME PROPERTY FOR A DIFFERENT REASON. That entry wants the Prevent because a Recall would switch off a 'While I'm at a battlefield' clause on the saved unit; this one wants it because a Recall would break a DIFFERENT card's play condition while that card is Pending on the Chain. Same paragraph, 457, two unrelated consequences, and neither entry needs the other.",
+      "A DELAYED WOULD-DIE SHIELD IS ENDED BY A BOUNCE, NOT ONLY BY REMOVAL, AND NO SHIELD ENTRY SAID SO (upgrade 2026-09-12, #187 batch 9). 391.5 defines a Delayed LINKED Ability as one that references the generating ability or the Game Objects it affects *\"instead of a window of time\"* - which is what a *\"Choose a friendly unit. The next time it would die this turn\"* shield is, against a *\"the next spell you play this turn\"* delay, which IS a window of time and falls under 392 instead. **391.5.a then has teeth: *\"If that Ability affects a Game Object, the Delayed Linked Ability`s window will be as long as that Game Object is in an appropriate zone.\"*** So returning the shielded body to hand CLOSES the window - and 359.3.e.4 makes the body that comes back a different object, so replaying it does not restore the shield. The cheapest answer in the pool is `OGN-169 Gust` at one Energy; see `windsinger-gust-bounce-as-a-counterspell`, which reaches the same paragraph from the opposite side. Note which half applies before citing 391.5 at all: this project nearly published it against Ravenborn Tome and Raging Firebrand, whose delays are windows of time and therefore 392.",
+      "438.2 IS WHY 438.4 WORKS, AND IT SITS ONE PARAGRAPH AWAY IN THE SAME BLOCK: \"When damage is Prevented, it is replaced with an event where the source of the damage deals that much damage reduced by the Prevent Value tracked on the Unit specifically.\" Prevent does not undo damage after the fact - it REPLACES the damage event with a smaller one, and at zero there is nothing left to mark, which is the mechanism behind 438.4's \"not considered to have been dealt to it at all.\" 369.2 puts it beyond argument by naming it: \"Some Game Actions are themselves Replacement Effects. Example: Burning Out is a replacement effect. Example: Preventing Damage is a replacement effect.\" So a Prevent and a heal/exhaust/recall would-die shield are BOTH Replacement Effects and differ in WHICH EVENT they replace - the damage event against the death event - which is the precise reason this line generates no kill event."
+    ]
+  },
+  "steps": [
+    "Hold UNL-060 Vilemaw and SFD-194 Counter Strike in hand. Have at least one unit at the battlefield you expect to be attacked; 822.1.b needs it and Vilemaw does not count himself at the moment the location is chosen.",
+    "The opponent attacks. 466.2.c.3 designates attackers and defenders and the combat proceeds as a Task (333.1).",
+    "Play Vilemaw as a [Reaction] to that battlefield. 354.1 moves him to the Chain and Closes the State; he is Pending (354.2).",
+    "354.4 now interposes: any Task outstanding or being handled finishes first - the combat's remaining steps and the Cleanup that 319.1 made outstanding when the state transitioned. 320 keeps your Pending Vilemaw from resolving through it.",
+    "If your garrison there survives that, step 5 finds the condition true, Vilemaw finalizes, and 319.6 with 323.2.a give him the Defender designation at the next Cleanup - before 467.2 resolves.",
+    "His static applies: enemy units there with less Might than 8 assign damage under 467.2.c and deal none of it (418.1.a).",
+    "If instead your last body there is about to die inside that Task, play Counter Strike on it. 438.4 prevents the damage IN PLACE, so the body neither dies nor moves, and the Ambush condition is still true at step 5.",
+    "Do NOT reach for a heal-exhaust-recall save instead. 457 relocates the rescued body to your BASE, which empties the battlefield and makes the Ambush illegal - 813.4.b then undoes the play.",
+    "If it does fail, nothing is lost: 813.4.b undoes the actions taken while playing it, refunding 8 Energy and 2 Calm Power, and returns Vilemaw to your hand.",
+    "Three copies of each (103.3.b), and three Counter Strike spend the entire 103.3.d.1 Signature budget. Nothing here loops and nothing here scores."
+  ],
+  "netPerIteration": "one enemy attack at that battlefield deals no combat damage at all, at the price of 8 Energy and 2 Calm Power - refunded in full by 813.4.b if the attempt fails",
+  "terminatesIn": "engine only - nothing here scores. One Ambush per copy of Vilemaw (103.3.b) and one Prevent per Counter Strike; a failed Ambush costs nothing but is still one card's worth of timing, and Counter Strike's own draw makes an unused copy a cantrip rather than a dead card",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 813.4, 813.4.a and 813.4.b",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Some passive abilities may grant a card or ability Reaction under certain conditions. The card or ability does not have the Reaction keyword unless and until those circumstances are true. … Those conditions might only be fulfilled while the card or ability is on the chain. In such a case, it can still be played or activated at the appropriate timing as long as doing so could fulfill the conditions. … If the chain item does not fulfill the conditions by the time step 5: check legality has been reached, the actions taken while playing it are undone and it is returned to the zone it was played from if it is a card."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 354.1, 354.3 and 354.4",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "This Closes the State. … If another Card Effect or ability is currently resolving, continue resolving it before proceeding with any further steps of this process. … If there are Tasks outstanding or currently being handled, finish those Tasks before continuing this process."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 333.1",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Tasks include, but are not limited to: Cleanups, the actions performed during the Start of Turn Process, throughout Combat in its various steps, and the actions performed during the End of Turn Process."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 319.1 and 320",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "After the game transitions to or from an Open or Closed state … While a Cleanup is occurring, Chain Items cannot be Finalized or Resolved."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 822.1.b",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "It is functionally short for \"I may be played to a battlefield where you control Units\" and “I have [Reaction] as long as I’m being played to a battlefield where you control Units.”"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 438.4 and 457",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Damage dealt to a Unit that has that all of that damage Prevented is not considered to have been dealt to it at all. … A Recall is when a Permanent is relocated from anywhere to its Base without it being a Move."
+    },
+    {
+      "title": "Card text, data/corpus_flat.txt (built from Riot's gallery content API by scripts/build-cards.mjs)",
+      "kind": "riot",
+      "date": "2026-09-12",
+      "quote": "UNL-060 | Vilemaw | Unit | Calm | E8 P2 M8 | [Ambush] (You may play me as a [Reaction] to a battlefield where you have units.) Enemy units here with less Might than me don't deal combat damage. When I hold, draw 1."
+    },
+    {
+      "title": "Hand walk 2026-09-12 (docs/phase0/walks/2026-09-07-uncited-subrules-500-899.md), batch 19",
+      "kind": "manual-walk",
+      "date": "2026-09-12"
+    }
+  ],
+  "anyBodies": {
+    "count": 1,
+    "note": "Hold UNL-060 Vilemaw and SFD-194 Counter Strike in hand. Have at least one unit at the battlefield you expect to be attacked; 822.1.b needs it and Vilemaw does not count himself at the moment the location is chosen"
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "gromp-arena-svellsongur-xp",
+  "name": "Hunt is both a conquer effect and a hold effect, so Reckoner's Arena pays it twice — and Svellsongur doubles the whole thing",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-100",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E5 M5. '[Hunt 3] (When I conquer or hold, gain 3 XP.)' The wording is what makes the Arena pay twice."
+    },
+    {
+      "card": "OGN-286",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BOARD",
+      "note": "Colorless battlefield. 'When you hold here, activate the conquer effects of units here.'"
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Calm Equipment. Copies the Gromp's text into its Effect Text, which 435.1.c appends back: two instances of [Hunt 3]. R36 = B (#706): v Svellsongur give v + 1."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Calm and Body, and the source's is UNL-191 Wuju Master, whose '[Level 6] Your units have +1 Might' and '[Level 11] Your units enter ready' are fed by exactly this XP. The other Calm/Body legends are OGN-257 Blind Monk, SFD-193 Grandmaster at Arms, and OGS-019 Wuju Bladesman - Starter, which is RESTRICTED in 2v2."
+    ],
+    "notable": [
+      "12 XP OFF ONE HOLD, AND THE ARITHMETIC IS EXACT. [Hunt 3] is worded 'When I conquer or hold', which 823.1.b and 823.1.c.1 make BOTH a Conquer Effect and a Hold Effect - the fact the #45 walk established for ivern-arena-sentinel-hold. So on a Hold each instance pays twice: 3 for being a hold effect, 3 more because the Arena activates the conquer effects of units here. One Svellsongur gives two instances (v + 1, R36 = B). 2 x (3 + 3) = 12.",
+      "THE SOURCE CONTRADICTS ITSELF EIGHTEEN SECONDS LATER AND THE ENTRY KEEPS THE FIGURE THAT CLOSES. It says '12 experience just for holding. It's insane' and then 'you get the 16', which no combination of these cards produces - two Svellsongur would give three instances (R36 = B), 3 x 6 = 18, not 16. #62 registered the discrepancy; the walk confirms 12 is the number that follows from the cards.",
+      "THE BATTLEFIELD IS RANDOM AND CANNOT BE DOUBLED UP: random 1 of 3 in Duel (487.5) and Skirmish (489.5), chosen in Match (488.5); 103.5.c and Tournament Rules 402.1 forbid a second copy by name.",
+      "XP IS NOT POINTS. Everything here buys is levels on the legend and whatever else spends XP; the Hold itself still Scores exactly one point (471.2, 472).",
+      "The Svellsongur has to be on the GROMP, not on another unit at the Arena: 435.1.c appends Effect Text to its own Top-Most Card only."
+    ]
+  },
+  "steps": [
+    "Equip Svellsongur to Voracious Gromp (1 Energy + 1 Calm Power) and take Reckoner's Arena with him.",
+    "Survive the opponent's turn.",
+    "Your Beginning Phase Holds the Arena (315.2.b.2). It Scores 1 point.",
+    "Both instances of [Hunt 3] fire as hold effects: 3 + 3 = 6 XP.",
+    "The Arena then activates the conquer effects of units there. [Hunt] is a conquer effect too (823.1.b), so both instances fire again: 6 more. Twelve XP.",
+    "Repeat every turn he holds."
+  ],
+  "netPerIteration": "+12 XP and +1 point per turn from one battlefield",
+  "terminatesIn": "engine only - 12 XP a turn, which is levels and not points",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — GrappLr, \"This Master Yi Deck Levels TOO FAST to Stop\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=y37WbJbqM44&t=19",
+      "date": "2026-04-02",
+      "quote": "[0:20] the beautiful part about this deck is we're playing triple S[v]ell[songur]. So, for example, if you have S[v]ell[songur] on Voracious G[r]omp and you're holding, let's say, on Reckoners' Arena, you're actually getting 12. I'm not making this up. You're getting 12 experience just for holding. It's insane. So, yep, you get the 16",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #724 - the R36 re-walk 3/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3, and it is one of the two entries that settles a contradiction #62 recorded in its section 5: the source says 12 and then says 16 within twenty seconds. Twelve is what the cards produce and the walk shows the multiplication; sixteen comes from nowhere and is not propagated. The rule that does the work - '[Hunt] is both a Conquer Effect and a Hold Effect' - was established by the #45 walk for ivern-arena-sentinel-hold and is applied here rather than re-derived, and so is the Svellsongur count, R36 = B's v + 1 since 2026-11-27 (#706, #724). Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; no recall. Depends on R6 (ruled A). [2026-11-27, #724 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. One Svellsongur gives two instances under that reading as before, so the line's count is unchanged: 12 XP off one Hold. notable[1]'s two-Svellsongur figure is re-counted at three instances and 18 XP, still not the source's 16. Stays verified on the rules it was walked on: it cites Tournament Rules 402.1 (#716), whose re-read on the 2026-10-09 text is open, and it moves when it closes.] [2026-12-02, #716: the re-read of Tournament Rules 402.1 found the same rule, so no re-read pins this entry any longer, and the remap moved it to the 2026-10-09 rules. It stays walked on the rules of its walk.]"
+}

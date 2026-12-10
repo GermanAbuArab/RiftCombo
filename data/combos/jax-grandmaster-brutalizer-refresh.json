@@ -1,0 +1,81 @@
+{
+  "id": "jax-grandmaster-brutalizer-refresh",
+  "name": "\"If this was attached to me this turn\" — the Grandmaster re-attaches the Brutalizer every turn to renew it",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-193",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Calm/Body legend (Jax). 'exhaust: Attach an attached Equipment you control to a unit you control.' No Energy, so the renewal is free every turn."
+    },
+    {
+      "card": "SFD-042",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Calm gear, E2 M+1, [Equip] 1 Calm. '[Effect] If this was attached to me this turn, I have an additional +2 Might.' A one-turn bonus that the legend can re-arm on demand."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Calm and Body: SFD-193 Grandmaster at Arms IS the legend, and the Brutalizer is Calm."
+    ],
+    "notable": [
+      "THE CARD IS WRITTEN AS A ONE-SHOT AND THE LEGEND MAKES IT A SUBSCRIPTION. 'If this was attached to me this turn' is a condition on the turn, not on the unit; in a normal deck you pay 1 Calm Power once and the +2 lapses at the next turn. Reattaching it - to the same unit or another - satisfies the condition again, and the legend's attached-to-attached ability costs no Energy at all.",
+      "IT WORKS ON THE SAME UNIT. 435.1.f - 'Attaching a card to a new Top-Most Card will cause it to Detach from the card to which it is currently Attached' - describes the move; nothing requires the destination to be different, and the effect only asks whether the attachment happened this turn.",
+      "ONE RENEWAL A TURN. The legend's cost is an exhaust, so 315.1.b readies it once and there is no second activation this turn regardless of Energy.",
+      "THE +2 IS ON TOP OF THE +1 MIGHT BONUS the Equipment already gives (435.1.d), so a unit carrying it is +3 on the turns the legend re-arms it and +1 otherwise.",
+      "Its cousin jax-grandmaster-warmogs-buff runs on the same free ability with the opposite payload: that one moves a buff onto a NEW body permanently, this one refreshes a temporary bonus on the body you want big today. They stack in one deck and share only the legend."
+    ]
+  },
+  "steps": [
+    "Equip Brutalizer to a unit (1 Calm Power): +1 Might from the Might Bonus, plus +2 because it was attached this turn.",
+    "Next turn the +2 has lapsed and the unit is +1.",
+    "Exhaust the legend - the attached-to-attached ability, no Energy - and reattach the Brutalizer to the unit you want big, which may be the same one.",
+    "The condition 'if this was attached to me this turn' is satisfied again: +2 back on top of the +1.",
+    "Repeat every turn."
+  ],
+  "netPerIteration": "+2 Might renewed every turn for one exhaust of the legend and zero Energy",
+  "terminatesIn": "engine only - one renewal a turn, and the bonus lapses if you skip it",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — GG Haven, \"The \\\"Infinite\\\" Weapon Hack! | Jax Beginners Guide\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=d7WJvJf1wSM&t=482",
+      "date": "2026-01-23",
+      "quote": "[7:57] This is a Jax deck, so the gears are arguably more important than the units. First, the Brutalizer. It costs one [Calm] to equip. Its effect is if this was attached to me this turn, I have an additional plus two might. This was made for [Jax]. A normal deck equips this [once]",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. SFD-042 Brutalizer appeared in no entry before this. The video's own title calls it the 'infinite weapon hack' and the entry deliberately does not: the legend's cost carries an exhaust, so it is once a turn, which is an ENGINE and not an INFINITE by this catalogue's definition. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; no recall; 435.1.f is what makes a same-unit reattachment legal to describe. Depends on no unruled reading.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Equip Brutalizer to a unit (1 Calm Power): +1 Might from the Might Bonus, plus +2 because it was attached this turn"
+  }
+}

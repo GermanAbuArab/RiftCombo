@@ -1,0 +1,81 @@
+{
+  "id": "immortal-phoenix-falling-star-cleanup-attribution",
+  "name": "429.5.c: a unit that dies in the CLEANUP was killed by the spell that damaged it - which is the only reason a damage spell ever triggers \"when you kill a unit with a spell\"",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-037",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "TRASH",
+      "note": "Fury unit, E3 P1 M3. '[Assault 2] (+2 :rb_might: while I'm an attacker.) When you kill a unit with a spell, you may pay :rb_energy_1::rb_rune_fury: to play me from your trash.' Riot names him in 429.5.d's worked example. His recursion clause is a passive that works from the trash (366.1), so it needs no setup beyond his being there."
+    },
+    {
+      "card": "OGN-029",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Fury spell, E2 P2. 'Deal 3 to a unit. Deal 3 to a unit.' TWO separate Deal instructions, so one card can put lethal on two different bodies and be attributed both kills at the same Cleanup."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Fury, so 103.2.b.3 admits them under any legend with Fury among its two domains - measured over data/cards.json those include OGN-247 / OGN-299 Daughter of the Void (fury/mind), OGN-249 / OGN-300 Relentless Storm (fury/body), OGN-251 / OGN-301 Loose Cannon (fury/chaos), OGN-253 / OGN-302 Hand of Noxus (fury/order), SFD-181 / SFD-240 Mechanized Menace (fury/mind), UNL-181 / UNL-226 Virtuoso (fury/mind), UNL-185 / UNL-228 Bloodharbor Ripper (fury/chaos), VEN-139 / VEN-189 Rogue Assassin (calm/fury) and VEN-143 / VEN-191 Master of Shadows (fury/chaos).",
+      "Neither is a Signature card (checked against data/cards.json), so 103.3.d.2 imposes no legend, and neither is banned or restricted in either format.",
+      "Immortal Phoenix has to be in your trash for the clause to apply - 366.1 makes a passive of a card outside the board self-describe its context, and his says 'from your trash'."
+    ],
+    "notable": [
+      "THE RULE, AND WITHOUT IT THE CARD DOES NOTHING. 143.2.b kills by marked damage in a cleanup, so a damage spell never performs a Kill instruction and would never satisfy 'when you kill a unit with a spell'. 429.5.c is what closes that gap: 'When one or more Units is killed due to a Cleanup, that kill action is attributed to the spell or ability that resolved immediately prior to that Cleanup that dealt damage to the Unit or Units', and 429.5.c.1 adds 'The player responsible for the deal action is responsible for the kill action.' 429.5 and its sub-rules are cited by no entry and no synergy rule in this project.",
+      "AND 429.5.c.2 IS THE HALF THAT SWITCHES THE CARD OFF: 'If the Cleanup that caused the units to be killed was the Combat Cleanup, the sources of the Combat Damage are attributed the kill action, and their controller is responsible for the kill action.' Combat kills are attributed to the UNITS, not to any spell - so a body dying to your attackers never returns the Phoenix. He is a spell-damage payoff and nothing else, and the entry prices him that way.",
+      "429.5.d IS WHERE RIOT NAMES HIM, AND IT COMPOSES WITH THE REFLEXIVE-TRIGGER FINDING. 'Abilities originating from Game Objects that are attributed Kill Actions are attributed in addition to the Game Object that created them', with the example running a spell that reads 'Do this twice: Deal 3 to a unit' beside Immortal Phoenix: 'both the spell and its ability are considered sources of the damage, and so both the spell and its ability receive attribution for killing the unit. This means that the spell's controller killed a unit with a spell, so Immortal Phoenix's ability will trigger.' So a Reflexive Trigger (388.1) splitting a spell into separate chain items does NOT cost you the 'with a spell' attribution - the spell keeps it.",
+      "FALLING STAR IS TWO DEAL ACTIONS, NOT ONE SPLIT. 'Deal 3 to a unit. Deal 3 to a unit.' - two instructions, each choosing its own target, so it can put lethal on two different bodies. Both die at the same Cleanup and both kills are attributed to the same spell (429.5.c), and 'When you kill a unit with a spell' carries no 'the Nth time' wording, so 383.1.b's collapse does not apply: two kills are two triggers, ordered by 383.3.d.",
+      "THE PRICE IS PER RETURN AND IT IS CHEAP. Each trigger is 'you may pay :rb_energy_1::rb_rune_fury:' - 383.3.b makes a cost written right after 'you may' the trigger's BASE COST, paid at finalization (383.3.b.1, 204.1.c), so the Energy and the Fury Power must be banked when the trigger goes on the Chain, not found later. Two triggers off one Falling Star means two Phoenixes back for 2 Energy and 2 Fury Power, on top of the spell's own 2 Energy + 2 Power.",
+      "AND HE COMES BACK AS A REAL BODY. He is played, not recycled, so he enters exhausted at your base or a battlefield you control (143.4, 355.2.a) carrying [Assault 2]. 108.6.c is not in play - nothing here banishes - so the same copy can die and return as often as a spell kills something.",
+      "THE FLOOR IS THE OTHER HALF OF 429.5.c. Because the attribution follows the SPELL and not the caster's intent, any damage spell in the deck feeds him - Consuming Curse, Bellows Breath, Singularity - and the entry names Falling Star only because two Deal actions on one card is the cheapest way to buy two triggers."
+    ]
+  },
+  "steps": [
+    "Get OGN-037 Immortal Phoenix into your trash - played and killed, discarded, or milled. 366.1 makes his 'play me from your trash' clause active exactly there.",
+    "Bank 2 Energy and 2 Fury Power beyond the spell's cost: 383.3.b makes the 'you may pay' a base cost paid at FINALIZATION, so it cannot be found after the trigger is on the Chain.",
+    "Play OGN-029 Falling Star (2 Energy + 2 Power). Its two 'Deal 3' instructions each choose a target; put lethal on two enemy bodies.",
+    "Nothing dies yet - 143.2.b kills in a cleanup. At that Cleanup both units die and 429.5.c attributes both kills to Falling Star, with 429.5.c.1 making you responsible.",
+    "'When you kill a unit with a spell' triggers twice; the wording carries no 'the Nth time', so 383.1.b does not collapse them and 383.3.d lets you order them.",
+    "Pay 1 Energy + 1 Fury Power per trigger to finalize, and play Immortal Phoenix from your trash - twice if you have two copies there.",
+    "Do not expect this off combat: 429.5.c.2 attributes a Combat Cleanup's kills to the units that dealt the damage, so no spell is involved and the Phoenix stays down."
+  ],
+  "netPerIteration": "two enemy bodies dead and up to two Phoenixes back from the trash, for 2 Energy + 2 Power plus 1 Energy + 1 Fury Power per return",
+  "terminatesIn": "engine only - nothing here scores. Three Falling Star and three Phoenix (103.3.b); the returns are capped by how many copies are in the trash and by the banked Fury Power, and combat kills never feed it (429.5.c.2)",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 429.5.c",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "When one or more Units is killed due to a Cleanup, that kill action is attributed to the spell or ability that resolved immediately prior to that Cleanup that dealt damage to the Unit or Units."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 429.5.c.2",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "If the Cleanup that caused the units to be killed was the Combat Cleanup, the sources of the Combat Damage are attributed the kill action, and their controller is responsible for the kill action."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 429.5.d worked example",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "If one of these abilities deals lethal damage to a unit, both the spell and its ability are considered sources of the damage, and so both the spell and its ability receive attribution for killing the unit. This means that the spell’s controller killed a unit with a spell, so Immortal Phoenix’s ability will trigger."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #187; found by the sub-rule probe for uncited sub-rules carrying a worked Example). 429.5, 429.5.a, 429.5.b, 429.5.c, 429.5.c.1, 429.5.c.2 and 429.5.d are cited by no entry and no synergy rule in this project, and 429.5.d's worked example names OGN-037 Immortal Phoenix. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 103.3.b, 103.3.d.2, 108.6.c, 143.2.b, 143.4, 204.1.c, 355.2.a, 366.1, 383.1.b, 383.3.b, 383.3.b.1, 383.3.d, 388.1, 429.5.c, 429.5.c.1, 429.5.c.2, 429.5.d. REPORT TO THE MANAGER: 429.5.c is what makes ANY damage spell count as 'killing' a unit - 143.2.b kills in a cleanup, so without it no burn spell would ever satisfy a 'kill with a spell' clause - and 429.5.c.2 is the exclusion that combat kills are attributed to the UNITS, never to a spell. 429.5.d composes with the batch-3 Reflexive Trigger finding: splitting a spell into separate chain items with 'Do this' does not cost the spell its attribution. Distinct from death-from-below-recurring-kill, the only other entry using OGN-037, and from ravenborn-tome-falling-star-two-deal-actions, which prices Falling Star's two Deal actions for Bonus Damage rather than for kill attribution. Trap check: the Fury Power must be banked before the trigger finalizes (383.3.b.1); combat kills do not feed it and the entry says so; the Phoenix returns exhausted; no unruled reading."
+}

@@ -1,0 +1,8 @@
+{
+  "why": "\"ignored\" became \"negated\", and the example drops [Legion]'s reminder text \"(Get the effect if you've played another card this turn.)\". A replaced instruction is no illegal target and no unavailable information, so 10-09 359.3.e.6 calls it Negated; either way the delayed kill does not happen, even if the unit remains on the board, which is what the one citer finds. `was` keeps on 07-16 an entry that says 158.2 ignores the delayed instruction next to the number (#721).",
+  "to": "158.2",
+  "from": "10b47e7e8998a5df",
+  "as": "cc004dd4df4d1fed",
+  "by": "#721",
+  "was": "(?:is|then) ignored"
+}

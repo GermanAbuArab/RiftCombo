@@ -1,0 +1,72 @@
+{
+  "id": "scuttle-crab-mutated-mouser-zero-might-hold",
+  "name": "A 0 Might body can hold, and 143.2.b still charges the attacker a point of damage to remove it",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-053",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E2 M0. '(Units with 0 :rb_might: can conquer and hold.) When you play me, draw 1. [Deathknell][>] Choose an opponent. They reveal their hand. You can look at their facedown cards this turn. Gain 1 XP.' Two Energy that draws on the way in and reads their whole hand on the way out."
+    },
+    {
+      "card": "UNL-036",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E2 M1. '[Shield 2] (+2 :rb_might: while I'm a defender.) [Tank] (I must be assigned combat damage first.)' Two Energy for a body that reads 3 Might exactly when it is being attacked, and that every point of the attacker's assignment has to go through first."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Calm, so 103.2.b.3 admits any legend with Calm in its pair.",
+      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "Both bodies at the same battlefield - 815.1.b orders the assignment only among units the SAME player controls."
+    ],
+    "notable": [
+      "A 0 MIGHT BODY IS NOT A DEAD BODY, AND THE CARD PRINTS THE RULE. Its own parenthetical is '(Units with 0 :rb_might: can conquer and hold.)', so the Crab takes and keeps a battlefield exactly like any other unit - 471.1 gains the Conquer, 315.2.b.2 Holds it. And 143.2.b needs marked damage AT OR ABOVE Might to kill, which still means NONZERO damage: a 0 Might body costs the attacker one point of their assignment, and 467.2.c.4 caps that at the minimum lethal, so it is one point and no more. Two Energy to make an attacker spend a point and to keep a battlefield.",
+      "THE TANK IS WHAT KEEPS IT ALIVE, AND IT IS ONE MIGHT BIGGER THAN IT LOOKS. 815.1.b: the Mouser 'must be assigned lethal damage before any other unit with the same controller as me that does not have [Tank] during the Combat Damage step', and 815.1.c.2 makes every non-Tank body an invalid assignment until it has. 814.1.c makes [Shield] 'While I am a defender, I have +X [M].', so the printed 1 reads 3 on defence - the same designation-conditional Might this catalogue records in both directions. An attack summing less than 3 therefore kills NOTHING at that battlefield, and the Crab holds.",
+      "AND THE CRAB'S DEATHKNELL IS THE POOL'S ONLY LOOK AT A FACEDOWN CARD. Swept: `grep -in facedown data/corpus_flat.txt` returns four rows - OGN-101 Mushroom Pouch (draws if YOU control a facedown card), OGN-181 Pack of Wonders (returns a friendly facedown card to hand), UNL-014 Monster Harpoon (a condition on your own) and UNL-053 Scuttle Crab. Only the Crab reads the OPPONENT's. 811.1.b hides a card facedown 'for as long as you control that battlefield' and the whole [Hidden] package is priced on that information asymmetry; this is the one card in the pool that removes it, and it does so for the whole turn.",
+      "IT ALSO PAYS ON BOTH ENDS, WHICH IS RARE AT TWO ENERGY. 'When you play me, draw 1' on the way in, and on the way out a hand reveal plus 1 XP - and 808.1.c makes the Deathknell 'functionally short for \"When I die, [Effect]\"'. 808.1.d.1 is the one thing that switches it off: a heal / exhaust / recall shield means it never reaches the Trash and 'the triggered ability will be removed from the chain'. Do not protect this body; it is meant to die.",
+      "THE XP IS A RIDER, NOT A PLAN. One per Crab, three by 103.3.b - enough to switch on a [Level 3] such as UNL-047 Mosstomper's, and nowhere near the [Level 6] rungs in the same domain. mosstomper-wuju-apprentice-xp-calm-ladder is where that ladder is walked; this is a supplementary faucet and the entry says so rather than pretending otherwise.",
+      "WHAT IT IS NOT. The Crab's own Conquer or Hold scores by 471.1 and 473.1, but neither card in this entry causes one that would not have happened - what they buy is the ability to KEEP a battlefield cheaply.",
+      "ONE ENERGY AT REACTION SPEED ANSWERS THE BODY THIS ENGINE STANDS ON (Scuttle Crab (M0 x3); Mutated Mouser (M1 x3)). OGN-133 Flurry of Blades is Body, 1 Energy: \"[Reaction] (Play any time, even before spells and abilities resolve.) Deal 1 to all units at battlefields.\" 143.2.b kills a unit whose marked damage equals or exceeds its Might and 142.4.b defines Lethal Damage as \"a non-zero amount greater than or equal to that Unit's Might\", so one damage is lethal to every body of Might 1 or less. RUNNING MORE COPIES IS NOT A DEFENCE: 370.1.a.2 makes events simultaneous when they \"are all the result of the same Game Action\", so the sweep kills every copy at once. And because it carries [Reaction], 813.1.c.1 lets it be played \"during Closed States on any player's turn\" - it never has to be cast a turn early the way the base-reaching removals do, and it can land in response to the very trigger this engine exists to fire. WHAT PROTECTS IT: this entry's cards are calm, so the second domain is still free and CHOOSING IT DECIDES WHICH PROTECTION YOU GET - 103.2.b allows exactly one partner, so these are alternatives and not a list you can run together. only if the second domain is FURY: VEN-018 Rage Amplifier (gear, 'Your units have +1 Might' - the only UNCONDITIONAL board-wide one, +2 while Empowered) | only if the second domain is ORDER: OGN-243 Darius, Executioner ('Other friendly units have +1 Might HERE' - his battlefield only, and never himself); OGS-013 Garen, Commander (same clause as Darius, same limits) | only if the second domain is MIND: UNL-077 Soul Shepherd ('Your TOKEN units have +1 Might' - tokens only, nothing for a printed body); SFD-089 Rumble, Scrapper ('Your MECHS have +1 Might' - Mech tag only) | colourless, so legal whatever the second domain is: OGN-294 Trifarian War Camp (colourless battlefield, 'Units here have +1 Might') - but 487.5 makes a battlefield you bring a 1-in-3, and 103.5.c forbids two of the same name. A single-target pump is no use against a sweep that hits every body at once, which is why only permanent, board-wide sources are listed."
+    ]
+  },
+  "steps": [
+    "Play Mutated Mouser (2 Energy) and Scuttle Crab (2 Energy); the Crab draws a card as it lands.",
+    "Send both to the same battlefield. 815.1.b orders the assignment among units you control, so they have to share a location.",
+    "The Crab can take and keep the battlefield despite having 0 Might - its own reminder text says so, and 471.1 with 315.2.b.2 do the rest.",
+    "On defence, 814.1.c makes the Mouser a 3 and 815.1.c.2 makes it the only legal assignment until it has lethal - an attack summing less than 3 kills nothing.",
+    "When the Crab does die, its Deathknell reveals the opponent's hand and lets you look at their facedown cards for the turn (808.1.c), plus 1 XP.",
+    "Do not shield the Crab: 808.1.d.1 removes the trigger from the chain if it never reaches the Trash."
+  ],
+  "netPerIteration": "a card on the way in, a full hand reveal plus every facedown card on the way out, and a battlefield held by two 2-Energy bodies",
+  "terminatesIn": "engine only - three of each card by 103.3.b, and the Mouser's wall is 3 damage tall; nothing here scores beyond the Conquer or Hold the Crab was making anyway",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-calm-mind-order.md, batch 6)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #188). The first entry to use UNL-053 Scuttle Crab or UNL-036 Mutated Mouser. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 143.2.b, 315.2.b.2, 467.2.c.4, 471.1, 473.1, 808.1.c, 808.1.d.1, 811.1.b, 814.1.c, 815.1.b, 815.1.c.2. UNIQUENESS SWEPT, NOT ASSUMED: `grep -in facedown` returns four rows and only UNL-053 reads the OPPONENT's - the other three are OGN-101 Mushroom Pouch, OGN-181 Pack of Wonders and UNL-014 Monster Harpoon, all of which read your own. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading."
+}

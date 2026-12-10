@@ -1,0 +1,7 @@
+{
+  "why": "Capitalisation only: \"delayed\" becomes \"Delayed\" and \"accelerate\" becomes \"Accelerate\". The same delayed Replacement Effect makes an Accelerated unit enter ready even if it loses the keyword during finalization (#718).",
+  "to": "805.2.b",
+  "from": "425e18992d70a31b",
+  "as": "054310d52fb6b665",
+  "by": "#718"
+}

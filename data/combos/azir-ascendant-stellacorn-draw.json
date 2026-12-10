@@ -1,0 +1,78 @@
+{
+  "id": "azir-ascendant-stellacorn-draw",
+  "name": "Azir's swap moves the Stellacorn Herder too, so the swap is a draw and her own move is a second",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-050",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E6 P1 M6. '1 Calm Power: [Action] — Choose a unit you control. Move me to its location and it to my original location. If it's equipped, you may attach one of its Equipment to me. Use only once per turn.' The swap moves BOTH units, which is what makes it a draw."
+    },
+    {
+      "card": "SFD-048",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BASE",
+      "note": "Calm unit, E4 M3. 'When I move, draw 1.' She is the unit Azir chooses."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are Calm; the source's legend is OGN-255 Nine-Tailed Fox (Ahri), Calm/Mind."
+    ],
+    "notable": [
+      "TWO DRAWS A TURN, AND THE SECOND ONE IS FREE. The swap is a move for the Herder (448.1) and costs her no exhaust, because 421.3.a puts that only on the Standard Move - so she is still ready and can Standard Move as well. One rune for the swap, one exhaust for the walk, two cards. That is the source's figure exactly.",
+      "'USE ONLY ONCE PER TURN' IS WHAT CAPS IT AT TWO. Azir prints the restriction and it is the only card in the whole pool that does - a single hit across all 935. There is no way to buy a third swap with Energy.",
+      "A READING WAS LOOKED AT HERE AND DELIBERATELY NOT FILED. #62's section 6 asks whether a Svellsongur copy of Azir's ability would carry its own once-per-turn count. The question is real but it blocks nothing and there is a legal ordering that avoids it - 103.3.b allows three copies of Azir, and two Azir are unambiguously two swaps. The two readings and the evidence are written up in docs/phase0/walks/2026-09-06-issue62-r32-once-per-turn.md; this entry does not depend on either.",
+      "THE SWAP ALSO CARRIES EQUIPMENT: 'If it's equipped, you may attach one of its Equipment to me' - a second use the entry does not need but which is why the card exists in that deck.",
+      "SHE IS A 3 MIGHT BODY AND THE DRAWS ARE FINITE. The source's own framing is 'if she gets to live'; and 432.1.a plus 194.1.d are what waits at the bottom of the deck.",
+      "Different line from twilight-reveler-svellsongur-stellacorn-draw and yasuo-stellacorn-svellsongur-draw, which both double her trigger with an Equipment. This one doubles the MOVES instead and needs no gear at all."
+    ]
+  },
+  "steps": [
+    "Azir, Ascendant at a battlefield; Stellacorn Herder in your base, ready.",
+    "Activate Azir for 1 Calm Power: choose the Herder. Azir goes to her location and she goes to his. Her move triggers: draw 1.",
+    "She is still ready - the swap was a move by effect and cost her nothing (421.3.a).",
+    "Standard Move her (144.1.a), exhausting her: draw 1 again.",
+    "Next turn both are ready (315.1.b) and Azir's once-per-turn restriction has reset."
+  ],
+  "netPerIteration": "+2 cards per turn for 1 Calm Power and the Herder's own exhaust",
+  "terminatesIn": "engine only - exactly two draws a turn, capped by Azir's 'use only once per turn'",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Red Riot Games, \"[Vegas Regional Qualifier Best Of Deck] Ahri Deck Profile By KnightinGale\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=m4ivKG_9UYA&t=370",
+      "date": "2026-03-08",
+      "quote": "[6:13] Two Azir, three Stel[la]corn. … Stel[la]corn is one of the most insane units if she gets to live. When she moves, she draws a card. … [6:38] Azir also helps this as he reads, you can choose a unit and move Azir and that unit as well, meaning that with Azir you can usually draw two cards a turn with Stel[la]corn.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. The source is a Vegas Regional Qualifier deck profile, so this is a list somebody took to an event. SFD-050 Azir, Ascendant appeared in no entry before this, and it is the card #62's section 6 wanted a rules reading about - that reading was investigated and deliberately not filed, for reasons written up in docs/phase0/walks/2026-09-06-issue62-r32-once-per-turn.md. The entry stands entirely on the printed once-per-turn restriction, which is the conservative side of the question. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; the swap is a Move by effect and not a Recall (448.1, 458); 143.4 delays only the turn each lands. Depends on no unruled reading."
+}

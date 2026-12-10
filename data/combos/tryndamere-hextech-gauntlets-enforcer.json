@@ -1,0 +1,75 @@
+{
+  "id": "tryndamere-hextech-gauntlets-enforcer",
+  "name": "Hextech Gauntlets on Tryndamere — the excess-damage package finally scores, and the gear is free on the biggest body",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-034",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E7 P2 M8. 'When I conquer after an attack, if you assigned 5 or more excess damage to enemy units, you score 1 point.' The only Might/damage-to-point bridge in the pool, and the only card in the excess-damage family that scores anything."
+    },
+    {
+      "card": "UNL-188",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Fury/Order Equipment, E3 M+3. '[Equip] [3][A]. This ability's Energy cost is reduced by the Might of the unit you choose. [Effect] When I conquer, if you assigned 3 or more excess damage, draw 1.' On an 8 Might Tryndamere the Equip Energy is 3 - 8, which 356.6 floors at 0 — the attach costs one rainbow."
+    },
+    {
+      "card": "UNL-187",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Fury/Order legend. 'When you conquer, if you assigned 3 or more excess damage, you may exhaust me to ready a unit.' Its exhaust is a cost written immediately after the trigger's opening 'you may', so 383.3.b makes it the base cost and 383.3.b.1 requires the legend READY when the trigger finalizes."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points",
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "The legend IS Piltover Enforcer (Fury/Order). Tryndamere is Fury and the Gauntlets are Fury/Order, so the identity is exactly the legend's own two domains (103.2.b.1)."
+    ],
+    "notable": [
+      "THE GEAR IS FREE ON THE BODY THAT MOST WANTS IT, WHICH IS THE WHOLE INTERACTION. The Gauntlets' Equip reads '[3][A]. This ability's Energy cost is reduced by the Might of the unit you choose', and 356.6 says 'Energy and Power costs can't be reduced below 0'. On Tryndamere's printed 8 Might the Energy component is 3 - 8 -> 0, so attaching costs ONE rainbow. And what the Gauntlets give back is +3 Might, which under R28 = A is +3 EXCESS DAMAGE — the exact currency Tryndamere's threshold is priced in. The bigger the body, the cheaper the gear, and the biggest body is the one with the 5-excess threshold to clear.",
+      "WHAT EXCESS DAMAGE IS, AND WHY 11 MIGHT IS THE NUMBER. R28 = A: excess damage is attacking Might that never got assigned, because 467.2.c has each player assign 'an amount of damage equal to their summed Might among the other's Units' and 467.2.c.4 forbids assigning a unit more than the minimum required to kill it. Tryndamere alone (M8) clears his own 5-excess bar only against a garrison summing 3 or less. With the Gauntlets he is M11 and clears it against a garrison summing 6 — which is the difference between answering one 3 Might body and answering two, or one 6 Might body. The Gauntlets' own 3-excess bar and the legend's are cleared far earlier.",
+      "ONE ATTACK PAYS THREE TIMES. A single conquer with 5+ excess gives: 1 point (Tryndamere), 1 card (the Gauntlets' [Effect], which 136.2.b keeps active while attached and 136.2.d makes read 'I' as the wearing unit), and 1 ready (the legend). gauntlets-enforcer-conquer is the same two Fury/Order cards with no payoff at all — its whole terminatesIn is the words 'engine only' — and this entry is what #155 asked for: the card that converts the stream.",
+      "THE LEGEND'S EXHAUST IS PAID AT FINALIZATION, NOT ON RESOLUTION, so it must be ready when the conquer trigger goes on the Chain. 383.3.b: a cost 'immediately following the \"you may\" ... that appears as the first part of the effect ... is treated as the base cost of the Triggered Ability'; 383.3.b.1: 'The cost must be paid in order to finalize the Triggered Ability to the Chain.' 315.1.b readies the legend every Awakening and nothing else in this line spends it, so it is — but spend the legend's exhaust earlier in the turn on anything else and the ready is simply lost.",
+      "IT NEEDS A REAL ATTACK, WHICH IS THE TRAP THIS FAMILY IS MOST EXPOSED TO. Tryndamere says 'When I conquer after an attack', and there is no attack against an empty battlefield: 807.1.d, 383.4.e and 463 require the Attacker designation, which exists only inside a Combat with a garrison. A Non-Combat Showdown conquer (316.8.b.1, 348.2.a.1) scores the ordinary Conquer point but fires none of these three triggers, because no damage is assigned and therefore no damage is excess.",
+      "ONE POINT A TURN, WHICH IS WHY IT IS ENGINE. 471.1 defines Conquer as gaining Control of a battlefield 'they did not yet Score this turn', so one body conquers one battlefield once; 487.4 puts two on a Duel table and Tryndamere has no [Ganking] (144.4 confines the Standard Move to base <-> battlefield), so reaching the second in the same turn costs two more exhausts the legend's single ready cannot cover. Eight points is eight conquers.",
+      "THE READY IS BEST SPENT ON A SECOND ATTACKER, NOT ON TRYNDAMERE. Readying Tryndamere buys only the walk home (144.2), since the round trip to the other battlefield needs two exhausts and he has one ready. UNL-018 Yeti Brawler (Fury, E6 M6, 'When I conquer, if you assigned 3 or more excess damage, play two Gold gear tokens exhausted') is the natural second body in this identity and turns the same attack into 2 Gold as well; deliberately not in uses, because it is a fourth card and changes no mechanism.",
+      "RED BRAMBLEBACK IS THE OTHER TRYNDAMERE ROUTE AND THEY ARE NOT THE SAME LINE. tryndamere-brambleback-conquer (BURST) and nasus-ascended-brambleback-conquer multiply the conquer TRIGGER with UNL-029 Red Brambleback's 'Your conquer effects for conquering here trigger an additional time'. This entry does not multiply anything — it makes the threshold reachable in the first place, and it is the only Tryndamere line whose other two cards are the Fury/Order excess package rather than a Fury multiplier.",
+      "818.1.c.4 IS THE PARAGRAPH THAT MAKES A REDUCTION APPLY TO AN EQUIP COST AT ALL, AND IT WAS UNCITED (upgrade 2026-09-12, #191 batch 25). This entry cites 356.6 for the FLOOR - *\"Energy and Power costs can`t be reduced below 0\"* - and never the rule that lets cost-altering text inside an [Equip] clause change that cost in the first place. It is the Equip twin of 827.1.c.3, which this project cites constantly for Empower, and `UNL-188 Hextech Gauntlets` is its ONLY reader: of the pool`s 40 Equipment clauses, 36 are the bare form and the other four carry three non-resource costs plus the Gauntlets` cost-altering text.",
+      "204.1.c IS THE FIRST AND CLEANER SOURCE FOR THIS, AND IT CARRIES THE WORKED EXAMPLE: \"On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect. It must be paid to finalize the triggered ability\", with Riot's example being Overzealous Fan - \"When I defend, you may kill me to move an attacking unit to its base\" - and the note that \"in order to finalize the ability to the chain, its controller must kill Overzealous Fan\". 383.3.b says the same thing later in the book. The companion is 204.3.a: a cost appearing in a SPELL, in an ACTIVATED ability, or in a LATER part of a trigger's effect is paid on resolution instead, which is the 205 \"pay X. If you do, Y\" family and the reason the two look alike on the card and behave differently on the chain."
+    ]
+  },
+  "steps": [
+    "Play Hextech Gauntlets (3 Energy) and Tryndamere, Barbarian (7 Energy + 2 Fury Power). He enters exhausted (143.4).",
+    "Attach the Gauntlets to Tryndamere: the Equip's Energy component is 3 minus his 8 Might, floored at 0 by 356.6, so it costs one rainbow. He is an 11 Might attacker.",
+    "From the next Awakening (315.1.b), Standard-move him to an occupied enemy battlefield, paying his exhaust (144.2, 144.4), and attack.",
+    "Assign damage: 467.2.c has you assign your summed Might, 467.2.c.4 caps each defender at the minimum needed to kill it, and everything left over is excess (R28 = A). Against a garrison summing 6 or less that is 5 or more.",
+    "Conquer. Tryndamere scores 1 point (194.1.c, R2 = A), the Gauntlets draw 1, and the legend — ready since the Awakening — exhausts to ready a unit as its trigger finalizes (383.3.b.1)."
+  ],
+  "terminatesIn": "engine — 1 point, 1 card and 1 ready per conquer, one conquer a turn; eight points is eight attacks",
+  "netPerIteration": "+1 point, +1 card, +1 ready per conquer with 5 or more excess damage",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-engine-payoff-walk.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Issue #155 — Engine × payoff: 'OGN-034 Tryndamere, Barbarian is the only Might/damage-to-point bridge in the pool', and the excess-damage family beyond it that scores nothing",
+      "kind": "agent",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-engine-payoff-walk.md). Found by taking #155's own refusal of the excess-damage family at its word and then asking which of the five non-scoring members can share an identity with the one that scores: UNL-188 and UNL-187 are Fury/Order, Tryndamere is Fury, so the whole package is one legend's two domains — and gauntlets-enforcer-conquer, the entry that already holds the other two, has 'engine only' as its entire terminatesIn and a single-sentence notable. Card text verbatim from data/corpus_flat.txt; 136.2.b, 136.2.d, 143.4, 144.2, 144.4, 194.1.c, 315.1.b, 316.8.b.1, 348.2.a.1, 356.6, 383.3.b/383.3.b.1, 383.4.e, 463, 467.2.c/467.2.c.4, 471.1, 472, 487.4 and 807.1.d opened and read. Ban check: none of OGN-034, UNL-188 or UNL-187 carries a [BANNED marker, and none is a Signature card. Trap check: the empty-battlefield trap is the live one here and the entry states it — 'when I conquer after an attack' needs the Attacker designation; no [Temporary]; no [Repeat]; no token; no recall; no rune recycled. Depends on R2 = A (the point is a 194.1.c Gain, so 472 does not cap it) and R28 = A (excess damage is unassigned attacking Might), both ruled 2026-09-04, and on no open reading."
+}

@@ -1,0 +1,69 @@
+{
+  "id": "fiora-vault-breaker-jhin",
+  "name": "Fiora, Worthy re-readies Jhin each time Assault makes him Mighty",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-180",
+      "quantity": 1,
+      "role": "ready",
+      "zone": "BOARD",
+      "note": "When a unit you control becomes [Mighty], you may pay Order Power to ready it."
+    },
+    {
+      "card": "UNL-022",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "4 Might, [Ganking]; +1E +1 rainbow per move."
+    },
+    {
+      "card": "UNL-010",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "1E+1P: give a unit [Assault 2] and [Ganking] this turn. Jhin is 6 Might only while he holds the Attacker designation and 4 again the instant combat ends (468.7.a), which is what makes each new combat a fresh crossing into Mighty (709)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains cover Fury and Order (Hand of Noxus OGN-253, Piltover Enforcer UNL-187)."
+    ],
+    "notable": [
+      "Both enemy battlefields must be garrisoned. Assault only applies while the unit holds the Attacker designation (807.1.d), which exists only inside a Combat (466.2.c), and a Combat needs units from two opposing players (463) — walking into an empty enemy battlefield opens a showdown and nothing triggers.",
+      "RULES READING (R13): the Attacker designation is removed at the end of every combat (468.7.a), so Assault's +2 falls off and Jhin crosses from 4 to 6 again on the next attack. Each crossing is a fresh 'becomes Mighty' (709) and a fresh Fiora trigger.",
+      "Two combats per turn in Duel, one per garrisoned battlefield. Re-entering a battlefield you already conquered stages a showdown, not a combat (R14), so it adds nothing. Jhin at 6 Might either kills the whole garrison and conquers or takes lethal damage himself, so he cannot farm the same battlefield twice."
+    ]
+  },
+  "steps": [
+    "Vault Breaker on Jhin (1E+1P). Standard Move to a garrisoned enemy battlefield: +1E +1 rainbow. Combat opens, Jhin gains the Attacker designation, Assault takes him to 6 Might and he becomes Mighty.",
+    "Fiora: pay 1 Order Power to ready him. He cannot move while the combat is open (144.1.c); the combat resolves, he kills the garrison and conquers for a point.",
+    "Standard Move to the other garrisoned battlefield using Ganking (+1E +1 rainbow), become Mighty again, ready again for a second Order Power, conquer for a second point. He is left ready, so a Standard Move home is a free third trigger (+1E +1 rainbow)."
+  ],
+  "terminatesIn": "engine — three moves and two conquers: +3E +3 rainbow gross, net +2E and no Power after Vault Breaker and two Order Power, plus 2 points",
+  "sources": [
+    {
+      "title": "Hunt v2 lens L3, entry L3-13 (docs/phase0/hunt2/L3-ready-resource.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "REFUTE pass 2, 2026-09-03 (docs/phase0/hunt2/REFUTE-2026-09-03b.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Hand walk 2026-09-04 (docs/phase0/walks/2026-09-04-jhin-fiora-gauntlets-pack.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-04"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "Bounded by garrisoned enemy battlefields — two in Duel — and by Jhin surviving each combat at 6 Might. The Fiora readies are close to break-even in resources (+2E, no net Power, one card and two Order Power); the real payout is the two conquers. Card text verified against the corpus. REFUTE 2 (2026-09-03): WOUNDED — Assault needs a Combat, so both battlefields must be garrisoned; the tally is +2E and no net Power for two attacks, plus the 2 conquer points the first write-up left out. R13 is near-textual: 468.7.a removes the Attacker designation after every combat. HAND-WALKED 2026-09-04 (docs/phase0/walks/2026-09-04-jhin-fiora-gauntlets-pack.md). R13 is textual: 807.1.d.1 keeps Assault only while the Attacker designation is held, 468.7.a removes that designation at the end of every combat, and 709's own example is a Might 4 unit crossing to 5+, so each new combat is a fresh becoming-Mighty and a fresh Fiora trigger. Three moves for +3E +3 rainbow gross, net +2 Energy and zero Power after Vault Breaker's Power and two Order for the readies, plus the two conquers. Its R14 note only CAPS the engine (re-entering a conquered battlefield adds nothing), so the entry cannot overclaim on it."
+}

@@ -1,0 +1,77 @@
+{
+  "id": "jhin-emperors-divide-hidden",
+  "name": "Three Jhins and a hidden Emperor's Divide — a ten-resource turn",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-022",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Each Jhin is +1E +1P per move, in or out. Three of them at one battlefield make one Divide worth +3E +3P."
+    },
+    {
+      "card": "SFD-043",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "state": "hidden",
+      "note": "[Hidden] for 1 rainbow on an earlier turn; played later ignoring its base cost (811.1.b). Move any number of friendly units at a battlefield to their base."
+    },
+    {
+      "card": "VEN-020",
+      "quantity": 2,
+      "role": "ready",
+      "zone": "BOARD",
+      "note": "When I attack, ready another friendly unit: readies the Jhins that exhausted themselves moving in. Needs enemy units present: an Attack Trigger requires the Attacker designation, which only exists inside a Combat (383.4.e, 466.2.c, 463). One trigger per Reveler per combat, and each readies another unit, never itself."
+    },
+    {
+      "card": "VEN-139",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "[Action] exhaust: move a friendly unit in a showdown to base, and ready it while Empowered. Empowered is a persistent board state (442.2, 827.1.c.1), so its 3 Energy + 1 Power is paid once on any earlier turn and the last two moves are free."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains cover Fury and Calm (Rogue Assassin VEN-139 is the natural pick)."
+    ],
+    "notable": [
+      "You control battlefield X with a Divide hidden there; three Jhins ready at base; the opponent has units on a battlefield for the Revelers to attack. Attack triggers need a Combat, and a Combat needs units from two opposing players at the battlefield (463, 383.4.e) - an empty enemy battlefield gives a showdown and no triggers.",
+      "Only one facedown card per battlefield (811.1.b), so a second Divide needs a second controlled battlefield. Duel has exactly two battlefields (487.4, 487.5), so a second Divide and an attackable enemy battlefield cannot coexist there: the two-Divide version needs a three-battlefield mode.",
+      "Divide's targets must be at the battlefield it was hidden at (811.1.d.2). Moving into a battlefield you already control applies no Contested status (190.3.a.1), so the three Jhins walk in without opening a showdown; emptying X on the Divide costs you control of X at the next cleanup and would trash any second hidden card there (323.5, 323.6.a).",
+      "The Revelers are spent on the attack: they are M3 into whatever garrisons Y, and the line only needs their triggers, not their survival.",
+      "323.6.a — THE HIDDEN DIVIDE IS DESTROYED IF X CHANGES HANDS, not just switched off. \"Remove all Hidden cards from all Battlefields that are not controlled by the same player and place them in their owner's Trash\" (323.6.a, and 468.5.c on establishing Control) applies to the Divide waiting at X, not only to a hypothetical second facedown card. Keeping control of X between hiding and flipping is part of the line's cost."
+    ]
+  },
+  "steps": [
+    "Jhins A, B, C Standard Move base -> X, a battlefield you already control: +3E +3P. No Contested applies (190.3.a.1), so nothing opens at X. All three are exhausted, because exhausting is the cost of a Standard Move (144.2).",
+    "Two Twilight Revelers Standard Move to the enemy battlefield Y and you initiate: every unit you control at the contested battlefield gains the Attacker designation at once (466.2.c.3), so both Revelers trigger off the single combat (383.4.e.2.a caps each at one check). Ready A and B.",
+    "Play the hidden Divide, ignoring its base cost (811.1.b): A, B, C move X -> base. +3E +3P. This is an effect move, not a Standard Move, so it pays no exhaust cost and A and B arrive at base still ready.",
+    "A and B Standard Move base -> X: +2E +2P. X went uncontrolled at the Cleanup after the Divide emptied it (190.4.c, 323.5), so this time Contested does apply and a Non-Combat Showdown stages there (323.7, 316.8.b.1). That is eight moves, +8E +8P.",
+    "In that showdown, an Empowered Rogue Assassin moves A to base and readies it: +1E +1P. B stays, so control of X is re-established when the showdown closes (190.4).",
+    "A Standard Moves back into X once the showdown has closed - a Standard Move is illegal during one (144.1.c). Ten moves, +10E +10P, every point of it added in the Main Phase and so spendable until end of turn (167)."
+  ],
+  "terminatesIn": "engine only — eight moves for +8 Energy and +8 Power in a turn, ten and +10/+10 with an Empowered Rogue Assassin, all for 1 rainbow paid on an earlier turn",
+  "sources": [
+    {
+      "title": "Hunt v2 lens L3, entry L3-02 (docs/phase0/hunt2/L3-ready-resource.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "REFUTE pass 2, 2026-09-03 (docs/phase0/hunt2/REFUTE-2026-09-03b.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "First Fury/Calm entry. Bounded by Divides (3), Jhins (3), Reveler attacks and hidden slots; nothing in Fury/Calm recurs a Divide. No in-domain kill: it hands the deck a 10/10 turn for its big spells. Card text verified against the corpus. HAND-WALKED 2026-09-04 (docs/phase0/walks/2026-09-04-divide-and-plaza.md): all seven rule numbers the entry already cited check out, and four load-bearing ones it was missing were added. The critical one is 144.2 - exhausting is the COST of a Standard Move, so the Divide's effect move costs no exhaust and the readied Jhins come back to base still ready; without that the line is six moves, not eight. Depends on no unruled reading."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "shen-kinkou-svellsongur-hold",
+  "name": "Shen, Leader of the Kinkou Order × three Svellsongur — five points behind a Shield 4",
+  "class": "ENGINE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "VEN-138",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E6 P2 M7. '[Shield] (+1 Might while I'm a defender.) When I hold, if there is exactly one other unit you control here, you score 1 point.'"
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm gear, E3 P1, M+0, [Equip] 1 Energy + 1 Calm Power. 'As this is attached to a unit, copy that unit's text to this Equipment's effect text for as long as this is attached to it.' All three on Shen; they are GEAR, so they never disturb his unit count."
+    },
+    {
+      "card": "SFD-159",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "The \"exactly one other unit you control here\" Shen's condition needs (383.2.a.1 makes the count part of the Trigger Condition; a lone Shen places nothing on the Chain, and a THIRD body switches him off). Trusty Ramhound is the cheapest Order body that wants exactly this seat: \"While you have another unit here, I have +1 Might\". Svellsongur is Equipment and can never fill the slot. Added by the #165 cross-audit, 2026-09-07."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "burst-points"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm and Order — OGN-261 Radiant Dawn, SFD-247 Emperor of the Sands, UNL-195 / UNL-233 Green Father (two base codes, one name), VEN-147 Eye of Twilight."
+    ],
+    "notable": [
+      "SVELLSONGUR IS THE ONE MULTIPLIER SHEN'S CONDITION CANNOT SEE, and that is the whole point of the entry. 'If there is exactly one other unit you control here' counts UNITS; a Svellsongur is an Equipment (137 / 435), so three of them stack on Shen without ever entering the count. Every other way of multiplying a Hold effect puts a body on the battlefield — which is exactly why shen-kinkou-sentinel-hold is pinned at K = 1 and stops at 3 points.",
+      "Four instances: R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954) makes each Svellsongur copy only Shen's printed text, never the Effect Text another Svellsongur appended to him, so v Svellsongur give v + 1 instances, 1 + 3 = 4 here, in any attach order. The compounding count this entry was authored on (#45) does not stand on the 2026-10-09 layers. R6 = A, as R36 narrows it, still makes each copy a live copy while attached, never a snapshot.",
+      "Points at the Hold: 1 from the Score itself (471.2 → 473.1, capped by 472 at one per battlefield per turn) plus 4 ability Gains, which R2 = A keeps outside 472 as 194.1.c Gains and 473.1.a.1 exempts from the Final Point restriction. Five, in one scoring event: three short of the Victory Score of 8 (194.3), so the line is an ENGINE and not a BURST.",
+      "AND HE DEFENDS AT 11. 814.2 — 'If a Unit has Shield, or has been granted Shield, and is granted Shield by an additional source, the Shield Value of all granted Shield keywords is summed' — and 814.1.b.3 makes a bare [Shield] worth 1. The four instances of Shen's text carry four [Shield], so he is Shield 4 and stands at 7 + 4 = 11 Might while defending. 467.2.c makes an attacker assign summed Might and 467.2.c.3 forces lethal onto one unit first, so clearing him costs 11 damage in one combat.",
+      "Ahri, Alluring (OGN-066) reaches the same 5 points on the same three gears (1 + 4), and the trade is stated rather than hidden: Ahri is Calm — so she fits five legend pairs against Shen's one — costs 1 Energy and 1 Power less, and needs no companion. What Shen buys is survival. Ahri wearing three Svellsongur is a 4-Might body that any 4-damage attack removes before your Beginning Phase; Shen is an 11-Might defender. Neither reaches 8 on this board.",
+      "EXACTLY ONE COMPANION UNIT, and it is not optional in either direction. 383.2.a.1 makes 'if there is exactly one other unit you control here' part of the Trigger Condition — checked when the trigger is placed, at the Hold — so a lone Shen scores nothing and a third body scores nothing. Nothing may be played to that battlefield either: 355.2.a makes a battlefield you control a default play location, so a token or a unit landing there silently switches the whole line off.",
+      "Cost, counted whole: Shen 6 Energy + 2 Order Power; each Svellsongur is 3 Energy + 1 Calm Power to play PLUS its [Equip] of 1 Energy + 1 Calm Power. 18 Energy and 8 Power, plus whatever the companion body costs. The [Equip] payments are counted here because CLAUDE.md records two published figures that left them out.",
+      "NOTHING IN THIS LINE IS PROTECTED FROM A GEAR KILL, AND THE POOL PRINTS SIXTEEN OF THEM. 718.5.b: 'Attached cards still can be chosen or targeted by game effects while Attached' - the Equipment's own printed Rules Text is Inactive while attached (718.2) and its [Equip] is unusable (721.2), but the CARD is a legal target for every turn it sits there. Swept with /\\bkills?\\b[^.]{0,80}\\bgear\\b/i over text+effect of every deckable base in data/cards.json, the pool has 16 base codes (15 names; Jayce, Man of Progress is printed twice) and EVERY ONE OF THE SIX DOMAINS prints at least one, so there is no identity this line can hide in. The unconditional enemy-facing ones are OGN-022 Thermo Beam, SFD-005 Detonate and VEN-003 Brittle Steel (Fury), OGN-224 Salvage (Order), SFD-032 Disarming Rake (Calm) and SFD-077 Rocket Barrage (Mind). OGN-022 Thermo Beam - Fury, E5 + 2 Fury Power, '[Action] (Play on your turn or in showdowns.) Kill all gear.' - is the only card in the pool that kills EVERY gear at once, so it answers the whole payoff with one card; it is symmetric, which makes it cheap for a gearless deck and expensive for anyone else (the shape acceptable-losses-ravenbloom-prefect-gearless-gear-hate already records for OGN-179).",
+      "THE TIMING CUTS BOTH WAYS, AND NO [Reaction] GEAR KILL EXISTS. Swept over all sixteen gear kills: none carries [Reaction]. Thermo Beam and Salvage are [Action], which 806.1.c.1 makes short for 'This can be played during showdowns on any player's turn'; Detonate and Brittle Steel are plain spells, and 155 confines a spell to 'an Open State outside of Showdowns on its controller's turn'. The Score this line pays on happens at 315.2.b.2 inside your own Beginning Phase, where the opponent holds no priority in a Neutral Open State (312.2.a) and the Closed State the trigger opens admits only a [Reaction] (813.1.c.1). So the opponent can NEVER strip the gear in the window that pays - every answer has to be cast on their own turn, one full turn before. That is what keeps the line alive, and it is also the window in which to defend it: the removal spell on the Chain is a Closed State, 312.2.c hands out priority there and 813.1.c.1 admits a [Reaction] in response.",
+      "6 ENERGY ANSWERS THE GARRISON THIS LINE NEEDS. OGS-002 Firestorm is fury, 6 Energy + 1 Power: \"Deal 3 to all enemy units at a battlefield.\". 143.2.b kills on marked damage at or above Might, so it kills every body at or below Might 3 SIMULTANEOUSLY however many there are: the binding constraint is MIGHT PER BODY, not the number of bodies, so going wider answers nothing. A CHEAPER ANSWER EXISTS AND IT IS NOT AVAILABLE TO EVERY OPPONENT: OGN-268 Bullet Time costs 1 Energy + 2 Power here (it pays per point of damage, so it scales to any garrison) and is [Action], so 806.1.c.1 puts it inside any showdown on any player's turn - but it is a SIGNATURE card tagged Miss Fortune, and 103.3.d.2 requires every Signature card to carry the Chosen Champion Legend's tag, so only a Miss Fortune legend can run it. Count it as a matchup, not as the field. THE IDENTITY DOES HOLD AN ANSWER: OGN-294 Trifarian War Camp +1 (that battlefield only), OGS-013 Garen, Commander +1, UNL-T03 Brush +1 (that battlefield only) - a permanent, garrison-wide +Might is the only thing that lifts every body at once, since a single-target pump is useless against a sweep that hits all of them. (A battlefield protection is a 1-in-3: 487.5 has each player \"randomly select one (1) of their three (3) Battlefields\", so it is not a card you can count on drawing.) WHEN THE ANSWER LANDS, AND IT IS NOT INSIDE THE HOLD. A Hold resolves at 315.2.b.2, which Holds \"all Battlefields they Control\", inside YOUR Beginning Phase - and 312.2.a gives a player priority only \"When the turn is in a Neutral Open State during their Main Phase\", i.e. their own. So the opponent cannot answer in the Hold window itself; they answer on THEIR turn, which is the turn immediately before it. The cost of that is yours, not theirs: your own Main Phase comes AFTER your Beginning Phase (315 then 316), so there is no window in which to rebuild the garrison. Holding up a [Reaction] on their turn is the only response this line has."
+    ]
+  },
+  "steps": [
+    "Play Shen, Leader of the Kinkou Order (6 Energy + 2 Order Power) and exactly one other unit to a battlefield, and establish Control of it.",
+    "Attach Svellsongur A to Shen (3 Energy + 1 Calm Power to play, 1 Energy + 1 Calm Power to [Equip]). 136.2.c appends the copied text to his Rules Text and 136.2.d makes the copied 'I' mean Shen. He now carries 2 instances of his line.",
+    "Attach Svellsongur B to the same Shen: it copies his printed text, not what A appended (R36 = B), so he carries 3 instances.",
+    "Attach Svellsongur C: it too copies his printed line. Four instances — of the hold trigger AND of [Shield], which 814.2 sums to Shield 4.",
+    "Survive the opponent's turn. Shen defends at 11; the companion is the only other body they can pick off, and removing it is what actually beats this line.",
+    "Your Beginning Phase, Scoring Step (315.2.b.2): you Hold. 1 point from the Score, then four ability Gains whose condition found exactly one other friendly unit here. Five points in one Hold."
+  ],
+  "terminatesIn": "five points in a single Hold, three short of the Victory Score, for 20 Energy and 8 Power (18 + 8 for Shen and the three Svellsongur with their Equips, plus E2 for the companion body the condition requires)",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-26, issue #722 - the R36 re-walk of the Svellsongur BURSTs at v + 1 on the 2026-10-09 rules (docs/phase0/walks/2026-11-26-r36-rewalk-1.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-26"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "AUTHORED 2026-09-06 from issue #160. VEN-138 is an uncatalogued partner of svellsongur-copy (101 partners, 3 entries in its basis; 14 entries in the catalogue carry SFD-059). Card text verbatim from data/corpus_flat.txt; 383.2.a.1, 471.2, 472, 473.1, 473.1.a.1, 194.1.c, 478.2, 479.3.c, 481.1, 482.3, 814.1.b.3, 814.2, 467.2.c and 467.2.c.3 opened in the Core Rules file. Stands on R6 = A and R2 = A, both ruled 2026-09-04 or earlier; no new reading. The formula was checked against its own declared quantities before authoring, on the compounding count of the #45 walk: 9, a BURST (but not in 2v2, where 491.3 sets the Victory Score at 11); R36 superseded that count (below). Trap check: a Hold needs no Attacker designation (807.1.d / 383.4.e / 463); no [Temporary]; no [Repeat]; no recall; no token; nothing recycled; nothing added in Awaken, so 167 does not bite; the [Equip] costs and the Power are counted. [2026-09-07, #165 cross-audit: the companion unit the entry always required was missing from uses[], so matchDeck reported a 9-point BURST complete for a board that scores zero; SFD-159 Trusty Ramhound added at quantity 1 and the cost restated.] [2026-11-26, #722 (docs/phase0/walks/2026-11-26-r36-rewalk-1.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, so this board is 1 + 4 = 5 points with Shield 4 (11 Might defending), not 9 with Shield 8. Back to candidate and reclassed ENGINE: no legal re-count reaches 8. The condition admits exactly one other unit, so at most two bodies pay: a second Shen or a Calm Ahri as the companion gives 1 + (1 + 3) + 1 = 6 at best, 103.3.b caps Svellsongur at 3, and the only Hold multiplier in the pool, UNL-087 Blue Sentinel, is Mind, a third domain (103.2.b).]"
+}

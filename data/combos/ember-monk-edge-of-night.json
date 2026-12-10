@@ -1,0 +1,59 @@
+{
+  "id": "ember-monk-edge-of-night",
+  "name": "Ember Monk × Edge of Night — an Equipment that attaches itself for free, and pays the Monk",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-167",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E4 M4. 'When you play a card from [Hidden], give me +2 Might this turn.'"
+    },
+    {
+      "card": "SFD-139",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Chaos gear, E3, M+2, Equipment. '[Hidden]. When you play this from face down, attach it to a unit you control (here). [Equip] 1 Chaos Power.'"
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "MONO-CHAOS. Every legend with Chaos in its pair can run both (103.2.b.3), and Chaos is where the [Hidden] package lives."
+    ],
+    "notable": [
+      "IT SKIPS THE [Equip] COST ENTIRELY, WHICH IS THE POINT. 818.1 makes Equip an Activated Ability with a cost to pay — Edge of Night prints '[Equip] 1 Chaos Power' like any other Equipment — but its own play trigger reads 'When you play this from face down, attach it to a unit you control (here)', which is an effect, not an activation. Played from face down under 811.1.b it costs 0 Energy and attaches for nothing: the whole card is bought with the 1 rainbow Power of the hide.",
+      "Its '(here)' is the card writing 811.1.d.3 into itself: a hidden card's play effect must choose from among options at the battlefield it was hidden at. So the unit that gets the +2 Might Bonus (137.3) is one standing where you hid the gear, and Ember Monk should be that unit — he ends the turn at 4 + 2 (Might Bonus) + 2 (his own trigger) = 8.",
+      "The two payoffs stack because they are different kinds. The Might Bonus is permanent while attached (137.3.a takes it away the moment it detaches); the Monk's +2 is 'this turn' and is a continuous modifier, not a 702 buff, so 702.3's one-per-unit cap never touches it and a second hidden card played the same turn adds another +2.",
+      "One hide per battlefield you control per turn (811.1.b), so the Monk's ceiling is +2 per controlled battlefield per turn — in a Duel (487.4) that is +4, not +2 per card in hand. That cap is the honest throughput of every [Hidden] payoff in the pool.",
+      "Both triggers key on the same event and the rules name it: 811.1.c.3, 'Playing a card from facedown (or \"from Hidden\") does open a chain.' 811.1.c.1 keeps hiding out of it — 'Hide is not a subset of Play' — so nothing here fires on the hide.",
+      "Sibling: black-market-broker-ember-monk-hidden runs the Monk with SFD-121 Black Market Broker, which watches the same event for a Gold token. That row is about a second PAYOFF on one event; this one is about the cheapest CAUSE, and the three compose."
+    ]
+  },
+  "steps": [
+    "Play Ember Monk (4 Energy) to a battlefield you control.",
+    "In an Open State on your turn, pay 1 rainbow Power to hide Edge of Night face down at that same battlefield (811.1.b).",
+    "From the next turn, play it from face down for 0 Energy. 811.1.c.3 makes that a play from face down.",
+    "Its own play trigger attaches it to a unit you control here — the Monk — with no [Equip] cost paid (818.1 is bypassed, because this is an effect and not the activation).",
+    "The Monk is now 4 + 2 from the Might Bonus (137.3), and his own trigger adds +2 this turn: 8 Might.",
+    "Repeat with the next hidden card; the Might Bonus stays, the +2 does not."
+  ],
+  "netPerIteration": "a free Equipment attach and +2 Might on the Monk per card played from face down",
+  "terminatesIn": "engine — the [Hidden] package's hide cost bought back as board presence; it scores nothing",
+  "sources": [
+    {
+      "title": "Two-card pair walk, cause/trigger matrix rows 6-15 (docs/phase0/walks/2026-09-06-proven-rule-instances.md §24)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-06 from rc-walk153b's cause/trigger matrix, trigger card OGN-167 Ember Monk (37 play-facedown partners). Card text verbatim from data/corpus_flat.txt; 103.2.b.3, 137.3, 137.3.a, 487.4, 702.3, 811.1.b, 811.1.c.1, 811.1.c.3, 811.1.d.3 and 818.1 opened in the Core Rules file. Both cards checked against data/legality.json by base code: legal in both formats. No unruled reading. Edge of Night was chosen out of the 37 because it is the only [Hidden] card in the pool that ATTACHES ITSELF on the face-down play, which turns the hide's 1 rainbow Power into a permanent Might Bonus as well as the Monk's temporary +2."
+}

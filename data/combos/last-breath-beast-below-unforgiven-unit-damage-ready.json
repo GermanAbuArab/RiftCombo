@@ -1,0 +1,72 @@
+{
+  "id": "last-breath-beast-below-unforgiven-unit-damage-ready",
+  "name": "Last Breath readies first and then shoots for the body's Might — and 418.6.b.3 makes it UNIT damage, which no fog and no Bonus Damage touches",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-260",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Calm/Chaos spell, E3 P2, [Action]. 'Ready a friendly unit. It deals damage equal to its Might to an enemy unit at a battlefield.' SIGNATURE, tagged Yasuo. In zero entries before this walk."
+    },
+    {
+      "card": "SFD-132",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E7 P2 M8. 'When you play me, return another friendly unit and an enemy unit to their owners' hands.' The largest Might in mono-Chaos, and therefore the largest shot Last Breath can fire. In zero entries before this walk."
+    },
+    {
+      "card": "OGN-259",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Calm/Chaos legend. ':rb_energy_2:, :rb_exhaust:: Move a friendly unit to or from its base.' Forced by 103.3.d.2, and the repositioning that a re-readied 8-Might body wants."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "ONE LEGEND: Last Breath is a Signature card tagged Yasuo, so 103.3.d.2 forces the pool's one Yasuo legend, Unforgiven (OGN-259), Calm/Chaos — the spell's own two domains, a matched pair. Beast Below is mono-Chaos and sits inside it by 103.2.b.1.",
+      "103.3.d.1 caps the deck at three Signature cards, and three Last Breaths spend all of it."
+    ],
+    "notable": [
+      "IT IS UNIT DAMAGE, NOT SPELL DAMAGE, AND THAT DECIDES TWO THINGS AT ONCE. 418.6.b.3: 'When a spell or ability specifies a Unit as the source of the Damage for the Deal action, it is not in addition to the spell or ability that instructed it', with Challenge as its worked example. So `OGN-145 Unyielding Spirit` — the pool's only blanket 'prevent all spell and ability damage this turn' — leaves this working; and by the same paragraph a Bonus Damage static that reads 'your spells and abilities deal 1 Bonus Damage' (Annie, Fiery; Ravenborn Tome) does NOT raise it. The card is immune to the fog and unimprovable by the pump, and both follow from one sentence.",
+      "THE READY COMES FIRST, WHICH IS THE WHOLE TEMPO OF THE CARD. 416.1 makes readying an act on a Game Object already on the board, so a body that has already spent its exhaust this turn — attacking (144.2) or paying an activated cost — gets it back AND fires. The correct sequence is attack, then Last Breath, not the other way round.",
+      "THE MIGHT IS READ AT EXECUTION. 359.3.f.2: 'Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect', whose worked examples are exactly this shape (Yasuo, Remorseful resolving on 'his current Might of 5' after a Stupefy). So a pump added in response raises the shot, and a shrink lowers it — and if the chosen body leaves the board the referent returns null (359.3.f.2.a).",
+      "EIGHT IS THE CEILING IN THIS IDENTITY, and it is worth naming why: Beast Below at Might 8 is the the body chosen here for its cost, not the biggest mono-Chaos prints (UNL-147 Baron Nashor is Might 12 at E10 + 3 Power), so this is an 8-damage [Action]-speed shot for 3 Energy + 2 Power on a turn the body has already attacked. It kills anything in the pool short of a buffed 9.",
+      "AND THE BEAST'S OWN ETB IS A DRAWBACK YOU MUST PLAN FOR: 'return another friendly unit and an enemy unit to their owners' hands' is not optional. A bounce to hand is not a Recall (457 sends a Recall to the BASE), so your own body leaves the board entirely and has to be paid for again — play the Beast when the friendly you are giving back is one whose ETB you want to re-buy.",
+      "THE LEGEND IS THE FOLLOW-UP, NOT DECORATION: 2 Energy and its own exhaust move a friendly unit to or from its base, which is how an 8-Might body that has just been readied gets out of a losing combat or into the next one. 381 confines it to your own turn in an Open State."
+    ]
+  },
+  "steps": [
+    "Play Beast Below (7 Energy + 2 Chaos Power), accepting its ETB: return another friendly unit and an enemy unit to their owners' hands.",
+    "On a later turn, attack with it (144.2, 144.4): it fights at Might 8 and is now exhausted.",
+    "Play Last Breath (3 Energy + 2 Power) at [Action] speed, choosing the Beast: it is readied (416.1), then deals 8 to an enemy unit at a battlefield.",
+    "359.3.f.2 reads its Might on execution, so any pump you added in the same window is counted.",
+    "With the exhaust back, use it — a second Standard Move, or 2 Energy on Unforgiven to move it to or from its base."
+  ],
+  "terminatesIn": "engine — 8 damage at [Action] speed plus a refunded exhaust per Last Breath, three a game (103.3.b); nothing here scores",
+  "netPerIteration": "one enemy unit up to 8 Might killed, and the shooter readied, for 3 Energy + 2 Power",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the orphan dual-domain Signature spells (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "418.6.b.3: 'When a spell or ability specifies a Unit as the source of the Damage for the Deal action, it is not in addition to the spell or ability that instructed it.' 359.3.f.2: 'Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect.' 359.3.f.2.a: 'When a referent checks information on execution of the instruction related to a target, and that target isn't legal, that referent will return \"null\" and all instructions related to it will be ignored.' 416.1 (Readying marks a Game Object already on the board). 457: 'A Recall is when a Permanent is relocated from anywhere to its Base without it being a Move.' 144.2: 'Exhausting the Unit is the Cost for this action.' 381: 'All Activated Abilities can only be activated on the appropriate Player's Turn and during an Open State.' 806.1.b: 'Action grants the corresponding card or effect permission to be played or activated during Showdowns, even when it is not the Controlling player's turn.' 713: 'Bonus Damage is an intrinsic property that can be granted to Deal actions that influence the amount of Damage that the action is distributing.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. OGN-260 Last Breath and SFD-132 Beast Below were both in ZERO entries; OGN-259 Unforgiven is the forced legend. Card text verbatim from data/corpus_flat.txt; 103.2.b.1, 103.3.b, 103.3.d.1, 103.3.d.2, 144.2, 144.4, 359.3.f.2, 359.3.f.2.a, 381, 416.1, 418.6.b.3, 457, 713, 806.1.b opened in the Core Rules file. The 'largest Might in mono-Chaos' claim was checked against cards.json. No unruled reading."
+}

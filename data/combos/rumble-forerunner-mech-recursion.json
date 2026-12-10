@@ -1,0 +1,95 @@
+{
+  "id": "rumble-forerunner-mech-recursion",
+  "name": "Rumble replays the Ferrous Forerunner at a discount on every conquer, and its own Mech tokens pay for the next one",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-026",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E4 M4. 'Your Mechs each have [Assault]. When I conquer, you may recycle another friendly unit to play a Mech from your trash. Reduce its Energy cost by the Might of the unit you recycled.' The conquer is the throttle: one per battlefield he takes."
+    },
+    {
+      "card": "SFD-021",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "TRASH",
+      "note": "Fury unit, E6 P1 M6. '[Deathknell] — Play two 3 Might Mech unit tokens to your base.' It is what Rumble pulls back, and each death's two 3 Might tokens are the next cycles' fuel - see the notable."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "token-body-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are Fury; the legend is SFD-181 Mechanized Menace (Rumble), Fury/Mind, whose 'Your Mechs have [Shield]' puts the Forerunner at 7 Might on defence and the tokens at 4."
+    ],
+    "notable": [
+      "THE MECH TOKENS ARE RECYCLE FUEL, AND THE SOURCE IS RIGHT ABOUT IT. Rule 185 says 'Tokens are not cards' and 417.1 words Recycling over cards, but 185.2.e reads 'Tokens inherit the recycle destination of their type. Example: Token runes will be recycled to the Rune Deck. Token units, gear, and spells will be recycled to the Main Deck. Token battlefields and legends can’t be recycled.' The Spiritforged FAQ (2026-01-14) asks this exact question about Rumble, Hotheaded and answers 'Yes, he can.', and goes on: 'It then vanishes, as tokens do any time they leave the board, but it still counts as \"the unit you recycled\" and Rumble can check its Might.' So 'recycle another friendly unit' can take one of the Forerunner's 3 Might Mech tokens, the cost is completable (417.3), the token ceases to exist on reaching the Main Deck (186.1), and the discount is 3. [2026-12-02, #799: until this re-walk this notable said the tokens could not be recycled, reading 185, 417.1 and 417.3 without 185.2.e.]",
+      "SO THE PRICE PER CYCLE IS A TOKEN THE LAST DEATH PAID FOR. Recycling a 3 Might Mech token brings the Forerunner back at 3 Energy + 1 Power, and each death pays two tokens, so the fuel never runs out: every full cycle spends one token and makes two. A bigger unit card is a bigger discount (recycling a 6 Might one brings it back at 1 - 356.4 style minimums do not apply - the reduction is by Might, and the Power cost is untouched, since the card says 'Energy cost'), but it is never needed.",
+      "AND THE FORERUNNER HAS TO DIE AGAIN EACH CYCLE. Rumble pulls 'a Mech from your trash', so the loop needs a death every pass, and the Deathknell only pays out on that death. That plus one conquer per battlefield is why the source's 'basically infinitely' is false and why this is an ENGINE measured in turns.",
+      "The conquer is a real cost too: Rumble has to take a battlefield he does not already control (471.1), so in a Duel with two battlefields the ceiling is two cycles a turn and realistically one."
+    ]
+  },
+  "steps": [
+    "The Forerunner has already died once, so it is in the trash and its Deathknell has already put two 3 Might Mech tokens in your base.",
+    "Rumble conquers a battlefield: Establishing Control is a Conquer (468.5.d), or a Showdown gives it (348.2.a.1).",
+    "His trigger: recycle another friendly unit - one of the 3 Might Mech tokens is legal (185.2.e; the Spiritforged FAQ: 'Yes, he can.'), it goes toward the Main Deck (417.1) and ceases to exist (186.1), and the cost is completable with it (417.3) - and play the Forerunner from the trash with its Energy cost reduced by that unit's Might. A 3 Might token makes it 3 Energy + 1 Power.",
+    "The Forerunner enters exhausted (143.4) as a 6 Might body, 7 on defence under the legend's [Shield].",
+    "When it dies again, the Deathknell pays two more 3 Might Mech tokens into your base, each with [Assault] from Rumble.",
+    "Repeat on the next conquer, as long as the Forerunner has died again since: each death pays two tokens and each cycle spends one, so the fuel outruns the recursion."
+  ],
+  "netPerIteration": "one discounted Ferrous Forerunner per conquer, at the price of one friendly unit recycled - one of its own 3 Might tokens does; +2 Mech tokens each time it dies, so the board gains one token per full cycle",
+  "terminatesIn": "engine only - roughly one cycle a turn, bounded by conquers and by deaths of the Forerunner; its own tokens are the fuel, so the fuel is never the bound",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Katchouze - Riftbound, \"THIS MECH CURVE IS UNSTOPPABLE ?! - Early Rumble Competitive Guide\" — the source: its token half stands (185.2.e, Spiritforged FAQ), its 'basically infinitely' does not",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=I8ZplUz7Jmg&t=572",
+      "date": "2025-12-27",
+      "quote": "[9:32] then for three you can just replay a forrunner and you can just do this like basically infinitely and you can even use the tokens if you want to replay the runner like you can just recycle a token and then like you reduce its cost by three and it's a three energy uh one power unit so like this is completely cracked obviously this deck is like cycling Forerunner forever",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "185.2.e. \"Tokens inherit the recycle destination of their type. Example: Token runes will be recycled to the Rune Deck. Token units, gear, and spells will be recycled to the Main Deck. Token battlefields and legends can’t be recycled.\""
+    },
+    {
+      "title": "Riftbound Spiritforged FAQ (data/Riftbound-FAQ-Spiritforged-2026-01-14.txt, lines 486-492: Rumble, Hotheaded and a Mech token)",
+      "kind": "riot",
+      "url": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-faq/",
+      "date": "2026-01-14",
+      "quote": "Yes, he can. ... It then vanishes, as tokens do any time they leave the board, but it still counts as “the unit you recycled” and Rumble can check its Might."
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-legends-without-entries.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Re-walk 2026-12-02 (docs/phase0/walks/2026-12-02-rumble-token-recycle.md), issue #799",
+      "kind": "manual-walk",
+      "date": "2026-12-02"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-legends-without-entries.md), issue #62 section 2.3. SFD-181 Mechanized Menace had no entry. REWRITTEN AT THE ENGINE, and the correction is the reason this walk was worth doing: #62 describes the two Deathknell tokens as 'el combustible del reciclado' and the source says outright that you recycle a token for the discount. Rule 185 - 'Tokens are not cards' - plus 417.1, which defines Recycling over cards only, plus 417.3, which requires a cost Recycle to be completable, kill that half. This is the SECOND independent source in issue #62 to hit that wall: section 5 item 7 is two players guessing that tokens cannot be recycled and not knowing why. The rules say why, in one sentence. What survives is real and is what the entry claims: a conquer buys back the Forerunner cheap, and every death of it pays two bodies. Card text verbatim from data/corpus_flat.txt. Trap check: no [Repeat]; the tokens are not [Temporary]; no recall; no rune recycled for Power; 143.4 is respected - the replayed Forerunner enters exhausted. Depends on no unruled reading. [2026-12-02, #799: RE-WALKED in docs/phase0/walks/2026-12-02-rumble-token-recycle.md. The 2026-09-06 correction above is itself wrong: 185.2.e ('Tokens inherit the recycle destination of their type.', in the 2026-07-16 and 2026-10-09 editions alike) sends a token unit to the Main Deck, and the Spiritforged FAQ answers 'Yes, he can.' to Rumble, Hotheaded recycling a Mech token, so the source's 'recycle a token and then you reduce its cost by three' is right. The Forerunner's two tokens per death feed the next discount, and the bound is conquers and Forerunner deaths. What 186.1 keeps true still holds: a token never sits in the trash, so the Mech Rumble plays back is always the Forerunner card. Still ENGINE and still verified: every cycle needs a conquer and a fresh death, and nothing in the line makes either.]"
+}

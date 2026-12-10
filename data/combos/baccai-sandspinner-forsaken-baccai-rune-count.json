@@ -1,0 +1,65 @@
+{
+  "id": "baccai-sandspinner-forsaken-baccai-rune-count",
+  "name": "Two rune-count clauses, one gameable and one not — and the difference is 315.2.a against the Main Phase",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-001",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E6 M6. '[Empower] :rb_energy_5:. This ability costs :rb_energy_3: less if you control 4 or fewer runes. [Empowered][>] I have [Deflect] and [Assault 2].' In zero entries before this walk."
+    },
+    {
+      "card": "VEN-005",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E2 M2. 'If you control fewer runes than an opponent at the start of your Beginning Phase, give me +1 :rb_might: this turn.' In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Any legend with Fury among its two domains (103.2.b.3) — 16 names: Daughter of the Void (OGN-247), Relentless Storm (OGN-249), Loose Cannon (OGN-251), Hand of Noxus (OGN-253), Dark Child - Starter (OGS-017), Mechanized Menace (SFD-181), Purifier (SFD-183), Glorious Executioner (SFD-185), Void Burrower (SFD-187), Virtuoso (UNL-181), Pridestalker (UNL-183), Bloodharbor Ripper (UNL-185), Piltover Enforcer (UNL-187), Rogue Assassin (VEN-139), Butcher of the Sands (VEN-141), Master of Shadows (VEN-143).",
+      "A turn on which you were going to convert runes into Power anyway — the discount is a rebate, not a reason. See the third notable."
+    ],
+    "notable": [
+      "THE SANDSPINNER'S CLAUSE IS A TIMING CHOICE AND THE FORSAKEN BACCAI'S IS NOT, WHICH IS THE ENTRY. 'if you control 4 or fewer runes' is checked when the [Empower] cost is determined, in your Main Phase, and 827.1.c.3 makes cost-altering text 'taken into account when determining a card's Empower cost for any reason' — so you can act first and be checked afterwards. 'if you control fewer runes than an opponent at the start of your Beginning Phase' is read at 315.2.a, before 315.3.b's Channel Phase and long before you may do anything, so nothing you do can game it. Same printed idea, two different windows.",
+      "GETTING TO FOUR RUNES COSTS EIGHT RUNES, AND THE RULE THAT LETS YOU IS 164.2.b. 161.2.a caps the Rune Deck at twelve; recycling a rune is '[Reaction][>] Recycle this: Add [C]' with no exhaust in the cost, so even runes already tapped for Energy can go, each paying one Power of its domain. Dumping eight leaves you at four and hands you eight Power — but 161.2.b sends all eight to the Rune Deck (off the board), and 315.3.b channels only two back a turn.",
+      "SO THE DISCOUNT IS A REBATE, NOT A PLAN. Three Energy off an [Empower] is not worth eight runes on its own; it is worth taking on a turn you were converting runes into Power for something else, and the Sandspinner is then Empowered for 2 Energy instead of 5. 442.2 makes Empowered a permanent state of the object, so the [Deflect] and [Assault 2] are bought once and kept — and 442.1.b ('An Empowered Game Object can not be Empowered') means there is no second time to be cheap about.",
+      "AND THE SAME TURN SWITCHES THE OTHER CLAUSE ON FOR GOOD. Having dumped to four runes against an opponent's ten or twelve, the Forsaken Baccai's condition is true at the start of every subsequent Beginning Phase until 315.3.b refills you — two runes a turn, so four turns of +1 Might. It is small, it is free, and it is the only card in the pool that pays you for the position the Sandspinner's rebate leaves you in.",
+      "[Deflect] is a tax, not a shield: 809.1.c charges the opponent one extra Power per choice, in any domain (809.1.c.1), and 355.10.d's programmatic effects ignore it entirely. [Assault 2] is 807.1.c's 'While I am an attacker', so it is worth nothing on defence and nothing at all against an empty enemy battlefield (807.1.d, 383.4.e, 463).",
+      "167 is the discipline on the eight Power: the Rune Pool empties at the start of each player's Main Phase and at the end of each player's turn, so the whole dump has to be spent in the window you take it."
+    ]
+  },
+  "steps": [
+    "Play Forsaken Baccai (2 Energy) and Baccai Sandspinner (6 Energy) on earlier turns.",
+    "On a turn you intend to spend a large amount of Power, exhaust your runes for Energy as usual (164.2.a).",
+    "Recycle eight of them — 164.2.b needs no exhaust, so spent runes still count — taking 1 Power each and leaving you at four runes (161.2.b sends them to the Rune Deck).",
+    "With four or fewer runes controlled, pay the Sandspinner's [Empower] cost of 5 - 3 = 2 Energy (827.1.c.3). He is Empowered permanently (442.2) with [Deflect] and [Assault 2].",
+    "Spend the rest of that Power before 167 empties the pool.",
+    "From your next Beginning Phase on, the Forsaken Baccai's condition is read at 315.2.a and is true while you are behind on runes: +1 Might each turn until 315.3.b refills you."
+  ],
+  "terminatesIn": "engine — a permanent [Deflect] + [Assault 2] bought for 2 Energy instead of 5, on a turn you were dumping runes anyway, plus a small recurring bonus while you are behind on runes; nothing here scores",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Body / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "827.1.c.3 (cost-altering text is taken into account when determining a card's Empower cost for any reason). 315.2.a (the Beginning Step, before 315.3's Channel Phase). 315.3.b (two runes channelled every Channel Phase). 161.2.a: 'Exactly 12 Rune cards chosen during Deck Construction.' 161.2.b: 'When a Rune is Recycled it is returned to the Rune Deck, not the Main Deck.' 164.2.a and 164.2.b (the rune's two abilities; only the Energy one costs an exhaust). 442.1.b: 'An Empowered Game Object can not be Empowered.' 442.2 (Empowered is a permanent state of a Game Object on the board). 809.1.c / 809.1.c.1 ([Deflect] is a Power tax, payable in any domain). 807.1.c ([Assault] applies while attacking). 167: 'Every player's Rune Pool empties at the start of each player's Main Phase and the end of each player's turn.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173. VEN-001 Baccai Sandspinner and VEN-005 Forsaken Baccai were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.3, 161.2.a, 161.2.b, 164.2.a, 164.2.b, 167, 315.2.a, 315.3.b, 355.10.d, 383.4.e, 442.1.b, 442.2, 463, 807.1.c, 807.1.d, 809.1.c, 809.1.c.1, 827.1.c.3 opened in the Core Rules file. Both cards legal in both formats; neither is Signature. No unruled reading. CLAUDE.md records the two clauses and their windows from #153; this entry is the pair of cards that carry them, with the cost of reaching four runes stated as arithmetic — eight runes off the board for three Energy — so that nobody prices the discount as free."
+}

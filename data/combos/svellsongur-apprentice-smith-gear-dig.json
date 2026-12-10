@@ -1,0 +1,64 @@
+{
+  "id": "svellsongur-apprentice-smith-gear-dig",
+  "name": "Apprentice Smith × three Svellsongur — four reveals a move, and reveals never Burn Out",
+  "class": "ENGINE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "SFD-041",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Calm unit, E2 M2. 'When I move, reveal the top card of your Main Deck. If it's a gear, draw it. Otherwise, recycle it.'"
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Calm gear, E3 P1, M+0, [Equip] 1 Energy + 1 Calm Power. Three on the Smith give 3 + 1 = 4 instances (R36 = B, #706)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "MONO-CALM. Every legend with Calm in its pair can run both cards (103.2.b.3) — five of the pool's fifty legends' domain pairs."
+    ],
+    "notable": [
+      "THIS IS THE BURN-OUT-SAFE ENGINE, AND THAT IS THE WHOLE REASON IT IS WORTH FOUR INSTANCES. 432.1.c is explicit: 'If an instruction directs a player to look at or reveal cards in excess to the number of cards in a player's Main Deck, that player looks at or Reveals as many as possible, but does not Burn Out.' Every other Svellsongur draw line in the catalogue is capped by the opposite rule — 432.1.a turns an over-draw into a Burn Out and 194.1.d hands the opponent a point, which is exactly what holds yasuo-stellacorn-svellsongur-draw and twilight-reveler-svellsongur-stellacorn-draw to four cards a turn. The Smith reveals; only the gear it FINDS is drawn.",
+      "Four reveals per move, and each one either draws a gear or recycles the card to the bottom (417.1.a / 417.5). So the deck is filtered, not spent: a non-gear goes under the deck rather than into the trash, and the engine cannot mill you out either.",
+      "Two moves a turn if the shell has a mover. The Standard Move is move one and costs the Smith's own exhaust (144.2, base ↔ battlefield only under 144.4); a legend or effect mover is move two, and 421.3.a puts the exhaust cost only on the Standard Move so it works on an exhausted body. OGN-259 Unforgiven (Calm/Chaos, '2 Energy, exhaust: Move a friendly unit to or from its base') is the on-identity one and takes this to eight reveals a turn.",
+      "It only finds GEAR, which is what makes it a shell card rather than a general engine — but the shell it belongs in is the Svellsongur shell itself, where every copy of the multiplier is a gear it can draw. It also finds Trinity Force, World Atlas, Cull, Skyfall of Areion and Boneshiver, i.e. most of the catalogue's Hold and Conquer payoffs.",
+      "A 2-Might body carrying three gears at M+0 (137.3), living at its base between moves. 137.3.a detaches everything the instant it dies, and there is no [Shield] to copy — unlike shen-kinkou-svellsongur-hold, this line gains nothing defensive from the composition.",
+      "Cost, counted whole: the Smith 2 Energy; each Svellsongur 3 Energy + 1 Calm Power to play PLUS 1 Energy + 1 Calm Power to [Equip]. 14 Energy and 6 Calm Power.",
+      "425.1.a.2 is the MECHANISM under the 432.1.c protection this entry already cites, and the entry carries the consequence without it: \"Cards remain in the zone they are being Revealed from.\" Riot's own example is that a card Revealed from the top of the Main Deck \"is still the top card of that player's Main Deck.\" So revealing can never Burn Out because NOTHING LEAVES THE DECK, which 425.1.a states as the general fact: \"Revealed is a temporary state and is not a zone.\" Same shape this file records for 355.7 against 355.10.d and 811.6 against the tail of 811.1.b."
+    ]
+  },
+  "steps": [
+    "Play Apprentice Smith (2 Energy) and attach Svellsongur A, B and C to it in any order: 2, then 3, then 4 instances of 'When I move, reveal the top card of your Main Deck. If it's a gear, draw it. Otherwise, recycle it.'",
+    "Main Phase: standard-move the Smith between its base and a battlefield you control (144.1.a, 144.2, 144.4.a).",
+    "Four instances resolve one at a time. Each reveals the top card: gear is drawn, anything else is recycled to the bottom of the Main Deck (417.1.a). 432.1.c means none of this can Burn you Out even with the deck nearly empty.",
+    "If the shell carries a mover, move the Smith back the same turn for four more reveals.",
+    "Repeat every turn — the Smith readies at Awaken (315.1.b)."
+  ],
+  "netPerIteration": "4 reveals per move, every gear among them drawn, with no Burn Out risk at any deck size",
+  "terminatesIn": "engine — it draws every gear in the deck within a few turns and scores nothing",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #724 - the R36 re-walk 3/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "AUTHORED 2026-09-06 from issue #160. SFD-041 was an uncatalogued partner of svellsongur-copy. Card text verbatim from data/corpus_flat.txt; 137.3, 137.3.a, 144.1.a, 144.2, 144.4, 144.4.a, 315.1.b, 417.1.a, 417.5, 421.3.a, 432.1.a, 432.1.c, 435.1.c, 478.2, 479.3.c, 481.1, 482.3 and 194.1.d opened in the Core Rules file. Stands on R6 = A and R9; no new reading. Written specifically against #59's finding that draw is a liability inside a deck-empty shell: reveal-and-draw is the one family 432.1.c exempts, and this is the largest instance of it in the pool. Trap check: no attack; nothing is recycled as a COST (417.3 never comes up); no token; no [Temporary]; no [Repeat]; a Move is not a Recall (457); the [Equip] costs are counted. [2026-11-27, #724 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on the Smith give four instances of its printed move trigger, not eight: four reveals a move, eight a turn with a mover (was eight and sixteen). Reveals still never Burn Out, so the line still works and the class stays ENGINE; the notes' 'largest instance of it in the pool' was measured at eight and is not re-measured here. Back to candidate rather than verified because the re-count reads the 2026-10-09 layers while the entry cannot move to that edition yet: it cites 811.6 (#718), whose re-read on the 2026-10-09 text is open, so it keeps its rules pin until it closes.] [2026-12-02, #718: the re-read of 811.6 found the same rule (the turn after it is hidden is what 811.1.b already said), so #718 no longer pins this entry and it moved to the 2026-10-09 rules with nothing else holding it. The status stays candidate: the move removes the reason given above, but only a re-walk promotes an entry.]"
+}

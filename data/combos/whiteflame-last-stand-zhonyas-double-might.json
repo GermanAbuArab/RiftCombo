@@ -1,0 +1,82 @@
+{
+  "id": "whiteflame-last-stand-zhonyas-double-might",
+  "name": "479.4.e.1 puts both increases first, so Last Stand doubles a Might that has already been pumped — and Zhonya's Hourglass is the card the rules themselves use to answer the drawback",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-082",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E8 P2 M8. 'When you play me, give a unit +8 :rb_might: this turn.' The clause says 'a unit', so it may choose itself: a 16 Might body on the turn it lands. In no entry before this."
+    },
+    {
+      "card": "OGN-069",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Calm spell, E3 P1. '[Action] Double a friendly unit's Might this turn. Give it [Temporary].' 479.4.c calls the doubling an increase 'by its current amount', which is why the order of the two pumps matters."
+    },
+    {
+      "card": "OGN-077",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BOARD",
+      "note": "Calm gear, E2. '[Hidden] … If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it.' The Core Rules' own worked example of a would-die replacement (808.1.d.1 names it by name). In no entry before this."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "board-protection",
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Any Calm legend: all three cards are mono-Calm (103.2.b.1) and none is a Signature card, so 103.3.d.2 forces nothing.",
+      "None of the three is banned or restricted in either format.",
+      "Last Stand is [Action] and Zhonya's Hourglass is a replacement that needs no priority, but the Whiteflame Protector is a plain unit play — 155 keeps it in an Open State on your own turn, so the whole sequence starts in your Main Phase."
+    ],
+    "notable": [
+      "THE ARITHMETIC, AND THE LAYER RULE THAT PRODUCES IT. 479.4.e.1.a: 'Positive values, or increases, to Might are applied first', and 482.3 orders effects inside a layer by timestamp. Whiteflame Protector enters at Might 8 and its own play trigger gives it +8 this turn: 16. Last Stand then 'instructs its controller to increase the unit's Might by its current amount' (479.4.c's own wording), and the current amount is 16, so the unit ends at 32 for the turn. Playing Last Stand FIRST would double 8 to 16 and then add 8 for 24 — the order is worth eight Might and it is free to get right.",
+      "479.4.c IS ALSO THE WARNING. Its worked example is Last Stand answered by Eclipse: 'the unit is -2 [M]. Last Stand instructs its controller to increase the unit's Might by its current amount, -2 … This is not possible, so the unit's Might is increased by 0 instead.' Last Stand is [Action], so it can be held for the Showdown — but any Mind deck holding UNL-063 Eclipse (Reaction, −4 with no floor) can blank it entirely in response. The safe line is to cast it when the opponent's Reaction window is already spent.",
+      "WHAT 32 MIGHT ACTUALLY BUYS, HONESTLY. 467.2.c.4 forbids assigning a unit more damage than the minimum needed to kill it, so the excess is wasted on offence and R28 = A makes it excess damage that only a Fury payoff could cash — and this line is mono-Calm. The real product is SURVIVAL: a 32 Might body needs 32 damage to die (143.2.b, 710), which no board in the pool assigns. It is an unkillable attacker for one turn.",
+      "THE DRAWBACK IS A SCHEDULED DEATH, AND THE ANSWER IS THE RULES' OWN EXAMPLE. 816.1.b: [Temporary] is 'functionally short for \"At the start of this permanent's controller's Beginning Phase, before scoring, kill this\"'. 808.1.d.1's worked example is a would-die replacement performed by a Zhonya's Hourglass, and the Hourglass's own text is the same shape: 'If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it.' So the Protector survives the Beginning Phase; the Hourglass does not.",
+      "THE SAVE COSTS THREE THINGS, AND THE ENTRY PRICES ALL THREE. (1) The Hourglass dies, so it is one save per copy — three by 103.3.b. (2) 457: 'A Recall is when a Permanent is relocated from anywhere to its Base without it being a Move', so the saved body goes to your BASE and any 'while I'm at a battlefield' text on it switches off; if it was your only garrison there, 323.5 hands the battlefield back at the next Cleanup, before 315.2.b.2 Holds. (3) It comes back EXHAUSTED, and 315.1.b has already run, so it cannot act until your next Awaken.",
+      "AND THE [Temporary] IS NOT REMOVED. Last Stand grants the keyword with no duration clause — only the doubling is 'this turn' — so the Protector carries [Temporary] for the rest of the game and needs a fresh save at the start of every one of your Beginning Phases. Three Hourglasses buy three turns. Treat Last Stand as renting a body, not buying one.",
+      "THE GENERAL TRAP THE HOURGLASS CARRIES INTO ANY DECK. 808.1.d.1: 'If the Permanent with the effect is not sent to the Trash … the triggered ability will be removed from the chain.' So the Hourglass ERASES the Deathknell of whatever it saves. It is the wrong shield for a body whose value is its death."
+    ]
+  },
+  "steps": [
+    "Play Zhonya's Hourglass — 2 Energy, or hide it for one rainbow Power and play it later for 0 (811.1.b).",
+    "In your Main Phase, play Whiteflame Protector (8 Energy + 2 Calm Power) and aim its play trigger at ITSELF: +8 Might this turn, so it stands at 16.",
+    "Play Last Stand (3 Energy + 1 Calm Power) on the Protector. 479.4.c doubles its CURRENT Might, 16, so it is 32 this turn, and it gains [Temporary].",
+    "Attack. 32 Might needs 32 damage to kill (143.2.b), which no board assigns, so it survives its own combat.",
+    "At the start of your next Beginning Phase, 816.1.b tries to kill it. Zhonya's Hourglass replaces the death: the Hourglass is killed instead, the Protector is healed, exhausted and recalled to your base (457).",
+    "The Protector still carries [Temporary], so it needs another Hourglass next turn; three copies (103.3.b) buy three turns."
+  ],
+  "netPerIteration": "a 32 Might body for one turn, and one Hourglass per further turn it survives",
+  "terminatesIn": "engine only — one blown-out combat per Last Stand (three copies), and one extra turn of life per Zhonya's Hourglass (three copies); mono-Calm converts none of the Might into points",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Rules readings R1-R33 — issue #11 (GitHub), R28 = A",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/11",
+      "date": "2026-09-04",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-calm-mind-order.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #174, the uncatalogued Calm/Mind/Order lane). OGN-082 Whiteflame Protector, OGN-069 Last Stand and OGN-077 Zhonya's Hourglass were ALL in no entry before this. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.1, 103.3.b, 103.3.d.2, 143.2.b, 155, 315.1.b, 315.2.b.2, 323.5, 457, 467.2.c.4, 479.4.c, 479.4.e.1.a, 482.3, 710, 808.1.d.1, 811.1.b, 816.1.b. The two rules paragraphs that name these cards are quoted: 479.4.c's worked example IS Last Stand answered by Eclipse, and 808.1.d.1's IS a Zhonya's Hourglass save. Ban check: none of the three is banned or restricted. Trap check: the ORDER of the two pumps is worth eight Might and is stated; the excess is wasted on offence (467.2.c.4, R28 = A) so the product is priced as survival, not damage; Eclipse blanks Last Stand at Reaction speed and that is stated as the counterplay; the [Temporary] is NOT removed by the save, so the body is rented; the recall goes to the base (457) and can cost a battlefield (323.5); the Hourglass erases a Deathknell (808.1.d.1); no unruled reading."
+}

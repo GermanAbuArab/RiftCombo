@@ -1,0 +1,73 @@
+{
+  "id": "icathian-rain-annie-ravenborn-six-deal-actions",
+  "name": "Icathian Rain is six Deal actions, and Bonus Damage is paid on each of them — the pool maximum for the family",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-248",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Fury/Mind spell, E7 P3. 'Deal 2 to a unit. Deal 2 to a unit. Deal 2 to a unit. Deal 2 to a unit. Deal 2 to a unit. Deal 2 to a unit.' SIGNATURE, tagged Kai'Sa. In zero entries before this walk."
+    },
+    {
+      "card": "OGS-001",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Fury unit, E5 P1 M4. 'Your spells and abilities deal 1 Bonus Damage.' Riot's own worked example at 715.2."
+    },
+    {
+      "card": "OGN-032",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Fury gear, E3. ':rb_exhaust:: The next spell you play this turn deals 1 Bonus Damage.' A second instance, which 714 sums rather than multiplies."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "ONE LEGEND, not a domain field: Icathian Rain is a Signature card tagged Kai'Sa, so 103.3.d.2 forces the one Kai'Sa legend NAME in the pool — Daughter of the Void (OGN-247, reprinted as OGN-299). Fury/Mind, which holds mono-Fury Annie and the colourless-cost mono-Fury Tome under 103.2.b.1.",
+      "103.3.d.1 caps the deck at three Signature cards, so each copy of the Rain spends a third of that budget.",
+      "The Tome played a turn early: its ability costs its own exhaust and 416.3.a readies it only in your Awakening."
+    ],
+    "notable": [
+      "THE PAYOFF SCALES WITH THE NUMBER OF DEAL ACTIONS, NOT WITH THEIR SIZE, AND THIS CARD IS THE POOL'S MAXIMUM OF THAT NUMBER. 715: 'Bonus Damage applies to the total damage Dealt by one instance of the action.' Icathian Rain prints the sentence 'Deal 2 to a unit.' six separate times, so a +1 static is paid six times: 12 damage becomes 18. The entry is deliberately robust to the other reading — if the six sentences were read as ONE Deal action with six targets, 715.2 gives the same number ('the amount of Damage dealt to each target is increased by Bonus Damage individually and separately'). Either way it is +6.",
+      "A SECOND BONUS DAMAGE SOURCE ADDS, IT DOES NOT DOUBLE. 714: 'If more than one instance of Bonus Damage is applied or granted to a Deal action, all instances are summed and applied once.' So Annie plus the Ravenborn Tome is +2 per Deal action — 6 x 4 = 24 damage — and not 2 x 18. Anyone pricing a second static as a multiplier is reading 714 backwards.",
+      "IT HAS NO LOCATION CLAUSE, SO IT REACHES A BASE. Swept over the corpus: exactly six cards print damage to 'a unit' with no 'at a battlefield' and no 'here' — OGN-029 Falling Star, OGN-248 Icathian Rain, OGN-252 Super Mega Death Rocket!, OGS-022 Final Spark, UNL-020 Dancing Grenade and UNL-026 Xerath, Freed. Of those six the Rain is the only one with more than two Deal actions, which is what makes it the family's ceiling; Falling Star's two are already catalogued as `ravenborn-tome-falling-star-two-deal-actions`, and this entry is the six-action number, not a restatement of that one.",
+      "IT IS DISJOINT FROM COMBAT AND FROM EXCESS DAMAGE. 713 scopes Bonus Damage to Deal actions, and 418.6.b.3 sources combat damage to the units themselves, so nothing here feeds OGN-034 Tryndamere's excess-damage threshold and nothing in the excess-damage family feeds this.",
+      "THE SIX INSTRUCTIONS ARE INDEPENDENT, so the 24 can be one execution on a single body or spread across six. 467 is not involved at all — this is a spell, not a combat, so 467.2.c.4's cap on assigning more than lethal never applies and overkill on one target is legal.",
+      "PRICE THE WHOLE BOARD, NOT THE SPELL. The Rain is 7 Energy + 3 Power on the turn it is cast, on top of Annie at 5 Energy + 1 Power and the Tome at 3 Energy, both of which have to have survived. A published figure that quotes only the spell's cost is the '18 Energy' shape this project keeps finding."
+    ]
+  },
+  "steps": [
+    "Play Ravenborn Tome (3 Energy). It is live from your next Awakening (416.3.a).",
+    "Play Annie, Fiery (5 Energy + 1 Fury Power). Her static is a Passive on the board: 'Your spells and abilities deal 1 Bonus Damage.'",
+    "On a later turn, in your Main Phase, exhaust the Tome: the next spell you play this turn deals 1 Bonus Damage. 714 sums it with Annie's to +2, applied once per Deal action.",
+    "Play Icathian Rain (7 Energy + 3 Power). Each of its six 'Deal 2 to a unit' instructions is raised to 4 (715 / 715.2).",
+    "Distribute: 24 damage, in six independent instructions, at any units on the board — including units sitting in a base, since the card prints no location clause."
+  ],
+  "terminatesIn": "engine — Annie and the Tome permanently raise every Deal action of every spell and ability you play; the Rain is the largest single cash-out in the pool at 24 damage for 7 Energy + 3 Power. Nothing here scores.",
+  "netPerIteration": "+1 damage per Deal action per Bonus Damage instance, summed once (714); on Icathian Rain that is +6 per instance and +12 for both",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Chaos cards and the orphan Signature spells (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "713: 'Bonus Damage is an intrinsic property that can be granted to Deal actions that influence the amount of Damage that the action is distributing.' 714: 'If more than one instance of Bonus Damage is applied or granted to a Deal action, all instances are summed and applied once.' 715: 'Bonus Damage applies to the total damage Dealt by one instance of the action.' 715.1: 'If the Deal action has a single target, the amount of Damage to that target will be increased by the Bonus Damage granted to it.' 715.2: 'If the Deal action has multiple targets, the amount of Damage dealt to each target is increased by Bonus Damage individually and separately. Example: Singularity is a spell that says \"Deal 6 to each of up to two units.\" A player plays Singularity while they also control Annie, Fiery, a unit that says \"Your spells and abilities deal 1 Bonus Damage.\" Singularity deals 1 Bonus Damage to both of its targets, dealing 7 to each.' 467.2.c.4: 'Units cannot have more damage assigned to them than the minimum required to constitute lethal damage unless no further units remain to have damage assigned to them.' 416.3.a: 'A player Readies all non-spell Game Objects they Control during the Awakening Phase on their turn.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. OGN-248 Icathian Rain and OGN-032 Ravenborn Tome were both in ZERO entries; OGS-001 Annie, Fiery appears in three. Card text verbatim from data/corpus_flat.txt; 103.2.b.1, 103.3.d.1, 103.3.d.2, 416.3.a, 467.2.c.4, 713, 714, 715, 715.1, 715.2, 418.6.b.3 opened in the Core Rules file. The six-card 'no location clause' set was swept over the corpus rather than asserted. Legend line built from cards.json (Kai'Sa legends: OGN-247 / OGN-299, one name), not typed. No unruled reading."
+}

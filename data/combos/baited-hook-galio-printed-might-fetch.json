@@ -1,0 +1,81 @@
+{
+  "id": "baited-hook-galio-printed-might-fetch",
+  "name": "The Hook's fetch ceiling is the corpse's PRINTED Might — 705 and 711 — so the right fuel is a wall that was never going to attack anyway",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-242",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Order gear, 3 Energy. '1 Energy + 1 Order rune, exhaust: Kill a friendly unit. Look at the top 5 cards of your Main Deck. You may banish a unit from among them that has Might up to 1 more than the killed unit and play it, ignoring its cost. Then recycle the rest.' Gear enters ready (149.1), so it fires the turn it lands, and 315.1.b readies it every Awakening."
+    },
+    {
+      "card": "UNL-171",
+      "quantity": 1,
+      "role": "resource",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, 3 Energy + 1 Power, PRINTED Might 6. '[Deflect] (Opponents must pay 1 rainbow to choose me with a spell or ability.) [Tank] (I must be assigned combat damage first.) I don't deal combat damage.' The printed 6 is the whole reason he is here: he sets the Hook's ceiling at 7."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine",
+    "unit-delivery"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Any Order legend — both cards are mono-Order (103.2.b.1) and neither is a Signature card, so no legend is forced."
+    ],
+    "notable": [
+      "THE CEILING IS PRINTED MIGHT, NOT BOARD MIGHT, AND THAT IS THE ENTRY. 711: 'Units in Non-Board Zones are evaluated according to their printed Might.' Its worked example is this exact case — 'A unit in the trash is Mighty if its printed Might is 5 or greater. It doesn't matter if there were effects raising or lowering its might while it was on the board.' The Hook kills the unit FIRST and only then executes 'Might up to 1 more than the killed unit', so by the time that comparison runs the corpse is in the trash and the number is its printed Might. 710 is the board half of the same split — 'Units on the board are evaluated according to their current Might' — and THE CATALOGUE ALREADY OWNED THAT HALF AND NEVER THIS ONE: measured over data/combos.json on 2026-09-12, 710 is cited in entries including renekton-dominus-double-conquer and convergent-mutation-might-transfer, and 711 is cited NOWHERE. That is the same shape as 815.2 against 815.3.",
+      "705 SAYS IT A SECOND TIME AND NEEDS NO SCOPE ARGUMENT: 'If a Unit leaves play, remove all Buffs from it.' So the conclusion does not depend on how widely 710 and 711 are read under their 706 'Mighty' heading — even if a reader confines those two to the Mighty description, the buff is gone the moment the body reaches the trash, and 703 ('Each Buff individually contributes +1 Might to a Unit') has nothing left to add. TWO INDEPENDENT RULES, ONE CONCLUSION: pumping or buffing the victim before the Hook eats it is worth EXACTLY ZERO.",
+      "THE INVERSION IS THE REASON TO RUN IT: SHRINKING THE VICTIM IS ALSO WORTH ZERO. Because 711 reads the printed number, a Galio the opponent has already dropped to 1 Might with a -Might spell still cashes at 6 and still fetches a Might 7 body. The Hook is the pool's way of collecting full value from a body the opponent has spent a card ruining, which no other Order card does.",
+      "WHY GALIO AND NOT A BIGGER BODY. Measured over data/cards.json on 2026-09-12, the pool prints exactly FOUR units of Might 6 or more at 4 Energy or less, and all four are mono-Order: OGN-208 Cruel Patron (E4, M6), UNL-166 Stalking Wolf (E4 + 1 Power, M6), UNL-171 Galio, Indefatigable (E3 + 1 Power, M6) and VEN-129 Sacred Protector (E4 + 1 Power, M6). Galio is the cheapest, and he is the only one whose combat value is purely defensive — 'I don't deal combat damage' — so he is the one whose death costs the least. His [Tank] makes every other body of yours an invalid damage assignment until he has taken lethal (815.1.c.2) and his [Deflect] taxes the opponent a rainbow for each time they choose him (809.1.c), so he is hard for them to remove and reliably there when you want to eat him.",
+      "WHAT A CEILING OF 7 ACTUALLY BUYS, WITH THE MEMBERS NAMED. 'Play it, ignoring its cost' is Energy AND Power. The mono-Order units of printed Might 7 or more are OGN-231 Commander Ledros (E6 + 4 Power, M8), SFD-174 Trove Golem (E8 + 2 Power, M9), UNL-170 Atakhan (E10 + 3 Power, M7), UNL-179 Rift Herald (E8 + 1 Power, M7) and VEN-138 Shen, Leader of the Kinkou Order (E6 + 2 Power, M7) — measured over data/cards.json on 2026-09-12. A ceiling of 7 reaches the last three and NOT Ledros or the Golem, so the ladder does not run away: 3 Energy + 1 Power of body buys a 10 Energy + 3 Power body and stops there.",
+      "IT IS A FIVE-CARD LOOK, NOT A TUTOR, AND THAT IS THE HONEST LIMIT. The Hook looks at the top five and recycles the ones it does not take to the bottom of the Main Deck (417.1), so the deck cycles rather than depletes and a turn where none of the five is a big enough unit simply buys nothing. 432.1.c keeps it safe with almost nothing left: 'that player looks at or Reveals as many as possible, but does not Burn Out, then proceeds with the rest of the instruction.'",
+      "ONE ACTIVATION A TURN, AND THE BODY ARRIVES ASLEEP. The Hook's cost includes its own exhaust and 315.1.b readies it only at your Awakening, so this is one free unit per turn and no readying effect in the pool changes that usefully. 143.4 makes the fetched unit enter exhausted, so it defends and holds from the next Awakening rather than attacking the turn it lands.",
+      "THE VICTIM MAY BE A TOKEN, AND USUALLY SHOULD NOT BE. The kill is effect text after the colon rather than a cost, so 203.3, 417.3 and 185 never bite and 185.2.d makes a token unit a legal victim (429.1). But a 1 Might Recruit sets the ceiling at 2, and 711 gives a token no more than its printed Might either — see baited-hook-sprite-queen-free-unit, which is that line done properly with a 3 Might Sprite for a ceiling of 4.",
+      "THE RULES PRINT THIS CARD`S OWN COUNTERPLAY AND NO BAITED HOOK ENTRY MENTIONED IT (upgrade 2026-09-12, #187 batch 6). 359.3.e.12 - *\"If the spell checks information about a target that is no longer legal or a card or permanent whose location, zone, or status has changed such that that information is no longer available, that check returns `null` and all instructions based on it are Ignored\"* - and its worked example quotes `OGN-242 Baited Hook` in full, ending that its controller *\"looks at the top 5 cards of their Main Deck, but can`t choose any unit from among them.\"* So an opponent who returns the friendly victim to hand IN RESPONSE makes the whole payload evaporate: the unit cannot be killed, its Might is null, and the Energy, the rainbow and the exhaust are already spent. 359.3.e.4 is the general form (*\"it is no longer a legal target, because it`s not treated as the same object\"*) and 359.3.e.13 is the limit that keeps the card working normally - a spell that moves something as its OWN cost or effect may look back, so only an OUTSIDE zone change nulls the check. **The bodies a Hook ladder starts on are small, which is exactly the range the pool`s two cheapest bounces cover** (`SFD-138 Windsinger` at zero Energy from face down, `OGN-169 Gust` at one) - see `windsinger-gust-bounce-as-a-counterspell`."
+    ]
+  },
+  "steps": [
+    "Play Baited Hook (3 Energy) and Galio, Indefatigable (3 Energy + 1 Order Power). The Hook is gear and enters ready (149.1; 359.2.d); Galio enters exhausted and walls.",
+    "Let Galio do his defensive job for as long as he is useful: 815.1.c.2 makes him the only legal damage assignment among your bodies until he has taken lethal, and 809.1.c charges the opponent a rainbow every time they choose him with a spell or ability.",
+    "When the fetch is worth more than the wall, pay 1 Energy + 1 Order Power and exhaust the Hook, killing Galio.",
+    "Read the ceiling off the CORPSE: he is in the trash, so 711 evaluates him at his printed 6 whatever his Might was on the board, and the Hook may take a unit of Might up to 7.",
+    "Look at the top five. Banish one Might 7 or smaller unit from among them and play it ignoring its cost — Energy and Power — and recycle the other four to the bottom (417.1).",
+    "Next Awakening readies the Hook (315.1.b). Repeat with whatever body is next cheapest to spend."
+  ],
+  "terminatesIn": "engine — one free unit of up to printed Might 7 per turn for 1 Energy + 1 Order Power, bounded by what the top five cards happen to hold; nothing here scores",
+  "netPerIteration": "+1 free body of up to printed Might 7, -1 body, -1 Energy, -1 Order Power, and four cards cycled to the bottom of the Main Deck",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-12 (docs/phase0/walks/2026-09-07-uncited-subrules-500-899.md, section 34), issue #191",
+      "kind": "manual-walk",
+      "date": "2026-09-12"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 710, 711 and 705",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Units on the board are evaluated according to their current Might. … Units in Non-Board Zones are evaluated according to their printed Might. … Example: A unit in the trash is Mighty if its printed Might is 5 or greater. It doesn't matter if there were effects raising or lowering its might while it was on the board. … If a Unit leaves play, remove all Buffs from it."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 703, 432.1.c, 815.1.c.2, 809.1.c and 143.4",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Each Buff individually contributes +1 Might to a Unit. … If an instruction directs a player to look at or reveal cards in excess to the number of cards in a player’s Main Deck, that player looks at or Reveals as many as possible, but does not Burn Out, then proceeds with the rest of the instruction. … If more than one unit with Tank is present with the same controller in Combat, damage may be assigned to any of them. Units without Tank are invalid assignments until all units with Tank have lethal damage assigned to them. … It is functionally short for \"Spells and abilities an opponent controls that target [me/this] cost an amount of Power equal to [Deflect Value] more to play as an additional cost for each time they choose [me/this].\" … Units enter the Board exhausted."
+    },
+    {
+      "title": "Card text, data/corpus_flat.txt (built from Riot's gallery content API by scripts/build-cards.mjs)",
+      "kind": "riot",
+      "date": "2026-09-12",
+      "quote": "OGN-242 | Baited Hook | Gear | Order | E3 | :rb_energy_1::rb_rune_order:, :rb_exhaust:: Kill a friendly unit. Look at the top 5 cards of your Main Deck. You may banish a unit from among them that has Might up to 1 more than the killed unit and play it, ignoring its cost. Then recycle the rest. … UNL-171 | Galio, Indefatigable | Unit | Order | E3 P1 M6 | [Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.) [Tank] (I must be assigned combat damage first.) I don't deal combat damage."
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-12 by rc-walk-blocks (issue #191, uncited Core Rules sub-rules 500-829). 711 was cited by NOTHING in this project before this entry and is the paragraph that decides every 'Might of the killed unit' clause in the pool; 705 and 710 were ALREADY cited (lee-sin-buff-bank quotes 705 verbatim, renekton-dominus-double-conquer and convergent-mutation-might-transfer use 710 for current Might), so what was missing was precisely the non-board half of the split. A first draft of this entry claimed all three were uncited; that was typed rather than measured and was corrected before the batch was reported, after a bare-three-digit probe over data/combos.json returned 25 hits for 705 and 32 for 710 (one of the 32 a false positive on a YouTube '&t=710' timestamp). THIS ENTRY CARRIES A CORRECTION TO A SHIPPED ONE: vanguard-helm-baited-hook-buff-ladder's headline claim — that a buffed corpse raises the Hook's ceiling by TWO so the ladder climbs two Might a turn — is false on 705 and again on 711; the corpse has no buff and is read at its printed Might, so that ladder climbs by exactly one and OGN-228 Vanguard Helm contributes nothing to it. The same sentence is in CLAUDE.md and was reported to rc-manager5 with this batch. Card texts verified verbatim against data/corpus_flat.txt on 2026-09-12. Ban check: neither OGN-242 nor UNL-171 appears in data/legality.json, whose only restricted row is the Wuju Bladesman starter legend; neither is a Signature card. Both mono-Order, checked against data/cards.json. Coverage checked with .scratch/have.mjs before writing: no entry uses this card set or a subset of it. Cross-references: baited-hook-sprite-queen-free-unit (the same Hook on a 3 Might Sprite, ceiling 4) and vanguard-helm-baited-hook-buff-ladder (the pairing this entry corrects). Trap check: no attack; no [Temporary]; no [Repeat]; no recall; the four unbanished cards go to the bottom of the Main Deck (417.1) rather than the trash, so no trash payoff is fed. Depends on no unruled reading."
+}

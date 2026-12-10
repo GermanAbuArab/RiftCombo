@@ -1,0 +1,78 @@
+{
+  "id": "spectral-matron-vanguard-captain",
+  "name": "The Matron reanimates the Vanguard Captain, whose [Legion] pays two more Recruits on the way back",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-226",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Order unit, E4 P2 M4. 'When you play me, you may play a unit costing no more than 3 Energy and no more than 1 rainbow Power from your trash, ignoring its cost.' Two bars, and the Captain fits both to the digit."
+    },
+    {
+      "card": "OGN-218",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "TRASH",
+      "note": "Order unit, E3 P1 M3. '[Legion] — When you play me, play two 1 Might Recruit unit tokens here. (Get the effect if you've played another card this turn.)' E3 P1 is exactly the Matron's ceiling, and [Legion] is already satisfied because the Matron IS the other card."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "token-body-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are Order, so any legend with Order works; the source builds it under a Viktor legend."
+    ],
+    "notable": [
+      "THE CAPTAIN FITS THE MATRON'S TWO BARS EXACTLY: 'no more than 3 Energy and no more than 1 rainbow Power' against E3 P1. One point more on either axis and he is not a legal choice.",
+      "[Legion] IS ALREADY PAID BY THE MATRON HERSELF. '(Get the effect if you've played another card this turn.)' - playing the Matron is that other card, and the Captain is played by her trigger afterwards, so the condition is fulfilled without spending anything extra. That is the part that makes it a combo instead of two cards.",
+      "FOUR BODIES FOR 4 ENERGY AND 2 POWER: the Matron, the Captain, and two Recruits. The Captain's cost is waived entirely - the Matron says 'ignoring its cost', not 'ignoring its Energy cost'.",
+      "THE RECRUITS ARRIVE 'HERE', which 359.3.f.2 reads at execution - so they appear wherever the Captain is played to, and the Matron plays him from the trash rather than specifying a location, so 355.2.a applies: your base, or a battlefield you control.",
+      "IT NEEDS THE CAPTAIN DEAD FIRST, which is what the source means by 'if it's dead' - a 3 Might body that has already traded is the natural setup, and the Captain's own [Legion] Recruits are what usually makes that trade happen.",
+      "All four bodies enter exhausted (143.4)."
+    ]
+  },
+  "steps": [
+    "Vanguard Captain in the trash - he has usually already been played once and died.",
+    "Play Spectral Matron (4 Energy + 2 Power). That is a card played this turn.",
+    "Her trigger: choose the Captain in your trash (E3, P1 - inside both bars) and play him ignoring his cost.",
+    "His [Legion] condition is met, because the Matron was another card played this turn: play two 1 Might Recruit tokens where he landed.",
+    "Four bodies on the board for one card's worth of Energy."
+  ],
+  "netPerIteration": "+4 bodies for 4 Energy and 2 Power, of which two are free tokens",
+  "terminatesIn": "one reanimation per Spectral Matron; three copies, three firings",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Riftlab, \"Learn VIKTOR in Riftbound | Full Deck Guide & Combos\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=1BE_ZY4wAQ4&t=354",
+      "date": "2025-10-07",
+      "quote": "[5:54] Vanguard Captain Legion, when you play me, play two one might recruit tokens. Spectral matron. When you play me, play a unit costing no more than three energy and one power from your trash. This combos amazingly with Vanguard Captain if it's dead.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. Both OGN-226 Spectral Matron and OGN-218 Vanguard Captain appeared in NO entry before this. The two things the walk checked and the source does not state are the exact fit against both of the Matron's bars, and that [Legion] is self-satisfying here because the Matron herself is the 'another card played this turn' - without that the reanimated Captain would be a bare 3 Might body. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token is recycled (185); no recall; 359.3.f.2 governs the 'here' the Recruits arrive at. Depends on no unruled reading."
+}

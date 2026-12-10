@@ -1,0 +1,63 @@
+{
+  "id": "svellsongur-yasuo-remorseful-sweep",
+  "name": "Yasuo, Remorseful × three Svellsongur — four separate 6-damage attack triggers",
+  "class": "ENGINE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "OGN-076",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E6 P2 M6. 'When I attack, deal damage equal to my Might to an enemy unit here.' Riot's own worked example at 359.3.f.2."
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm gear, E3 P1, M+0, [Equip] 1 Energy + 1 Calm Power. Three on Yasuo give 3 + 1 = 4 instances (R36 = B, #706)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "MONO-CALM. Yasuo, Remorseful and Svellsongur are both Calm, so every legend with Calm in its pair can run this — Calm/Body, Calm/Chaos, Calm/Mind, Calm/Order and Fury/Calm. That is the widest identity of any Svellsongur line in the catalogue."
+    ],
+    "notable": [
+      "FOUR INSTANCES, FOUR SEPARATE CHOICES. Each copy reads 'an enemy unit here' independently, so the 24 damage is not one lump: it is four instructions of 6, aimed one at a time, and 143.2.b only needs the damage to reach a unit's Might for it to die. A garrison of four 6-Might defenders is gone before combat damage is ever assigned.",
+      "The Might is read AT EXECUTION, and Riot says so with this exact card. 359.3.f.2: 'Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect', and the worked example is a player moving Yasuo, Remorseful to an occupied enemy battlefield and the opponent answering the attack trigger with Fight or Flight. So the four instances all read whatever Yasuo's Might is at the moment each resolves — and Svellsongur's Might Bonus is +0 (137.3), so the number stays 6 unless something else moves it.",
+      "IT NEEDS A REAL COMBAT. An attack trigger fires when a unit gains the Attacker designation (383.4.e), and entering an EMPTY enemy battlefield gives no such designation (807.1.d, 463): there is no Attacker without a garrison to contest. This engine is worth nothing against an opponent who keeps no bodies on their battlefield, and that is not a hypothetical — it is the same trap the catalogue records for Assault and every 'When I attack' line.",
+      "Once per combat, and 383.4.e.2.a checks any extra condition only at the instant of the Attacker designation. Yasuo has no extra condition, so all four fire; but a second attack in the same turn needs a second combat, and a Standard Move costs his exhaust (144.2). Realistically this is one 24-damage volley per turn.",
+      "This is a DEAL, not combat damage. 713 scopes Bonus Damage to Deal actions and 418.6.c makes combat damage come from the units themselves, so none of the 24 counts toward the 'excess damage' thresholds of OGN-034 Tryndamere or SFD-120 Sivir — R28 = A defines excess damage as attacking MIGHT that never got assigned, and 467.2.c.4 is what creates it. Do not compose this with that family expecting points.",
+      "Cost, counted whole: Yasuo 6 Energy + 2 Calm Power; each Svellsongur 3 Energy + 1 Calm Power to play PLUS 1 Energy + 1 Calm Power to [Equip]. 18 Energy and 8 Calm Power, all of the Power in one domain — which is the real constraint, not the Energy."
+    ]
+  },
+  "steps": [
+    "Play Yasuo, Remorseful (6 Energy + 2 Calm Power).",
+    "Attach Svellsongur A, B and C to him in any order: 2, then 3, then 4 instances of 'When I attack, deal damage equal to my Might to an enemy unit here' (435.1.c; R6 = A).",
+    "Move him to an OCCUPIED enemy battlefield. 190.3.a.1 applies Contested, and the Combat opens with him designated Attacker (466.2.c.1) — an empty battlefield would give no designation at all (807.1.d, 463).",
+    "All four attack triggers are placed at the designation (466.2.c.3). Resolve them one at a time, each choosing its own enemy unit here and dealing 6 (359.3.f.2 reads his Might on execution).",
+    "Whatever survives fights the ordinary combat. Repeat next turn, once he has readied at Awaken (315.1.b) and a garrison exists to attack."
+  ],
+  "netPerIteration": "24 damage per combat, aimed as four independent 6-damage instructions",
+  "terminatesIn": "engine — repeatable removal; it scores nothing except by clearing a garrison so the Conquer happens",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #725 - the R36 re-walk 4/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "AUTHORED 2026-09-06 from issue #160. OGN-076 was an uncatalogued partner of svellsongur-copy even though it is the card Riot uses to explain 359.3.f. Card text verbatim from data/corpus_flat.txt; 143.2.b, 359.3.f.1, 359.3.f.2, 383.4.e, 383.4.e.2.a, 435.1.c, 463, 466.2.c.1, 466.2.c.3, 478.2, 479.3.c, 481.1, 482.3, 137.3, 190.3.a.1 and 807.1.d opened in the Core Rules file. Stands on R6 = A and R28 = A (the latter only to say what this engine does NOT feed); no new reading. Trap check: the empty-battlefield trap is stated in full rather than assumed; no token; nothing recycled; no [Temporary]; no [Repeat]; no recall; the [Equip] costs and all 8 Calm Power are counted. [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on Yasuo give four instances of his attack trigger, not eight: four 6-damage instructions, 24 damage a combat, which clears a garrison of four 6-Might defenders (was eight, 48 and five). The line still works at four and the class stays ENGINE. Back to candidate rather than verified because the re-count reads the 2026-10-09 layers while the entry cannot move to that edition yet: it cites 359.3.f.2 (#717) and 190.3.a.1 (#713), whose re-reads on the 2026-10-09 text are open, so it keeps its rules pin until they close.] [2026-12-02, #713: the re-read of 190.3.a.1 found the same rule, so #713 no longer pins this entry; the other open re-reads above still hold it on the rules it was walked on.] [2026-12-02, #717: the re-read of 359.3.f.2 found the same rule, so no re-read pins this entry any longer, and the remap moved it to the 2026-10-09 rules. It stays a candidate here: going back to verified on the R36 walk is a change of its own.]"
+}

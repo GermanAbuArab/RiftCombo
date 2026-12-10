@@ -1,0 +1,99 @@
+{
+  "id": "mystic-reversal-charm-free-reaim",
+  "name": "755 ignores every cost a re-aim incurs, so a stolen spell walks past [Deflect] for free - and 753.1 is why it still cannot touch a \"can't be chosen\" body",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-080",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Calm spell, E4 P3. '[Reaction] (Play any time, even before spells and abilities resolve.) Gain control of a spell. You may make new choices for it.' In ZERO entries before this one, and the pool's only unconditional version of the effect - VEN-152 Rebuttal charges a rainbow for the same clause and is a Signature card."
+    },
+    {
+      "card": "OGN-043",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Calm spell, E1 P1. 'Move an enemy unit.' Two remakeable choices in one Energy - the unit and its destination - which is exactly the pair 752.1 allows to be remade."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both spells are mono-Calm, so 103.2.b.3 admits them under any legend with Calm among its two domains - measured over data/cards.json those include OGN-257 / OGN-304 Blind Monk (calm/body), OGN-261 / OGN-306 Radiant Dawn (calm/order), SFD-197 / SFD-247 Emperor of the Sands (calm/order), UNL-195 / UNL-233 Green Father (calm/order), VEN-139 / VEN-189 Rogue Assassin (calm/fury) and VEN-147 / VEN-193 Eye of Twilight (calm/order).",
+      "Neither is a Signature card (checked against data/cards.json), so 103.3.d.2 imposes no legend, and neither is banned or restricted in either format.",
+      "Mystic Reversal is [Reaction] and costs 4 Energy + 3 Power, which has to be live on the turn you use it: 416.3.a readies runes only in your own Awakening, so the Energy must come from runes deliberately held, while 164.2.b (no exhaust in its cost) still pays Power off already-tapped runes."
+    ],
+    "notable": [
+      "THE FINDING, AND IT IS THE OPPOSITE OF THE OBVIOUS READING. 755: 'Any costs “to play” the chain item that are incurred as a result of new choices made in this way are ignored.', with 755.1 spelling out why - 'The chain item is already played and its costs paid.' So re-aiming a spell at a [Deflect] body costs NOTHING. 809.1.c prices Deflect as an additional cost 'to play' charged for each time an opponent chooses the unit; a new choice made under 750-755 is not a play, so the tax never lands. 753.3 does not bring it back: 'Restrictions and requirements applied to a chain item will also apply to new choices made for that chain item in this way' carries over the limits on choices, the step-2 terms of 355.17, 355.17.b and 358.1, while 356.2.a.2 and 809.1.d file the Deflect tax as a Mandatory Additional Cost, the kind 755 ignores - and in this line Charm was first aimed at an untaxed unit, so no Deflect cost was ever applied to it. When this entry was first walked (2026-09-07), rules 750 through 755 were cited by no entry and no synergy rule in this project.",
+      "BUT A PROHIBITION IS NOT A TAX, AND 753.1 IS WHERE THEY SEPARATE. 753.1: 'A player may not make choices this way that would be illegal or that would lead to an illegal state, even if there are no other options.' SFD-105 Ruin Runner's \"I can't be chosen by enemy spells and abilities\" is absolute under 054.1, so re-aiming at it is an illegal choice and 753.1 forbids it outright. This is the [Deflect]-tax versus can't-be-chosen-prohibition split, met from a third direction: 755 erases the tax and leaves the prohibition standing. 753.2 adds that where no legal new choices exist, 'the instruction to make new choices is negated'; this line never reaches it while Charm's first target is still legal, because 753 lets every choice be made again as it was.",
+      "WHAT MAY BE REMADE IS A CLOSED LIST. 752.1: 'The relevant choices that can be remade for these Game Effects are locations to be played to, modes, destinations, and targets.' Charm has two of the four in one Energy. And 752.2 closes the door on the rest: 'This does not refer to any choices made “as you play this” or “as I am played,” or any choices made for Optional Additional Costs' - so a [Repeat] cost's choices, an [Empower] payment and every 'as you play this' rider are frozen. And 753 has them all remade: 'a player must choose to remake all choices made for a chain item, even if they choose to make the same choice that was previously made' - so taking Charm back re-chooses both its unit and its destination, and either may be chosen again as it was.",
+      "THE REAL PURCHASE IS ORDER, NOT COST. Mystic Reversal is [Reaction] (813.1.c.1), so the sequence is: cast Charm at a safe target, let the opponent commit their answer, then take Charm back and re-aim it knowing what they held. That converts a Main-Phase spell into one whose target is chosen after their response - and 754 keeps it honest: 'If, as a result of new choices, the chain item targets a Game Object, even if it previously targeted the same Game Object, any Targeting Effects of that Game Object will trigger as appropriate', so a Targeting Effect on the new victim still fires, and one on a target chosen again fires anew.",
+      "AND THE EVACUATION IS WHY CHARM IS THE PARTNER. 451 has spells cause Moves; pulling an opponent's last body off a battlefield they control makes 323.5 strip that Control at the next Cleanup - 'Players lose control of any controlled Battlefields without their Units occupying them if the turn is in an Open State and there is no Showdown or Combat ongoing there' - and a body of yours walking in during your Main Phase (144.4.a) then Contests it (452), opens a Showdown (323.7 / 323.11) and Conquers under 348.2.a / 348.2.a.1. The catalogue already walks that chain in charm-evacuate-conquer; what this entry adds is that the Deflect tax on the evacuation can be dodged entirely.",
+      "IT WORKS ON THEIR SPELLS TOO, AND THAT IS THE BIGGER USE. 'Gain control of a spell' names no controller, and 191.2 / 191.3 make the player who now controls it the one who plays it; 056 / 056.2 send the card to its OWNER's trash afterwards, so you do not keep it. Their removal, re-aimed at their own best body, past its Deflect, for free. It is not in uses[] because it depends on their deck, and this entry prices only the half you can build.",
+      "THE PRICE IS REAL AND THE ENTRY DOES NOT HIDE IT. 4 Energy and 3 Power to re-aim a 1 Energy spell is a bad exchange on its own; what you are buying is the timing (after their answer) and the Deflect immunity, and it is worth it only against a garrison that is actually taxed. Three copies each (103.3.b)."
+    ]
+  },
+  "steps": [
+    "Hold OGN-080 Mystic Reversal (4 Energy + 3 Power) at [Reaction] speed; 164.2.b pays the Power off runes already tapped for Energy, but the 4 Energy needs runes held ready through your own turn (416.3.a).",
+    "Play OGN-043 Charm (1 Energy + 1 Power) choosing an enemy unit that carries no [Deflect] - a cheap, untaxed choice - and a destination.",
+    "Let the opponent respond. Whatever they commit is now known.",
+    "Play Mystic Reversal in reaction: gain control of your own Charm and make new choices for it (750, 753 - every choice is remade, and each may be made the same as before).",
+    "Re-aim it at the [Deflect] body you actually wanted. 755 ignores the extra rainbow 809.1.c would have charged, because the spell 'is already played and its costs paid' (755.1); 753.3 carries Charm's limits on choices over to the re-aim, not that cost (356.2.a.2). 754 still fires any Targeting Effect on the new victim.",
+    "Choose the new destination too - 753 remakes it with the target, and 752.1 allows destinations as well as targets - sending the opponent's last body on a battlefield they control to their base.",
+    "At the next Cleanup 323.5 strips their Control. Walk a body in during your Main Phase (144.4.a), Contested applies (452), a Showdown opens (323.7 / 323.11) and 348.2.a / 348.2.a.1 give you the Conquer.",
+    "Never re-aim at a body printing \"can't be chosen\": 753.1 makes that an illegal new choice even when there is no other option."
+  ],
+  "netPerIteration": "one evacuation re-aimed after the opponent's answer, with the [Deflect] tax on the new target reduced to zero",
+  "terminatesIn": "engine only - the Conquer it enables is capped by 472 at one Score per battlefield per turn and by 487.4 at two battlefields in a Duel; three copies of each spell (103.3.b) and nothing here loops",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 755",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Any costs “to play” the chain item that are incurred as a result of new choices made in this way are ignored."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 752.1",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "The relevant choices that can be remade for these Game Effects are locations to be played to, modes, destinations, and targets."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 753.1",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "A player may not make choices this way that would be illegal or that would lead to an illegal state, even if there are no other options."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 753",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "When making new choices in this way, a player must choose to remake all choices made for a chain item, even if they choose to make the same choice that was previously made."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 753.3",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Restrictions and requirements applied to a chain item will also apply to new choices made for that chain item in this way."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-12-02 (docs/phase0/walks/2026-12-02-mystic-reversal-10-09.md)",
+      "kind": "manual-walk",
+      "date": "2026-12-02"
+    }
+  ],
+  "notes": "RE-WALKED 2026-12-02 on the 2026-10-09 rules (issue #839, docs/phase0/walks/2026-12-02-mystic-reversal-10-09.md), and every number here is the 2026-10-09 one. 2026-10-09 deletes the 2026-07-16 rule that a re-aim had to change at least one of its choices, and reverses 753: every choice is remade, and each may be made as before. The line never needed the old rule; 755 still ignores the [Deflect] tax, and 753.3 carries over limits on choices, not costs (356.2.a.2). The steal step was walked against 190.3.a.2 (#796): a spell changing controller is neither a unit nor at a battlefield, so it applies no Contested status. HAND-WALKED 2026-09-07 (issue #187, uncited-rules-blocks slice: 750-755 Making New Choices). Rules 750 through 755 were cited by no entry and no synergy rule in this project then, and OGN-080 Mystic Reversal was in ZERO entries. The pool has exactly TWO cards with the 'make new choices' clause, swept on the corpus: OGN-080 Mystic Reversal (Calm, unconditional) and VEN-152 Rebuttal (Mind/Chaos, Signature, tagged Mel, charges a rainbow for the same clause). Card text verbatim from data/corpus_flat.txt. Citations opened then, in 2026-10-09 numbers, the deleted rule left out: 054.1, 056, 056.2, 103.2.b.3, 103.3.b, 103.3.d.2, 144.4.a, 164.2.b, 191.2, 191.3, 323.5, 323.7, 323.11, 348.2.a, 348.2.a.1, 416.3.a, 451, 452, 472, 487.4, 752.1, 752.2, 753.1, 754, 755, 755.1, 809.1.c, 813.1.c.1. Opened on the re-walk: 190.3.a.1, 190.3.a.2, 190.3.b.1, 344.2, 355, 355.17, 355.17.b, 356, 356.2.a.1, 356.2.a.2, 358.1, 359.3, 383.4.b, 487, 753, 753.2, 753.3, 809.1.d. REPORT TO THE MANAGER: 755 is the third and cleanest place the [Deflect]-is-a-TAX versus can't-be-chosen-is-a-PROHIBITION split shows up - a re-aim ignores every cost it incurs (755) but is still barred from an illegal choice (753.1). And 752.2 freezes 'as you play this' choices and Optional Additional Costs, so a [Repeat] or an [Empower] payment can never be remade. Distinct from charm-evacuate-conquer and charm-nasus-evacuation-conquer, neither of which uses Mystic Reversal or cites 750-755. Trap check: on 2026-07-16 a re-aim had to change a choice, a rule 2026-10-09 deleted (above); the Energy must be banked because 416.3.a refunds exhausts only at your own Awaken; the entry states plainly that 4 Energy + 3 Power to re-aim a 1 Energy spell buys timing and Deflect immunity, not value; no unruled reading."
+}

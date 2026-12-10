@@ -1,0 +1,66 @@
+{
+  "id": "not-so-fast-allay-deflect-tax-denial",
+  "name": "426.1.c does not refund the [Deflect] tax — Allay makes every removal pay it and Not So Fast is the only card in Calm or Mind that also counters an ABILITY",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-045",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Calm spell, E2 P1. '[Reaction] Counter an enemy spell or ability that chooses a friendly unit or gear.' Swept: one of only two cards in the pool that counter an ABILITY, and the only one inside a Calm/Mind identity. In no entry before this."
+    },
+    {
+      "card": "UNL-041",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E3 M3. '[Deflect] … While I'm at a battlefield, your other units here have [Deflect].' Board-wide at its battlefield, which is what makes the tax certain rather than occasional. In no entry before this."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "tempo-denial"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Any Calm legend: both cards are mono-Calm (103.2.b.1) and neither is a Signature card, so 103.3.d.2 forces nothing.",
+      "Neither card is banned or restricted in either format.",
+      "Allay has to be AT the battlefield you are protecting — her grant reads 'While I'm at a battlefield, your other units here'. She never covers your base."
+    ],
+    "notable": [
+      "THE TWO PARAGRAPHS THAT MAKE THIS A PAIR RATHER THAN TWO CARDS. 809.1.c: [Deflect] 'is functionally short for \"Spells and abilities an opponent controls that target [me/this] cost an amount of Power equal to [Deflect Value] more to play as an additional cost for each time they choose [me/this]\"' — an additional cost, paid up front, as the card is played. 426.1.c: 'Countering does not refund any costs paid to play a card, activate an ability, or trigger an ability', and 426.1.c.1: 'This includes additional costs.' So the opponent pays a rainbow more for the privilege of aiming at your garrison, and then loses the card anyway. The tax is not a deterrent you hope works; it is a price they have already paid when the counter lands.",
+      "AND 426.1.b TAKES THE REST. 'A card that is Countered is not considered to have been played for abilities that trigger on cards being played.' So a countered spell also fails to feed their own 'when you play a spell' payoffs — the whole card does nothing (426.1.a) and goes to the trash (426.1.a.1).",
+      "NOT SO FAST REACHES AN ABILITY, WHICH ALMOST NOTHING DOES. Swept over the whole corpus for `counter (a|an|enemy|target)`: nine counters exist, and exactly two of them say 'or ability' — SFD-045 Not So Fast and UNL-106 Repulse, which is mono-Body and out of this identity. Every other counter in the pool answers a SPELL only, which means an activated or triggered ability aimed at your board is otherwise unanswerable in Calm or Mind.",
+      "THE LIMIT IS THE SAME CLAUSE ON BOTH CARDS, AND IT IS A REAL HOLE. Not So Fast answers what 'Chooses a friendly unit or gear'; [Deflect] taxes what CHOOSES the Deflecting object. 355.10.d: an object 'programmatically selected based on its characteristics rather than chosen' is not targeted, and its own example is 'Kill all units at battlefields'. So a sweeper — OGN-133 Flurry of Blades for 1 Energy, OGN-123 Unchecked Power, a mass damage spell — pays no tax AND cannot be countered by this card. The pair answers aimed removal and nothing else. Say it out loud rather than discovering it in a game.",
+      "ARITHMETIC WITH THE QUANTITIES DECLARED. Allay is 3 Energy for a Might 3 body that gives every other unit at her battlefield [Deflect]; each enemy spell or ability that chooses one of them costs one rainbow Power more (809.1.c.1: that Power may be of any Domain, so the tax is not a colour screw). Not So Fast is 2 Energy + 1 Calm Power at Reaction speed (813.1.c.1). Three copies (103.3.b) is three answers, each of which also burns a rainbow of theirs.",
+      "SHE DOES NOT PROTECT HERSELF TWICE. Allay's grant is for 'your OTHER units here'; her own [Deflect] is printed separately, so it is one instance, not two. 814.2's summing rule is for [Shield] and has no counterpart for Deflect — a second grant of [Deflect] on the same body does nothing."
+    ]
+  },
+  "steps": [
+    "Play Allay, Eager Admirer (3 Energy) to the battlefield you intend to hold, and garrison it.",
+    "Every unit you control there now has [Deflect]; an opponent's spell or ability that chooses one of them costs a rainbow Power more as an additional cost (809.1.c).",
+    "Hold Not So Fast (2 Energy + 1 Calm Power).",
+    "When they pay the tax and aim a spell — or an activated or triggered ability, which is the half only this card reaches — play Not So Fast at Reaction speed (813.1.c.1) and counter it.",
+    "426.1.a clears it from the chain doing nothing, 426.1.a.1 puts it in their trash, 426.1.b denies their play triggers, and 426.1.c keeps the rainbow they paid.",
+    "Repeat with the remaining copies; three by 103.3.b. Against a sweeper that chooses nothing (355.10.d) neither half of this does anything, so keep a different answer for that."
+  ],
+  "netPerIteration": "one aimed spell or ability answered for 2 Energy + 1 Calm Power, with a rainbow of theirs already spent and unrefunded",
+  "terminatesIn": "engine only — three Not So Fasts a game, each consumed, and the tax lasts as long as Allay stands there; nothing here scores and neither half touches a sweeper",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-calm-mind-order.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #174, the Calm/Mind lane). SFD-045 Not So Fast and UNL-041 Allay, Eager Admirer were both in NO entry before this. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.1, 103.3.b, 103.3.d.2, 355.10.d, 426.1.a, 426.1.a.1, 426.1.b, 426.1.c, 426.1.c.1, 809.1.c, 809.1.c.1, 813.1.c.1, 814.2. Uniqueness swept, not assumed: `grep -inE \"counter (a|an|enemy|target)\"` returns nine counters, of which exactly two say 'or ability' — SFD-045 and UNL-106 Repulse (mono-Body, out of identity). Ban check: neither card is banned or restricted. Trap check: the hole is named in its own notable — 355.10.d means a sweeper chooses nothing, so it pays no Deflect tax and cannot be countered by this card; Allay does not double her own Deflect and there is no summing rule for it as there is for Shield (814.2); her grant never covers your base; no unruled reading."
+}

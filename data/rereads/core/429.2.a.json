@@ -1,0 +1,8 @@
+{
+  "why": "Deleted. 430.2.a keeps its first sentence word for word, and its second, which pauses any ongoing Task or FEPR step (Finalize among them) while an Add ability is finalized and resolving, is \"will resolve before any other outstanding items on the chain are finalized\". `was` keeps on 07-16 an entry that prints that clause next to the number (#653).",
+  "to": "430.2.a",
+  "from": "9feee30e35744870",
+  "as": "249531eace34e7a0",
+  "by": "#653",
+  "was": "before any other outstanding"
+}
