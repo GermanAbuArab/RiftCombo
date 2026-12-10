@@ -22,7 +22,9 @@ export const combos = loadCatalogue() as unknown as { combos: Entry[] };
  * per number the entry cites after it, [book, occurrences, hash of the 07-16 text it meant], and per
  * paragraph new in 10-09 it is declared to cite (`added`, CITE_NEW, #804), [book, hash of its 10-09 text].
  */
-export type Ledger = { from: string; to: string; entries: Record<string, { moved: string[]; refs: Record<string, [string, number, string]>; added?: Record<string, [string, string]> }> };
+type LedgerRow = { moved: string[]; refs: Record<string, [string, number, string]>; added?: Record<string, [string, string]> };
+/** `synergies`: the same rows for the data/synergies.json rules the remap moved, by rule id (#847). */
+export type Ledger = { from: string; to: string; entries: Record<string, LedgerRow>; synergies: Record<string, LedgerRow> };
 export const ledger = readLedger() as Ledger;
 
 /**

@@ -2,7 +2,7 @@
 // and by the readers that need its verdicts without writing anything (#807): `pinnedEntries()` for the
 // tests that used to read the pinned list out of the remap record, and scripts/citers.mjs. The rules
 // and reasons are in scripts/remap-rules.mjs's header.
-import { citations, fates, hash, legs, parseText, EDITIONS, BOOKS, REF, REREAD, HELD_ON_OLD, CITE_NEW } from "../rules-editions.mjs";
+import { citations, fates, hash, legs, parseText, synergyWho, EDITIONS, BOOKS, REF, REREAD, HELD_ON_OLD, CITE_NEW } from "../rules-editions.mjs";
 import { loadCombos } from "./combos.mjs";
 import fs from "node:fs";
 
@@ -65,7 +65,7 @@ function target(book, id, who) {
 
 const LABEL = /\b(Core|CR|Tournament|TR)\b/g;
 /** The book a token names: the last book label earlier in its sentence, else its source's title, else the one book that has it. */
-function bookOf(c, entry) {
+function bookOf(c, entry, who) {
   const inB = BOOKS.filter((b) => oldText[b].has(c.tok));
   const start = Math.max(0, ...[". ", "; ", "\n"].map((d) => c.str.lastIndexOf(d, c.at) + 1));
   const labels = [...c.str.slice(start, c.at).matchAll(LABEL)].map((m) => (/^(Core|CR)$/.test(m[1]) ? "core" : "tournament"));
@@ -81,7 +81,7 @@ function bookOf(c, entry) {
   // within 300 characters and the other 9 sit in entries that name the Tournament Rules elsewhere. An
   // entry that never names them cites the Core Rules.
   if (!/Tournament|\bTR\b/.test(JSON.stringify(entry))) return { book: "core" };
-  const [a, b] = [target("core", c.tok, entry.id), target("tournament", c.tok, entry.id)];
+  const [a, b] = [target("core", c.tok, who), target("tournament", c.tok, who)];
   if (a.to !== undefined && a.to === b.to) return { book: "core", guessed: true };
   return { book: "core", pin: `${c.tok} is in both books, its sentence names neither, and the two readings move differently` };
 }
@@ -131,11 +131,16 @@ const brought = (s, t) => {
   return [...n].filter(([, k]) => k > 0);
 };
 
-export function plan(entry) {
+/**
+ * What the remap decides for one catalogue entry or one synergy rule (#847). `who` is the id the
+ * per-id lists (REREAD `ids`, CITE_NEW `ids`, HELD_ON_OLD) name it by: an entry's id, or
+ * `synergyWho(id)` for a synergy rule.
+ */
+export function plan(entry, who = entry.id) {
   const pins = new Set();
-  if (OLD_NUMBERING.has(entry.id)) pins.add("quotes a commenter citing an older numbering verbatim");
-  if (ISSUE_QUOTES.has(entry.id)) pins.add("quotes an issue's words with a 07-16 number that would change");
-  if (HELD_ON_OLD[entry.id]) pins.add(HELD_ON_OLD[entry.id]);
+  if (OLD_NUMBERING.has(who)) pins.add("quotes a commenter citing an older numbering verbatim");
+  if (ISSUE_QUOTES.has(who)) pins.add("quotes an issue's words with a 07-16 number that would change");
+  if (HELD_ON_OLD[who]) pins.add(HELD_ON_OLD[who]);
   const edits = []; // { path, at, len, from, to, put? (what is printed, when not `to`) }
   const ledger = new Map(); // new number -> [book, count, hash]
   const moved = new Set();
@@ -149,10 +154,10 @@ export function plan(entry) {
       // reworded in 10-09, and moving an entry that cites 190.x would claim otherwise. Wildcards name
       // Core blocks; one that is also a Tournament section in an entry that names the Tournament
       // Rules cannot say which.
-      const sec = target("core", c.tok, entry.id);
+      const sec = target("core", c.tok, who);
       const block = [...oldText.core.keys()].filter((id) => id === c.tok || id.startsWith(c.tok + "."));
       for (const id of block) cites.add(`core ${id}`);
-      const bad = block.filter((id) => target("core", id, entry.id).pin);
+      const bad = block.filter((id) => target("core", id, who).pin);
       if (oldText.tournament.has(c.tok) && /Tournament|\bTR\b/.test(JSON.stringify(entry))) pins.add(`${c.tok}.x names a block in both books`);
       if (bad.length) pins.add(`${c.tok}.x: core ${bad[0]} ${F.core.get(bad[0])?.fate ?? "is not a paragraph"} in ${TO}`);
       else if (sec.pin) pins.add(`${c.tok}.x: ${sec.pin}`);
@@ -161,15 +166,15 @@ export function plan(entry) {
     }
     // A paragraph new in 10-09 the entry is declared to cite ahead of its move (CITE_NEW, #816) is no
     // 07-16 citation: its ledger row gets it as `added` when the entry moves.
-    if (c.kind === "ref" && BOOKS.some((b) => CITE_NEW[b][c.tok]?.ids.includes(entry.id))) continue;
-    ({ book, guessed, pin } = bookOf(c, entry));
+    if (c.kind === "ref" && BOOKS.some((b) => CITE_NEW[b][c.tok]?.ids.includes(who))) continue;
+    ({ book, guessed, pin } = bookOf(c, entry, who));
     if (pin) pins.add(pin);
     if (!book) {
       if (c.kind === "ref") pins.add(`${c.tok} resolves in neither ${FROM} book`);
       continue;
     }
     cites.add(`${book} ${c.tok}`);
-    const t = target(book, c.tok, entry.id);
+    const t = target(book, c.tok, who);
     if (t.pin) {
       pins.add(t.pin);
       continue;
@@ -181,7 +186,7 @@ export function plan(entry) {
       if (c.sib) {
         // A shorthand member prints only its last segment, so it can follow only to a number under the
         // prefix its head moves to: 434.1.f/g/h becomes 435.1.f/g/i.
-        const head = target(book, c.sib.head, entry.id).to;
+        const head = target(book, c.sib.head, who).to;
         const under = (n) => n.replace(/\.[^.]+$/, "");
         if (head === undefined || under(to) !== under(head)) {
           pins.add(`${c.tok}, in the shorthand after ${c.sib.head}, moves to ${to} and leaves it`);
@@ -306,3 +311,14 @@ export function remapRows(db = loadCombos()) {
 
 /** The entries the remap keeps on 2026-07-16, each with its reasons: `{ id, status, pins }`. */
 export const pinnedEntries = (db = loadCombos()) => remapRows(db).filter((r) => r.pins.length).map(({ id, status, pins }) => ({ id, status, pins }));
+
+export { synergyWho };
+export const SYNERGIES = "data/synergies.json";
+export const readSynergies = () => JSON.parse(fs.readFileSync(new URL(`../../${SYNERGIES}`, import.meta.url), "utf8"));
+
+/** The synergy rules still on 2026-07-16 with what the remap decides for each: `{ id, pins, cites }`. */
+export const synergyRows = (file = readSynergies()) =>
+  file.synergies.filter((s) => s.rulesVersion === FROM).map((s) => {
+    const { pins, cites } = plan(s, synergyWho(s.id));
+    return { id: s.id, pins, cites };
+  });

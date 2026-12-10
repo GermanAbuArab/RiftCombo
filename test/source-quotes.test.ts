@@ -200,19 +200,19 @@ for (const e of combos)
  * produce a test nobody could keep green. Rule-led spans have no such excuse: measured at 215 rules,
  * 46 are in scope and all 46 are verbatim.
  */
-type Syn = { id: string; why?: string };
-const synergyFile = JSON.parse(readFileSync(new URL("data/synergies.json", root), "utf8")) as { rulesVersion: string; synergies: Syn[] };
-const synergies = synergyFile.synergies;
+// Each rule is read in its own edition (#847), the one its rule numbers name.
+type Syn = { id: string; why?: string; rulesVersion: string };
+const synergies = (JSON.parse(readFileSync(new URL("data/synergies.json", root), "utf8")) as { synergies: Syn[] }).synergies;
 
 /** `702.2.a — "..."`, `(422.1, "...")`: a rule number with only punctuation between it and the quote. */
 const RULE_LED = /\d{3}(?:\.[0-9a-z]+)*[^0-9a-z]*$/;
-const synChecks: { id: string; text: string }[] = [];
+const synChecks: { id: string; text: string; edition: string }[] = [];
 for (const r of synergies) {
   const why = r.why ?? "";
   for (const span of new Set(quotedSpans(why))) {
     if (span.length < MIN || !/\s/.test(span)) continue;
     if (!RULE_LED.test(why.slice(Math.max(0, why.indexOf(span) - 40), why.indexOf(span)))) continue;
-    synChecks.push({ id: r.id, text: span });
+    synChecks.push({ id: r.id, text: span, edition: r.rulesVersion });
   }
 }
 
@@ -225,7 +225,7 @@ describe("every synergy quotation attributed to a rule appears in the rulebooks"
   });
 
   it("resolves every rule-led passage", () => {
-    const unresolved = synChecks.filter((c) => !appearsIn(c.text, ["core", "tournament"], synergyFile.rulesVersion));
+    const unresolved = synChecks.filter((c) => !appearsIn(c.text, ["core", "tournament"], c.edition));
     expect(
       unresolved.map((c) => `${c.id}: ${JSON.stringify(c.text.slice(0, 120))}`),
       "synergy quotations that do not appear in the rulebooks they cite",

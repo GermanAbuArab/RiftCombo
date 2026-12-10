@@ -41,7 +41,7 @@ for (const s of selected) {
     `${s.partner.tags ? ` · tags ${s.partner.tags.join(",")}` : ""}` +
     `${s.partner.types ? ` · types ${s.partner.types.join(",")}` : ""}${s.partner.minMightBonus !== undefined ? ` · Might bonus >= ${s.partner.minMightBonus}` : ""}` +
     `${s.partner.minEnergy !== undefined ? ` · printed Energy >= ${s.partner.minEnergy}` : ""}${s.partner.minPower !== undefined ? ` · printed Power >= ${s.partner.minPower}` : ""}`);
-  console.log(`  basis     rules ${s.basis.rules.join(", ")}${s.basis.readings?.length ? ` · readings ${s.basis.readings.join(", ")}` : ""} · ${s.basis.combos.length} combo(s)`);
+  console.log(`  basis     rules (Core ${s.rulesVersion}) ${s.basis.rules.join(", ")}${s.basis.readings?.length ? ` · readings ${s.basis.readings.join(", ")}` : ""} · ${s.basis.combos.length} combo(s)`);
   const drift = partners.length - s.reviewedCount;
   console.log(`  reviewed  ${s.reviewed} · ${partners.length} partners in the pool` +
     (drift === 0 ? "" : `  ** ${drift > 0 ? "+" : ""}${drift} since it was read (${s.reviewedCount}); read the list again and restamp **`));

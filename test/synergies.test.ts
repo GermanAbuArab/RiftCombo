@@ -122,6 +122,13 @@ describe("synergy rules", () => {
       .toEqual([`${s.id}: unknown field basis.combo`]);
   });
 
+  it("holds each rule to a rules edition and a walked edition, as an entry is (#847)", () => {
+    const s = synergies[0]!;
+    expect(validateSynergies([{ ...s, rulesVersion: "10-09" }], cards)).toEqual([`${s.id}: rulesVersion must be a rules edition date`]);
+    const { walkedVersion: _, ...noWalk } = s;
+    expect(validateSynergies([noWalk as typeof s], cards)).toEqual([`${s.id}: walkedVersion must be a rules edition date`]);
+  });
+
   it("refuses a card type that is not one, which nothing validated before", () => {
     // `partner.types` is read straight into a filter (src/synergies.ts), so a mistyped type matched
     // NOTHING rather than failing - and the rule's own count would have been stamped around it.

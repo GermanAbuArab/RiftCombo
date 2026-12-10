@@ -1,7 +1,7 @@
 // The rules editions this repo ships, and the one paragraph parser every reader of them shares (#645).
 //
-// A combo entry names the edition its rule numbers belong to in `rulesVersion`; synergies.json names
-// one for the whole file. Since #645 two editions are live: 2026-07-16 (every entry that cites a
+// A combo entry names the edition its rule numbers belong to in `rulesVersion`, and so does each
+// synergies.json rule since #847. Since #645 two editions are live: 2026-07-16 (every entry that cites a
 // paragraph Riot reworded or deleted in 10-09, kept pinned to the text it was walked against) and
 // 2026-10-09 (entries whose every cited paragraph kept its text, remapped by text identity, or was
 // reworded and re-read to mean the same, or deleted and re-read at the 10-09 paragraph that now says
@@ -174,6 +174,14 @@ export const CITE_NEW = {
 };
 
 /** One book's REREAD rows as the 10-09 paragraphs they read into: a row, or each half of a split row with the entries it holds (`ids`). */
+/**
+ * The id a data/synergies.json rule goes by wherever an id list names entries (REREAD `ids`, CITE_NEW
+ * `ids`, HELD_ON_OLD) and in the remap's messages (#847): `synergy:<id>`, the label
+ * scripts/rules-diff.mjs gives its citers, so a rule and a catalogue entry that share an id
+ * (`leona-zealot-stun-might-collapse` is both) are never read as one.
+ */
+export const synergyWho = (id) => `synergy:${id}`;
+
 export const legs = (rows) =>
   Object.entries(rows).flatMap(([id, { into, ...r }]) => (into ? Object.entries(into).map(([to, half]) => ({ id, ...r, to, ...half })) : [{ id, ...r }]));
 
@@ -200,16 +208,20 @@ export const HELD_ON_OLD = Object.fromEntries(
 const root = new URL("../", import.meta.url);
 
 /**
- * The #645 ledger as one object, `{ note, from, to, entries }` with `entries` by id: one file per entry
- * the remap moved in data/rules-remap-2026-10-09/, and the rest in its `_meta.json` (#807). Written by
- * scripts/remap-rules.mjs.
+ * The #645 ledger as one object, `{ note, from, to, entries, synergies }` with `entries` by id: one file
+ * per entry the remap moved in data/rules-remap-2026-10-09/, and the rest in its `_meta.json` (#807);
+ * `synergies` by rule id, one file per data/synergies.json rule it moved, in its synergies/ (#847).
+ * Written by scripts/remap-rules.mjs.
  */
 export function readLedger() {
   const [, NEW] = Object.keys(EDITIONS);
   const dir = new URL(`data/rules-remap-${NEW}/`, root);
-  const read = (f) => JSON.parse(fs.readFileSync(new URL(f, dir), "utf8"));
-  const ids = fs.readdirSync(dir).filter((f) => f.endsWith(".json") && !f.startsWith("_")).map((f) => f.slice(0, -".json".length)).sort();
-  return { ...read("_meta.json"), entries: Object.fromEntries(ids.map((id) => [id, read(`${id}.json`)])) };
+  const rows = (d) => {
+    if (!fs.existsSync(d)) return {};
+    const ids = fs.readdirSync(d).filter((f) => f.endsWith(".json") && !f.startsWith("_")).map((f) => f.slice(0, -".json".length)).sort();
+    return Object.fromEntries(ids.map((id) => [id, JSON.parse(fs.readFileSync(new URL(`${id}.json`, d), "utf8"))]));
+  };
+  return { ...JSON.parse(fs.readFileSync(new URL("_meta.json", dir), "utf8")), entries: rows(dir), synergies: rows(new URL("synergies/", dir)) };
 }
 
 const cache = new Map();
@@ -379,7 +391,7 @@ export function catalogueText() {
   const read = (p) => fs.readFileSync(new URL(p, root), "utf8");
   const [OLD, NEW] = Object.keys(EDITIONS);
   const db = loadCombos();
-  const ledger = readLedger().entries;
+  const { entries: ledger, synergies: synLedger } = readLedger();
   const byHash = {};
   for (const b of BOOKS) {
     byHash[b] = new Map();
@@ -431,16 +443,16 @@ export function catalogueText() {
     }
     return back(e, map, "");
   };
-  const born = bornOnNew(db, ledger);
-  db.combos = db.combos.map((e) => {
+  // One entry or synergy rule, read by `who` (its id, or synergyWho for a rule) with its ledger row;
+  // `born` when it was written on the newer rules from the start (bornOnNew).
+  const toOld = (e, who, row, born) => {
     if (e.rulesVersion === OLD) {
       // A paragraph new in 10-09 it cites ahead of its move (CITE_NEW, #816) is no 07-16 rule.
-      const ahead = BOOKS.flatMap((b) => Object.entries(CITE_NEW[b]).filter(([, d]) => d.ids.includes(e.id)).map(([num]) => [num, `=${num}`]));
+      const ahead = BOOKS.flatMap((b) => Object.entries(CITE_NEW[b]).filter(([, d]) => d.ids.includes(who)).map(([num]) => [num, `=${num}`]));
       return ahead.length ? back(e, new Map(ahead), "") : e;
     }
-    if (e.walkedVersion === NEW || born.has(e.id)) return rewalked(e);
-    const row = ledger[e.id];
-    if (!row) throw new Error(`${e.id} is on ${e.rulesVersion} with no row in the ledger`);
+    if (e.walkedVersion === NEW || born) return rewalked(e);
+    if (!row) throw new Error(`${who} is on ${e.rulesVersion} with no row in the ledger`);
     const map = new Map();
     for (const [num, [book, , h]] of Object.entries(row.refs)) {
       // 07-16 prints some sentences at several numbers (485.4.a and 487.4.a are one Battlefield-count
@@ -448,14 +460,19 @@ export function catalogueText() {
       const same = byHash[book].get(h) || [];
       const rewrote = same.filter((id) => row.moved.includes(id));
       const ids = rewrote.length ? rewrote : same.filter((id) => id === num);
-      if (ids.length !== 1) throw new Error(`${e.id}: ${num} has ${ids.length} ${OLD} paragraphs with its text (${ids.join(", ")})`);
+      if (ids.length !== 1) throw new Error(`${who}: ${num} has ${ids.length} ${OLD} paragraphs with its text (${ids.join(", ")})`);
       map.set(num, ids[0]);
     }
     // A paragraph new in 10-09 (CITE_NEW, #804) has no 07-16 paragraph to go back to.
     for (const num of Object.keys(row.added ?? {})) map.set(num, `=${num}`);
     return back(e, map, "");
-  });
-  const synergies = read("data/synergies.json");
-  if (JSON.parse(synergies).rulesVersion !== OLD) throw new Error(`data/synergies.json names ${JSON.parse(synergies).rulesVersion}: translate it too`);
-  return JSON.stringify(db, null, 2) + "\n" + synergies;
+  };
+  const born = bornOnNew(db, ledger);
+  db.combos = db.combos.map((e) => toOld(e, e.id, ledger[e.id], born.has(e.id)));
+  // Each synergy rule by its own edition (#847), the way an entry goes back.
+  const syn = JSON.parse(read("data/synergies.json"));
+  syn.synergies = syn.synergies.map((s) =>
+    toOld(s, synergyWho(s.id), synLedger[s.id], s.rulesVersion === NEW && s.walkedVersion !== NEW && s.walkedVersion !== OLD && !synLedger[s.id]),
+  );
+  return JSON.stringify(db, null, 2) + "\n" + JSON.stringify(syn, null, 2) + "\n";
 }

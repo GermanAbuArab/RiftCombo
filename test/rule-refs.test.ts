@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
-import { BOOKS, CITE_NEW, EDITIONS, HELD_ON_OLD, bornOnNew, catalogueText, citations, hash, paragraphs } from "../scripts/rules-editions.mjs";
+import { BOOKS, CITE_NEW, EDITIONS, HELD_ON_OLD, bornOnNew, catalogueText, citations, hash, paragraphs, synergyWho } from "../scripts/rules-editions.mjs";
 // @ts-expect-error plain .mjs, the remap's own reading of each entry (scripts/remap-rules.mjs).
-import { apply, plan } from "../scripts/lib/remap.mjs";
+import { apply, plan, synergyRows } from "../scripts/lib/remap.mjs";
 import { NEW, OLD, REREADS, citersOn07, combos, ledger, ledgerFaults, legsOf, onNew, pinsOf, remapped, type Entry, type Half, type Leg, type Row } from "./rereads/shared.js";
 
 /**
@@ -110,7 +110,7 @@ const OLD_NUMBERING_ENTRY = "jhin-fiora-facebreaker-recall";
 
 type Hit = { ref: string; id: string; path: string; edition: string };
 
-function collect(file: string, entries: Entry[], fileEdition?: string): Hit[] {
+function collect(file: string, entries: Entry[]): Hit[] {
   const hits: Hit[] = [];
   const walk = (node: unknown, id: string, path: string, edition: string) => {
     if (typeof node === "string") {
@@ -119,18 +119,19 @@ function collect(file: string, entries: Entry[], fileEdition?: string): Hit[] {
     else if (node && typeof node === "object")
       for (const [k, v] of Object.entries(node)) walk(v, id, `${path}.${k}`, edition);
   };
-  for (const e of entries) walk(e, e.id, file, (fileEdition ?? e.rulesVersion) as string);
+  for (const e of entries) walk(e, e.id, file, e.rulesVersion as string);
   return hits;
 }
 
+// Each synergy rule names its own edition since #847, as an entry does.
 const synergies = JSON.parse(readFileSync(new URL("data/synergies.json", root), "utf8")) as {
-  rulesVersion: string;
+  rulesVersion?: string;
   synergies: Entry[];
 };
 
 const hits = [
   ...collect("combos", combos.combos),
-  ...collect("synergies.json", synergies.synergies, synergies.rulesVersion),
+  ...collect("synergies.json", synergies.synergies),
 ];
 
 /** Paragraphs new in 10-09 an entry may cite, per book and number: the hash of the 10-09 text, the issue, the entries (#804, #816). */
@@ -173,7 +174,8 @@ describe("every rule paragraph the catalogue cites exists in a rules document we
 
   it("names a shipped edition on every entry", () => {
     expect(combos.combos.filter((e) => !(e.rulesVersion! in TEXTS)).map((e) => e.id)).toEqual([]);
-    expect(synergies.rulesVersion).toBe(OLD);
+    expect(synergies.synergies.filter((s) => !(s.rulesVersion! in TEXTS) || !(s.walkedVersion! in TEXTS)).map((s) => s.id)).toEqual([]);
+    expect("rulesVersion" in synergies, "the file-level edition is gone: each rule names its own (#847)").toBe(false);
   });
 
   it("uses an anchor that can see the headings after a form-feed page break", () => {
@@ -997,5 +999,49 @@ describe("the last twelve Svellsongur ENGINEs re-walked at v + 1 under R36 = B (
 
   it("none of the twelve is held on 2026-07-16 by id any more", () => {
     expect(Object.keys(HELD_ON_OLD as Record<string, string>).filter((id) => id in BATCH)).toEqual([]);
+  });
+});
+
+describe("data/synergies.json follows the catalogue to 2026-10-09 rule by rule (#847)", () => {
+  const rules = synergies.synergies;
+  const onNewRules = rules.filter((s) => s.rulesVersion === NEW);
+
+  it("moves a rule only with a ledger row its numbers hold to, read by its synergy: id", () => {
+    // Floor, not a pin: 163 is the issue's count of rules citing no reworded or deleted paragraph.
+    expect(onNewRules.length).toBeGreaterThanOrEqual(163);
+    const faults = onNewRules.flatMap((s) => {
+      if (s.walkedVersion === NEW) return [];
+      const row = ledger.synergies[s.id];
+      if (!row) return [`${s.id} is on ${NEW} with no row in data/rules-remap-${NEW}/synergies/`];
+      // The synergy: id, so a REREAD row that lists a catalogue entry of the same id does not hold for the rule.
+      return ledgerFaults({ ...s, id: synergyWho(s.id) }, row).map((f) => `${s.id}: ${f}`);
+    });
+    expect(faults).toEqual([]);
+    expect(Object.keys(ledger.synergies).filter((id) => !onNewRules.some((s) => s.id === id && s.walkedVersion !== NEW))).toEqual([]);
+  });
+
+  it("keeps on 2026-07-16 only the rules the remap cannot move, each with the paragraph that stopped it", () => {
+    const rows = synergyRows() as { id: string; pins: string[] }[];
+    // A rule a re-read has since cleared would show here with no pins: rerun scripts/remap-rules.mjs.
+    expect(rows.filter((r) => !r.pins.length).map((r) => r.id)).toEqual([]);
+    expect(rows.map((r) => r.id).sort()).toEqual([
+      "blade-dancer-choose-relocate", // 811.1.d.2 split, its row lists neither half for the rule
+      "ezreal-prodigy-accelerate", // 805.1 deleted
+      "hidden-blade-would-die-shield", // .why prints 359.3.e.14.a in its 07-16 form
+      "shard-of-undoing-temporary-death", // 477.1.b.1.a deleted
+      "svellsongur-copy", // 477.1 reworded, no re-read row
+      "temporal-breach-replays-in-place", // 811.1.d.2 split
+      "treasure-hoard-temporary-garrison-cycle", // 323.7 split
+    ]);
+  });
+
+  it("goes back to its 07-16 numbers in the catalogue text the notes readers count", () => {
+    const text = catalogueText();
+    const back = JSON.parse(text.slice(text.lastIndexOf('{\n  "note": "AUTHORED RULES'))) as { synergies: { id: string; basis: { rules: string[] } }[] };
+    const sentinel = (f: { synergies: { id: string; basis: { rules: string[] } }[] }) => f.synergies.find((s) => s.id === "blue-sentinel-hold")!.basis.rules;
+    // 07-16 471.2.b ("When you hold") is 10-09 473.2.b, text unchanged.
+    expect(sentinel(synergies as never)).toContain("473.2.b");
+    expect(sentinel(back)).toContain("471.2.b");
+    expect(sentinel(back)).not.toContain("473.2.b");
   });
 });
