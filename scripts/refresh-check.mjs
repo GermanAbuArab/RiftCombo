@@ -284,6 +284,15 @@ function buildChange(buildExit, buildErr) {
       ...tail,
       "```",
       "",
+      // dispatch-queue reads this to run ready issues side by side (#884). Which input the fix
+      // touches is unknown at filing time, so all five are named; a schema change adds the script.
+      "## Change",
+      "- `data/errata.json` (an errata find-string that stopped matching)",
+      "- `data/legality.src.json` (a name that no longer resolves)",
+      "- `data/signature.src.json` (a name that no longer resolves)",
+      "- `data/gallery-fixes.json` (an entry the gallery now ships fixed)",
+      "- `data/cards.json` (rebuilt with `npm run build:data`, when the fix changes the build's output)",
+      "",
       "## Acceptance",
       "- verify: `npm run build:data` exits 0",
       "",

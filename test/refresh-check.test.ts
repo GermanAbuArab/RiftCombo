@@ -160,6 +160,29 @@ describe("changes", () => {
     expect(out[0]!.labels).toEqual(["refresh", "bug", "data", "ready", "P1"]);
     expect(out[0]!.key).toBe(refreshKey("build", "Error: errata OGN-010: find-string not found"));
   });
+
+  // dispatch-queue reads ## Change to decide which ready issues run side by side (#884).
+  it("every ready change carries a ## Change section: build, cards, legality and fast-path news", () => {
+    const s = allKnown();
+    delete s.news[RADIANCE_BANS];
+    const before = cardsJson("1", [card("OGN-001", "a")]);
+    const after = cardsJson("2", [card("OGN-001", "b")]);
+    const legality = diffLegality({ entries: [] }, { entries: [{ format: "constructed", name: "X", codes: ["OGN-001"], status: "banned", since: "2026-11-23" }] });
+    const green = run(s, { cards: diffCards(before, after), cardsJson: { before, after }, legality });
+    const red = run(allKnown(), { buildExit: 1, buildErr: "Error: gallery-fixes: RAD-001 domains: the gallery now ships the printed value;\n" });
+    const ready = [...green, ...red].filter((c) => c.labels.includes("ready"));
+    expect(ready.map((c) => c.kind).sort()).toEqual(["build", "cards", "legality", "news"]);
+    for (const c of ready) expect(c.body, c.kind).toMatch(/^## Change$/m);
+  });
+
+  it("the build change names the data inputs build-cards.mjs throws on under ## Change", () => {
+    const [c] = run(allKnown(), { buildExit: 1, buildErr: "Error: boom\n" });
+    const section = c!.body.split(/^## Change$/m)[1]!.split(/^## /m)[0]!;
+    for (const path of ["data/errata.json", "data/legality.src.json", "data/signature.src.json", "data/gallery-fixes.json", "data/cards.json"]) {
+      expect(section).toContain(`\`${path}\``);
+    }
+    expect(section).not.toContain("scripts/build-cards.mjs");
+  });
 });
 
 describe("refreshKey", () => {
