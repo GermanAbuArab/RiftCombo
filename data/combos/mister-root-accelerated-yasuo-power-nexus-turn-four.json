@@ -1,0 +1,86 @@
+{
+  "id": "mister-root-accelerated-yasuo-power-nexus-turn-four",
+  "name": "Mister Root paid with [Accelerate] on turn two puts the Hold curve at six on turn four, a Power Nexus Hold makes seven and Yasuo, Windrider's third move the eighth — a turn-four win against the free curve's turn five",
+  "class": "CHAIN",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "UNL-127",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BOARD",
+      "note": "Chaos unit, E2, M1. '[Accelerate] (You may pay :rb_energy_1::rb_rune_chaos: as an additional cost to have me enter ready.) When I move to a battlefield, gain 2 XP.' Played on T2 with its [Accelerate] (805.1.b): three runes exhausted for E2 + E1, one of them a Chaos rune recycled for the Power (164.2.b, 164.2.b.1; 805.1.b.1 asks a Chaos Power). It enters ready (143.4.a), walks to empty battlefield B (144.2, 144.4.a) and Conquers it (471.1) the turn it lands, so the Hold curve is 2, 4, 6 after T2, T3 and the T4 Hold."
+    },
+    {
+      "card": "OGN-205",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BASE",
+      "state": "played to base on T3, ready at the T4 Awaken (315.1.b)",
+      "note": "Chaos unit, E5, 1 Chaos Power, M4. '[Ganking] (I can move from battlefield to battlefield.) The third time I move in a turn, you score 1 point.' Played to base on T3 for all five runes on the board, one Chaos rune recycled for the Power, which leaves four. On T4: Standard Move base to A (144.4.a), Ride the Wind A to base and ready, Standard Move base to A (144.4.a); the third move gains a point. It is a 194.1.c gain, not a Score (R2 = A), so 472 does not cap it and 473.1.a.1 lets it be the final point."
+    },
+    {
+      "card": "OGN-173",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Chaos spell, E2, 1 Power. '[Action] (Play on your turn or in showdowns.) Move a friendly unit and ready it.' Yasuo's second move, and the ready that pays the third Standard Move's exhaust (144.2). Paid on T4 from the two runes the Channel Phase brings after the Nexus has taken the four on the board: both exhausted for E2, one of them a Chaos rune recycled for the Power."
+    },
+    {
+      "card": "SFD-214",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Colourless battlefield. 'When you hold here, you may pay :rb_rune_rainbow::rb_rune_rainbow::rb_rune_rainbow::rb_rune_rainbow: to score 1 point.' Your battlefield A, in play when 487.5 picks it (one game in three). At the T4 Hold (315.2.b.2), before the Channel Phase (315.3.b), the four runes left on the board after Yasuo are recycled for the four rainbow (383.3.b, 383.3.b.1, 445.2.c), the seventh point."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points"
+  ],
+  "anyBodies": {
+    "count": 1,
+    "note": "One Energy-2 body, played to base on T1. T2: it walks onto empty battlefield A, the Power Nexus, and Conquers (144.4.a, 471.1); it is the garrison that keeps A while Yasuo shuttles through it."
+  },
+  "prerequisites": {
+    "easy": [
+      "Legend's Domain Identity includes Chaos (103.2.b.3): Mister Root, Yasuo and Ride the Wind are mono-Chaos and Power Nexus is colourless. Synthesized for Chaos/Mind (#882), the tenth legend pair of the identity-first pass, and walked with UNL-197 Scorn of the Moon (Mind/Chaos, tag Diana) and UNL-079 Diana, Lunari as Chosen Champion.",
+      "SFD-214 Power Nexus as your battlefield A, in play (487.5 picks one of your three at random), and both battlefields yours at the T3 and T4 Beginning Phases: A with the T1 body, B with Mister Root.",
+      "A Chaos rune on the board to recycle on T2 (the [Accelerate]), on T3 (Yasuo) and among the two channelled on T4 (Ride the Wind). A Rune Deck of twelve Chaos runes makes all three certain (103.4.a.1: 'Cards in the Rune Deck must be of the Domain Identity of your Champion Legend.')."
+    ],
+    "notable": [
+      "THE RUNES, GOING FIRST: 2 on T1 (the body). 4 on T2; Mister Root's E2 + E1 exhausts three and recycles one of them (417.1.b sends it to the Rune Deck), so 3 stay. 5 on T3; Yasuo's E5 exhausts all five and recycles one, so 4 stay. T4: the Awaken readies them (315.1.b), the Hold of A and B makes 6 (315.2.b.2, 471.2), the Nexus is paid by recycling all four (7), and the Channel Phase brings 2 for Ride the Wind. Nothing is left over and nothing is short.",
+      "THE SHUTTLE IS SLICE 6's (yasuo-ride-the-wind-hold-curve-turn-five): base to A, Ride the Wind A to base and ready, base to A. Moving into a battlefield you already control applies no Contested (190.3.a.1), so no Showdown is staged and nothing stops the third move. What is new is the curve under it: slice 6 put the T4 ceiling at 5 + 1 + 1 = 7 because its Hold curve had no [Accelerate]; slice 9 (#879) found that one accelerated Energy-2 body on T2 makes the free curve 2, 4, 6, 8, and on that curve 6 + 1 + 1 is 8 on T4.",
+      "AGAINST THE FREE CURVE: the free Chaos/Mind curve with one accelerated Mister Root (or UNL-082 Lillia, Fae Fawn) is 6 after the T4 Hold and wins at the start of T5. This line is 8 inside T4's Main Phase, one turn ahead, and the T4 Hold of both battlefields plus the Nexus is the only Hold it needs after T3.",
+      "TURN CLOCK: npm run -s adversarial -- --turns prints 'T 5 vs T6 baseline          CHAIN    chaos        mister-root-accelerated-yasuo-power-nexus-turn-four', a turn ahead of the clock's Chaos/Mind, Chaos/Fury and Chaos/Order baseline of T6. The clock pays every card by T4 and then charges the Hold payoff one more Beginning Phase (beginningPhaseGated in scripts/adversarial-check.mjs); it cannot see that only Ride the Wind is paid on T4, after the T4 Hold. The hand count is T4, against the accelerated free curve's T5 by hand (slice 9, #879).",
+      "WALKED: against the Calm/Order Radiant Dawn deck and draws of slices 7 to 9, going first, it does not win: their Daring Poro kills Mister Root at B on their T2, so the T3 Beginning has one Hold and too few runes for the Nexus, and their T3 attack takes A. Yasuo conquers B back on T4 and fires there (5 after T4), and their T4 attack kills him (docs/plays/2026-12-09-mister-root-accelerated-and-a-power-nexus-let-yasuo-score-the-eighth-point-on-turn-four-so-chaos-mind-beats-the-free-curve-by-a-turn-unopposed-and-radiant-dawn-breaks-it-on-their-turn-two.md).",
+      "BREAKS TO, priced against the target: any unit of theirs that can attack B on their T2, which takes Mister Root (M1) and the T3 Hold of B for no card; Hidden Blade (OGN-213) and Blood Money (SFD-162) or Soul Harvest (UNL-159) on Mister Root or the T1 body at a battlefield before the T4 Hold; OGN-045 Defy (Calm, E1 P1) counters Ride the Wind; OGN-229 Vengeance (Order, E4 P2) kills Yasuo at base. Yasuo has no [Deflect] (809.1.c), so no surcharge on any of them.",
+      "HOW OFTEN: going first with no mulligan, an Energy-2 body among the first 5 cards, Mister Root among 6 (a second one if the T1 body was a Root), Yasuo among 7 and Ride the Wind among 8 in 3.75% of 1,000,000 simulated deals (39-card draw pile, 3 Mister Root, 6 other Energy-2 bodies, 3 Yasuo, 3 Ride the Wind); 1.25% once Power Nexus must also be the battlefield 487.5 picks."
+    ]
+  },
+  "steps": [
+    "T1: an Energy-2 body to base (143.4: it enters exhausted).",
+    "T2: the body walks onto empty battlefield A, the Power Nexus, and Conquers (144.4.a, 471.1). Mister Root for E2 + E1 and a recycled Chaos rune ([Accelerate], 805.1.b) enters ready, walks to empty B and Conquers it: 2 points, 3 runes on the board.",
+    "T3: Hold A and B (471.2): 4. Yasuo (E5 + 1 Chaos Power, a recycled rune) to base: 4 runes on the board.",
+    "T4: Hold A and B: 6. Power Nexus at A: recycle the four runes for its four rainbow, score 1: 7. Channel 2. Yasuo: Standard Move base to A, Ride the Wind A to base and ready, Standard Move base to A; the third move gains 1 (194.1.c): 8, and the cleanup wins the game (194.2)."
+  ],
+  "terminatesIn": "8 points inside T4 unopposed: the Hold of both battlefields on T3 and T4, the Power Nexus point at the T4 Hold, and one Yasuo point in the T4 Main Phase",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "accessed": "2026-12-09",
+      "quote": "805.1.b: 'Accelerate is functionally short for \"As you play me, you may pay [1][C] as an additional cost. If you do, I enter ready.\"' 164.2.b: '[Reaction][>] Recycle this: Add [C].' 315.2.b.2: '1. The Turn Player Holds all Battlefields they Control.' 315.3.b: '1. The Turn Player channels 2 runes from their Rune Deck.' 194.1.c: 'Spells, Triggered Abilities and Activated Abilities that instruct them to gain one or more points.' 473.1.a.1: 'Notably, points Gained from sources that are not Conquer are not beholden to these restrictions.'"
+    },
+    {
+      "title": "Play 2026-12-09 (docs/plays/2026-12-09-mister-root-accelerated-and-a-power-nexus-let-yasuo-score-the-eighth-point-on-turn-four-so-chaos-mind-beats-the-free-curve-by-a-turn-unopposed-and-radiant-dawn-breaks-it-on-their-turn-two.md), issue #882",
+      "kind": "manual-walk",
+      "date": "2026-12-09",
+      "quote": ""
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "SYNTHESIZED 2026-12-09 for #882, the tenth slice of shape 2 (identity-first) of #200: Chaos/Mind had seventeen finishers and none clocked by T4, and the slice asked for a BURST or CHAIN shape. CANDIDATE, not verified: walked once as a game, going first, against Calm/Order Radiant Dawn, where it does not win (5 after T4, Yasuo dead on their T4). Mono-Chaos cards and a colourless battlefield, so it is legal in all five Chaos legend pairs, and unopposed it wins on T4 by hand in each, a turn before the free curve, which is T5 by hand in every Chaos pair (Body/Chaos and Calm/Chaos through their Energy-1 bodies, the other three through an [Accelerate] body at Energy 3 or less, slice 9's play §6). The clock prints it at T5."
+}
