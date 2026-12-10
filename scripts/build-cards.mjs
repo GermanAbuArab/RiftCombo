@@ -22,7 +22,11 @@ const DATA = process.env.RIFTCOMBO_DATA_DIR ? resolve(process.env.RIFTCOMBO_DATA
 const API =
   "https://content.publishing.riotgames.com/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_gallery_cards";
 const UA = "RiftCombo/0.1 (personal fan project; +https://github.com/GermanAbuArab)";
-const PAGE = 200;
+// One page holds the whole gallery (#881). Riot pages by offset over an order that is not stable
+// between requests: read 2026-12-10 at 200 a page, three of five full reads carried a printing on
+// two pages and lost another, while a single request at 2000 or 5000 returned all 1408 every time.
+// The loop below still pages if the gallery ever outgrows this.
+export const PAGE = 5000;
 
 const args = process.argv.slice(2);
 const fromDir = args.includes("--from") ? args[args.indexOf("--from") + 1] : null;
@@ -37,11 +41,15 @@ async function fetchPage(from) {
   return res.json();
 }
 
-async function fetchAll() {
+export async function fetchAll() {
   const first = await fetchPage(0);
   const total = first.metadata.totalItems;
   const items = [...first.data];
-  for (let from = PAGE; from < total; from += PAGE) {
+  // Step by the limit the page was read at (the API echoes it), so a --from directory saved at
+  // another page size is still read whole.
+  const step = first.metadata.limit;
+  if (!Number.isInteger(step) || step <= 0) throw new Error(`gallery: page 0 echoes limit ${JSON.stringify(step)}, cannot page`);
+  for (let from = step; from < total; from += step) {
     const page = await fetchPage(from);
     items.push(...page.data);
   }

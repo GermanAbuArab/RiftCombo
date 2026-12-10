@@ -4,7 +4,8 @@
     "Printed type and tags are the card's type line (for example 'CHAMPION UNIT • MORDEKAISER • NOXUS • SPIRIT' is type unit, tags Mordekaiser, Noxus, Spirit). Printed domains are the domain symbols in the lower right corner (Core Rules 134.1: 'Most cards belong to one or more of six Domains, identified by one or more symbols in the lower right corner.'), named by colour (134.2): red fury, green calm, blue mind, orange body, purple chaos, yellow order.",
     "How each image was read: three blind transcription passes (code, name and image URL only, no expected value) over all 111 differing bases, then 15 re-read by hand (RAD-001, 012, 016, 020, 025, 035, 049, 053, 060, 066, 069, 071, 108, 137, 146); all 15 matched. Every printed value also matches Piltover Archive and dotgg on type, domains and tags; the mirrors were used only to find the candidates, never as the source.",
     "build-cards.mjs applies an entry to every printing of its base and fails the build when a printing's gallery value is no longer the entry's `gallery` value. When Riot fixes the gallery the build says so, and the entry's field is deleted.",
-    "#692, read 2026-11-27. The same class of error outside Radiance: the gallery types VEN-058 Patched Porobot as a unit while its card prints the type line `UNIT GEAR • PILTOVER • MECH • PORO`, and tags both Heart of the Tempest legends (VEN-155, VEN-197 and its VEN-197* signed printing) Yordle while each prints `LEGEND • KENNEN`. Found by the #664 cross-check of OGN, SFD, UNL, VEN and OGS against Piltover Archive and dotgg (8 of 1020 printings differed); each value here was read from the card image named in `source`. An entry's `source` is one image per base; the VEN-197 entry also covers the signed VEN-197*, whose own image (https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/853681913bcd2a2e2b42217e290b530b72518142-744x1039.png) was read on the same day and prints the same `LEGEND • KENNEN`."
+    "#692, read 2026-11-27. The same class of error outside Radiance: the gallery types VEN-058 Patched Porobot as a unit while its card prints the type line `UNIT GEAR • PILTOVER • MECH • PORO`, and tags both Heart of the Tempest legends (VEN-155, VEN-197 and its VEN-197* signed printing) Yordle while each prints `LEGEND • KENNEN`. Found by the #664 cross-check of OGN, SFD, UNL, VEN and OGS against Piltover Archive and dotgg (8 of 1020 printings differed); each value here was read from the card image named in `source`. An entry's `source` is one image per base; the VEN-197 entry also covers the signed VEN-197*, whose own image (https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/853681913bcd2a2e2b42217e290b530b72518142-744x1039.png) was read on the same day and prints the same `LEGEND • KENNEN`.",
+    "#881, read 2026-12-10: Riot corrected the gallery domains of 14 Radiance bases to the printed value (RAD-001, 004, 012, 016, 017, 024, 067, 073, 081, 093, 102, 106, 108, 111), and the build stopped on RAD-001 as designed. Their `domains` fields were deleted; RAD-004 and RAD-102 named only `domains`, so their entries went. Every other field of every entry still ships the `gallery` value, measured over the whole file against the same read of the gallery, not one failure at a time."
   ],
   "entries": [
     {
@@ -12,15 +13,9 @@
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png",
       "gallery": {
-        "domains": [
-          "chaos"
-        ],
         "tags": []
       },
       "printed": {
-        "domains": [
-          "fury"
-        ],
         "tags": [
           "Bandle City",
           "Yordle"
@@ -56,21 +51,6 @@
         ],
         "tags": [
           "Bilgewater"
-        ]
-      }
-    },
-    {
-      "base": "RAD-004",
-      "read": "2026-11-23",
-      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/38fd13c7522bb47dcc5ce1596aeb6a638087ee09-744x1039.png",
-      "gallery": {
-        "domains": [
-          "chaos"
-        ]
-      },
-      "printed": {
-        "domains": [
-          "fury"
         ]
       }
     },
@@ -178,17 +158,11 @@
       "gallery": {
         "type": [
           "unit"
-        ],
-        "domains": [
-          "chaos"
         ]
       },
       "printed": {
         "type": [
           "gear"
-        ],
-        "domains": [
-          "fury"
         ]
       }
     },
@@ -213,17 +187,11 @@
         "type": [
           "spell"
         ],
-        "domains": [
-          "mind"
-        ],
         "tags": []
       },
       "printed": {
         "type": [
           "unit"
-        ],
-        "domains": [
-          "fury"
         ],
         "tags": [
           "Shurima"
@@ -235,17 +203,11 @@
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0cd07e77e69a53b78486b07dd7610183c953d581-744x1039.png",
       "gallery": {
-        "domains": [
-          "chaos"
-        ],
         "tags": [
           "Device"
         ]
       },
       "printed": {
-        "domains": [
-          "fury"
-        ],
         "tags": []
       }
     },
@@ -333,17 +295,11 @@
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5b819cc232389f3ef1438350d68c7801e181961c-744x1039.png",
       "gallery": {
-        "domains": [
-          "chaos"
-        ],
         "tags": [
           "Device"
         ]
       },
       "printed": {
-        "domains": [
-          "calm"
-        ],
         "tags": []
       }
     },
@@ -828,17 +784,11 @@
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b846d604eee450a4ab8f457f2738b0596e7b361e-744x1039.png",
       "gallery": {
-        "domains": [
-          "fury"
-        ],
         "tags": [
           "Mech"
         ]
       },
       "printed": {
-        "domains": [
-          "mind"
-        ],
         "tags": [
           "Shurima"
         ]
@@ -903,17 +853,11 @@
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/374248eb65ca1e90a434652073dbbd3a12a11eda-744x1039.png",
       "gallery": {
-        "domains": [
-          "calm"
-        ],
         "tags": [
           "Device"
         ]
       },
       "printed": {
-        "domains": [
-          "body"
-        ],
         "tags": []
       }
     },
@@ -1003,15 +947,9 @@
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1799cd4c46fcf0243b4022de2d427b15e67a15ad-744x1039.png",
       "gallery": {
-        "domains": [
-          "fury"
-        ],
         "tags": []
       },
       "printed": {
-        "domains": [
-          "body"
-        ],
         "tags": [
           "Freljord"
         ]
@@ -1112,15 +1050,9 @@
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/79ec89753be773e7ea93b2116ea29d21c81fcef9-744x1039.png",
       "gallery": {
-        "domains": [
-          "fury"
-        ],
         "tags": []
       },
       "printed": {
-        "domains": [
-          "chaos"
-        ],
         "tags": [
           "Bandle City",
           "Yordle"
@@ -1203,21 +1135,6 @@
       }
     },
     {
-      "base": "RAD-102",
-      "read": "2026-11-23",
-      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e9dd313886624aafc7e0c7f9e1689225c042b484-744x1039.png",
-      "gallery": {
-        "domains": [
-          "fury"
-        ]
-      },
-      "printed": {
-        "domains": [
-          "chaos"
-        ]
-      }
-    },
-    {
       "base": "RAD-103",
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/756827744317003e4992163ff9bf1dc991682de8-744x1039.png",
@@ -1270,17 +1187,11 @@
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e7dcc9ad059b471373f0093453a0ca7537d6aa0f-744x1039.png",
       "gallery": {
-        "domains": [
-          "body"
-        ],
         "tags": [
           "Device"
         ]
       },
       "printed": {
-        "domains": [
-          "chaos"
-        ],
         "tags": []
       }
     },
@@ -1306,9 +1217,6 @@
         "type": [
           "unit"
         ],
-        "domains": [
-          "fury"
-        ],
         "tags": [
           "Device"
         ]
@@ -1316,9 +1224,6 @@
       "printed": {
         "type": [
           "gear"
-        ],
-        "domains": [
-          "chaos"
         ],
         "tags": []
       }
@@ -1344,17 +1249,11 @@
       "read": "2026-11-23",
       "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb2a419b61b6f1e6d138c3c3b07b393a4037237b-744x1039.png",
       "gallery": {
-        "domains": [
-          "fury"
-        ],
         "tags": [
           "Device"
         ]
       },
       "printed": {
-        "domains": [
-          "chaos"
-        ],
         "tags": []
       }
     },
