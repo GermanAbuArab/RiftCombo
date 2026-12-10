@@ -41,7 +41,7 @@ describe("reading the gallery (#881)", () => {
     const urls = gallery(PAGE + 3);
     const { items } = await fetchAll();
     expect(urls).toHaveLength(2);
-    expect(new URL(urls[1]).searchParams.get("from")).toBe(String(PAGE));
+    expect(new URL(urls[1]!).searchParams.get("from")).toBe(String(PAGE));
     expect(new Set(items.map((i: { id: string }) => i.id)).size).toBe(PAGE + 3);
   });
 });
