@@ -127,7 +127,7 @@
   `npx vercel deploy --prod --yes </dev/null` uploaded the working tree, which twice shipped another
   session's uncommitted files. Keep that command only as a fallback when the Git build is broken.
   **Check a deploy through GitHub, which every machine's `gh` login reads (#822):**
-  `gh api repos/GermanAbuArab/RiftCombo/commits/<merge sha>/status --jq '.statuses[] | select(.context=="Vercel") | "\(.state) \(.description)"'`
+  `gh api repos/GermanAbuArab/RiftCombo/commits/<merge sha>/status --jq '.statuses[] | select(.context|test("^Vercel( – riftcombo)?$")) | "\(.state) \(.description)"'`
   reads `pending Vercel is deploying your app` while it builds, `success Deployment has completed` once
   Ready, and `failure` or `error` when the build fails; the status's `target_url` is the vercel.com
   link Vercel attaches to that build. A fourth reading, `success Canceled by Ignored Build Step`, means
@@ -135,9 +135,15 @@
   serves the last merge that built, and the deployments read below prints nothing for that sha (#830,
   seen on `b720723`). **Decide by the description, never by the state alone**: both a deploy and a skip
   read `success`. GitHub's Production deployment of the sha is
-  `gh api --method GET repos/GermanAbuArab/RiftCombo/deployments -f sha=<merge sha> -f environment=Production --jq '.[0].id'`,
+  `gh api --method GET repos/GermanAbuArab/RiftCombo/deployments -f sha=<FULL merge sha> --jq '[.[] | select(.environment|test("^Production( – riftcombo)?$"))][0].id'`
+  (the `sha` filter needs all 40 characters: a short sha returns `[]`),
   and what is live now is the newest Production deployment,
-  `gh api --method GET repos/GermanAbuArab/RiftCombo/deployments -f environment=Production --jq '.[0] | "\(.sha[0:7]) \(.created_at)"'`.
+  `gh api --method GET repos/GermanAbuArab/RiftCombo/deployments -f per_page=100 --jq '[.[] | select(.environment|test("^Production( – riftcombo)?$"))][0] | "\(.sha[0:7]) \(.created_at)"'`.
+  The regexes accept both names because since 2026-12-03 four more Vercel projects are connected to this
+  repo and Vercel suffixes the project name with an EN DASH (`Vercel – riftcombo`, environment
+  `Production – riftcombo`), while older merges carry the bare `Vercel` / `Production`; an exact match on
+  the bare context then printed nothing and `-f environment=Production` printed the stale
+  `d9bde09` as live (#900). The anchored regex never picks another project's `Vercel – issue-<n>` status.
   `--method GET` is required: `gh api` with `-f` defaults to POST and would CREATE a deployment.
   `npx vercel ls riftcombo` is the alternative only on a machine whose Vercel CLI is logged in; the
   tower's is not (`npx vercel whoami` -> `> Logged out.`, 2026-12-02).
