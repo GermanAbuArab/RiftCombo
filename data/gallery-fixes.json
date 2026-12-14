@@ -5,7 +5,8 @@
     "How each image was read: three blind transcription passes (code, name and image URL only, no expected value) over all 111 differing bases, then 15 re-read by hand (RAD-001, 012, 016, 020, 025, 035, 049, 053, 060, 066, 069, 071, 108, 137, 146); all 15 matched. Every printed value also matches Piltover Archive and dotgg on type, domains and tags; the mirrors were used only to find the candidates, never as the source.",
     "build-cards.mjs applies an entry to every printing of its base and fails the build when a printing's gallery value is no longer the entry's `gallery` value. When Riot fixes the gallery the build says so, and the entry's field is deleted.",
     "#692, read 2026-11-27. The same class of error outside Radiance: the gallery types VEN-058 Patched Porobot as a unit while its card prints the type line `UNIT GEAR • PILTOVER • MECH • PORO`, and tags both Heart of the Tempest legends (VEN-155, VEN-197 and its VEN-197* signed printing) Yordle while each prints `LEGEND • KENNEN`. Found by the #664 cross-check of OGN, SFD, UNL, VEN and OGS against Piltover Archive and dotgg (8 of 1020 printings differed); each value here was read from the card image named in `source`. An entry's `source` is one image per base; the VEN-197 entry also covers the signed VEN-197*, whose own image (https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/853681913bcd2a2e2b42217e290b530b72518142-744x1039.png) was read on the same day and prints the same `LEGEND • KENNEN`.",
-    "#881, read 2026-12-10: Riot corrected the gallery domains of 14 Radiance bases to the printed value (RAD-001, 004, 012, 016, 017, 024, 067, 073, 081, 093, 102, 106, 108, 111), and the build stopped on RAD-001 as designed. Their `domains` fields were deleted; RAD-004 and RAD-102 named only `domains`, so their entries went. Every other field of every entry still ships the `gallery` value, measured over the whole file against the same read of the gallery, not one failure at a time."
+    "#881, read 2026-12-10: Riot corrected the gallery domains of 14 Radiance bases to the printed value (RAD-001, 004, 012, 016, 017, 024, 067, 073, 081, 093, 102, 106, 108, 111), and the build stopped on RAD-001 as designed. Their `domains` fields were deleted; RAD-004 and RAD-102 named only `domains`, so their entries went. Every other field of every entry still ships the `gallery` value, measured over the whole file against the same read of the gallery, not one failure at a time.",
+    "#893, read 2026-12-14. The gallery ships 17 landscape battlefields (RAD-184, SFD-207 to SFD-221, UNL-T01) with a new `cardImage` that is the card turned 90 degrees counter-clockwise inside a 744x1039 portrait canvas: looked at for SFD-207, RAD-184 and UNL-T01, the name and rules text read bottom to top. The 2026-12-02 read shipped each one as an upright 1039x744 scan, and every renderer lays a battlefield out by `orientation` (web/main.ts, web/graph.ts, web/builder.ts), so the new scans would draw on their side. These entries are `image` fixes: `gallery` is the rotated URL the gallery ships, `printed` the upright scan the 2026-12-02 build carried, which Riot's CDN still serves (all 17 answered 200 image/png on 2026-12-14), and `source` is that upright scan. checkImageOrientation in build-cards.mjs refuses any card whose `orientation` and image size disagree, so the next rotated scan stops the build instead of shipping. The 17 were every disagreement in the 2026-12-14 pool of 1408 printings."
   ],
   "entries": [
     {
@@ -1738,6 +1739,193 @@
         "tags": [
           "Kennen"
         ]
+      }
+    },
+    {
+      "base": "RAD-184",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a6d9ad1a2a165e5e6b5cb1e7d8133e544cf9b0b1-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/799fb79aa116d0430c5268409766205091275dd0-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a6d9ad1a2a165e5e6b5cb1e7d8133e544cf9b0b1-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-207",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c1ea4f6f58a62fc2b62647aa3459109e3d10297a-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0f838b88c6384f3ab0c683f3ed4480390b3a9902-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c1ea4f6f58a62fc2b62647aa3459109e3d10297a-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-208",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6ad10353e7fc1337d8cc79086f8eaac1c75f5598-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a12f59eda3e19339ecf4460ade47e27f66cce401-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6ad10353e7fc1337d8cc79086f8eaac1c75f5598-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-209",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b0c98558fccd68c9ac93cd5b3412c31c68b5ace9-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3e6ca173ea47ed06cf37bb47bcdaebca08cc60f6-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b0c98558fccd68c9ac93cd5b3412c31c68b5ace9-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-210",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3b6438877bd2bd95e7a3a8921ddf6bca26d3fd95-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/04cd7aba48c3aa8ab5485fe49cacf6816e9e7133-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3b6438877bd2bd95e7a3a8921ddf6bca26d3fd95-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-211",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ff64dcbac9b392d4f6930a7359114aa68aa14ebe-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1ef9e31c339ac769a8f156f42af2d4203fe79eea-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ff64dcbac9b392d4f6930a7359114aa68aa14ebe-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-212",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/46614658b08563f07cc81a4f4fa4ec8a067710b9-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/407ce1fa98bf451b05e776a3f7e02ef02a6c49c4-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/46614658b08563f07cc81a4f4fa4ec8a067710b9-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-213",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e228948bc7a6d8ee858fbc0bed3d93a53f467097-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c79847d59509cb867693d80b9fb36736e023c32c-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e228948bc7a6d8ee858fbc0bed3d93a53f467097-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-214",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/653db9a5f2aead0191c8d61da3d1876fb894b545-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/99f163cee9af5261902be5546ec8b8b26d159b6f-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/653db9a5f2aead0191c8d61da3d1876fb894b545-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-215",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6d820754b197eb5fb2af7567b7a7573e9a076e51-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f18c022feadd96e0d94a2c933dc76855785f9680-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6d820754b197eb5fb2af7567b7a7573e9a076e51-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-216",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a1bde66bccf2786e7c0b9d44fcdcdaa6b59f0328-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/853a79bb8c065d46e9f3994a94f3e8ce4b50d539-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a1bde66bccf2786e7c0b9d44fcdcdaa6b59f0328-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-217",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b9db30f8eedd5e5463a0fceaeaf90069bce39ae-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6b67d210bbeba6d4bbe232563e5c0377a8d5521c-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b9db30f8eedd5e5463a0fceaeaf90069bce39ae-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-218",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/06f6d17929d19000006cf281d013ecbe1543af0e-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cd83e91b4579e5e45b2a3d2024be293e1a6d148b-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/06f6d17929d19000006cf281d013ecbe1543af0e-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-219",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c395b94a4f78b4e8b0590b56787c33600b18e358-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1ead44f3af678deae12d78ec747810275262fcca-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c395b94a4f78b4e8b0590b56787c33600b18e358-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-220",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb39bf9f8c30d1ed756ba1b83c975a89d3635159-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/895b55ea23b6aecb4496c6fc6768699322abfda7-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb39bf9f8c30d1ed756ba1b83c975a89d3635159-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "SFD-221",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f2b38874a09b3e3df3fe584ea77e84aa5423e37-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7128008595d043f3d9a8facc33a3b07bdc9553de-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f2b38874a09b3e3df3fe584ea77e84aa5423e37-1039x744.png?accountingTag=RB"
+      }
+    },
+    {
+      "base": "UNL-T01",
+      "read": "2026-12-14",
+      "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e44f173629322a4e0c32d3f8902c294d4482ef42-1039x744.png?accountingTag=RB",
+      "gallery": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cfdfcd7f2e64f31687f159646b54facbf50aa484-744x1039.png?accountingTag=RB"
+      },
+      "printed": {
+        "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e44f173629322a4e0c32d3f8902c294d4482ef42-1039x744.png?accountingTag=RB"
       }
     }
   ]
