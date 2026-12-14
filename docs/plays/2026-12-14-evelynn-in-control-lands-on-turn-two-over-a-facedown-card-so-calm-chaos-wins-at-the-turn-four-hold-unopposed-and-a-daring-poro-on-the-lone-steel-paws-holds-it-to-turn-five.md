@@ -64,9 +64,10 @@ printing in `data/cards.json`), and none is in `data/legality.json`. Of the twen
 Calm/Chaos, two are banned, `OGN-077 Zhonya's Hourglass` and `OGN-168 Fight or Flight`, so twenty serve.
 
 **How often the cards come.** Going first with no mulligan, the line needs two Steel Paws among the
-first 5 cards, and Evelynn and a [Hidden] card among the first 6. A simulation of 1,000,000 deals from a
-39-card draw pile holding 3 Steel Paws, 3 Evelynn, 3 Block and 3 `OGN-053 Stand United` finds all of it
-in **0.37%**. The two Steel Paws alone, which the free curve needs too, come in 3.83% (hypergeometric,
+first 5 cards, and Evelynn and a [Hidden] card among the first 6. From a 39-card draw pile holding
+3 Steel Paws, 3 Evelynn, 3 Block and 3 `OGN-053 Stand United`, all of it comes in **0.515%** of deals,
+counted exactly over the first 5 cards and the sixth; a simulation of 1,000,000 deals reads 0.51%. The
+two Steel Paws alone, which the free curve needs too, come in 3.83% (hypergeometric,
 at least 2 of 3 copies in 5 cards of 39). The line asks no battlefield, so the one-in-three of 487.5
 never enters.
 
@@ -331,8 +332,9 @@ BURST, `evelynn-in-control-blue-sentinel-hold` (Chaos/Mind, T6 on the clock).
   T4 and asks the battlefield.
 - `SFD-148 Draven, Audacious` (Chaos, E6 P1) needs six runes and a won combat. `VEN-046 Nasus, Ascended`
   (Calm, E8 P1, and an [Empower] of E8) is out of reach. `RAD-160 Cosmic Vista` needs an empty Rune Deck.
-  `SFD-214 Power Nexus` is not needed here and does not help: four rainbow at the T3 Hold is the whole
-  board after Evelynn.
+  `SFD-214 Power Nexus` is not needed here and does not help: the T3 Hold comes in the Beginning Phase,
+  before the Channel Phase (315.2, 315.3), when the board holds only the two runes T2 left, short of the
+  Nexus's four rainbow, and by the T4 Hold Evelynn's point has already made 8.
 - The four Calm/Chaos legends, `OGN-259 Unforgiven`, `RAD-149 The Exile`, `SFD-195 Blade Dancer` and
   `UNL-193 Gloomist`, give no point: Gloomist draws on a Hold, and The Exile's ready units and Blade
   Dancer's ready add a move, which on this curve takes no battlefield the Steel Paws do not. None carries
@@ -341,7 +343,9 @@ BURST, `evelynn-in-control-blue-sentinel-hold` (Chaos/Mind, T6 on the clock).
 **The three ALT_WINs that pay by T4** are flurry-of-feathers-grand-plaza-win (T4, Calm),
 frisky-hunter-grand-plaza (T4, Calm) and up-from-the-deep-flow-grand-plaza (T4, Chaos), all in the
 table's ALT_WIN column; spiderling-swarm-grand-plaza is T5. Each is legal in this pair. On the clock each
-of the three ties this line's hand count and beats the T5 baseline. They do not count here because they
+of the three ties this line's hand count and beats the T5 baseline, and each wins only on
+`OGN-293 The Grand Plaza` ("When you hold here, if you have 7+ units here, you win the game."), a
+battlefield 487.5 gives one game in three, where this line asks none. They do not count here because they
 end the game without points: the coverage table counts ALT_WINs apart from the "clocked by T4" column,
 which reads INFINITE, BURST and CHAIN only, and the slice-6 rule asks this slice for a BURST or CHAIN
 shape. This slice re-walks none of them.
