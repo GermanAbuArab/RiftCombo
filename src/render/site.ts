@@ -24,11 +24,17 @@ export interface SiteInput {
   plays: (Play & { file: string })[];
   resultsUpdatedAt: string;
   /**
-   * The bare AdSense publisher id, or "" (the dark launch, #291): every page's head carries its tag, and its footer the
-   * "Privacy choices" link (#293), and the ad surface's pages their reserved slots (#292). The ad surface's loader (#290)
-   * is on its pages either way; it does nothing without the tag.
+   * The bare AdSense publisher id, or "" (#291): set, every page's head carries its `google-adsense-account` tag, which
+   * is the site verification (#897). The ads wait on `adsLive`.
    */
   adsensePublisherId?: string;
+  /**
+   * Whether ads run (`ADS_LIVE` in scripts/web-seo.mjs, #897), which counts only with an id: the ad surface's pages
+   * carry their reserved slots (#292) and the loader (#290), and every footer the "Privacy choices" link (#293). False,
+   * the default, renders those as a build with no id does, and the ad pages carry no script: the loader would find the
+   * tag and insert `adsbygoogle.js`, which the enforced CSP refuses until #761.
+   */
+  adsLive?: boolean;
 }
 
 export interface BuiltPage {
@@ -68,7 +74,9 @@ export function renderSite(input: SiteInput): BuiltPage[] {
   const slugs = new Set(input.plays.map((p) => p.slug));
   const candidates = input.combos.some((c) => c.status !== "verified");
   const CATALOGUE = ["data/combos", "data/cards.json"];
-  const ads = input.adsensePublisherId ?? "";
+  const publisher = input.adsensePublisherId ?? "";
+  const live = (input.adsLive ?? false) && publisher !== "";
+  const ads = live ? publisher : "";
   return [
     page("/", landingPage(), ["src/render/pages.ts"]),
     page("/combos", combosIndexPage(input.combos, ctx), ["data/combos"]),
@@ -83,7 +91,7 @@ export function renderSite(input: SiteInput): BuiltPage[] {
     page("/about", aboutPage(), ["src/render/pages.ts"]),
   ].map((p) => {
     const ad = isAdPath(p.path);
-    const html = withPrivacyChoices(withAdsenseAccount(p.html, ads), ads, { script: !ad });
-    return { ...p, html: ad ? withAdLoader(html) : html };
+    const html = withPrivacyChoices(withAdsenseAccount(p.html, publisher), ads, { script: !ad });
+    return { ...p, html: ad && live ? withAdLoader(html) : html };
   });
 }
