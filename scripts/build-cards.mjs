@@ -172,8 +172,12 @@ function normalize(item) {
 // names, and it fails the build the moment the gallery ships anything else, so an entry is deleted
 // when Riot corrects the data instead of silently overriding a newer value. Card text is never
 // touched here: that is the errata overlay's, with Riot's own announcement as the source.
+//
+// `image` joined the fixable fields with #893: the 2026-12-14 read ships 17 landscape battlefields as
+// the card turned 90 degrees inside a 744x1039 portrait canvas, which every renderer keyed on
+// `orientation` would draw on its side. Their entries pin the upright scan the gallery shipped before.
 
-const FIXABLE = new Set(["type", "domains", "tags"]);
+const FIXABLE = new Set(["type", "domains", "tags", "image"]);
 
 export function applyGalleryFixes(cards, fixes) {
   const seen = new Set();
@@ -197,6 +201,20 @@ export function applyGalleryFixes(cards, fixes) {
         c[f] = e.printed[f];
       }
       c.galleryFix = { fields, read: e.read, source: e.source };
+    }
+  }
+}
+
+// The web draws a card by its `orientation` and crops it by the WxH its image's filename carries
+// (web/decks.ts), so the two must agree: a landscape card is wider than tall (#893).
+export function checkImageOrientation(cards) {
+  for (const c of cards) {
+    if (c.image === null) continue;
+    const size = /-(\d+)x(\d+)\.[a-z]+(\?|$)/i.exec(c.image);
+    if (!size) throw new Error(`image: ${c.code} image URL carries no WxH size: ${c.image}`);
+    const wide = Number(size[1]) > Number(size[2]);
+    if (wide !== (c.orientation === "landscape")) {
+      throw new Error(`image: ${c.code} is ${c.orientation} but its image is ${size[1]}x${size[2]}; pin an upright scan in data/gallery-fixes.json`);
     }
   }
 }
@@ -342,6 +360,7 @@ if (isMain && args.includes("--legality-only")) {
   const { items, updatedAt } = await fetchAll();
   const cards = items.map(normalize);
   applyGalleryFixes(cards, JSON.parse(readFileSync(join(DATA, "gallery-fixes.json"), "utf8")).entries);
+  checkImageOrientation(cards);
   for (const c of cards) c.might = gearMight(c);
   const signatureIds = new Set(items.filter(isSignature).map((i) => i.id));
 
