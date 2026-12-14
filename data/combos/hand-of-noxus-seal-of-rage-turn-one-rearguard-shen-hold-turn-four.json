@@ -1,0 +1,82 @@
+{
+  "id": "hand-of-noxus-seal-of-rage-turn-one-rearguard-shen-hold-turn-four",
+  "name": "Hand of Noxus and a Seal of Rage pay an accelerated Legion Rearguard on turn one, a second takes the other battlefield on turn two, and Shen, Leader of the Kinkou Order lands beside the first on turn three, so his hold point puts the Fury/Order Hold curve at eight on the turn-four Hold — a win a turn before the free curve, with no battlefield needed",
+  "class": "CHAIN",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "OGN-253",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Fury/Order legend, tag Darius. ':rb_exhaust:: [Reaction], [Legion] — [Add] :rb_energy_1:. (Abilities that add resources can't be reacted to. Get the effect if you've played a card this turn.)' Once the Seal of Rage is played its [Legion] is on (812.1.c), and its Energy is the third of T1, which buys the Rearguard's [Accelerate], and the sixth of T3, which buys Shen. OGN-302 is the same legend. The other three Fury/Order legends (RAD-143 Iron Revenant, SFD-187 Void Burrower, UNL-187 Piltover Enforcer) add no Energy on T1."
+    },
+    {
+      "card": "OGN-040",
+      "quantity": 2,
+      "role": "enabler",
+      "zone": "BASE",
+      "note": "Fury gear, E0 P1. ':rb_exhaust:: [Reaction] — [Add] :rb_rune_fury:. (Abilities that add resources can't be reacted to.)' The first is played on T1 for a Fury rune exhausted and then recycled (164.2.a, 164.2.b), enters ready (359.2.d), turns Hand of Noxus on and adds the Fury Power of the Rearguard's [Accelerate] on T1 and T2. The second is played on T3 for the first one's Fury Power, only to turn Hand of Noxus on again. OGN-245 Seal of Unity (Order, E0 P1) serves as the second, paid by an Order rune exhausted and recycled; SFD-222 is the same Seal of Rage."
+    },
+    {
+      "card": "OGN-010",
+      "quantity": 2,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E2, M2. '[Accelerate] (You may pay :rb_energy_1::rb_rune_fury: as an additional cost to have me enter ready.)' The pool's only Fury/Order [Accelerate] unit at Energy 2. Rearguard 1 is paid on T1 with Hand of Noxus's Energy and the Seal's Fury Power, enters ready (805.6) and walks onto empty A (144.4.a): the Conquer is the T1 point. Rearguard 2 is paid on T2 with the three runes and the Seal and takes empty B. Rearguard 1 is the one other unit Shen's trigger asks for at A."
+    },
+    {
+      "card": "VEN-138",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E6, 2 Order Power, M7. '[Shield] (+1 :rb_might: while I'm a defender.) When I hold, if there is exactly one other unit you control here, you score 1 point.' Played on T3 straight onto A, a battlefield you control (355.2.a), beside Rearguard 1 and nothing else: the 'exactly one' is part of the Trigger Condition (383.2.a.1). His point at the T4 Hold is the eighth."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend is OGN-253 Hand of Noxus (Fury/Order, tag Darius): Legion Rearguard and Seal of Rage are mono-Fury and Shen is mono-Order, so all are in the identity (103.2.b.3). Synthesized for Fury/Order (#902), the thirteenth legend pair of the identity-first pass, and walked with OGN-027 Darius, Trifarian as Chosen Champion (103.3.a.2), never played.",
+      "Both battlefields empty when the Rearguards walk on (A on T1, B on T2), both yours at the T3 and T4 Beginning Phases, and Shen alive at A with exactly one other unit of yours there at the T4 Hold. Any battlefield 487.5 picks: the line scores no battlefield's ability.",
+      "A Fury rune among the first two runes, recycled on T1 for the Seal of Rage, and two Order runes among the five on the board on T3, recycled for Shen's Power (103.4.a.1: 'Cards in the Rune Deck must be of the Domain Identity of your Champion Legend.')."
+    ],
+    "notable": [
+      "THE RUNES, GOING FIRST: 2 on T1, the Fury one exhausted and then recycled for the Seal (417.1.b sends it to the Rune Deck), the other exhausted; 3 on T2, all exhausted for Rearguard 2; 5 on T3, all exhausted for Shen's Energy and two Order runes recycled for his Power, so three stay. The Rune Pool empties between turns (167), so nothing is banked.",
+      "THE POINTS: T1 Conquer A (471.1), 1. T2 Hold A (315.2.b.2, 471.2), 2, and Conquer B, 3. T3 Hold A and B, 5. T4 Hold A and B, 7, and Shen's hold trigger with Rearguard 1 the one other unit at A, 8. Shen's point is a gain (194.1.c), not a Score, so 472 does not cap it (R2 = A).",
+      "BOTH HALVES ARE LOAD-BEARING: without Hand of Noxus and the Seal, Legion Rearguard cannot enter ready on T1 (E2 and [Accelerate]'s E1 and Fury Power are four resources, two runes give three), the curve is the free 0, 2, 4, 6 and Shen on T3 makes 7 at the T4 Hold; without Shen, the turn-one curve is 1, 3, 5, 7 and wins at the T5 Hold like the free curve.",
+      "AGAINST THE FREE CURVE: the free Fury/Order curve (#879's note: Legion Rearguard to base on T1, a second accelerated on T2) is 6 after the T4 Hold and wins at the T5 Hold. This line is 8 at the T4 Hold, one turn ahead, on any battlefield.",
+      "TURN CLOCK: npm run -s adversarial -- --turns prints 'T 4 vs T6 baseline          CHAIN    fury/order   hand-of-noxus-seal-of-rage-turn-one-rearguard-shen-hold-turn-four'. node scripts/adversarial-check.mjs --price OGN-253:1,OGN-040:2,OGN-010:2,VEN-138:1 prints 'all T3, last unit T3, unitLast true, pays T4, income 2, legend OGN-253 [Add] [Legion] E1 once a card was played'. The clock and the hand count agree on T4, against the clock's T6 baseline and the hand count's T5.",
+      "WALKED: against the Calm/Order Radiant Dawn deck and draws of slices 7 to 12, going first, it does not win on T4: their Daring Poro (3 as an attacker) kills Rearguard 2 at B on their T2 and takes B; the line holds A on T3 and T4, with Shen's point at the T4 Hold (6), retakes B on T4 with an accelerated SFD-029 Rek'Sai, Breacher for 7, and wins at the T5 Hold, the free curve's turn.",
+      "BREAKS TO, priced against the target: no unit of the line has [Deflect], so every spell aimed at one costs its printed price. A unit of theirs that can attack a lone Rearguard on their T2 (Daring Poro, for no card) takes a battlefield and its two Holds; SFD-162 Blood Money (Order, E2) or UNL-159 Soul Harvest (Order, E2 P1) on a Rearguard does the same, and on Rearguard 1 it also takes Shen's 'one other unit'; OGN-213 Hidden Blade (Order, E2 P1) or OGN-229 Vengeance (Order, E4 P2) on Shen before the T4 Hold takes the eighth point; gear removal on the Seal of Rage before T2 costs a recycled rune on T2, and with four runes on T3 Shen is one short. A second unit of yours at A also turns Shen off.",
+      "HOW OFTEN: going first with no mulligan, a Seal of Rage and a Rearguard among the first 5 cards, a second Rearguard among the first 6, and Shen and a second Seal among the first 7, in 0.163% of deals, counted exactly (39-card draw pile, 3 Seal of Rage, 3 Seal of Unity, 3 Legion Rearguard, 3 Shen); with the runes of a 6 Fury / 6 Order Rune Deck (a Fury rune among the first two and two Order among the first six, 73.27%), 0.120%. 1,000,000 simulated deals read 0.157% and 0.114%. About one game in 830: the line is rare, and the walk's point is that it is legal and fast, not common."
+    ]
+  },
+  "steps": [
+    "T1: two runes. Exhaust the Fury rune for E1 and recycle it for Fury Power (164.2.a, 164.2.b) to play Seal of Rage, which enters ready (359.2.d). Hand of Noxus's [Legion] is on (812.1.c): exhaust it for E1. Exhaust the second rune for E1 and the Seal for Fury Power: E3 and a Fury Power pay Legion Rearguard 1 and its [Accelerate] (805.1.b), and it enters ready (805.6). It walks onto empty battlefield A and Conquers (144.4.a, 471.1): 1.",
+    "T2 Beginning Phase: Hold A (315.2.b.2, 471.2): 2. Main: the three runes exhausted for E3 and the Seal of Rage for Fury Power pay Legion Rearguard 2 with [Accelerate]; it walks onto empty B and Conquers: 3.",
+    "T3 Beginning Phase: Hold A and B: 5. Main: five runes. The Seal of Rage's Fury Power pays a second Seal of Rage, which turns Hand of Noxus on: E1. The five runes exhausted (E5) and two Order runes recycled (Order Power 2) pay Shen, Leader of the Kinkou Order (E6 P2), played straight to A beside Rearguard 1 (355.2.a). Nothing else goes to A.",
+    "T4 Beginning Phase: Hold A and B: 7. Shen holds A with exactly one other unit there (383.4.d.2.a): 8, and the cleanup wins the game (194.2)."
+  ],
+  "terminatesIn": "8 points at the T4 Hold unopposed: the Conquer of A on T1, its Hold and the Conquer of B on T2, the Hold of both battlefields on T3 and T4, and Shen's hold point at A on T4",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "accessed": "2026-12-14",
+      "quote": "805.1.b: 'Accelerate is functionally short for \"As you play me, you may pay [1][C] as an additional cost. If you do, I enter ready.\"' 805.6: 'Accelerate generates a delayed replacement effect that replaces a unit entering the board exhausted with it entering ready. It does not enter exhausted and then become ready.' 812.1.c: 'As long as a card different than the one with the Legion ability has been Finalized by you on the same turn then the Dependent Ability is Active on the card with Legion.' 359.2.d: 'If it is a Non-Unit Gear, it enters the Board Ready at the player's Base.' 164.2.a: '[Reaction][>] [E]: Add [1].' 164.2.b: '[Reaction][>] Recycle this: Add [C].' 355.2.a: 'By default, Valid locations include the controller’s Base or a Battlefield the controller controls.' 383.2.a.1: 'Any additional conditional statement immediately after the Condition must be true in order for the Condition to be fulfilled. Such a conditional statement is part of the Trigger Condition and not the Effect.' 194.1.c: 'Spells, Triggered Abilities and Activated Abilities that instruct them to gain one or more points.' 315.2.b.2: '1. The Turn Player Holds all Battlefields they Control.'"
+    },
+    {
+      "title": "Play 2026-12-14 (docs/plays/2026-12-14-hand-of-noxus-and-a-seal-of-rage-accelerate-a-legion-rearguard-on-turn-one-so-shen-scores-the-eighth-point-at-the-turn-four-hold-unopposed-and-a-daring-poro-on-the-second-rearguard-holds-it-to-turn-five.md), issue #902",
+      "kind": "manual-walk",
+      "date": "2026-12-14",
+      "quote": ""
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "SYNTHESIZED 2026-12-14 for #902, the thirteenth slice of shape 2 (identity-first) of #200: Fury/Order had nine finishers, and the only INFINITE, BURST or CHAIN clocked by T4 was jhin-fiora-facebreaker-recall, which needs an enemy defender and Azir, a Scrutinizing Sergeant or The Grand Plaza to win; the slice asked for a BURST or CHAIN shape. CANDIDATE, not verified: walked once as a game, going first, against Calm/Order Radiant Dawn, where a Daring Poro takes the second Rearguard's battlefield on their T2, the line retakes it on T4 for 7, and it wins at the T5 Hold. Legion Rearguard and Seal of Rage are Fury and Shen is Order, and Hand of Noxus is a Fury/Order legend, so Fury/Order is the one legend pair that runs it. The line plays no [Hidden] card, so R39 and R40 do not bear on it; it re-scores no battlefield in a turn (472), and no static lift as a unit lands (R35)."
+}
