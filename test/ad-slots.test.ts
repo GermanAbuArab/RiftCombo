@@ -1,5 +1,6 @@
 // #292 (#272 §6): the reserved ad slots, checked on the pages `renderSite` returns, which is the call
-// `scripts/build-web.mjs` writes to public/, with a fake publisher id and with none. The whole corpus
+// `scripts/build-web.mjs` writes to public/, with a fake publisher id and ads on, with the id alone (#897's
+// site verification) and with none. The whole corpus
 // (some 1800 pages) is scanned as strings, which a parse of every page does not fit in a worker's memory
 // for; one combo page and one play are also read through a parser, for the claims about the tree.
 import { readFileSync } from "node:fs";
@@ -8,7 +9,7 @@ import { Window } from "happy-dom";
 import { describe, expect, it } from "vitest";
 import { loadCatalogue } from "../src/load.js";
 import { AD_LABEL, adSlot } from "../src/render/ad.js";
-import { isAdPath } from "../src/render/ad-loader.js";
+import { AD_LOADER_SCRIPT, isAdPath } from "../src/render/ad-loader.js";
 import { comboSections, type ComboContext, comboPage } from "../src/render/combo.js";
 import { withAdsenseAccount, withPrivacyChoices } from "../src/render/layout.js";
 import { playArticle, type Play } from "../src/render/play.js";
@@ -37,8 +38,10 @@ const input: SiteInput = {
   resultsUpdatedAt: cardsFile.resultsUpdatedAt,
 };
 const FAKE = "pub-0000000000000000";
-const lit = renderSite({ ...input, adsensePublisherId: FAKE });
-const dark = [...renderSite(input), ...renderSite({ ...input, adsensePublisherId: "" })];
+const lit = renderSite({ ...input, adsensePublisherId: FAKE, adsLive: true });
+const none = renderSite(input);
+const dark = [...none, ...renderSite({ ...input, adsensePublisherId: "" })];
+const verifyOnly = renderSite({ ...input, adsensePublisherId: FAKE });
 
 /**
  * The whole corpus (about 900 pages per id) is checked on strings: parsing every page into a DOM ran
@@ -63,7 +66,7 @@ const at = (path: string) => lit.find((p) => p.path === path)!;
 const parser = new new Window().DOMParser();
 const doc = (html: string) => parser.parseFromString(html, "text/html");
 
-/** The hand-written pages and the shell as build:web writes them with an id set (the privacy link on /privacy and /terms only). */
+/** The hand-written pages and the shell as build:web writes them with an id set and ads on (the privacy link on /privacy and /terms only). */
 const handWritten = () => [
   ["/app", appShell(readFileSync(join(root, "web", "index.html"), "utf8")) as string],
   ...["privacy", "terms", "404"].map((f) => [`/${f}`, readFileSync(join(root, "web", `${f}.html`), "utf8")]),
@@ -72,7 +75,7 @@ const handWritten = () => [
   return [path!, path === "/privacy" || path === "/terms" ? withPrivacyChoices(tagged, FAKE) : tagged] as const;
 });
 
-describe("the ad slots with a publisher id (#292)", () => {
+describe("the ad slots with a publisher id and ads on (#292)", () => {
   it("sit inside main.doc, at most two per page, and on the ad surface only", () => {
     let total = 0;
     for (const p of lit) {
@@ -165,7 +168,7 @@ describe("the ad slots with a publisher id (#292)", () => {
     const thin: Combo = { ...real, id: "thin-test-entry", steps: ["Play the card."], notes: "", prerequisites: { easy: [], notable: [] } };
     expect(comboPage(thin, ctx, FAKE)).not.toContain("ad-slot");
     expect(comboPage(real, ctx, FAKE)).toContain("ad-slot");
-    const thinPlay = renderSite({ ...input, adsensePublisherId: FAKE, plays: [{ ...plays[0]!, markdown: "# Play — short\n\nToo short." }] })
+    const thinPlay = renderSite({ ...input, adsensePublisherId: FAKE, adsLive: true, plays: [{ ...plays[0]!, markdown: "# Play — short\n\nToo short." }] })
       .find((p) => p.path === `/plays/${plays[0]!.slug}`)!;
     expect(thinPlay.noindex).toBe(true);
     expect(thinPlay.html).not.toContain("ad-slot");
@@ -186,6 +189,29 @@ describe("the ad slots without a publisher id (#291's dark launch)", () => {
       expect(p.html, p.path).not.toContain('class="ad"');
     }
     for (const p of plays) expect(playArticle(p, new Set()), p.slug).not.toContain("ad-slot");
+  });
+});
+
+describe("a publisher id without ads (#897's site verification)", () => {
+  const TAG = `<meta name="google-adsense-account" content="ca-${FAKE}">`;
+
+  it("tags every page's head and leaves every ad piece off: no slot, no loader, no Privacy choices", () => {
+    expect(verifyOnly.map((p) => p.path)).toEqual(lit.map((p) => p.path));
+    for (const p of verifyOnly) {
+      expect(p.html.slice(0, p.html.indexOf("</head>")), p.path).toContain(TAG);
+      expect(p.html, p.path).not.toContain('class="ad"');
+      expect(p.html, p.path).not.toContain("ad-slot");
+      expect(p.html, p.path).not.toContain("adsbygoogle");
+      expect(p.html, p.path).not.toContain(AD_LOADER_SCRIPT);
+      expect(p.html, p.path).not.toContain("data-privacy-choices");
+      expect(p.html, p.path).not.toContain("privacy-choices.js");
+    }
+    expect(verifyOnly.filter((p) => isAdPath(p.path)).length).toBeGreaterThan(2);
+  });
+
+  it("renders every page as a build with no id does, but for the tag", () => {
+    const html = new Map(none.map((p) => [p.path, p.html]));
+    for (const p of verifyOnly) expect(p.html.replace(`${TAG}\n`, ""), p.path).toBe(html.get(p.path));
   });
 });
 
@@ -223,7 +249,7 @@ describe("the reserved box in web/styles.css (#272 §6)", () => {
   });
 });
 
-describe("a dark build's styles.css (#292)", () => {
+describe("styles.css in a build with no ads (#292, #897)", () => {
   const raw = readFileSync(join(root, "web", "styles.css"), "utf8");
 
   it("loses exactly the ad slot block, so public/ names no ad-slot while the id is empty", () => {

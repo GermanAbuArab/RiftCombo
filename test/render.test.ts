@@ -85,13 +85,19 @@ describe("every pre-rendered page (#286)", () => {
   it("carries no inline style, no script and no event handler, which the CSP would refuse", () => {
     for (const p of pages) {
       const html = p.path === "/" ? p.html.replace(LANDING_SCRIPTS, "") : own(p.html);
-      // The ad surface's one script, hashed by its CSP (#290): on those pages and no other.
-      expect(p.html.includes(AD_LOADER_SCRIPT), p.path).toBe(isAdPath(p.path));
+      // The ad surface's one script (#290) waits for ads to run (#897), below.
+      expect(p.html, p.path).not.toContain(AD_LOADER_SCRIPT);
       expect(html, p.path).not.toMatch(/\sstyle=/);
       expect(html, p.path).not.toMatch(/<script/i);
       expect(html, p.path).not.toMatch(/\son[a-z]+=/i);
     }
     expect(landing.html).toContain(LANDING_SCRIPTS);
+  });
+
+  it("carries the ad surface's loader, hashed by its CSP (#290), on those pages and no other, and only once ads run (#897)", { timeout: BUDGET_MS }, () => {
+    const FAKE = "pub-0000000000000000";
+    for (const p of renderSite({ ...input, adsensePublisherId: FAKE, adsLive: true })) expect(p.html.includes(AD_LOADER_SCRIPT), p.path).toBe(isAdPath(p.path));
+    for (const p of renderSite({ ...input, adsensePublisherId: FAKE })) expect(p.html, p.path).not.toContain(AD_LOADER_SCRIPT);
   });
 
   it("never skips a heading level", () => {
@@ -419,6 +425,7 @@ describe("the google-adsense-account tag (#291)", () => {
   it("is added to the hand-written pages and the shell by build:web", () => {
     const build = readFileSync(join(root, "scripts", "build-web.mjs"), "utf8");
     expect(build).toContain("adsensePublisherId: adsenseId");
+    expect(build).toContain("adsLive: ADS_LIVE");
     expect(build).toContain('for (const f of [...STATIC.filter((s) => s.endsWith(".html")), "app.html"])');
   });
 });
@@ -429,7 +436,7 @@ describe("the Privacy choices footer link (#293)", () => {
   const hand = (f: string) => readFileSync(join(root, "web", f), "utf8");
   const built = (id: string) => {
     const out = mkdtempSync(join(tmpdir(), "choices-"));
-    writePages(out, renderSite({ ...input, adsensePublisherId: id }));
+    writePages(out, renderSite({ ...input, adsensePublisherId: id, adsLive: true }));
     return (path: string) => readFileSync(join(out, fileOf(path)), "utf8");
   };
 
@@ -443,12 +450,12 @@ describe("the Privacy choices footer link (#293)", () => {
     for (const f of ["privacy.html", "terms.html"]) expect(withPrivacyChoices(hand(f), "")).toBe(hand(f));
   });
 
-  it("is in the footer of every page once an id is set: public/combos/<id>.html counts 1, with its script", { timeout: BUDGET_MS }, () => {
+  it("is in the footer of every page once an id is set and ads run: public/combos/<id>.html counts 1, with its script", { timeout: BUDGET_MS }, () => {
     const read = built(FAKE);
     const combo = read(`/combos/${combos[0]!.id}`);
     expect(count(combo, /Privacy choices/g)).toBe(1);
     expect(footer(combo)).toContain(PRIVACY_CHOICES_LINK);
-    for (const p of renderSite({ ...input, adsensePublisherId: FAKE })) {
+    for (const p of renderSite({ ...input, adsensePublisherId: FAKE, adsLive: true })) {
       expect(count(p.html, /Privacy choices/g), p.path).toBe(1);
       expect(footer(p.html), p.path).toContain(`<a href="/terms">Terms</a> · ${PRIVACY_CHOICES_LINK}</p>`);
       // An ad page's strict CSP trusts only the loader, which inserts the script itself (#290).
@@ -469,9 +476,13 @@ describe("the Privacy choices footer link (#293)", () => {
     expect(() => withPrivacyChoices("<html><head></head><body></body></html>", FAKE)).toThrow(/footer/);
   });
 
-  it("is added to the hand-written privacy and terms pages by build:web, and its script is an entry point", () => {
+  it("is added to the hand-written privacy and terms pages by build:web once ads run, and its script is an entry point", () => {
     const build = readFileSync(join(root, "scripts", "build-web.mjs"), "utf8");
     expect(build).toContain('for (const f of ["privacy.html", "terms.html"])');
+    // Under the id's block, behind ADS_LIVE (#897): the id alone tags the pages and nothing more.
+    const live = build.indexOf("  if (ADS_LIVE) {");
+    expect(live).toBeGreaterThan(build.indexOf("if (adsenseId) {"));
+    expect(live).toBeLessThan(build.indexOf('for (const f of ["privacy.html", "terms.html"])'));
     expect(build).toContain("withPrivacyChoices(readFileSync(join(OUT, f), \"utf8\"), adsenseId)");
     expect(build).toContain('"privacy-choices": join(ROOT, "web", "privacy-choices.ts")');
   });

@@ -484,7 +484,8 @@ describe("the CSP per surface (#290)", () => {
     resultsUpdatedAt: cardsFile.resultsUpdatedAt,
   };
   const FAKE = "pub-0000000000000000";
-  const built = [...renderSite(input), ...renderSite({ ...input, adsensePublisherId: FAKE })];
+  const live = new Set(renderSite({ ...input, adsensePublisherId: FAKE, adsLive: true }));
+  const built = [...renderSite(input), ...renderSite({ ...input, adsensePublisherId: FAKE }), ...live];
   /** The inline scripts a page EXECUTES: a JSON-LD data block is not one. */
   const inlineScripts = (h: string) => [...h.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)]
     .filter((m) => m[2]!.length > 0 && !/type="application\/ld\+json"/.test(m[1]!)).map((m) => m[2]!);
@@ -518,10 +519,10 @@ describe("the CSP per surface (#290)", () => {
     for (const o of pinned.slice(1)) expect(o).toMatch(/^https:\/\/[a-z0-9.-]+\.(neonauth|apirest)\.[a-z0-9.-]+\.neon\.tech$/);
   });
 
-  it("hashes the loader every ad page carries, byte for byte, and no other page carries it", () => {
+  it("hashes the loader every ad page carries once ads run, byte for byte, and no other page carries it", () => {
     for (const p of built) {
       const scripts = inlineScripts(p.html);
-      if (isAdPath(p.path)) {
+      if (isAdPath(p.path) && live.has(p)) {
         expect(scripts, p.path).toEqual([AD_LOADER]);
         expect(sha(scripts[0]!), p.path).toBe(LOADER);
       } else {

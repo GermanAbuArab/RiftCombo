@@ -3,8 +3,9 @@
 // play, at 1280 and 390 px, each with a stub that fills every `<ins class="adsbygoogle">` one second
 // after load, and the `layout-shift` entries of a PerformanceObserver summed. Every pass must sum to 0.
 //
-// The pages are rendered here by `renderSite` with a fake publisher id, the call build:web makes, so
-// the check needs no build and sees the slots the dark launch leaves out of public/. They are served
+// The pages are rendered here by `renderSite` with a fake publisher id and `adsLive`, the call build:web
+// makes once ads run, so the check needs no build and sees the slots that `ADS_LIVE` false (#897) leaves
+// out of public/. They are served
 // from a local port with web/styles.css and web/fonts; Google's script is aborted, so the only fill is
 // the stub's. A shift below the fold is not reported by the browser, so each pass first scrolls one
 // slot into view (a scroll is not a layout shift) and says which.
@@ -49,7 +50,7 @@ if (!cdp && !executablePath) {
   process.exit(2);
 }
 
-// The site as build:web renders it, with an id.
+// The site as build:web renders it, with an id and ads on.
 const readData = (f) => stripInternalDeep(JSON.parse(readFileSync(join(ROOT, "data", f), "utf8")));
 const cards = JSON.parse(readFileSync(join(ROOT, "data", "cards.json"), "utf8"));
 const catalogue = loadCombos(ROOT);
@@ -64,6 +65,7 @@ const site = renderSite({
   plays: plays.map((p) => ({ ...p, file: `docs/plays/${p.slug}.md` })),
   resultsUpdatedAt: cards.resultsUpdatedAt,
   adsensePublisherId: FAKE,
+  adsLive: true,
 });
 const slots = (html) => (html.match(/class="ad-slot /g) ?? []).length;
 const combo = site.find((p) => p.path.startsWith("/combos/") && slots(p.html) === 2);

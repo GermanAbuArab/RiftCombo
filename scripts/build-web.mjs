@@ -18,7 +18,7 @@ import { loadPlays } from "./web-plays.mjs";
 import { assembleCombos } from "./assemble-combos.mjs";
 import { loadCombos } from "./lib/combos.mjs";
 import { stripInternalDeep, stripProsePlugin } from "./web-combo-prose.mjs";
-import { ADSENSE_PUBLISHER_ID, appShell, publisherId, sitemapEntries, withoutAdStyles, writePages, writeSeo } from "./web-seo.mjs";
+import { ADS_LIVE, ADSENSE_PUBLISHER_ID, appShell, publisherId, sitemapEntries, withoutAdStyles, writePages, writeSeo } from "./web-seo.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(ROOT, "public");
@@ -56,21 +56,24 @@ for (const f of STATIC) copyFileSync(join(ROOT, "web", f), join(OUT, f));
 // `noindex` in place of the canonical, so a signed-in tool screen never enters an index. It is served
 // nowhere else: public/index.html is the landing `renderSite` writes below (#288).
 writeFileSync(join(OUT, "app.html"), appShell(readFileSync(join(ROOT, "web", "index.html"), "utf8")));
-// The AdSense publisher id (#291): "" ships dark and leaves every document as written. Set, the head
-// of each hand-written page and of the shell carries the `google-adsense-account` tag here, each
-// rendered page gets it from renderSite, and writeSeo writes ads.txt.
+// The AdSense publisher id (#291): "" leaves every document as written. Set, the head of each
+// hand-written page and of the shell carries the `google-adsense-account` tag here, each rendered page
+// gets it from renderSite, and writeSeo writes ads.txt. That is the site verification (#897); the ads
+// themselves wait on ADS_LIVE.
 const adsenseId = publisherId(ADSENSE_PUBLISHER_ID);
-// Dark, no page carries an ad slot (#292), so its rules leave public/styles.css too.
-if (!adsenseId) writeFileSync(join(OUT, "styles.css"), withoutAdStyles(readFileSync(join(OUT, "styles.css"), "utf8")));
+// With no ads, no page carries an ad slot (#292), so its rules leave public/styles.css too.
+if (!(adsenseId && ADS_LIVE)) writeFileSync(join(OUT, "styles.css"), withoutAdStyles(readFileSync(join(OUT, "styles.css"), "utf8")));
 if (adsenseId) {
   const { withAdsenseAccount, withPrivacyChoices } = await tsImport("../src/render/layout.ts", import.meta.url);
   for (const f of [...STATIC.filter((s) => s.endsWith(".html")), "app.html"]) {
     writeFileSync(join(OUT, f), withAdsenseAccount(readFileSync(join(OUT, f), "utf8"), adsenseId));
   }
-  // The "Privacy choices" link (#293) goes on the two public hand-written pages only: 404.html
-  // carries no script (#77), and the app shell carries no ads (#272 §6).
-  for (const f of ["privacy.html", "terms.html"]) {
-    writeFileSync(join(OUT, f), withPrivacyChoices(readFileSync(join(OUT, f), "utf8"), adsenseId));
+  // The "Privacy choices" link (#293) goes on the two public hand-written pages only, and only once
+  // ads run: 404.html carries no script (#77), and the app shell carries no ads (#272 §6).
+  if (ADS_LIVE) {
+    for (const f of ["privacy.html", "terms.html"]) {
+      writeFileSync(join(OUT, f), withPrivacyChoices(readFileSync(join(OUT, f), "utf8"), adsenseId));
+    }
   }
 }
 // Inter is served from this origin (#295), so no page asks Google Fonts for it before any consent choice.
@@ -91,6 +94,7 @@ const pages = renderSite({
   plays: plays.map((p) => ({ ...p, file: `docs/plays/${p.slug}.md` })),
   resultsUpdatedAt: slim.resultsUpdatedAt,
   adsensePublisherId: adsenseId,
+  adsLive: ADS_LIVE,
 });
 writePages(OUT, pages);
 // After the copy and the pages, because writeSeo checks every sitemap path against a file in

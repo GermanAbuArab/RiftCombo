@@ -11,11 +11,21 @@ export const ORIGIN = "https://riftcombo.app";
 
 /**
  * The AdSense publisher id, bare (`pub-` and 16 digits), or "" (#291, #272 design §3). Not a secret
- * and not an env var: it is printed in ads.txt and in every page's head for anyone to read. Empty is
- * the dark launch: no ads.txt, no `google-adsense-account` tag, no loader and no slots. The value
- * comes from #273; ad slots stay off until the Riot Developer Portal approves (#285) and AdSense does.
+ * and not an env var: it is printed in ads.txt and in every page's head for anyone to read. It drives
+ * the site verification only (#897): ads.txt and the `google-adsense-account` tag on every page, which
+ * AdSense reads before it reviews the site. Empty, neither ships. The account was created 2026-12-14
+ * (#273); the slots, the loader and the Privacy choices link wait on `ADS_LIVE` below.
  */
-export const ADSENSE_PUBLISHER_ID = "";
+export const ADSENSE_PUBLISHER_ID = "pub-1038907507609488";
+
+/**
+ * Whether ads run (#897): with the id above set, true puts the reserved slots on the ad surface, the
+ * loader that inserts `adsbygoogle.js` on its pages, the ad rules in public/styles.css and the footer's
+ * "Privacy choices" link with its script. False leaves each of those as a build with no id writes it,
+ * so the weeks of AdSense review show no empty "Advertisement" box and no CSP refusal. It flips in #761,
+ * with the unit ids and the strict CSP becoming the enforced one, once AdSense approves the site.
+ */
+export const ADS_LIVE = false;
 
 const PUBLISHER_ID = /^pub-\d{16}$/;
 
@@ -50,8 +60,8 @@ const CANONICAL = `<link rel="canonical" href="${ORIGIN}/">`;
 export const AD_STYLES = ["/* ad slots begin */\n", "/* ad slots end */\n"];
 
 /**
- * web/styles.css with the ad slot rules cut out, for a dark build (#292): with no publisher id no page
- * carries a slot, so nothing about ads ships either. Throws if the markers are gone, so a rename cannot
+ * web/styles.css with the ad slot rules cut out, for a build with no ads (#292, #897): while no page
+ * carries a slot, nothing about ads ships either. Throws if the markers are gone, so a rename cannot
  * quietly leave the rules in.
  */
 export function withoutAdStyles(css) {

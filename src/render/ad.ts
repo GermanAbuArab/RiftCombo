@@ -7,8 +7,8 @@
  *   in-content  336 x 280 from 760px, 300 x 250 under it
  *   end         728 x 90  from 760px, 320 x 100 under it
  *
- * At most two per page, on the ad surface only (`isAdPath`), and none while the publisher id is "":
- * the dark launch (#291) renders no slot at all, so nothing changes on the page before launch. The
+ * At most two per page, on the ad surface only (`isAdPath`), and none while the id given is "", which
+ * `renderSite` passes until ads run (`adsLive`, #897), so nothing changes on the page before launch. The
  * `<ins class="adsbygoogle">` is inert until the ad surface's loader (#290) pushes it.
  */
 import { esc } from "../html.js";

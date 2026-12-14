@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 // @ts-expect-error -- plain .mjs build script, no types
-import { ADSENSE_PUBLISHER_ID, adsTxt, gitLastmod, lastmodOf, ORIGIN, publisherId, robotsTxt, sitemapEntries, sitemapXml, STATIC_PAGES, writeSeo } from "../scripts/web-seo.mjs";
+import { ADS_LIVE, ADSENSE_PUBLISHER_ID, adsTxt, gitLastmod, lastmodOf, ORIGIN, publisherId, robotsTxt, sitemapEntries, sitemapXml, STATIC_PAGES, writeSeo } from "../scripts/web-seo.mjs";
 
 type Page = { path: string; file: string; sources: string[] };
 const pages = STATIC_PAGES as Page[];
@@ -109,11 +109,16 @@ describe("ads.txt and the publisher id (#291)", () => {
     return out;
   };
 
-  it("ships dark: the committed id is empty, and an empty id writes no ads.txt", () => {
-    expect(ADSENSE_PUBLISHER_ID).toBe("");
+  it("ships verify-only (#897): the committed id is the account's, ADS_LIVE is false, and the default writes its one line", () => {
+    expect(ADSENSE_PUBLISHER_ID).toBe("pub-1038907507609488");
+    expect(ADS_LIVE).toBe(false);
     const out = built();
     writeSeo(out, entries());
-    expect(existsSync(join(out, "ads.txt"))).toBe(false);
+    expect(readFileSync(join(out, "ads.txt"), "utf8")).toBe("google.com, pub-1038907507609488, DIRECT, f08c47fec0942fa0\n");
+  });
+
+  it("an empty id writes no ads.txt", () => {
+    const out = built();
     writeSeo(out, entries(), "");
     expect(existsSync(join(out, "ads.txt"))).toBe(false);
   });
