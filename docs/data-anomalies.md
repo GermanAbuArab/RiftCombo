@@ -31,7 +31,7 @@ code is the stable key.
 | `VEN-058` Patched Porobot | The gallery types it `["unit"]`; the card prints the type line `UNIT GEAR • PILTOVER • MECH • PORO`, cost 2, Might 2, no Might bonus. As a gear it triggers `OGN-091` Pit Crew ("When you play a gear, ready me.") and counts toward every "control N or more gear" clause, its own "3 or more OTHER gear" included for a second Porobot. **Overlaid**: `data/gallery-fixes.json` entry `VEN-058` sets `type` to `["unit","gear"]` (#692), and `gearMight` in `scripts/build-cards.mjs` keeps a unit gear's own Might. | Gallery read 2026-11-27 (`npm run build:data`): `type` `["unit"]`. The card image, the entry's `source`, read 2026-11-27. |
 | `VEN-155` Heart of the Tempest | The gallery tags it `["Yordle","Kennen"]`; the card prints the type line `LEGEND • KENNEN`, with no `Yordle`. **Overlaid**: `data/gallery-fixes.json` entry `VEN-155` sets `tags` to `["Kennen"]` (#692). No synergy rule matched it on `Yordle`: `npm run synergies` lists it under the same rules before and after. | Gallery read 2026-11-27: `tags` `["Yordle","Kennen"]`. The card image, the entry's `source`, read 2026-11-27. |
 | `VEN-197` / `VEN-197*` Heart of the Tempest | The same `Yordle` tag on the showcase printing and its signed `VEN-197*`; both images print `LEGEND • KENNEN`. **Overlaid**: `data/gallery-fixes.json` entry `VEN-197`, which applies to every printing of the base, so it covers `VEN-197*` too; `VEN-155` is a separate base and has its own entry (#692). | Gallery read 2026-11-27: `tags` `["Yordle","Kennen"]` on both. The images of `VEN-197` (the entry's `source`) and `VEN-197*` (`https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/853681913bcd2a2e2b42217e290b530b72518142-744x1039.png`, cited in the file's `#692` note) read 2026-11-27. |
-| `OGN-029` Falling Star, `OGN-248` Icathian Rain | The gallery ships the wording Riot's Spiritforged errata (2026-01-14) replaced: `Do  this 2 times: Deal 3 to a unit. (You can choose different units).`, with two spaces after `Do`, and `Do this 6 times: Deal 2 to a unit. (You can choose different units).`. That is a Reflexive Trigger (388.1.a), so it moves when each unit is chosen and how Deflect is paid. **Overlaid**: two `data/errata.json` entries restore the errata's new text, the `Deal 3 to a unit.` / `Deal 2 to a unit.` lines the gallery carried through the 2026-12-02 build (#893); the file's last note gives the sources. | Gallery read 2026-12-14 (`npm run build:data`, `resultsUpdatedAt` `2026-12-14T16:30:17Z`). The errata page's `[NEW TEXT]` and `[OLD TEXT]` for both cards, read 2026-12-14. |
+| `OGN-029` Falling Star, `OGN-248` Icathian Rain | The gallery ships a reflexive wording again, of the kind Riot's Spiritforged errata (2026-01-14) replaced: `Do  this 2 times: Deal 3 to a unit. (You can choose different units).`, with two spaces after `Do`, and `Do this 6 times: Deal 2 to a unit. (You can choose different units).`, where the errata's OLD TEXT reads `Do this twice:` and `Do this 6 times:`. That is a Reflexive Trigger (388.1.a), so it moves when each unit is chosen and how Deflect is paid. **Overlaid**: two `data/errata.json` entries restore the errata's new text, the `Deal 3 to a unit.` / `Deal 2 to a unit.` lines the gallery carried through the 2026-12-02 build (#893); the file's last note gives the sources. | Gallery read 2026-12-14 (`npm run build:data`, `resultsUpdatedAt` `2026-12-14T16:30:17Z`). The errata page's `[NEW TEXT]` and `[OLD TEXT]` for both cards, read 2026-12-14. |
 
 None of these change what a card does (the Unforgiven, Falling Star and Icathian Rain rows are
 overlaid to Riot's errata, see the rows), so none of them blocks a rules
@@ -50,7 +50,7 @@ bases: `RAD-108` Bushwhack Trap prints as a Chaos gear and the gallery calls it 
 `Device` tag, and `RAD-049` ships with no type and no domain at all. That is not cosmetic: type and
 domain decide Domain Identity (103.1.b), the deckbuilder's pool and every synergy predicate, so a
 register row would have left 111 cards playable in the wrong decks. Text still follows the rule
-above; only `type`, `domains` and `tags` may be corrected, and only from Riot's own card image.
+above; only `type`, `domains`, `tags` and `image` may be corrected, and only from Riot's own card image.
 
 `data/gallery-fixes.json` holds one entry per base: the value the gallery ships, the value the
 card prints, the `cmsassets.rgpub.io` image it was read from and the read date. Its notes give the
@@ -65,6 +65,12 @@ Radiance bases, the build stopped on `RAD-001`, and those `domains` fields were 
 The same class of error in the older sets is overlaid by the same file since #692: `VEN-058`
 Patched Porobot typed `unit` against a printed `UNIT GEAR`, and the `Yordle` tag on `VEN-155` and
 `VEN-197` (rows in the table above). `OGN-235` Karma's `Vi` tag stays a register row only.
+
+The 2026-12-14 read (#893) brought the first `image` entries: 17 landscape battlefields (`RAD-184`,
+`SFD-207` to `SFD-221`, `UNL-T01`) arrived as the card turned 90 degrees inside a 744x1039 portrait
+canvas, which every renderer keyed on `orientation` would draw on its side. Their entries pin the
+upright 1039x744 scans the 2026-12-02 build carried, and `checkImageOrientation` in
+`scripts/build-cards.mjs` now fails the build on any card whose `orientation` and image size disagree.
 
 ## Not anomalies — checked and explained
 
