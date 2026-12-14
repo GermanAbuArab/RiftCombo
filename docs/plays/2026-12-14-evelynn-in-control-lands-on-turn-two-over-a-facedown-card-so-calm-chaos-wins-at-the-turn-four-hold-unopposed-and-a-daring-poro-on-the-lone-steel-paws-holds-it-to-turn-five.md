@@ -320,7 +320,13 @@ BURST, `evelynn-in-control-blue-sentinel-hold` (Chaos/Mind, T6 on the clock).
   scripts/adversarial-check.mjs --price VEN-043:2,OGN-205:1,OGN-173:1,SFD-214:1` prints `all T3, last
   unit T3, unitLast true, pays T4, income 0`, and with the entry in the catalogue the full run printed
   `T 5 vs T5 baseline          CHAIN    calm/chaos   steel-paws-hold-curve-yasuo-power-nexus-turn-four`:
-  a tie on the clock, so it was not entered. By hand it reaches T4 with the Nexus only.
+  a tie on the clock, so it was not entered. By hand it reaches T4 with the Nexus only. The 2026-12-10
+  draft of that entry (`c5c869d` on this branch, id steel-paws-yasuo-power-nexus-calm-chaos-turn-four)
+  printed `T 4 vs T5 baseline` because its one step was a placeholder: the clock orders a spell after
+  the unit a step aims it at (`aimsOf` in `scripts/adversarial-check.mjs`), and with no aim named it
+  bought Ride the Wind on T3, before Yasuo was on the board. With the walked steps the same cards
+  print T5; with only the clause "Yasuo: Standard Move" reworded, so that no aim is named, they print
+  T4 again (`RC_DBG` reads `all=4` against `all=3`).
 - Evelynn on T3 with a Power Nexus is dominated: she lands a turn later than this line for the same
   T4 and asks the battlefield.
 - `SFD-148 Draven, Audacious` (Chaos, E6 P1) needs six runes and a won combat. `VEN-046 Nasus, Ascended`
