@@ -479,10 +479,14 @@ describe("the Privacy choices footer link (#293)", () => {
   it("is added to the hand-written privacy and terms pages by build:web once ads run, and its script is an entry point", () => {
     const build = readFileSync(join(root, "scripts", "build-web.mjs"), "utf8");
     expect(build).toContain('for (const f of ["privacy.html", "terms.html"])');
-    // Under the id's block, behind ADS_LIVE (#897): the id alone tags the pages and nothing more.
-    const live = build.indexOf("  if (ADS_LIVE) {");
-    expect(live).toBeGreaterThan(build.indexOf("if (adsenseId) {"));
-    expect(live).toBeLessThan(build.indexOf('for (const f of ["privacy.html", "terms.html"])'));
+    // Inside the id's block, behind ADS_LIVE (#897): the id alone tags the pages and nothing more.
+    const id = build.indexOf("\nif (adsenseId) {\n");
+    const live = build.indexOf("\n  if (ADS_LIVE) {\n");
+    expect(id).toBeGreaterThan(-1);
+    expect(live).toBeGreaterThan(id);
+    expect(live).toBeLessThan(build.indexOf("\n}\n", id));
+    expect(build.slice(live, build.indexOf("\n  }\n", live))).toContain('for (const f of ["privacy.html", "terms.html"])');
+    expect(build.indexOf('for (const f of ["privacy.html", "terms.html"])')).toBe(build.lastIndexOf('for (const f of ["privacy.html", "terms.html"])'));
     expect(build).toContain("withPrivacyChoices(readFileSync(join(OUT, f), \"utf8\"), adsenseId)");
     expect(build).toContain('"privacy-choices": join(ROOT, "web", "privacy-choices.ts")');
   });

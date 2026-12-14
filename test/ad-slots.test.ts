@@ -40,7 +40,8 @@ const input: SiteInput = {
 const FAKE = "pub-0000000000000000";
 const lit = renderSite({ ...input, adsensePublisherId: FAKE, adsLive: true });
 const none = renderSite(input);
-const dark = [...none, ...renderSite({ ...input, adsensePublisherId: "" })];
+// adsLive counts only with an id (#897), so the third render is as dark as the other two.
+const dark = [...none, ...renderSite({ ...input, adsensePublisherId: "" }), ...renderSite({ ...input, adsensePublisherId: "", adsLive: true })];
 const verifyOnly = renderSite({ ...input, adsensePublisherId: FAKE });
 
 /**
@@ -180,13 +181,15 @@ describe("the ad slots with a publisher id and ads on (#292)", () => {
 });
 
 describe("the ad slots without a publisher id (#291's dark launch)", () => {
-  it("are not rendered at all", () => {
+  it("are not rendered at all, ads on or off, and neither is the loader or the Privacy choices link", () => {
     expect(adSlot("in-content", "")).toBe("");
     expect(adSlot("end", "")).toBe("");
     for (const p of dark) {
       expect(p.html, p.path).not.toContain("ad-slot");
       expect(p.html, p.path).not.toContain("<ins");
       expect(p.html, p.path).not.toContain('class="ad"');
+      expect(p.html, p.path).not.toContain(AD_LOADER_SCRIPT);
+      expect(p.html, p.path).not.toContain("data-privacy-choices");
     }
     for (const p of plays) expect(playArticle(p, new Set()), p.slug).not.toContain("ad-slot");
   });
@@ -252,7 +255,12 @@ describe("the reserved box in web/styles.css (#272 §6)", () => {
 describe("styles.css in a build with no ads (#292, #897)", () => {
   const raw = readFileSync(join(root, "web", "styles.css"), "utf8");
 
-  it("loses exactly the ad slot block, so public/ names no ad-slot while the id is empty", () => {
+  it("is what build:web writes unless an id is set and ADS_LIVE is on", () => {
+    const build = readFileSync(join(root, "scripts", "build-web.mjs"), "utf8");
+    expect(build).toContain('if (!(adsenseId && ADS_LIVE)) writeFileSync(join(OUT, "styles.css"), withoutAdStyles(readFileSync(join(OUT, "styles.css"), "utf8")));');
+  });
+
+  it("loses exactly the ad slot block, so public/ names no ad-slot while ads are off", () => {
     const dark = withoutAdStyles(raw) as string;
     expect(dark).not.toContain("ad-slot");
     expect(dark).not.toMatch(/(?:^|[}\s])\.ad[\s.{-]/);

@@ -75,7 +75,7 @@ export function renderSite(input: SiteInput): BuiltPage[] {
   const candidates = input.combos.some((c) => c.status !== "verified");
   const CATALOGUE = ["data/combos", "data/cards.json"];
   const publisher = input.adsensePublisherId ?? "";
-  const live = input.adsLive ?? false;
+  const live = (input.adsLive ?? false) && publisher !== "";
   const ads = live ? publisher : "";
   return [
     page("/", landingPage(), ["src/render/pages.ts"]),
