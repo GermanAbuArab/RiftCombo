@@ -485,8 +485,12 @@ describe("the Privacy choices footer link (#293)", () => {
     expect(id).toBeGreaterThan(-1);
     expect(live).toBeGreaterThan(id);
     expect(live).toBeLessThan(build.indexOf("\n}\n", id));
-    expect(build.slice(live, build.indexOf("\n  }\n", live))).toContain('for (const f of ["privacy.html", "terms.html"])');
-    expect(build.indexOf('for (const f of ["privacy.html", "terms.html"])')).toBe(build.lastIndexOf('for (const f of ["privacy.html", "terms.html"])'));
+    const end = build.indexOf("\n  }\n", live);
+    const loop = build.indexOf('for (const f of ["privacy.html", "terms.html"])');
+    expect(end).toBeGreaterThan(live);
+    expect(loop).toBeGreaterThan(live);
+    expect(loop).toBeLessThan(end);
+    expect(loop).toBe(build.lastIndexOf('for (const f of ["privacy.html", "terms.html"])'));
     expect(build).toContain("withPrivacyChoices(readFileSync(join(OUT, f), \"utf8\"), adsenseId)");
     expect(build).toContain('"privacy-choices": join(ROOT, "web", "privacy-choices.ts")');
   });
