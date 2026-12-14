@@ -1,4 +1,4 @@
-# Riftbound card corpus — 1103 distinct cards (1408 printings incl. alt-art), Riot gallery API data as of 2026-12-02T19:36:02.100649898Z, errata applied.
+# Riftbound card corpus — 1103 distinct cards (1408 printings incl. alt-art), Riot gallery API data as of 2026-12-14T16:30:17.088486678Z, errata applied.
 # Columns: code | name | type | domains | cost | text   (cost: E=Energy, P=Power, M=Might, M+=Equipment Might bonus)
 # Icons: :rb_energy_N: = N Energy; :rb_rune_<domain>: = 1 Power of that domain; :rb_rune_rainbow: = 1 Power of any domain; :rb_exhaust: = exhaust; :rb_might: = Might.
 # Equipment: the [Effect] clause is the text granted to the unit it is attached to ("I" = that unit).
@@ -344,7 +344,7 @@ RAD-008 | War Scout | Unit | Fury | E3 M2 | [Accelerate] (You may pay :rb_energy
 RAD-009 | Antagonistic Apparatus | Unit | Fury | E6 P1 M3 | I enter ready. When you play me, play a ready 3 :rb_might: Mech unit token here. [Tags: Bandle City, Yordle, Mech]
 RAD-010 | Forbidden Technique | Spell | Fury | E2 | Ready a unit. When you play a card with Energy cost :rb_energy_7: or more, you may play this from your trash for :rb_energy_1::rb_rune_fury::rb_rune_fury:. Then banish this.
 RAD-011 | Incorrigible Construct | Unit | Fury | E4 M4 | [Show Off] a Mech. (As you play me, you may reveal a Mech from hand or pick another friendly Mech.) I enter ready if you showed off. [Tags: Piltover, Mech]
-RAD-012 | Runeblade Anvil | Gear | Fury | E1 | When you play this or when this leaves the board, banish the top card of your Main Deck. Until your next Ending Phase, you may play that card. (You still pay its costs.) :rb_energy_2::rb_rune_chaos:, :rb_exhaust:: Kill this.
+RAD-012 | Runeblade Anvil | Gear | Fury | E1 | When you play this or when this leaves the board, banish the top card of your Main Deck. Until your next Ending Phase, you may play that card. (You still pay its costs.) :rb_energy_2::rb_rune_fury:, :rb_exhaust:: Kill this.
 RAD-013 | Lost to the Sands | Spell | Fury | E3 P1 | [Action] (Play on your turn or in showdowns.) Choose one — • Deal 4 to a unit at a battlefield. • Kill a gear.
 RAD-014 | Shimmering Swimmer | Unit | Fury | E3 M3 | You may kill a friendly unit or gear as an additional cost to play me. When you play me, if you paid the additional cost, deal 2 to a unit. [Tags: Bilgewater]
 RAD-015 | Akali, Brash | Unit | Fury | E5 P1 M5 | The first time I move each turn, [Add] :rb_energy_1::rb_rune_rainbow:. The second time I move each turn, banish the top card of your Main Deck. Until your next Ending Phase, you may play that card. (You still pay its costs.) [Tags: Ionia, Akali]
@@ -459,7 +459,7 @@ RAD-123 | Protector's Shield | Gear | Order | E2 P1 M+1 | [Quick-Draw] (This has
 RAD-124 | Burn Away | Spell | Order | E3 P1 | Banish a unit with 3 :rb_might: or less or a gear. [Burn 2]. (Put the top 2 cards of your Main Deck into your trash.)
 RAD-125 | Dune Devourer | Unit | Order | E7 P1 M7 | You may kill a friendly unit as an additional cost to play me. If you do, I cost :rb_energy_2: less. [Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.) [Tags: The Void]
 RAD-126 | Mournful Spirit | Unit | Order | E4 M1 | [Deathknell][>] You may kill a unit or gear here. (When I die, get the effect.) [Tags: Shadow Isles, Spirit]
-RAD-127 | Rousing Display | Spell | Order | E5 | [Show Off] a card with Energy cost :rb_energy_7: or more. (As you play this, you may reveal such a card from hand or pick a friendly one.) Play two 1 :rb_might: Recruit unit tokens to your base. If you showed off, play four to your base instead.disa
+RAD-127 | Rousing Display | Spell | Order | E5 | [Show Off] a card with Energy cost :rb_energy_7: or more. (As you play this, you may reveal such a card from hand or pick a friendly one.) Play two 1 :rb_might: Recruit unit tokens to your base. If you showed off, play four to your base instead.
 RAD-128 | Steadfast Outrider | Unit | Order | E4 M3 | [Tank] (I must be assigned combat damage first.) While there are 2 or more other friendly units and/or gear at my battlefield, I have +2 :rb_might:. [Tags: Demacia]
 RAD-129 | Trifarian Captain | Unit | Order | E2 M1 | When you play me, look at the top 4 cards of your Main Deck. You may reveal from among them a unit or gear with Energy cost no more than :rb_energy_3: and with Power cost no more than :rb_rune_rainbow: and draw it. Recycle the rest. [Tags: Noxus, Trifarian]
 RAD-130 | Battlefield Armorer | Unit | Order | E3 M3 | When a friendly gear at a battlefield dies, you may pay :rb_energy_1: to return it to its owner's hand. [Tags: Demacia]

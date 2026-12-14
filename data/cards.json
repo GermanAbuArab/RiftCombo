@@ -1,7 +1,7 @@
 {
  "source": "https://content.publishing.riotgames.com/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_gallery_cards",
- "resultsUpdatedAt": "2026-12-02T19:36:02.100649898Z",
- "built": "2026-12-02T19:36:07.691Z",
+ "resultsUpdatedAt": "2026-12-14T16:30:17.088486678Z",
+ "built": "2026-12-14T16:30:14.628Z",
  "count": 1408,
  "cards": [
   {
@@ -249,7 +249,7 @@
    "tags": [],
    "orientation": "portrait",
    "artist": "Fairfoul",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/09da06c69d07d4e72dde703737ef167472c715af-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ad4076f432f42212ac0f739cfaa20a2d56bb918d-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -899,7 +899,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/df878ecc25160bb7e53b254a609ec243e133e8f1-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a0b20c3898e2e0e357a4a70ee47ec951adfc3ce0-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -961,6 +961,12 @@
    "orientation": "portrait",
    "artist": "Kudos Productions",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9cf2d2e59e1bf839cdf5c2a77e95f5d1e871788f-744x1039.png?accountingTag=RB",
+   "errata": [
+    {
+     "effective": "2026-01-14",
+     "source": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-errata"
+    }
+   ],
    "signature": false
   },
   {
@@ -1024,7 +1030,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/60ff1aec7ecb1b11ff89fdb620c6182897a8b402-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/15834f1d0179e8f00a4555aaa02e371a55844604-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -1337,7 +1343,7 @@
    ],
    "orientation": "portrait",
    "artist": "Envar Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ad69bde670ce218adee1d2a618a7295d2fb7bd4c-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1afde9afb47444a2bb455965f0f1b40ad2650cf6-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -1430,7 +1436,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/744d1b950ae7ef1e6e5b244538a6afb9802e5e3d-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/bddcfd0d2897f615555ca6bcf597fb057743545c-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -1488,7 +1494,7 @@
    "tags": [],
    "orientation": "portrait",
    "artist": "Zhongqi Li",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/88187b586b9b3cc2f48fd20c806dd5fc5e1bfc71-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5f47f606b0a9570f1d8d5688126b716b1382cdf9-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -2248,7 +2254,7 @@
    ],
    "orientation": "portrait",
    "artist": "Wild Rift",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/933f5d58cc0e27d017982306b9ae0f581c9c8d27-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/018ef85ca20f19dcf9bedd9cec995b8f96654650-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -2597,7 +2603,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3f2cff3ff3b146c8bfe11594e37e9d8109884273-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/90d75d15da665dc96db000876c42e10221189c9b-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -2696,7 +2702,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d34a98faacd3f7d32afd6fad99c806f202aa9dad-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/62b2dbd9df23815b609ecb6ebd82b89a61552561-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -2760,7 +2766,7 @@
    ],
    "orientation": "portrait",
    "artist": "Six More Vodka",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/451caa433b1fbe8e9d2b86548b82c3c5f2bac620-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4207494e77bfa61bdb9b1dd37b54d6401cd91826-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -3092,7 +3098,7 @@
    "tags": [],
    "orientation": "portrait",
    "artist": "Fairfoul",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ecf8c8632c728520b51cd4bc79036677e96ebdfd-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c819ce0d1bd5f7619b686dccea5df23abb6e5b95-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -3834,7 +3840,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2c8c9619d4afd081de548b511000f7c4b849ec1e-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e1868d991c27741ba802d19597e8e8a60cad54bf-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -4025,7 +4031,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/12dfa6b38edc9b23f216c0a1828474f7506d49c0-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/76fe9587af5c6b07513294f171acb02a729424d1-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -4121,7 +4127,7 @@
    ],
    "orientation": "portrait",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7adc5aa8dba66bf918b8140699cb3a74f7b0efb5-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fdee4dc133661bd28a7ee8b9d5a2dda647e72a86-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -4222,7 +4228,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0709ab02b75d9acc8f3c4037ec3a4140323150d8-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e01afd8b5d5fd468264c2152c080eb4d1625e2aa-744x1039.png?accountingTag=RB",
    "errata": [
     {
      "effective": "2025-10-28",
@@ -4404,7 +4410,7 @@
    "tags": [],
    "orientation": "portrait",
    "artist": "Fairfoul",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/011081f82cab36f8ec0d6874492512fd7859f59e-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/67369703383e87aa05be48537ab4c3bf9b718b31-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -5200,7 +5206,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/68d9364d3138e06a25724a0aaae0b7226472cd68-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/58cb8ce0d8507f81ce69643f81c8fe306e7027d9-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -5444,7 +5450,7 @@
    ],
    "orientation": "portrait",
    "artist": "Wild Rift Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/faceb90b6a46e79eadba43871b8cffe1ec5037a7-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b6f34f716e8344b6efce064e70836db43174d134-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -5609,7 +5615,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6a7a0dfa952259993fa0d8998a820585ff4f81c6-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/59e6958678f7564717c249149bd3ce2e2677346b-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -5702,7 +5708,7 @@
    ],
    "orientation": "portrait",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/26e65c15e8a1ce1a9cd60d96345c7916e67e00ac-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f408b7e4b9f4c0b2077e7e3c4b79cf000d39729-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -5792,7 +5798,7 @@
    "tags": [],
    "orientation": "portrait",
    "artist": "Fairfoul",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fbcde2f71fcc06fb8afc83855e24447a393f8943-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/017c29ed6d9ee9f6b108bb6d65cefa3b6eb9e2c7-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -5852,7 +5858,7 @@
    "tags": [],
    "orientation": "portrait",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2e7c7ad72889878e2dd5932d203814b185e74a87-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2c3d543ab6c3809f45f3e410d59d376b4bee6de7-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -6276,7 +6282,7 @@
    "tags": [],
    "orientation": "portrait",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0c059786e89a2443221b7c0b8ca39779dcc9c755-744x1038.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/198088dda16a95186a597433c3a62e8d982e666c-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -6654,7 +6660,7 @@
    ],
    "orientation": "portrait",
    "artist": "Pandart Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8fde2eeb516af55b24467569aa982037f5b67b89-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d59acaa72a43446ab71b55e77be11c6a25f2c70b-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -6821,7 +6827,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/404a8aa0061b58611bd913b58dd01d99fdb8087d-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d627a50f92239ae79d1d69dd3632ce24984b5d7f-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -7012,7 +7018,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/da4c4f96081b4c0e151dba74a0ef6eae338478f0-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/abc74c66790343cc23e6b9d3e036e84847a0cd0a-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -7430,7 +7436,7 @@
    "tags": [],
    "orientation": "portrait",
    "artist": "Fairfoul",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0e4904221c3bbbfcfde1734bc414dbe97c67e295-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/597309b387c2dae1711114f57615da000afa9e12-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -8216,7 +8222,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1ed0250f1d3bbbbde49b3ce1fc2e744e4da64baa-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d875ba2f24cb181949a8e7d67403562121ed2f59-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -8438,7 +8444,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/76a697f29d4fc3cd9a5e9a0ce79f229d26bc0c90-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/901b198f0f684b550120150516525e87c31c819f-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -8560,7 +8566,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/19b66f8eccd6d6e9d41048f73e44660f1cf77068-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9e8fa6a391cc97854d705a98a39f8fe503327cff-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -8625,6 +8631,12 @@
    "orientation": "portrait",
    "artist": "Kudos Productions",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8df37f633d3da734f3f2d85808a7cb9eadec1b04-744x1039.png?accountingTag=RB",
+   "errata": [
+    {
+     "effective": "2026-01-14",
+     "source": "https://playriftbound.com/en-us/news/rules-and-releases/riftbound-spiritforged-errata"
+    }
+   ],
    "signature": true
   },
   {
@@ -9651,7 +9663,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3e37a8cafd836680f82c31894de7f84818ebd952-1038x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2f29ea42fb3e1c8ce05d2e82f2a2fe0d45851953-1038x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -9732,7 +9744,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Chris Kintner",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0ef4890cdc3145616fcf41290a13c63b1afe4e0d-1038x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/649437d1dec8abcaae4fbbef64f06b8b679a8c2f-1038x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -9759,7 +9771,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7d99fe84c9b815463198b5dbad694759940cac12-1038x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/364af10bac81e6ffb8658b0dc0db551608d207ce-1038x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -9960,7 +9972,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Envar Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f382c2c2442959f2a8905de2be7d202458918a04-1040x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/82a30070a1461db889539b4b4b3c678990e19b6c-1038x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10160,7 +10172,7 @@
    ],
    "orientation": "portrait",
    "artist": "Jason Chan",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/57e13462b8fea9a5cfa1b424d3ad3005f37b00ad-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/494da571f68be9a5c3252d29942be3b65fdf347a-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10192,7 +10204,7 @@
    ],
    "orientation": "portrait",
    "artist": "Jason Chan",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ae8e68af43400f61f7391c0a6ee339fd718a7540-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7f1a3d58b29fbe64e6749cb434b27f1683af44c9-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10224,7 +10236,7 @@
    ],
    "orientation": "portrait",
    "artist": "Alex Flores",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/34aa11c88735be28266dbc61486a557454fd6b4c-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ebc087beeeee8ad97900df6cea9588faca20e704-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10256,7 +10268,7 @@
    ],
    "orientation": "portrait",
    "artist": "Alex Flores",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d5a629ce373a6add09bfacc4b584e509c6332334-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8375b4e6a06cb631411f2483b8f327a5c399531e-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10288,7 +10300,7 @@
    ],
    "orientation": "portrait",
    "artist": "Sean Yang",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8a7dbbed04133926e58843f1d586f51178ef2ebd-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f5ba26dbbdf7e6566da6105705961faa4281b229-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10320,7 +10332,7 @@
    ],
    "orientation": "portrait",
    "artist": "Sean Yang",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/30bed82f66ce9e4eae260d029d92c9d8cb1588ab-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f59922f26e859d4d55665cdea31dc4486a51f8f9-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10352,7 +10364,7 @@
    ],
    "orientation": "portrait",
    "artist": "Peter Kim",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/37d43efe09ccfe5d72ce37fdc27599bd5ef736af-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/25eb3dc5314d820709c7e387ff39157a7ce5786e-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10416,7 +10428,7 @@
    ],
    "orientation": "portrait",
    "artist": "Airi Pan",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/dc89c6a2415debd5bf504ed46843f5dcc1d9b815-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/61adbb176d1411897ce7da2dffa59cff83d7b724-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10448,7 +10460,7 @@
    ],
    "orientation": "portrait",
    "artist": "Airi Pan",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e5fe571a8f09c0a9e76345ec32b446480f54617c-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d86f84496bd22127c2a27cafed1cdd43a33e426a-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10480,7 +10492,7 @@
    ],
    "orientation": "portrait",
    "artist": "Loiza Chen",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fb6316c39ad2a00d65f4b6cc823cbdd61cadda3b-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9be93da2451deace7b088bc8602111b52f07dec1-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10512,7 +10524,7 @@
    ],
    "orientation": "portrait",
    "artist": "Loiza Chen",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b4dfd543b1cfcdefba4568fe78146e0d6e46add7-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8f4aece187415c84b23481fde374e8f62bee9d5a-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10544,7 +10556,7 @@
    ],
    "orientation": "portrait",
    "artist": "Quy Ho",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2c804ec513085702763a9145fac93a8adb6c4783-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/67ad0177cc581dab6b26b31bcebbb977182db4e2-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10576,7 +10588,7 @@
    ],
    "orientation": "portrait",
    "artist": "Quy Ho",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6a06599a299b15175984c1e38d27a3be21258fbe-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9f4a6e3376aa46927c9b5f3542897f64813f87ef-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10608,7 +10620,7 @@
    ],
    "orientation": "portrait",
    "artist": "Su Ke",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/496d173b74d036a9e28ca1b4383551be0148f13d-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/24bd133b939a66bdcea5dd086eb9fb044cc217d0-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10672,7 +10684,7 @@
    ],
    "orientation": "portrait",
    "artist": "Jordan Yoon",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e2fbf10efaddbabe9241bd2c7b4d059accd1d5a7-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6920e5ffbb1b9d83cd9c5654a41a15bcd71080d7-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10704,7 +10716,7 @@
    ],
    "orientation": "portrait",
    "artist": "Jordan Yoon",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4fd9e82cbd96010e2556430970d433022b541a51-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f19125ee6e636db4430c632315241d17cdb9d232-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10736,7 +10748,7 @@
    ],
    "orientation": "portrait",
    "artist": "Rudy Siswanto",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a39902058db800a4318f3333dddb8a62a8751d7c-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/815ad66fd8dcd1e7d8a3055adda2f15ac1de46b6-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10800,7 +10812,7 @@
    ],
    "orientation": "portrait",
    "artist": "Mindy Kang",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f4b7f334f442d30ccea4743c641760c5533804b4-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/176dcf6b64da2d9cf368726bab6c5d69bf417c5f-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10832,7 +10844,7 @@
    ],
    "orientation": "portrait",
    "artist": "Mindy Kang",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/37153cce7f58b2fceb28ea9ff91deb0411f849e2-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2079fc05334384c1263864cc4143220dd6caa3e6-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -10864,7 +10876,7 @@
    ],
    "orientation": "portrait",
    "artist": "Gem Lim",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/af042a5ee9ca9cca47b6f9736b33aaa599353516-1488x2078.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/eb76a0e355544b73420ce5b24af5bc736fffe25c-744x1039.png?accountingTag=RB",
    "errata": [
     {
      "effective": "2025-10-28",
@@ -11707,7 +11719,6 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3dca5e04ff8dff983993f87d5a82a7fd56d7bc9c-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -11817,13 +11828,6 @@
    "orientation": "portrait",
    "artist": "Kudos Productions",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/38fd13c7522bb47dcc5ce1596aeb6a638087ee09-744x1039.png?accountingTag=RB",
-   "galleryFix": {
-    "fields": [
-     "domains"
-    ],
-    "read": "2026-11-23",
-    "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/38fd13c7522bb47dcc5ce1596aeb6a638087ee09-744x1039.png"
-   },
    "signature": false
   },
   {
@@ -12114,7 +12118,7 @@
    "power": null,
    "might": null,
    "mightBonus": null,
-   "text": "When you play this or when this leaves the board, banish the top card of your Main Deck. Until your next Ending Phase, you may play that card. (You still pay its costs.)\n:rb_energy_2::rb_rune_chaos:, :rb_exhaust:: Kill this.",
+   "text": "When you play this or when this leaves the board, banish the top card of your Main Deck. Until your next Ending Phase, you may play that card. (You still pay its costs.)\n:rb_energy_2::rb_rune_fury:, :rb_exhaust:: Kill this.",
    "effect": null,
    "tags": [],
    "orientation": "portrait",
@@ -12122,8 +12126,7 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/11e2ddea70ec4dd8e562681a1ab1dfbc2b2dca0f-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "type",
-     "domains"
+     "type"
     ],
     "read": "2026-11-23",
     "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/11e2ddea70ec4dd8e562681a1ab1dfbc2b2dca0f-744x1039.png"
@@ -12261,7 +12264,6 @@
    "galleryFix": {
     "fields": [
      "type",
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -12298,7 +12300,6 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0cd07e77e69a53b78486b07dd7610183c953d581-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -12672,7 +12673,6 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5b819cc232389f3ef1438350d68c7801e181961c-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -14385,7 +14385,6 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b846d604eee450a4ab8f457f2738b0596e7b361e-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -14630,7 +14629,6 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/374248eb65ca1e90a434652073dbbd3a12a11eda-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -14929,7 +14927,6 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1799cd4c46fcf0243b4022de2d427b15e67a15ad-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -15459,7 +15456,6 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/79ec89753be773e7ea93b2116ea29d21c81fcef9-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -15772,13 +15768,6 @@
    "orientation": "portrait",
    "artist": "Luscinia Studio",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e9dd313886624aafc7e0c7f9e1689225c042b484-744x1039.png?accountingTag=RB",
-   "galleryFix": {
-    "fields": [
-     "domains"
-    ],
-    "read": "2026-11-23",
-    "source": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e9dd313886624aafc7e0c7f9e1689225c042b484-744x1039.png"
-   },
    "signature": false
   },
   {
@@ -15927,7 +15916,6 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e7dcc9ad059b471373f0093453a0ca7537d6aa0f-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -16004,7 +15992,6 @@
    "galleryFix": {
     "fields": [
      "type",
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -16152,7 +16139,6 @@
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb2a419b61b6f1e6d138c3c3b07b393a4037237b-744x1039.png?accountingTag=RB",
    "galleryFix": {
     "fields": [
-     "domains",
      "tags"
     ],
     "read": "2026-11-23",
@@ -16826,7 +16812,7 @@
    "power": null,
    "might": null,
    "mightBonus": null,
-   "text": "[Show Off] a card with Energy cost :rb_energy_7: or more. (As you play this, you may reveal such a card from hand or pick a friendly one.)\nPlay two 1 :rb_might: Recruit unit tokens to your base. If you showed off, play four to your base instead.disa",
+   "text": "[Show Off] a card with Energy cost :rb_energy_7: or more. (As you play this, you may reveal such a card from hand or pick a friendly one.)\nPlay two 1 :rb_might: Recruit unit tokens to your base. If you showed off, play four to your base instead.",
    "effect": null,
    "tags": [],
    "orientation": "portrait",
@@ -18794,7 +18780,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Fish Art Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a6d9ad1a2a165e5e6b5cb1e7d8133e544cf9b0b1-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/799fb79aa116d0430c5268409766205091275dd0-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -19928,7 +19914,7 @@
    ],
    "orientation": "portrait",
    "artist": "League Splash Team",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8e49e0b83df68f37a15bf704b83475144fd9ef92-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8fa3f1fe63392c4744152d98ff781497a4d17b74-744x1039.png?accountingTag=RB",
    "errata": [
     {
      "effective": "2026-07-23",
@@ -23670,7 +23656,7 @@
    "tags": [],
    "orientation": "portrait",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8fb07f0b3c0c697e324fb016f4cf7e4288aa4594-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/08b859c0e21eba5a033f480702bcdd1045f6294b-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26642,7 +26628,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c1ea4f6f58a62fc2b62647aa3459109e3d10297a-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0f838b88c6384f3ab0c683f3ed4480390b3a9902-744x1039.png?accountingTag=RB",
    "errata": [
     {
      "effective": "2026-07-23",
@@ -26675,7 +26661,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Dao Trong Le",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6ad10353e7fc1337d8cc79086f8eaac1c75f5598-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a12f59eda3e19339ecf4460ade47e27f66cce401-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26702,7 +26688,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Envar Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b0c98558fccd68c9ac93cd5b3412c31c68b5ace9-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3e6ca173ea47ed06cf37bb47bcdaebca08cc60f6-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26729,7 +26715,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3b6438877bd2bd95e7a3a8921ddf6bca26d3fd95-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/04cd7aba48c3aa8ab5485fe49cacf6816e9e7133-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26756,7 +26742,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Envar Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ff64dcbac9b392d4f6930a7359114aa68aa14ebe-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1ef9e31c339ac769a8f156f42af2d4203fe79eea-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26783,7 +26769,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/46614658b08563f07cc81a4f4fa4ec8a067710b9-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/407ce1fa98bf451b05e776a3f7e02ef02a6c49c4-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26810,7 +26796,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Envar Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e228948bc7a6d8ee858fbc0bed3d93a53f467097-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c79847d59509cb867693d80b9fb36736e023c32c-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26837,7 +26823,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/653db9a5f2aead0191c8d61da3d1876fb894b545-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/99f163cee9af5261902be5546ec8b8b26d159b6f-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26864,7 +26850,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Will Gist",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6d820754b197eb5fb2af7567b7a7573e9a076e51-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f18c022feadd96e0d94a2c933dc76855785f9680-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26891,7 +26877,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Polar Engine Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a1bde66bccf2786e7c0b9d44fcdcdaa6b59f0328-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/853a79bb8c065d46e9f3994a94f3e8ce4b50d539-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26918,7 +26904,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8b9db30f8eedd5e5463a0fceaeaf90069bce39ae-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6b67d210bbeba6d4bbe232563e5c0377a8d5521c-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26945,7 +26931,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Envar Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/06f6d17929d19000006cf281d013ecbe1543af0e-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cd83e91b4579e5e45b2a3d2024be293e1a6d148b-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26972,7 +26958,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c395b94a4f78b4e8b0590b56787c33600b18e358-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/1ead44f3af678deae12d78ec747810275262fcca-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -26999,7 +26985,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Caravan Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cb39bf9f8c30d1ed756ba1b83c975a89d3635159-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/895b55ea23b6aecb4496c6fc6768699322abfda7-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -27026,7 +27012,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/6f2b38874a09b3e3df3fe584ea77e84aa5423e37-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7128008595d043f3d9a8facc33a3b07bdc9553de-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36404,7 +36390,7 @@
    ],
    "orientation": "portrait",
    "artist": "Blaine Burgos",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/94fb0a4944da2427ce615dd2c311a2c9bc781fd2-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/44d426cd5bd3f111e54f0c7084a7375071265306-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36468,7 +36454,7 @@
    ],
    "orientation": "portrait",
    "artist": "Duy Nguyen",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9bfffdcab9899c4b0d94ab31d138edd7d2f8e4f1-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/aec0e73d9c42076c86185836068ba40ab0b1e78e-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36532,7 +36518,7 @@
    ],
    "orientation": "portrait",
    "artist": "Kindlejack",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/75ff8f0b0a4ea110dd4af5b14c23da804481387a-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0ab188b53f256bf32961123d149d36c0ead5dbd8-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36596,7 +36582,7 @@
    ],
    "orientation": "portrait",
    "artist": "Jonathan Santoro",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0febae9c611339d9ed65c7ebe43237b5ec42c9a3-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9c4c7ac5d663afbd66c13fd9e4e308bbc13ded05-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36660,7 +36646,7 @@
    ],
    "orientation": "portrait",
    "artist": "Oussama Agazzoum",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8d270600e9ec7472cbb51eb56ad0799b7be38c7b-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2c346c3688d4955a43dad56a9548e480a5145e5a-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36724,7 +36710,7 @@
    ],
    "orientation": "portrait",
    "artist": "Shawn Lee",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ebc612b2bf6003be8019930e059f0ac119997bc8-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7aa8f19677263a8e43e919c08b1c30b03f8c5275-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36788,7 +36774,7 @@
    ],
    "orientation": "portrait",
    "artist": "Hozure",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/748c7cb9574c8805d7fdbaba0f2471af06cceae3-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/458edbff83f54275e6a016199f3aac1fdbdedf28-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36852,7 +36838,7 @@
    ],
    "orientation": "portrait",
    "artist": "Michelle Mauk",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/76283fb4384cf39408489f35d00827e0d5b1f9bb-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/098e80560c1fb5e3792375559631af2c66bfe908-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36916,7 +36902,7 @@
    ],
    "orientation": "portrait",
    "artist": "Lisha Du",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9782a99fcb36b09adc5d97cdc29595682f26220d-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/3cd6320dd2bbdcc047695d4eb6b758e84c420096-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -36986,7 +36972,7 @@
    ],
    "orientation": "portrait",
    "artist": "Valentine Tran",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/78a3153e914b2124cdc918f3134a8087b342caf7-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d32d4fd8a7b015a2d72e32f2493d6844e48dc697-744x1039.png?accountingTag=RB",
    "errata": [
     {
      "effective": "2026-04-03",
@@ -37056,7 +37042,7 @@
    ],
    "orientation": "portrait",
    "artist": "Jeffrey Chen",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e3bff5dc4489376697823d056b42eba7b90566b6-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f7ff3a2d7c5e5676ceac2a6fbee8d2573316a5da-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -37120,7 +37106,7 @@
    ],
    "orientation": "portrait",
    "artist": "KK Zhang",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c2b3ae8c4beac316128a8b7b1704a221abedec8e-744x1039.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0d25b83f512715dedffa08baf18c8398e2e7135c-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -37178,7 +37164,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Fish Art Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e44f173629322a4e0c32d3f8902c294d4482ef42-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cfdfcd7f2e64f31687f159646b54facbf50aa484-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -39182,7 +39168,7 @@
     "unit"
    ],
    "token": false,
-   "rarity": "uncommon",
+   "rarity": "common",
    "domains": [
     "mind"
    ],
@@ -40638,7 +40624,7 @@
     "unit"
    ],
    "token": false,
-   "rarity": "uncommon",
+   "rarity": "common",
    "domains": [
     "chaos"
    ],
@@ -40716,7 +40702,7 @@
    ],
    "orientation": "portrait",
    "artist": "Six More Vodka",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f42e9286c968db8cd37fb2911617b8c78de7d516-744x1040.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2874318b39f1dd9d1bf2ed21203795688b788413-744x1039.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -40888,7 +40874,7 @@
     "unit"
    ],
    "token": false,
-   "rarity": "common",
+   "rarity": "uncommon",
    "domains": [
     "chaos"
    ],
@@ -42817,7 +42803,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/94558ee0292d92126829036d32495cbf702e5391-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/669ab63447b1685d1f7728b0eecc96f60341a26f-1039x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -42844,7 +42830,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Envar Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/075d4b78c065a96845ac978c86af3a3349cb5501-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5674bc5bbc98d1beede71c091a80fbb71e48993d-1039x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -42871,7 +42857,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Grafit Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/afef083faa1f3813e5744a552c9873c798bedfd5-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ca5dc30345a7565af358955e6a8a3b131fce6b34-1039x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -42898,7 +42884,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Caravan Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/55f6fec944c489010464cb554c4661d94518fa75-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7b85c2ce82f989c8a2add83a1d69f02d60549c4c-1039x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -42925,7 +42911,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0cc432b51e80d1734529ef323e601e62e202c2b1-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/332a4222d06bbf62112cf6ec2e0dddd30a2f8e75-1039x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -42952,7 +42938,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Polar Engine Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a994ae712cdefcbdaf263fbb6ab0723d0f678e99-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/26fb2b4f8390050f3b94fc9c854f92309ddc97bd-1039x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -42979,7 +42965,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Kudos Productions",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/47402ed9d5eebb9e38176315bdaf1a556845eef7-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e1008408d8e01e850740d8a594600318955249b3-1039x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -43033,7 +43019,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Grafit Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/635a3a0b724a2cfc11938ecbc1d8abddd89d3436-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a79f17d59adb611a2af8f2c0c97176396a9b6d42-1039x744.png?accountingTag=RB",
    "signature": false
   },
   {
@@ -43060,7 +43046,7 @@
    "tags": [],
    "orientation": "landscape",
    "artist": "Envar Studio",
-   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5521aac82f036f1070326c743a9f653955d67bb9-1039x744.png?accountingTag=RB",
+   "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2d6a58b357d4233253d2dc620856669a986fa1c7-1039x744.png?accountingTag=RB",
    "signature": false
   },
   {
