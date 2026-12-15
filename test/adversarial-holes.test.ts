@@ -537,8 +537,10 @@ describe("the live sweep", () => {
 
   it("leaves no finisher with an unanswered hole, so --strict exits 0", () => {
     // A new candidate on a fragile body or on Equipment names its answer before it merges. The
-    // message is the report's own hole list, so a red names the entry and the card it never names.
-    const holes = live.slice(live.indexOf("# Unanswered holes:")).split("\n\n").slice(0, 2).join("\n\n");
+    // message is the report's own hole list, so a red names the entry and the card it never names; a
+    // crash that never reaches that header shows the whole output, its stack included.
+    const at = live.indexOf("# Unanswered holes:");
+    const holes = at < 0 ? live : live.slice(at).split("\n\n").slice(0, 2).join("\n\n");
     expect(liveStatus, holes).toBe(0);
   });
 
