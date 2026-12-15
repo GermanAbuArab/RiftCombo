@@ -51,8 +51,8 @@ finishers of all four classes, then alphabetically.
 ## 2. The table
 
 One current table (#537 collapsed the five that slices 1 to 5 appended here). It is the command of §7
-run on this PR's tree: master `d197e31` plus slice 13's entry (`scripts/` byte-identical to master;
-`data/combos/` is master's plus hand-of-noxus-seal-of-rage-turn-one-rearguard-shen-hold-turn-four). 93 finishers. [2026-12-03, #879: the entry ids inside a cell now come in id order,
+run on this PR's tree: master `db87d63` plus slice 14's entry (`scripts/` byte-identical to master;
+`data/combos/` is master's plus steel-paws-blue-sentinel-ahri-alluring-hold-curve-turn-four). 94 finishers. [2026-12-03, #879: the entry ids inside a cell now come in id order,
 because §7 reads the entries through `loadCombos()`, which sorts them; that is the only change in
 calm/fury's cell and in the order of mind/order's banned list.] [2026-12-02, #712: §7's command now marks a row the clock could not
 fully price (its fuel or payoff is missing, `NEEDS UNSATISFIABLE` or `no legal consumer` on the clock
@@ -68,7 +68,7 @@ lux-infinite-energy is banned since 2026-11-23 (#669), would read as paying T4 i
 | body/order | T5 | 0 | 1 | 1 | 1 (two-sentries-trinity-force-turn-two-hold-curve-turn-four T3) | 7 | 3 | 9 |
 | calm/chaos | T5 | 0 | 0 | 6 | 2 (ahri-alluring-power-nexus-hold-curve-turn-four T4, steel-paws-evelynn-in-control-facedown-hold-curve-turn-four T3) | 4 | 3 | 10 |
 | calm/fury | T5 | 2 | 4 | 1 | 3 (ahri-alluring-power-nexus-hold-curve-turn-four T4, reveler-loop-nasus-brambleback-conquer T4, threshold-reveler-infinite-energy T4) | 3 | 2 | 10 (desert-call-vi-sand-soldier-plaza banned) |
-| calm/mind | T5 | 2 | 3 | 7 | 1 (ahri-alluring-power-nexus-hold-curve-turn-four T4) | 9 | 6 | 21 |
+| calm/mind | T5 | 2 | 3 | 8 | 2 (ahri-alluring-power-nexus-hold-curve-turn-four T4, steel-paws-blue-sentinel-ahri-alluring-hold-curve-turn-four T4) | 9 | 6 | 22 |
 | calm/order | T5 | 0 | 0 | 1 | 1 (ahri-alluring-power-nexus-hold-curve-turn-four T4) | 9 | 5 | 10 |
 | chaos/fury | T6 | 0 | 1 | 2 | 0 | 2 | 1 | 5 |
 | chaos/mind | T6 | 2 | 1 | 7 | 0 | 8 | 4 | 18 (gutter-palace-keeper-time-warp banned) |
@@ -89,12 +89,12 @@ is 2, 4, 6, 8 and wins at the start of T5. Walked for Fury/Mind in
 
 The order, (clocked by T4, all four): chaos/fury (0, 5), chaos/order (0, 12), fury/mind (0, 15),
 chaos/mind (0, 18), body/chaos (1, 9), body/fury (1, 9), body/order (1, 9), calm/order (1, 10),
-body/mind (1, 16), calm/mind (1, 21), mind/order (1, 33), body/calm (2, 6), calm/chaos (2, 10),
-fury/order (2, 10), calm/fury (3, 10). Slices 1 to 13 worked Chaos/Fury, Body/Calm, Body/Chaos,
+body/mind (1, 16), mind/order (1, 33), body/calm (2, 6), calm/chaos (2, 10), fury/order (2, 10),
+calm/mind (2, 22), calm/fury (3, 10). Slices 1 to 14 worked Chaos/Fury, Body/Calm, Body/Chaos,
 Body/Fury, Body/Order, Chaos/Order, Calm/Order, Body/Mind, Fury/Mind, Chaos/Mind, Mind/Order,
-Calm/Chaos and Fury/Order, so the first pair not yet worked is **Calm/Mind** (1, 21), baseline T5. §4
-lists the entries whose priced set is wider than their own cards, now one of 93; eleven of 93 are
-unpriced (§4). Every row now has at least one INFINITE, BURST
+Calm/Chaos, Fury/Order and Calm/Mind, so the first pair not yet worked, and the last, is **Calm/Fury**
+(3, 10), baseline T5. §4 lists the entries whose priced set is wider than their own cards, now one of
+94; eleven of 94 are unpriced (§4). Every row now has at least one INFINITE, BURST
 or CHAIN clocked by T4 except the four T6 pairs chaos/fury, chaos/order, fury/mind and chaos/mind,
 which slices 1, 6, 9 and 10 worked.
 
@@ -116,6 +116,7 @@ added anything, and what moved since the line above. The earlier tables are in g
 - 2026-12-10, `476439a`, #889 (slice 11): no row moved from `86c20b1` to `476439a` (the table at `476439a` is byte-identical to the one above it, backticks aside); the commits between are slice 10's own entry (#886, already in the table above), `data/synergies.json` (#887) and the dev server (#890), none of which §7 reads beyond `data/combos/`; 90 finishers; Mind/Order (0, 32) worked, first not yet worked. Then slice 11's own entry, lillia-accelerated-chem-baroness-gold-power-nexus-renata-turn-four (mono-Mind cards plus a colourless battlefield, with the Mind/Order legend SFD-201 Chem-Baroness as an ingredient, CHAIN, T4 on the clock and by the hand count), adds one CHAIN, one clocked by T4 and one to "all four" in mind/order only, which moves from (0, 32) to (1, 33) in the order: the table above, 91 finishers.
 - 2026-12-14, `2a606c5`, #892 (slice 12): no row moved from `476439a` to `2a606c5` (the table at `2a606c5` is byte-identical to the one above it, backticks aside); the commits between are slice 11's own entry (#891, already in the table above), the README (#896) and Riot's gallery refresh (#895: `data/cards.json`, `data/corpus_flat.txt`, `data/errata.json`, `data/synergies.json`, `scripts/build-cards.mjs`), which moved no clock line; 91 finishers; Calm/Chaos (1, 9) worked, first not yet worked. Then slice 12's own entry, steel-paws-evelynn-in-control-facedown-hold-curve-turn-four (mono-Calm Steel Paws and mono-Chaos Evelynn, In Control, CHAIN, T3 on the clock, T4 by the hand count), adds one CHAIN, one clocked by T4 and one to "all four" in calm/chaos only, which moves from (1, 9) to (2, 10) in the order: the table above, 92 finishers.
 - 2026-12-14, `d197e31`, #902 (slice 13): no row moved from `2a606c5` to `d197e31` (the table at `d197e31` is byte-identical to the one above it, backticks aside); the commits between are slice 12's own entry (#899, already in the table above), AdSense site verification (#898: README, scripts and src/render, test files) and `CLAUDE.md` with `docs/rules-notes/method.md` (#903), none of which §7 reads beyond `data/combos/`; 92 finishers; Fury/Order (1, 9) worked, first not yet worked. Then slice 13's own entry, hand-of-noxus-seal-of-rage-turn-one-rearguard-shen-hold-turn-four (mono-Fury Legion Rearguard and Seal of Rage, mono-Order Shen, Leader of the Kinkou Order, with the Fury/Order legend OGN-253 Hand of Noxus as an ingredient, CHAIN, T4 on the clock and by the hand count), adds one CHAIN, one clocked by T4 and one to "all four" in fury/order only, which moves from (1, 9) to (2, 10) in the order: the table above, 93 finishers.
+- 2026-12-15, `db87d63`, #905 (slice 14): no row moved from `d197e31` to `db87d63` (the table at `db87d63` is byte-identical to the one above it, backticks aside); the one commit between is slice 13's own entry (#904, already in the table above); 93 finishers; Calm/Mind (1, 21) worked, first not yet worked. Then slice 14's own entry, steel-paws-blue-sentinel-ahri-alluring-hold-curve-turn-four (mono-Calm Steel Paws and Ahri, Alluring, mono-Mind Blue Sentinel, CHAIN, T4 on the clock and by the hand count), adds one CHAIN, one clocked by T4 and one to "all four" in calm/mind only, which moves from (1, 21) to (2, 22) in the order: the table above, 94 finishers.
 
 ### Why each slice took its pair
 
@@ -229,6 +230,18 @@ ferrous-forerunner-karthus-mech-plaza and karthus-machine-evangel-renata-plaza T
 INFINITE paying by T4, the Jhin loop, needs an enemy unit defending a battlefield they control and wins
 only through Azir, Sovereign or a Grand Plaza hold, and the issue asked for a BURST or CHAIN shape (§5).
 
+**Slice 14 (#905, at `db87d63`): Calm/Mind,** at (1, 21), the first pair not yet worked. Its
+twenty-one: two INFINITEs (renata-bubble-bot-ready T4 and jayce-mesmerize-renata T5, both unpriced),
+three BURSTs (ahri-blue-sentinel-hold and svellsongur-copy-hold T6, nasus-ascended-sentinel-arena-hold
+T7), seven CHAINs (ahri-alluring-power-nexus-hold-curve-turn-four T4; power-nexus-atlas-sentinel-time-warp,
+power-nexus-sentinel-renata-time-warp-chain, power-nexus-sentinel-three-time-warps and
+swain-shurelya-double-conquer T6; swain-double-conquer T7 and bottled-constellation-time-warp T10, both
+unpriced) and nine ALT_WINs, six of them paying by T4 (gutter-palace and
+keeper-of-masks-flurry-plaza-window T3; flurry-of-feathers-grand-plaza-win, frisky-hunter-grand-plaza,
+leblanc-bashful-bloom-trevor-plaza and leblanc-temporary-plaza T4). Its one CHAIN paying by T4, slice
+7's mono-Calm Ahri line, runs in a Calm/Mind deck but needs a Power Nexus, which 487.5 picks one game in
+three, and the issue asked for a BURST or CHAIN shape (§5).
+
 ## 3. The two Chaos/Fury lines
 
 | line | class | pays | Chaos/Fury Hold baseline | beats it | catalogue |
@@ -305,6 +318,7 @@ beats its baseline.
 | #889 | Mind/Order | yes: lillia-accelerated-chem-baroness-gold-power-nexus-renata-turn-four, T4 against T6 on the clock, and T4 by the hand count against the free curve's T5 by hand ([walk](2026-12-10-chem-baroness-banks-a-gold-for-the-fourth-power-nexus-rainbow-so-renata-glasc-scores-the-eighth-point-on-turn-four-and-mind-order-beats-the-free-curve-by-a-turn-unopposed.md): 6 after T4 against Radiant Dawn) | 0 |
 | #892 | Calm/Chaos | yes: steel-paws-evelynn-in-control-facedown-hold-curve-turn-four, T3 against T5 on the clock, and T4 by the hand count against the free curve's T5 ([walk](2026-12-14-evelynn-in-control-lands-on-turn-two-over-a-facedown-card-so-calm-chaos-wins-at-the-turn-four-hold-unopposed-and-a-daring-poro-on-the-lone-steel-paws-holds-it-to-turn-five.md): 7 after T4 against Radiant Dawn, a win at the T5 Hold) | 0 |
 | #902 | Fury/Order | yes: hand-of-noxus-seal-of-rage-turn-one-rearguard-shen-hold-turn-four, T4 against T6 on the clock, and T4 by the hand count against the free curve's T5 ([walk](2026-12-14-hand-of-noxus-and-a-seal-of-rage-accelerate-a-legion-rearguard-on-turn-one-so-shen-scores-the-eighth-point-at-the-turn-four-hold-unopposed-and-a-daring-poro-on-the-second-rearguard-holds-it-to-turn-five.md): 7 after T4 against Radiant Dawn, a win at the T5 Hold) | 0 |
+| #905 | Calm/Mind | yes: steel-paws-blue-sentinel-ahri-alluring-hold-curve-turn-four, T4 against T5 on the clock, and T4 by the hand count against the free curve's T5 ([walk](2026-12-15-blue-sentinel-lands-on-turn-two-so-ahri-alluring-scores-twice-at-the-turn-four-hold-and-calm-mind-wins-unopposed-and-a-daring-poro-on-the-lone-steel-paws-holds-it-to-turn-five.md): 7 after T4 against Radiant Dawn, a win at the T5 Hold) | 0 |
 
 The next pair in the order is **Body/Calm** (baseline T5). [2026-10-27, #496: Body/Calm was slice 2;
 the next pair not yet worked is **Body/Chaos** (baseline T5), §2.] [2026-10-27, #512: Body/Chaos was slice 3; the next
@@ -323,7 +337,9 @@ Mind/Order was slice 11, and it found a line, so the count of consecutive pairs 
 slice 12, and it found a line, so the count of consecutive pairs without one stays at 0; the next pair
 not yet worked is **Fury/Order** (baseline T6 on the clock, T5 by hand with Legion Rearguard), §2.] [2026-12-14, #902: Fury/Order was
 slice 13, and it found a line, so the count of consecutive pairs without one stays at 0; the next pair
-not yet worked is **Calm/Mind** (baseline T5), §2.]
+not yet worked is **Calm/Mind** (baseline T5), §2.] [2026-12-15, #905: Calm/Mind was
+slice 14, and it found a line, so the count of consecutive pairs without one stays at 0; the next pair
+not yet worked, and the last of the fifteen, is **Calm/Fury** (baseline T5), §2.]
 
 **Slice 2, Body/Calm (#496).** One line was walked:
 [two Frisky Hunters on the Plaza](2026-10-27-two-frisky-hunters-put-seven-on-the-plaza-by-turn-three-a-tank-raises-the-free-answer-to-three-might-and-their-six-still-kill-four.md).
@@ -537,6 +553,26 @@ Daring Poro takes the second Rearguard's battlefield on their T2; an accelerated
 retakes it on T4, and the line stands at 7 after T4 and wins at the T5 Hold. **The count of pairs
 without a line that beats its baseline stays at 0.** The entry needs Hand of Noxus, so it counts in
 Fury/Order only.
+
+**Slice 14, Calm/Mind (#905).** One line was walked:
+[Blue Sentinel lands on turn two, so Ahri, Alluring scores twice at the turn-four Hold](2026-12-15-blue-sentinel-lands-on-turn-two-so-ahri-alluring-scores-twice-at-the-turn-four-hold-and-calm-mind-wins-unopposed-and-a-daring-poro-on-the-lone-steel-paws-holds-it-to-turn-five.md).
+The slice had to search a BURST or CHAIN shape, and had to pay by T4 to beat the free curve's T5 (two
+Steel Paws on T1, the same 2, 4, 6, 8 on the clock and by hand). **No BURST in the pair reaches 8 by
+T4:** beside one Blue Sentinel a Hold is worth 1 + 2N for N Ahri, and eight asks three Ahri, E19 P4 with
+the Sentinel, against 12 Energy by T3; the pair's three BURSTs clock T6 and T7. Its one CHAIN clocked by
+T4 is slice 7's Ahri line, which needs a Power Nexus, and its two INFINITEs are unpriced. The synthesized
+CHAIN is slice 12's shape with the four-cost slot spent on a multiplier: on the free curve,
+`UNL-087 Blue Sentinel` (Mind, E4 P1) lands on T2 beside one Steel Paws; its T3 hold trigger adds the
+rainbow that pays `OGN-066 Ahri, Alluring` (Calm, E5 P1) from the Champion Zone under
+`OGN-255 Nine-Tailed Fox` (tag Ahri) onto the same battlefield on T3; and at the T4 Hold the Sentinel
+fires her hold point twice: 8, on any battlefield. The clock prints it at T4 and the hand count agrees, a
+turn ahead of the free curve's T5; it enters as `status: candidate`. Renata Glasc, Mastermind on T3 and
+Svellsongur on Ahri each reach 7 after T4, and a Power Nexus asks four rainbow at a T3 Hold with three
+runes (the play's §6). The six ALT_WINs paying by T4 count apart, and all but gutter-palace need The
+Grand Plaza. Against the same deck and draws as slices 7 to 13, Daring Poro takes the battlefield left to
+the lone Steel Paws on their T2; an accelerated Lillia, Fae Fawn retakes it on T4, and the line stands at
+7 after T4 and wins at the T5 Hold. **The count of pairs without a line that beats its baseline stays
+at 0.** Blue Sentinel is Mind and Steel Paws and Ahri are Calm, so the entry counts in Calm/Mind only.
 
 ## 6. Not verified
 
