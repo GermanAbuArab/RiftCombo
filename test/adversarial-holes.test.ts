@@ -516,9 +516,33 @@ describe("a spent mode says so", () => {
  * substitute for the self-test above — it is green whatever the emitter does, which is the whole
  * point — but it pins that the sweep still runs over the finisher classes and still reports its
  * denominator, so "0 of 80" cannot become "0 of 0" unnoticed.
+ *
+ * IT RUNS AS `--strict` (#906), which prints the identical report and exits 1 on any hole. Nothing ran
+ * that mode, so three shape-2 candidates shipped on a Might-1-or-less body at a battlefield without
+ * naming OGN-133 Flurry of Blades, and a fourth merged while the issue was open. One run serves all
+ * three tests: a second child for the exit code would cost the sweep twice. The status is captured
+ * rather than thrown, for the reason `selftest` gives above.
  */
+function liveStrict(): { status: number; out: string } {
+  try {
+    return { status: 0, out: execFileSync("node", ["scripts/adversarial-check.mjs", "--strict"], { encoding: "utf8", maxBuffer: 1 << 24 }) };
+  } catch (e) {
+    const err = e as { status?: number; stdout?: string; stderr?: string };
+    return { status: err.status ?? 1, out: `${err.stdout ?? ""}${err.stderr ?? ""}` };
+  }
+}
+
 describe("the live sweep", () => {
-  const live = execFileSync("node", ["scripts/adversarial-check.mjs"], { encoding: "utf8", maxBuffer: 1 << 24 });
+  const { status: liveStatus, out: live } = liveStrict();
+
+  it("leaves no finisher with an unanswered hole, so --strict exits 0", () => {
+    // A new candidate on a fragile body or on Equipment names its answer before it merges. The
+    // message is the report's own hole list, so a red names the entry and the card it never names; a
+    // crash that never reaches that header shows the whole output, its stack included.
+    const at = live.indexOf("# Unanswered holes:");
+    const holes = at < 0 ? live : live.slice(at).split("\n\n").slice(0, 2).join("\n\n");
+    expect(liveStatus, holes).toBe(0);
+  });
 
   it("states its denominator, and it is the finisher population", () => {
     const m = live.match(/# Unanswered holes: (\d+) of (\d+) finishers/);
@@ -548,7 +572,8 @@ describe("the live sweep", () => {
  * no split fails three; damage order WITH the split fails none, correctly, because the two orderings
  * pick the same non-Signature card on all 37 live rows.
  *
- * Asserted here rather than left as a mode nobody runs, which is the state `--strict` is still in.
+ * Asserted here rather than left as a mode nobody runs, which was the state `--strict` was in until
+ * #906 made the live sweep run it.
  */
 function answerSelftest(): { status: number; out: string } {
   try {
