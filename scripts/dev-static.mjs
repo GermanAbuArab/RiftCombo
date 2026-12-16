@@ -40,7 +40,9 @@ const server = createServer((req, res) => {
 
 // A teardown that kills `vercel dev` (by its port, by pid, by SIGKILL) never reaches this child, which was
 // reparented to pid 1 and kept serving from a removed worktree (#780). Exit once the parent is gone; a ppid of
-// 1 is gone too, which covers a parent that died before this line could record it.
+// 1 is gone too, which covers a parent that died before this line could record it, but only where orphans go
+// to pid 1. A subreaper is not covered: on the tower they go to `systemd --user`, which this line would then
+// record as the parent, and the watch never fires (#930).
 const PARENT = process.ppid;
 setInterval(() => {
   if (process.ppid === PARENT && PARENT !== 1) return;
