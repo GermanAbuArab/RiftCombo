@@ -1420,3 +1420,79 @@ describe("an ability that lives only in effect (#548)", () => {
     expect(lead).toEqual([]);
   });
 });
+
+/**
+ * POINTS FROM HOLD ARE NOT COUNTED (#696). The clock is a deployment clock: a turn is the turn the set
+ * is down. A card that scores one point per Hold wins turns after that, and the clock does not run the
+ * score: on #554 `--price VEN-138:1 --bodies 2` printed T4 and `--price SFD-214:1 --bodies 2` T3 against
+ * a hand count of T5 for each. So a line that holds such a card says so, after every field it printed.
+ *
+ * The predicate is read here from the cards, apart from the script's: the issue's regex over `text` and
+ * `effect`. On 4824bf1 it is 7 bases, not the issue's 5: SFD-115 Trinity Force scores from `effect`
+ * alone (the #688 trap), and RAD-SP3 is a second base for Evelynn, In Control. UNL-177 Ivern, Friend to
+ * All ("When I conquer or hold, score 1 point if ...") is outside it.
+ */
+describe("points from Hold are not counted (#696)", { timeout: BUDGET_MS }, () => {
+  const MARK = / \(set down; points from Hold are not counted: ([^)]*)\)$/;
+  const price = (...a: string[]) =>
+    execFileSync("node", ["scripts/adversarial-check.mjs", "--price", ...a], { encoding: "utf8" }).trim();
+  type Card = { base: string; text?: string | null; effect?: string | null };
+  const all = (JSON.parse(readFileSync("data/cards.json", "utf8")) as { cards: Card[] }).cards;
+  const scorers = new Set(
+    all.filter((c) => /When (I|you) hold\b[^.]*score/i.test(`${c.text || ""} ${c.effect || ""}`)).map((c) => c.base),
+  );
+
+  it("reads its predicate on text and effect, so the five the issue named and Trinity Force are members", () => {
+    for (const b of ["OGN-066", "RAD-109", "RAD-160", "SFD-214", "VEN-138", "SFD-115", "RAD-SP3"]) expect(scorers.has(b), b).toBe(true);
+    expect(scorers.has("UNL-177")).toBe(false);
+  });
+
+  it("marks Shen alone, naming VEN-138, and moves no turn", () => {
+    const s = price("VEN-138:1", "--bodies", "2");
+    expect(s.match(MARK)?.[1], s).toBe("VEN-138");
+    expect(s).toMatch(/^price VEN-138x1: all T3, last unit T3, unitLast true, pays T4, income 0, bodies /);
+  });
+
+  it("marks Power Nexus alone, naming SFD-214, and moves no turn", () => {
+    const s = price("SFD-214:1", "--bodies", "2");
+    expect(s.match(MARK)?.[1], s).toBe("SFD-214");
+    expect(s).toMatch(/^price SFD-214x1: all T2, last unit T2, unitLast true, pays T3, income 0, bodies /);
+  });
+
+  it("names every Hold scorer a priced set holds, and only those", () => {
+    const s = price("OGN-066:1,SFD-214:1,OGN-003:1");
+    expect(s.match(MARK)?.[1], s).toBe("OGN-066, SFD-214");
+  });
+
+  // Trinity Force's Hold point is in `effect` alone and RAD-SP3 is Evelynn's second base: both through the script.
+  it("marks Trinity Force from its effect and Evelynn by her second base code", () => {
+    expect(price("SFD-115:1,RAD-SP3:1").match(MARK)?.[1]).toBe("RAD-SP3, SFD-115");
+  });
+
+  it("marks nothing on a set with no Hold scorer (two Chemtech Enforcers, the control)", () => {
+    const s = price("OGN-003:2");
+    expect(s).not.toMatch(/points from Hold/);
+    expect(s).toMatch(/^price OGN-003x2: all T2, last unit T2, unitLast true, pays T3, income 0$/);
+  });
+
+  // The marker reads the row's priced set, its own `uses` plus any fuel or payoff it folds. On 4824bf1 that
+  // is exactly the rows whose own `uses` hold a member, 28 of 95, with the same codes; a fold that brings a
+  // scorer in would make the marked row right and this pin the thing to widen.
+  it("marks exactly the --turns rows whose uses hold a Hold scorer, naming those codes", () => {
+    const marked = new Map<string, string>();
+    for (const line of out.split("\n")) {
+      const id = line.match(/T\s*(?:\d+|Infinity)\s+vs\s+T\d+\s+baseline\s+(?:SLOWER)?\s*(?:INFINITE|BURST|CHAIN|ALT_WIN)\s+\S+\s+(\S+)/)?.[1];
+      const m = line.match(MARK);
+      if (id && m) marked.set(id, m[1]!);
+    }
+    const want = new Map<string, string>();
+    for (const e of loadCatalogue().combos as { id: string; uses?: { card: string }[] }[]) {
+      const held = [...new Set((e.uses ?? []).map((u) => u.card).filter((b) => scorers.has(b)))].sort();
+      if (rows.has(e.id) && held.length) want.set(e.id, held.join(", "));
+    }
+    expect(want.size).toBeGreaterThan(20);
+    expect(want.get("shen-sentinel-time-warp-chain")).toBe("VEN-138");
+    expect(want.get("ahri-alluring-power-nexus-hold-curve-turn-four")).toBe("OGN-066, SFD-214");
+    expect(Object.fromEntries(marked)).toEqual(Object.fromEntries(want));
+  });
+});

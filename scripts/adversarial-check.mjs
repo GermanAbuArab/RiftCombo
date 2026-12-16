@@ -1344,6 +1344,20 @@ function beginningPhaseGated(e) {
   return /\bhold(s|ing)?\b/i.test(prose) || BEGINNING_SIGNAL.test(prose);
 }
 
+// POINTS FROM HOLD ARE NOT COUNTED (#696). This is a deployment clock: a turn is the turn the set is
+// down, and a card that scores one point per Hold wins turns after that. `--price VEN-138:1 --bodies 2`
+// printed T4 against a hand count of T5 on #554. The clock does not run the score (that would be a
+// second, unwalked game engine; the walk states the winning turn), so a line holding such a card says
+// so. Read on `text` and `effect` both, since SFD-115 Trinity Force's ability lives only in `effect`
+// (#688). Members on 4824bf1: OGN-066, RAD-109, RAD-160, RAD-SP3, SFD-115, SFD-214, VEN-138.
+const HOLD_SCORE = /When (I|you) hold\b[^.]*score/i;
+const holdScorers = (set) => Object.keys(set).filter((b) => {
+  const c = byBase.get(b);
+  return c && HOLD_SCORE.test(`${c.text || ""} ${c.effect || ""}`);
+}).sort();
+// Text only, appended last, so every T<n>, `pays` and field before it stays byte-identical.
+const holdMark = (bases) => (bases.length ? ` (set down; points from Hold are not counted: ${bases.join(", ")})` : "");
+
 // The do-nothing Hold curve, from docs/plays/2026-09-12-the-unopposed-clock.md. The pool prints
 // exactly TWO units at Energy cost 1 or less out of 513 deckable units - UNL-111 Determined Sentry
 // (Body) and VEN-043 Steel Paws (Calm) - so an identity that reaches one of them plays two bodies on
@@ -2991,7 +3005,9 @@ if (args.includes("--price")) {
               // A guard's greedy answer is not the exact search's, so it says so (#523).
               (d.greedy ? ", GREEDY FALLBACK (a guard tripped: not exact)" : "") +
               (bound ? ", HIDDEN BOUND (past the split guard: every hidden copy free, errs early)" : "") +
-              (cbound ? ", COPY BOUND (past the mix guard: bodies from the cheapest front, no copy limit, errs early)" : ""));
+              (cbound ? ", COPY BOUND (past the mix guard: bodies from the cheapest front, no copy limit, errs early)" : "") +
+              // From the priced codes alone: a set declares nothing, and a body is not one of its codes (#696).
+              holdMark(holdScorers(set)));
   process.exit(0);
 }
 
@@ -3100,7 +3116,7 @@ for (const { e, domains: ownDomains, cards: ownCards } of entries) {
                runer: finalCosts.some((c) => c.rune || c.big || c.att || c.kinR), bodies: pick.length ? bodyKey(domainsOfSet(cards)) : null,
                short: cheapShort(cards, bodies.n), holdsHidden: splitCount(cards) > 1,
                hid: Object.values(hide).some(Boolean), hbound: !!bound, cbound: !!cbound, ladd: ladd ? ladd.base : null,
-               lref: Object.keys(cards).filter((b) => LEGEND_REFUSED[b]),
+               lref: Object.keys(cards).filter((b) => LEGEND_REFUSED[b]), hold: holdScorers(cards),
                domains: (merged.length ? merged : [...ownDomains]).sort().join("/") || "colourless" });
 }
 
@@ -3307,7 +3323,7 @@ for (const cls of ["INFINITE", "BURST", "CHAIN", "ALT_WIN"]) {
 }
 console.log();
 for (const c of clock.sort((a, b) => b.pays - a.pays || a.id.localeCompare(b.id)))
-  console.log(`  T${String(c.pays).padStart(2)} vs T${c.base} baseline  ${c.pays > c.base ? "SLOWER" : "      "}  ${c.cls.padEnd(8)} ${c.domains.padEnd(12)} ${c.id}${c.via ? `  [${c.via}]` : ""}`);
+  console.log(`  T${String(c.pays).padStart(2)} vs T${c.base} baseline  ${c.pays > c.base ? "SLOWER" : "      "}  ${c.cls.padEnd(8)} ${c.domains.padEnd(12)} ${c.id}${c.via ? `  [${c.via}]` : ""}${holdMark(c.hold)}`);
 
 // ---------------------------------------------------------------- --emit-notables
 // A player reading riftcombo.app never runs npm, so a hole only this script knows about is invisible
