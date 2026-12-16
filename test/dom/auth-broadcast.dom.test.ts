@@ -13,8 +13,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
-// @ts-expect-error internal chunk of @neondatabase/auth 0.5.0-beta, no types; pinned on purpose.
-import { n as SESSION_CACHE, r as HOOKS } from "../../node_modules/@neondatabase/auth/dist/adapter-core-CZ8saNEY.mjs";
+// @ts-expect-error internal chunk of @neondatabase/auth 0.7.0-beta, no types; pinned on purpose.
+import { n as SESSION_CACHE, r as HOOKS } from "../../node_modules/@neondatabase/auth/dist/adapter-core-N_pQf5vS.mjs";
 import { BROADCAST_KEY, scrubAuthBroadcast } from "../../web/auth-broadcast.js";
 
 const ROOT = join(import.meta.dirname, "..", "..");
@@ -61,16 +61,16 @@ afterEach(() => {
 
 describe("the auth SDK this file was measured against", () => {
   it("is the pinned version: re-measure #591 before moving these", () => {
-    expect(versionOf("@neondatabase/neon-js")).toBe("0.7.0-beta");
-    expect(versionOf("@neondatabase/auth")).toBe("0.5.0-beta");
-    expect(versionOf("@neondatabase/auth/node_modules/better-auth")).toBe("1.6.23");
+    expect(versionOf("@neondatabase/neon-js")).toBe("0.9.0-beta");
+    expect(versionOf("@neondatabase/auth")).toBe("0.7.0-beta");
+    expect(versionOf("better-auth")).toBe("1.7.30");
   });
 });
 
 describe("better-auth.message does not survive in this tab (#591)", () => {
   it("is removed after a TOKEN_REFRESH, which carries the JWT", () => {
     // Three get-sessions, because the SDK compares a new token with the cache as it stood BEFORE the
-    // previous write (`lastSessionData`, adapter-core-CZ8saNEY.mjs:209-211 and 232-235): the second
+    // previous write (`lastSessionData`, adapter-core-N_pQf5vS.mjs:209-211 and 232-235): the second
     // call compares against nothing, the third against the first.
     for (const n of [1, 2, 3]) HOOKS.getSession.onSuccess(sessionData(n));
     expect(writes).toContain("TOKEN_REFRESHED");
