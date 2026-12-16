@@ -115,6 +115,8 @@ const ownWords = (entry, path, book) => {
   const s = entry.sources[+src[1]];
   return src[2] === "quote" && s?.kind === "riot" && typeof s.title === "string" && s.title.includes(RIOT_TITLE[book][0]);
 };
+/** Whether offset `at` of `s` sits inside a quotation: between two straight double quotes, or between “ and ” (#873). */
+const quoted = (s, at) => [/"[^"]*"/g, /“[^”]*”/g].some((q) => [...s.matchAll(q)].some((m) => m.index < at && at < m.index + m[0].length));
 /** `s` with each re-read paragraph's 07-16 words in its 10-09 words, where `path` speaks for itself. */
 const reword = (entry, path, s, rereads) => {
   for (const rr of rereads) {
@@ -146,6 +148,13 @@ export function plan(entry, who = entry.id) {
   const moved = new Set();
   const rereads = new Set(); // the REREAD paragraphs this entry cites
   const cites = new Set(); // "<book> <07-16 number>" for every paragraph it cites, a wildcard's block whole
+  // A quotation is reproduced as written, whoever is quoted (#873): a number that would change inside
+  // "…" or “…” in the entry's own words is never renumbered, and keeps the entry on 07-16 as
+  // ISSUE_QUOTES does by id. A source's quote is read by its source's kind, below.
+  const edit = (c, e) => {
+    if (c.path.startsWith(".sources[") || !quoted(c.str, c.at)) edits.push(e);
+    else pins.add(`${c.path} quotes text with ${c.kind === "wild" ? `${c.tok}.x` : c.tok} in it, a ${FROM} number that would change`);
+  };
   for (const c of citations(entry)) {
     if (c.kind === "bare" && !BOOKS.some((b) => oldText[b].has(c.tok))) continue; // not a heading: not a citation
     let book, guessed, pin, to;
@@ -161,7 +170,7 @@ export function plan(entry, who = entry.id) {
       if (oldText.tournament.has(c.tok) && /Tournament|\bTR\b/.test(JSON.stringify(entry))) pins.add(`${c.tok}.x names a block in both books`);
       if (bad.length) pins.add(`${c.tok}.x: core ${bad[0]} ${F.core.get(bad[0])?.fate ?? "is not a paragraph"} in ${TO}`);
       else if (sec.pin) pins.add(`${c.tok}.x: ${sec.pin}`);
-      else if (sec.to !== c.tok) edits.push({ path: c.path, at: c.at, len: c.tok.length, from: c.tok, to: sec.to });
+      else if (sec.to !== c.tok) edit(c, { path: c.path, at: c.at, len: c.tok.length, from: c.tok, to: sec.to });
       continue;
     }
     // A paragraph new in 10-09 the entry is declared to cite ahead of its move (CITE_NEW, #816) is no
@@ -192,8 +201,8 @@ export function plan(entry, who = entry.id) {
           pins.add(`${c.tok}, in the shorthand after ${c.sib.head}, moves to ${to} and leaves it`);
           continue;
         }
-        edits.push({ path: c.path, at: c.at, len: c.sib.seg.length, from: c.tok, to, put: to.slice(under(to).length + 1), guessed });
-      } else edits.push({ path: c.path, at: c.at, len: c.tok.length, from: c.tok, to, guessed });
+        edit(c, { path: c.path, at: c.at, len: c.sib.seg.length, from: c.tok, to, put: to.slice(under(to).length + 1), guessed });
+      } else edit(c, { path: c.path, at: c.at, len: c.tok.length, from: c.tok, to, guessed });
     }
     if (c.kind === "ref" || to !== c.tok) {
       const row = ledger.get(to) ?? [book, 0, hash(oldText[book].get(c.tok))];

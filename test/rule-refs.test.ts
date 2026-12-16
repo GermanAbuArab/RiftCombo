@@ -675,6 +675,41 @@ describe("a bare range cites its end too (#843)", () => {
   });
 });
 
+describe("a quotation in an entry's own words keeps the number its author printed (#873)", () => {
+  // #859's near miss: crumbling-sands-decree-of-focus-conditional-reactions quoted the Vendetta FAQ's
+  // "Relevant Rules: 419.4.b." in its notable and its uses note until #872 rewrote both as prose. 10-09
+  // numbers that paragraph 420.4.b, and the FAQ still prints 419.4.b.
+  const notable = (s: string) => ({ id: "x", rulesVersion: OLD, prerequisites: { easy: [], notable: [s] } });
+  const pin = (path: string, tok: string) => `${path} quotes text with ${tok} in it, a ${OLD} number that would change`;
+
+  it("pins an entry that quotes a 07-16 number that would change, between straight or curly quotes, and edits nothing inside the quote", () => {
+    for (const s of ['the FAQ says "Relevant Rules: 419.4.b."', "the FAQ says “Relevant Rules: 419.4.b.”"]) {
+      const p = plan(notable(s));
+      expect(p.pins, s).toEqual([pin(".prerequisites.notable[0]", "419.4.b")]);
+      expect(p.edits, s).toEqual([]);
+    }
+  });
+
+  it("renumbers the same number outside a quote as before, after a closed quote too", () => {
+    for (const s of ["the FAQ points at 419.4.b.", 'the FAQ says "Relevant Rules" and means 419.4.b.']) {
+      const e = notable(s);
+      const p = plan(e);
+      expect(p.pins, s).toEqual([]);
+      expect(p.edits.map((x: { from: string; to: string }) => [x.from, x.to]), s).toEqual([["419.4.b", "420.4.b"]]);
+      expect(apply(e, p).prerequisites.notable[0], s).toBe(s.replace("419.4.b", "420.4.b"));
+    }
+  });
+
+  it("reads every prose path, a uses note and a step as well, and leaves alone a quoted number that keeps its paragraph", () => {
+    const quote = 'the FAQ says "Relevant Rules: 419.4.b."';
+    expect(plan({ id: "x", rulesVersion: OLD, uses: [{ note: quote }] }).pins).toEqual([pin(".uses[0].note", "419.4.b")]);
+    expect(plan({ id: "x", rulesVersion: OLD, steps: ["Play it.", quote] }).pins).toEqual([pin(".steps[1]", "419.4.b")]);
+    // 107.1.a is "Each player has their own Base." in both editions.
+    const kept = plan(notable('the FAQ says "Relevant Rules: 107.1.a."'));
+    expect([kept.pins, kept.edits]).toEqual([[], []]);
+  });
+});
+
 describe("entries held on 2026-07-16 by id stay there, pinned by the remap with their reason (#707)", () => {
   const held = Object.entries(HELD_ON_OLD as Record<string, string>);
 
