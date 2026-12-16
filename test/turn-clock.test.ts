@@ -1443,7 +1443,7 @@ describe("points from Hold are not counted (#696)", { timeout: BUDGET_MS }, () =
   );
 
   it("reads its predicate on text and effect, so the five the issue named and Trinity Force are members", () => {
-    for (const b of ["OGN-066", "RAD-109", "RAD-160", "SFD-214", "VEN-138", "SFD-115"]) expect(scorers.has(b), b).toBe(true);
+    for (const b of ["OGN-066", "RAD-109", "RAD-160", "SFD-214", "VEN-138", "SFD-115", "RAD-SP3"]) expect(scorers.has(b), b).toBe(true);
     expect(scorers.has("UNL-177")).toBe(false);
   });
 
@@ -1462,6 +1462,11 @@ describe("points from Hold are not counted (#696)", { timeout: BUDGET_MS }, () =
   it("names every Hold scorer a priced set holds, and only those", () => {
     const s = price("OGN-066:1,SFD-214:1,OGN-003:1");
     expect(s.match(MARK)?.[1], s).toBe("OGN-066, SFD-214");
+  });
+
+  // Trinity Force's Hold point is in `effect` alone and RAD-SP3 is Evelynn's second base: both through the script.
+  it("marks Trinity Force from its effect and Evelynn by her second base code", () => {
+    expect(price("SFD-115:1,RAD-SP3:1").match(MARK)?.[1]).toBe("RAD-SP3, SFD-115");
   });
 
   it("marks nothing on a set with no Hold scorer (two Chemtech Enforcers, the control)", () => {
