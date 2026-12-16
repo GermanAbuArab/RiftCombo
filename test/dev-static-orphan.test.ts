@@ -27,7 +27,10 @@ const freePort = () => new Promise<number>((ok, fail) => {
 });
 
 const answers = async (port: number) => {
-  try { await (await fetch(`http://127.0.0.1:${port}/`)).arrayBuffer(); return true; } catch { return false; }
+  try {
+    await (await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(TEST_BUDGET_MS) })).arrayBuffer();
+    return true;
+  } catch { return false; }
 };
 
 describe("dev-static exits when its parent dies (#780)", () => {
@@ -45,6 +48,8 @@ describe("dev-static exits when its parent dies (#780)", () => {
       let deadline = Date.now() + TEST_BUDGET_MS;
       while (!(await answers(port)) && Date.now() < deadline) await new Promise((ok) => setTimeout(ok, 100));
       expect(await answers(port)).toBe(true);
+      // Still its answer and not another process's: one that took the port first would have crashed it.
+      expect(alive(pid)).toBe(true);
       parent.kill("SIGKILL");
       // dev-static polls its ppid once a second, so a flat 5 s missed at load 36 to 59 on 12 cores (#834).
       deadline = Date.now() + TEST_BUDGET_MS;
