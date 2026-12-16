@@ -108,7 +108,7 @@ $ jq -r '.cards | map(select(.type|index("legend"))) | group_by(.base) | map(.[0
 ```
 
 
-Five of the six 10-09 entries carry a ledger in `data/rules-remap-2026-10-09/` (all but `empyrean-retreat-infinite-power`, which was written on 10-09), and `test/rule-refs.test.ts` fails on a cited number that has no row there. Each of the five gains `"103.2.b": ["core", 1, "6c8a57ba770e61ed"]`, the hash of the 10-09 paragraph. Every ledger row for 103.2.b holds that one hash: 98 before this change, 103 with these five.
+Five of the six 10-09 entries carry a ledger in `data/rules-remap-2026-10-09/` (all but `empyrean-retreat-infinite-power`, which was written on 10-09), and `test/rule-refs.test.ts` fails on a cited number that has no row there. Each of the five gains `"103.2.b": ["core", 1, "6c8a57ba770e61ed"]` in `refs` and `103.1.b` in `moved`, as the 98 ledgers that already cite 103.2.b have both. The hash is that of the paragraph's text, the same in both editions, and `catalogueText` in `scripts/rules-editions.mjs` reads it back to the one 07-16 paragraph listed in `moved` that holds it, 103.1.b; without the `moved` item it throws `103.2.b has 0 2026-07-16 paragraphs with its text`. Every ledger row for 103.2.b holds that one hash: 98 before this change, 103 with these five.
 
 ```
 $ grep -h -A4 '"103.2.b"' data/rules-remap-2026-10-09/*.json | grep -o '"[0-9a-f]\{16\}"' | sort | uniq -c
