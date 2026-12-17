@@ -1,6 +1,6 @@
 {
   "id": "mushroom-pouch-smoke-and-mirrors-facedown-tenure",
-  "name": "107.3.c and 107.3.d price a facedown card in CONTROL, and 190.4.b freezes that Control only until a fight's Resolution step - so the Mushroom Pouch draws a card a turn for a spell you never play, and the only thing that can take it is losing the battlefield, in a combat the attacker wins (468.5.c) or outside one (107.3.d)",
+  "name": "107.3.c and 107.3.d price a facedown card in CONTROL, and 190.4.b freezes that Control only until a fight's Resolution step - so the Mushroom Pouch draws a card a turn for a spell you never play, and the only thing that can take it is losing the battlefield, in a combat that leaves you no units (468.5.c) or outside one (107.3.d)",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
@@ -54,7 +54,7 @@
     "Three copies of each (103.3.b). Nothing here loops inside a turn and nothing here scores; the draws are per Beginning Phase and are NOT optional, so watch 432.1.a."
   ],
   "netPerIteration": "one card per Mushroom Pouch per turn, for one rainbow Power spent once and a spell you keep rather than cast",
-  "terminatesIn": "engine only - nothing here scores. It runs for as long as you control the battlefield the card is hidden at (107.3.c, 107.3.d); 190.4.b holds that Control through a combat there only until the Resolution step, where an attacker who wins takes the card (468.5.c); the draws are mandatory, so 432.1.a ends it when the Main Deck does",
+  "terminatesIn": "engine only - nothing here scores. It runs for as long as you control the battlefield the card is hidden at (107.3.c, 107.3.d); 190.4.b holds that Control through a combat there only until the Resolution step, where 468.5.c takes the card if none of your units is left; the draws are mandatory, so 432.1.a ends it when the Main Deck does",
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
   "sources": [
