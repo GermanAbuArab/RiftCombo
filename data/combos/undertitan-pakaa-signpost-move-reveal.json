@@ -16,7 +16,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BASE",
-      "note": "Calm unit, E5 M4. 'When I move, reveal the top card of your Main Deck. If it's a unit, draw it. Otherwise, put it in your trash and give me +2 Might this turn.' In zero entries before this walk, and the only mover-reveal in the pool whose unit branch DRAWS what it reveals."
+      "note": "Calm unit, E5 M4. 'When I move, reveal the top card of your Main Deck. If it's a unit, draw it. Otherwise, put it in your trash and give me +2 Might this turn.' In zero entries before this walk. It is one of three mover-reveals in the pool (re-counted 2026-12-17, #1007: 'When I move, reveal the top card of your Main Deck' on SFD-041 Apprentice Smith, RAD-074 Raving Witness and this card), and the only one that DRAWS every unit it reveals: RAD-074 Raving Witness (Body) also draws a unit, but only a [Mighty] one ('If it's [Mighty], draw it. Otherwise, recycle it.'), SFD-041 Apprentice Smith draws only a gear, and both recycle a miss where Pakaa trashes it and takes +2 Might. UNL-179 Rift Herald looks at three cards and chooses the unit it reveals, so it is not a top-card reveal and is not counted."
     },
     {
       "card": "UNL-045",
@@ -33,7 +33,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Calm + Order. Computed over the 94 legend base codes in cards.json: OGN-261 / OGN-306 Radiant Dawn (Leona), SFD-197 / SFD-247 Emperor of the Sands (Azir), UNL-195 / UNL-233 Green Father (Ivern), VEN-147 / VEN-193 Eye of Twilight (Shen). Nothing here is Signature, so all four names are open (103.3.d.2).",
+      "Calm + Order. Computed over the 112 legend base codes in cards.json (94 when walked; re-counted 2026-12-17, #1007, and Radiance added no Calm + Order legend): OGN-261 / OGN-306 Radiant Dawn (Leona), SFD-197 / SFD-247 Emperor of the Sands (Azir), UNL-195 / UNL-233 Green Father (Ivern), VEN-147 / VEN-193 Eye of Twilight (Shen). Nothing here is Signature, so all four names are open (103.3.d.2).",
       "A second friendly unit anywhere for the Signpost to exhaust as its cost. Any body will do, including one already exhausted for something else."
     ],
     "notable": [
@@ -80,7 +80,7 @@
   ],
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-07 (issue #170). It closes two orphan synergy rules at once: undertitan-reveal-payoff supplies the payoff and forgotten-signpost-carries-exhausted supplies the second move. VEN-033 Pakaa Protector was in zero entries. The claim that separates it from the four catalogued Undertitan routes was checked against those entries' own text rather than assumed: Rek'Sai's, Teemo's and Diana's all end in a recycle and Void Rush banishes-and-plays, while Pakaa's unit branch draws — counted as of 2026-09-07. The legend list was computed from cards.json (calm + order over the 94 legend base codes), not typed. Card text verbatim from data/corpus_flat.txt. Citations opened and read: 103.3, 103.3.a.1, 103.3.d.2, 143.4, 144.2, 144.4.a, 167, 315.1.b, 416.1, 421.1, 421.2.a, 421.3.a, 425.1, 432.1.a, 432.1.c, 810.1.c.3. Ban check: SFD-175, VEN-033 and UNL-045 carry no [BANNED marker. Trap check: no Burn Out from the reveal (432.1.c) and the draw is bounded by the reveal; the Signpost's move is not a Standard Move so it costs the moved unit nothing (421.3.a); the Add is Energy and dies to 167; no token, no [Temporary], no [Repeat], no buff. Depends on no unruled reading.",
+  "notes": "HAND-WALKED 2026-09-07 (issue #170). It closes two orphan synergy rules at once: undertitan-reveal-payoff supplies the payoff and forgotten-signpost-carries-exhausted supplies the second move. VEN-033 Pakaa Protector was in zero entries. The claim that separates it from the four catalogued Undertitan routes was checked against those entries' own text rather than assumed: Rek'Sai's, Teemo's and Diana's all end in a recycle and Void Rush banishes-and-plays, while Pakaa's unit branch draws — counted as of 2026-09-07. The legend list was computed from cards.json (calm + order over the legend base codes: 94 when walked, 112 re-counted 2026-12-17 in #1007, the same eight), not typed. Card text verbatim from data/corpus_flat.txt. Citations opened and read: 103.3, 103.3.a.1, 103.3.d.2, 143.4, 144.2, 144.4.a, 167, 315.1.b, 416.1, 421.1, 421.2.a, 421.3.a, 425.1, 432.1.a, 432.1.c, 810.1.c.3. Ban check: SFD-175, VEN-033 and UNL-045 carry no [BANNED marker. Trap check: no Burn Out from the reveal (432.1.c) and the draw is bounded by the reveal; the Signpost's move is not a Standard Move so it costs the moved unit nothing (421.3.a); the Add is Energy and dies to 167; no token, no [Temporary], no [Repeat], no buff. Depends on no unruled reading.",
   "anyBodies": {
     "count": 1,
     "note": "Activate Forgotten Signpost: exhaust any other unit you control and exhaust the Signpost, and move Pakaa to that unit's location. She is not exhausted by this move (421.3.a)"
