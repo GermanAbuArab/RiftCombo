@@ -26,7 +26,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Both cards are mono-Fury, so 103.2.b.1 is satisfied by any legend carrying Fury. The census run against data/cards.json on 2026-09-12 gives sixteen names; among them Hand of Noxus (OGN-253), Glorious Executioner (SFD-185), Pridestalker (UNL-183), Piltover Enforcer (UNL-187) and Butcher of the Sands (VEN-141).",
+      "Both cards are mono-Fury, so 103.2.b.1 is satisfied by any legend carrying Fury. The census run against data/cards.json on 2026-12-17 (#1063; sixteen before RAD, on 2026-09-12) gives nineteen names; among them Hand of Noxus (OGN-253), Glorious Executioner (SFD-185), Pridestalker (UNL-183), Piltover Enforcer (UNL-187), Butcher of the Sands (VEN-141) and Boy Who Shattered Time (RAD-139).",
       "Neither card is Signature (data/cards.json, signature=false on both) and neither appears in data/legality.json in either format - checked 2026-09-12."
     ],
     "notable": [

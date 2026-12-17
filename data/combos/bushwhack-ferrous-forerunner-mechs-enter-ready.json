@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Both cards are mono-Fury, so 103.2.b.1 is satisfied by any legend carrying Fury - the census gives sixteen names, among them Relentless Storm (OGN-249), Hand of Noxus (OGN-253), Dark Child - Starter (OGS-017), Mechanized Menace (SFD-181), Virtuoso (UNL-181) and Rogue Assassin (VEN-139).",
+      "Both cards are mono-Fury, so 103.2.b.1 is satisfied by any legend carrying Fury - the census gives nineteen names, among them Relentless Storm (OGN-249), Hand of Noxus (OGN-253), Dark Child - Starter (OGS-017), Mechanized Menace (SFD-181), Virtuoso (UNL-181), Rogue Assassin (VEN-139) and Boy Who Shattered Time (RAD-139).",
       "Neither card is Signature (checked against data/cards.json), so 103.3.d.2 narrows nothing, and neither appears in data/legality.json in either format.",
       "A battlefield you control, hidden a turn in advance - 811.1.b allows one facedown card per battlefield and 487.4 puts two on a Duel table."
     ],
