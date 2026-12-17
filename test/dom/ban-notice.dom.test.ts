@@ -3,8 +3,8 @@
 // The drawer half of #1142, read back out of a real DOM: the ban notice the public page prints under
 // its meta line is printed under the drawer's too, from the same `banNoticeHtml`. The list holds both
 // cards of `baited-hook-sprite-queen-free-unit` inside one Mind/Order identity. Baited Hook's ban came
-// into force in both formats on 2026-11-23, so the clock is pinned three days before it (an announced
-// row, `CardIndex.upcoming`) and then moved past it (a row in force, `CardIndex.legality`).
+// into force in both formats on 2026-11-23, so each case pins its own clock: three days before it (an
+// announced row, `CardIndex.upcoming`) or after it (a row in force, `CardIndex.legality`).
 import { readFileSync } from "node:fs";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
@@ -18,8 +18,9 @@ const file = (p: string) => readFileSync(`${process.cwd()}/${p}`, "utf8");
 const LIST = ["Legend: Herald of the Arcane", "Runes", "6 Mind Rune", "6 Order Rune", "Main",
   "3 Baited Hook (OGN-242)", "3 Sprite Queen (UNL-084)"].join("\n");
 const settle = () => new Promise((r) => setTimeout(r, 60));
-/** Matches the list, which is also when the app re-reads the ban list for today (`syncDay`, #671). */
-const submit = async () => {
+/** Matches the list on `day`, which is also when the app re-reads the ban list for today (`syncDay`, #671). */
+const submit = async (day: Date) => {
+  vi.setSystemTime(day);
   document.querySelector<HTMLTextAreaElement>("#deck-input")!.value = LIST;
   document.querySelector<HTMLFormElement>("#deck-form")!
     .dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }));
@@ -28,14 +29,12 @@ const submit = async () => {
 
 beforeAll(async () => {
   vi.useFakeTimers({ toFake: ["Date"] });
-  vi.setSystemTime(new Date(Date.UTC(2026, 10, 20, 12)));
   document.documentElement.innerHTML = file("web/index.html")
     .replace(/^[\s\S]*?<body[^>]*>/i, "").replace(/<\/body>[\s\S]*$/i, "");
   const data = file("data/cards.json");
   vi.stubGlobal("fetch", vi.fn(async () => ({ ok: true, json: async () => JSON.parse(data) })));
   await import("../../web/main.js");
   await settle();
-  await submit();
 });
 
 const chipFor = (name: string) =>
@@ -57,12 +56,12 @@ const drawerNotice = async () => {
 
 describe("the drawer's ban notice (#1142)", () => {
   it("says a ban announced for a later day as from that day", async () => {
+    await submit(new Date(Date.UTC(2026, 10, 20, 12)));
     expect(await drawerNotice()).toBe("Banned from 2026-11-23 in Constructed and 2v2: Baited Hook.");
   });
 
   it("prints the page's line under the drawer's meta line once the ban is in force", async () => {
-    vi.setSystemTime(new Date(Date.UTC(2026, 11, 17, 12)));
-    await submit();
+    await submit(new Date(Date.UTC(2026, 11, 17, 12)));
     expect(await drawerNotice()).toBe("Banned in Constructed and 2v2 since 2026-11-23: Baited Hook.");
   });
 });
