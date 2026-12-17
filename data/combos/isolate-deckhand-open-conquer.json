@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Any legend with Chaos. Both cards are mono-Chaos and 103.2.b.3 admits a single-domain card into any Domain Identity containing that domain, so all 16 Chaos legends in the pool run this pair — OGN-251, OGN-259, OGN-263, OGN-267, OGS-017, SFD-185, SFD-195, SFD-199, SFD-203, UNL-185, UNL-193, UNL-197, UNL-201, VEN-143, VEN-151, VEN-155.",
+      "Any legend with Chaos. Both cards are mono-Chaos and 103.2.b.3 admits a single-domain card into any Domain Identity containing that domain, so all 19 Chaos legend names in the pool (37 base codes, measured over data/cards.json 2026-12-17) run this pair — Loose Cannon (OGN-251 / OGN-301), Unforgiven (OGN-259 / OGN-305), Swift Scout (OGN-263 / OGN-307), Bounty Hunter (OGN-267 / OGN-309), Dark Child - Starter (OGS-017), Hexplosives Expert (RAD-141 / RAD-169), The Exile (RAD-149 / RAD-173), Agony's Embrace (RAD-153 / RAD-175), Glorious Executioner (SFD-185 / SFD-242), Blade Dancer (SFD-195 / SFD-246), Prodigal Explorer (SFD-199 / SFD-248), Battle Mistress (SFD-203 / SFD-250), Bloodharbor Ripper (UNL-185 / UNL-228), Gloomist (UNL-193 / UNL-232), Scorn of the Moon (UNL-197 / UNL-234), Voidreaver (UNL-201 / UNL-236), Master of Shadows (VEN-143 / VEN-191), Soul's Reflection (VEN-151 / VEN-195), Heart of the Tempest (VEN-155 / VEN-197).",
       "Five Energy in one Main Phase and nothing else. 164.2.a gives each Basic Rune '[Reaction][>] [E]: Add [1]', so the gate is five ready runes; no Power is spent, no card is exhausted and no body has to be on the board first.",
       "An opponent's battlefield whose garrison is exactly one unit."
     ],
