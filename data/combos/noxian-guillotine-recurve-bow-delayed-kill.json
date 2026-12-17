@@ -32,7 +32,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "OGN-254 is Fury/Order and SFD-016 is mono-Fury, so 103.2.b.4 and 103.2.b.3 put the list at Fury/Order exactly. 103.3.d.2 then forces OGN-253 / OGN-302 Hand of Noxus, the pool's only Darius legend (measured over data/cards.json on 2026-09-09). The pool prints two other Fury/Order legends, Void Burrower and Piltover Enforcer, and neither carries the Darius tag - a domain-correct Fury/Order list under either of them would be ILLEGAL with the Guillotine in it.",
+      "OGN-254 is Fury/Order and SFD-016 is mono-Fury, so 103.2.b.4 and 103.2.b.3 put the list at Fury/Order exactly. 103.3.d.2 then forces OGN-253 / OGN-302 Hand of Noxus, the pool's only Darius legend (measured over data/cards.json on 2026-09-09). The pool prints three other Fury/Order legends, SFD-187 / SFD-243 Void Burrower (Rek'Sai), UNL-187 / UNL-229 Piltover Enforcer (Vi) and RAD-143 / RAD-170 Iron Revenant (Mordekaiser), and none carries the Darius tag - a domain-correct Fury/Order list under any of them would be ILLEGAL with the Guillotine in it (re-measured over data/cards.json on 2026-12-17, #1011: Iron Revenant came with RAD, and Hand of Noxus is still the only Darius legend).",
       "103.3.d.1 caps a list at 3 Signature cards, and three Guillotines spend the whole budget - so this line cannot share a deck with a second Signature package.",
       "Legality checked against data/legality.json on 2026-09-09: OGN-254, SFD-016, OGN-253 and OGN-302 are absent from every format's ban and restriction list.",
       "The Bow has to be attached to a body that will be in a combat - 807.1.d and its own wording both key on attacking or defending, and neither happens on a bloodless conquer."

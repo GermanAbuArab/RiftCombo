@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Mind + Order: Bottled Constellation is mono-Mind and Viktor, Leader mono-Order, so the legend must hold both and the pool prints exactly four names — OGN-265 Herald of the Arcane, OGS-021 Lady of Luminosity, SFD-201 Chem-Baroness and UNL-199 Deceiver (103.2.b.2).",
+      "Mind + Order: Bottled Constellation is mono-Mind and Viktor, Leader mono-Order, so the legend must hold both and the pool prints five names — OGN-265 Herald of the Arcane, OGS-021 Lady of Luminosity, RAD-151 Starry-Eyed Songstress, SFD-201 Chem-Baroness and UNL-199 Deceiver (103.2.b.2; re-measured over data/cards.json on 2026-12-17, #1011, four before RAD).",
       "Neither card is banned or restricted in either format, and neither is a Signature card, so no legend is forced by 103.3.d.2.",
       "No battlefield is needed at all: the Constellation's point is a card-text point, so it lands with your whole board at the base."
     ],
