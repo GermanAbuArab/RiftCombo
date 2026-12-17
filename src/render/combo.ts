@@ -15,7 +15,7 @@ import { readableCardText } from "../cards.js";
 import { CLASS_RANK, sourceHref } from "../combos.js";
 import { esc } from "../html.js";
 import { classLabel } from "../victory.js";
-import type { Card, Combo, ComboClass, Feature } from "../types.js";
+import type { Card, Combo, ComboClass, Feature, Format, LegalityEntry } from "../types.js";
 import { adSlot } from "./ad.js";
 import { clip, renderDocument } from "./layout.js";
 
@@ -101,6 +101,60 @@ const rulesNoticeHtml = (c: Pick<Combo, "rulesVersion" | "status">): string => {
   return n ? `<p class="rules-notice">${esc(n)}</p>` : "";
 };
 
+/** The formats a ban row names, in the order a notice lists them. */
+export const FORMAT_LABEL: Record<Format, string> = { constructed: "Constructed", "2v2": "2v2" };
+const FORMATS = Object.keys(FORMAT_LABEL) as Format[];
+
+/** The ban list as of one day: `CardIndex.legality` and `CardIndex.upcoming`, and the card for its name. */
+export interface BanLookup {
+  card: (code: string) => Card | undefined;
+  legality: (base: string, format: Format) => LegalityEntry | undefined;
+  upcoming: (base: string, format: Format) => LegalityEntry[];
+}
+
+/**
+ * What the ban list says about the cards a line uses (#1142), one sentence per status, date and set of
+ * formats, read from `data/legality.json` on the lookup's day rather than from the entry's prose, which
+ * is true only as of its walk. A row announced but not in force yet reads "from <date>" (#670), and
+ * restricted is a cap, not a ban, so it never reads "Banned". Cards share a sentence only when they
+ * share its formats too: one banned in Constructed alone never rides a "Constructed and 2v2" line.
+ */
+export function banNotice(uses: readonly { card: string }[], look: BanLookup): string[] {
+  const facts = new Map<string, { ahead: boolean; e: LegalityEntry; base: string; formats: Format[] }>();
+  for (const base of new Set(uses.map((u) => u.card))) {
+    for (const f of FORMATS) {
+      const now = look.legality(base, f);
+      const rows = [...(now ? [{ ahead: false, e: now }] : []), ...look.upcoming(base, f).map((e) => ({ ahead: true, e }))];
+      for (const { ahead, e } of rows) {
+        const k = `${ahead}|${e.status}|${e.since}|${base}`;
+        const fact = facts.get(k) ?? { ahead, e, base, formats: [] };
+        if (!fact.formats.includes(f)) fact.formats.push(f);
+        facts.set(k, fact);
+      }
+    }
+  }
+  const lines = new Map<string, { ahead: boolean; e: LegalityEntry; formats: Format[]; names: string[] }>();
+  for (const { ahead, e, base, formats } of facts.values()) {
+    const k = `${ahead}|${e.status}|${e.since}|${formats.join()}`;
+    const line = lines.get(k) ?? { ahead, e, formats, names: [] };
+    line.names.push(look.card(base)?.name ?? base);
+    lines.set(k, line);
+  }
+  return [...lines.values()]
+    .sort((a, b) => Number(a.ahead) - Number(b.ahead) || a.e.status.localeCompare(b.e.status) || a.e.since.localeCompare(b.e.since))
+    .map(({ ahead, e, formats, names }) => {
+      const status = e.status === "banned" ? "Banned" : "Restricted";
+      const where = formats.map((f) => FORMAT_LABEL[f]).join(" and ");
+      return `${ahead ? `${status} from ${e.since} in ${where}` : `${status} in ${where} since ${e.since}`}: ${names.join(", ")}.`;
+    });
+}
+
+/** The ban notice as markup, or nothing: the page puts it under its meta line, the drawer under its own. */
+export const banNoticeHtml = (uses: readonly { card: string }[], look: BanLookup): string => {
+  const lines = banNotice(uses, look);
+  return lines.length ? `<div class="ban-notice">${lines.map((l) => `<p>${esc(l)}</p>`).join("")}</div>` : "";
+};
+
 /**
  * Which rules the entry was walked against and, when they differ (#645), which edition its rule numbers
  * follow. A renumbering by text identity, or a re-read of a reworded paragraph (#652), is not a walk, so the
@@ -126,9 +180,8 @@ const words = (s: string) => s.split(/\s+/).filter(Boolean).length;
 export const authoredWords = (c: Combo): number =>
   words([...c.steps, c.notes ?? "", ...c.prerequisites.easy, ...c.prerequisites.notable].join(" "));
 
-/** What a combo page needs besides the entry: card text, feature names, the plays about it. */
-export interface ComboContext {
-  card: (code: string) => Card | undefined;
+/** What a combo page needs besides the entry: card text, the ban list, feature names, the plays about it. */
+export interface ComboContext extends BanLookup {
   feature: (id: string) => Feature | undefined;
   /** The run plays whose subject is this entry, as /plays/<slug> links. */
   playsAbout: (id: string) => { slug: string; title: string }[];
@@ -160,7 +213,7 @@ export function comboBody(c: Combo, ctx: ComboContext, adsenseId = ""): string {
   return `<p class="eyebrow">Combo · ${esc(classLabel(c.class))}</p>
 <h1>${esc(c.name)}</h1>
 <p class="meta">${copies} card${copies === 1 ? "" : "s"} · ${esc(domains.join(" + ") || "any legend")} · ${esc(c.status)}</p>
-<h2>Pieces</h2>
+${banNoticeHtml(c.uses, ctx)}<h2>Pieces</h2>
 <ul class="pieces">${c.uses.map((u) => piece(u, ctx)).join("")}</ul>
 ${payoff.length ? `<h2>Payoff</h2><div class="pills">${payoff.map((f) => `<span class="pill">${esc(f.name)}</span>`).join("")}</div>` : ""}
 ${c.prerequisites.easy.length ? `<h2>Deck</h2><ul>${c.prerequisites.easy.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}

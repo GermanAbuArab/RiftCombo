@@ -68,6 +68,10 @@ export function renderSite(input: SiteInput): BuiltPage[] {
   }
   const ctx: ComboContext = {
     card: (base) => cards.get(base),
+    // The build day's list (`CardIndex`'s default `asOf`). A row announced for a later day reads
+    // "Banned from <date>", which stays true after that day has passed and before the next build.
+    legality: (base, format) => cards.legality(base, format),
+    upcoming: (base, format) => cards.upcoming(base, format),
     feature: (id) => features.get(id),
     playsAbout: (id) => about.get(id) ?? [],
   };
