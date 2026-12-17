@@ -16,7 +16,7 @@
       "quantity": 1,
       "role": "payoff",
       "zone": "BATTLEFIELD",
-      "note": "Order unit, E3 M3. 'When a unit you control becomes [Mighty], you may pay 1 Order to ready it.' One of the sixteen cards in the pool that ready something other than themselves (#56)."
+      "note": "Order unit, E3 M3. 'When a unit you control becomes [Mighty], you may pay 1 Order to ready it.' One of the forty-six cards in the pool (fifty-five base codes) whose own text readies a unit, gear, rune or legend other than themselves, 'enters ready' and ready triggers not counted (hand classification, #1124; #56's sixteen were only the ones no entry used yet)."
     },
     {
       "card": "OGN-210",
@@ -81,5 +81,5 @@
   ],
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §23), issue #153, from the orphan rule friendship-four-tags. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.2, 103.3.b, 144.2, 466.2.c.3, 467.2.b, 702.3, 709, 813.1.c.1. The entry's contribution is the cap: 709 is an event, so the ceiling is the number of DIFFERENT sub-5 bodies, not the number of Friendships. Trap check: no attack of the entry's own; no [Repeat]; no [Temporary]; no token; no recall; 167 is not touched, since the Order Power is paid in the same phase it is added; 'enters ready' is not involved — this is a real 416.1 ready of a unit already on the board, which is what #56 found only sixteen cards do."
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §23), issue #153, from the orphan rule friendship-four-tags. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.2, 103.3.b, 144.2, 466.2.c.3, 467.2.b, 702.3, 709, 813.1.c.1. The entry's contribution is the cap: 709 is an event, so the ceiling is the number of DIFFERENT sub-5 bodies, not the number of Friendships. Trap check: no attack of the entry's own; no [Repeat]; no [Temporary]; no token; no recall; 167 is not touched, since the Order Power is paid in the same phase it is added; 'enters ready' is not involved — this is a real 416.1 ready of a unit already on the board, which is what the forty-six cards in the pool (fifty-five base codes) that ready something other than themselves do (#1124)."
 }
