@@ -10,7 +10,7 @@
       "role": "battlefield",
       "zone": "BATTLEFIELD",
       "state": "conquered",
-      "note": "Colorless battlefield. 'When you conquer here, look at the top two cards of your Main Deck. You may recycle one or both of them. Put those you don't back in any order.' One of the fourteen 'when you conquer here' battlefields, and the only one whose clause lets you set the ORDER of what stays on top."
+      "note": "Colorless battlefield. 'When you conquer here, look at the top two cards of your Main Deck. You may recycle one or both of them. Put those you don't back in any order.' One of the sixteen 'when you conquer here' battlefields (non-token base codes, 16 names, measured 2026-12-17), and the only one whose clause lets you set the ORDER of what stays on top."
     }
   ],
   "needs": [
