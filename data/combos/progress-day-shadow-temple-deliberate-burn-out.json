@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Progress Day is mono-Mind and Shadow Temple is colourless, so 103.2.b.1 is satisfied by any legend carrying Mind. The census run against data/cards.json on 2026-09-12 gives sixteen names; among them Nine-Tailed Fox (OGN-255), Herald of the Arcane (OGN-265), Chem-Baroness (SFD-201), Bashful Bloom (UNL-189) and Curator of the Sands (VEN-145).",
+      "Progress Day is mono-Mind and Shadow Temple is colourless, so 103.2.b.1 is satisfied by any legend carrying Mind. The census run against data/cards.json on 2026-12-17 (#1065; sixteen before RAD, on 2026-09-12) gives nineteen names; among them Nine-Tailed Fox (OGN-255), Herald of the Arcane (OGN-265), Chem-Baroness (SFD-201), Bashful Bloom (UNL-189), Curator of the Sands (VEN-145) and RAD's three, Boy Who Shattered Time (RAD-139 / RAD-168), Lady of Clockwork (RAD-145 / RAD-171) and Starry-Eyed Songstress (RAD-151 / RAD-174).",
       "Neither card is Signature (data/cards.json, signature=false on both) and neither appears in data/legality.json in either format - checked 2026-09-12."
     ],
     "notable": [
