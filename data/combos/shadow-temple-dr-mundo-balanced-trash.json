@@ -9,7 +9,7 @@
       "quantity": 1,
       "role": "battlefield",
       "zone": "BATTLEFIELD",
-      "note": "Colorless battlefield. 'When you hold here, [Burn 3]. (Put the top 3 cards of your Main Deck into your trash.)' The pool's only repeatable free trash filler — and, on its own, a fuse: 432.1.b makes burning past the deck a Burn Out."
+      "note": "Colorless battlefield. 'When you hold here, [Burn 3]. (Put the top 3 cards of your Main Deck into your trash.)' The pool's largest repeatable trash filler per trigger — and, on its own, a fuse: 432.1.b makes burning past the deck a Burn Out. It is one of two free repeaters: SFD-212 Minefield, also a colorless battlefield, puts 2 in on each conquer ('When you conquer here, put the top 2 cards of your Main Deck into your trash.'). The paid repeaters burn 1 per trigger: VEN-108 Forgotten Relic (Chaos gear, 5 Energy) at the start of your Beginning Phase, VEN-002 Blade Twirler (4 Energy) to a chosen player the first time it moves each turn, and VEN-095 Shadow Order Disciple (2 Energy) optionally each time it moves (re-measured 2026-12-17, #1016)."
     },
     {
       "card": "OGN-109",
