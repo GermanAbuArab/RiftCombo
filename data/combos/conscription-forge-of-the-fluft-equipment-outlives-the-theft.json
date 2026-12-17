@@ -26,7 +26,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Conscription is mono-Chaos and the Forge of the Fluft is Colorless, so 103.2.b needs only a legend carrying Chaos. Measured over data/cards.json on 2026-09-12 that is sixteen legend NAMES: Loose Cannon, Unforgiven, Swift Scout, Bounty Hunter, Dark Child - Starter, Glorious Executioner, Blade Dancer, Prodigal Explorer, Battle Mistress, Bloodharbor Ripper, Gloomist, Scorn of the Moon, Voidreaver, Master of Shadows, Soul's Reflection and Heart of the Tempest.",
+      "Conscription is mono-Chaos and the Forge of the Fluft is Colorless, so 103.2.b needs only a legend carrying Chaos. Measured over data/cards.json on 2026-12-17 (#1064; sixteen before RAD, on 2026-09-12) that is nineteen legend NAMES: Loose Cannon, Unforgiven, Swift Scout, Bounty Hunter, Dark Child - Starter, Glorious Executioner, Blade Dancer, Prodigal Explorer, Battle Mistress, Bloodharbor Ripper, Gloomist, Scorn of the Moon, Voidreaver, Master of Shadows, Soul's Reflection, Heart of the Tempest, Hexplosives Expert (RAD-141), The Exile (RAD-149) and Agony's Embrace (RAD-153).",
       "Neither card is a Signature card (checked against data/cards.json) and neither appears in data/legality.json in any format - checked 2026-09-12.",
       "The Forge grants the ability to LEGENDS and only while you control that battlefield, so the recovery half needs you holding it. 487.4.a has each player provide three battlefields and 487.5 selects randomly; 103.5.c forbids a second copy of the name.",
       "The Equipment bonus on the offensive half is a RIDER, not a reason: it arrives only when the body you steal happens to be carrying one. Conscription is worth its cost for the body alone, and everything below is what you get on top."

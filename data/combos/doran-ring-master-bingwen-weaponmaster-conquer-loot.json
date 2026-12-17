@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Mono-Chaos, so any of the sixteen legend names carrying Chaos holds it (103.2.b.1): Loose Cannon (OGN-251), Unforgiven (OGN-259), Swift Scout (OGN-263), Bounty Hunter (OGN-267), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Blade Dancer (SFD-195), Prodigal Explorer (SFD-199), Battle Mistress (SFD-203), Bloodharbor Ripper (UNL-185), Gloomist (UNL-193), Scorn of the Moon (UNL-197), Voidreaver (UNL-201), Master of Shadows (VEN-143), Soul's Reflection (VEN-151), Heart of the Tempest (VEN-155).",
+      "Mono-Chaos, so any of the nineteen legend names carrying Chaos holds it (103.2.b.1; re-counted over data/cards.json on 2026-12-17, #1064: sixteen before RAD): Loose Cannon (OGN-251), Unforgiven (OGN-259), Swift Scout (OGN-263), Bounty Hunter (OGN-267), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Blade Dancer (SFD-195), Prodigal Explorer (SFD-199), Battle Mistress (SFD-203), Bloodharbor Ripper (UNL-185), Gloomist (UNL-193), Scorn of the Moon (UNL-197), Voidreaver (UNL-201), Master of Shadows (VEN-143), Soul's Reflection (VEN-151), Heart of the Tempest (VEN-155), Hexplosives Expert (RAD-141), The Exile (RAD-149), Agony's Embrace (RAD-153).",
       "The Ring on the board before Bingwen is played — [Weaponmaster] equips 'one of your Equipment', so it must already be yours."
     ],
     "notable": [
