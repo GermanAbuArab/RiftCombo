@@ -1,12 +1,13 @@
-# RiftCombo — status as of 2026-09-20
+# RiftCombo — status as of 2026-12-17
 
 This is the orientation document. `docs/plan.md` and `docs/phase0-findings.md` are the plan and the
 spike of 2026-09-02 and are kept as history: they describe decisions that were later taken
 differently. Read them for the reasoning, not for the current state.
 
-Every number below carries the command that produces it, measured against commit **`ecf7a88`** on
-2026-09-20 (branch `feat/2026-09-20-rc-manager13`). The catalogue grows with every walk: **if a number does not match, the command is the
-truth and this is a photo.**
+Every number in §2 carries the command that produces it, measured against commit **`2f5b678`** on
+2026-12-17 (`origin/master`, #1146); a number in the other sections dates from its paragraph. The
+catalogue grows with every walk: **if a number does not match, the command is the truth and this is a
+photo.**
 
 ---
 
@@ -63,28 +64,30 @@ git-tracked file under `web/` whose name matches `/\.(ts|html|css|svg|webmanifes
 
 | What | Value | Command |
 |---|---:|---|
-| Entries in the catalogue | **771** | `ls data/combos \| grep -vc '^_'` |
-| Unverified | **0** | `jq -s 'map(select(.status!="verified"))\|length' data/combos/[!_]*.json` |
-| By class | INFINITE 14 · BURST 23 · CHAIN 19 · ALT_WIN 27 · ENGINE 688 | `jq -sc 'group_by(.class)\|map({(.[0].class):length})\|add' data/combos/[!_]*.json` |
-| Entries by card count (`uses.length`) | 1:26 · 2:468 · 3:194 · 4:53 · 5:17 · 6:5 · 8:2 · 11:1 | `jq -sr 'group_by(.uses\|length)\|map("\(.[0].uses\|length):\(length)")\|join(" · ")' data/combos/[!_]*.json` |
-| Entries declaring `anyBodies` | **84** | `jq -s 'map(select(.anyBodies))\|length' data/combos/[!_]*.json` |
-| Distinct cards used by some entry | **897** | `jq -s '[.[].uses[].card]\|unique\|length' data/combos/[!_]*.json` |
-| Sources cited | **2281** | `jq -s 'map(.sources\|length)\|add' data/combos/[!_]*.json` |
+| Entries in the catalogue | **790** | `ls data/combos \| grep -vc '^_'` |
+| Unverified | **44** (all `candidate`) | `jq -s 'map(select(.status!="verified"))\|length' data/combos/[!_]*.json` |
+| By class | INFINITE 15 · BURST 18 · CHAIN 30 · ALT_WIN 32 · ENGINE 695 | `jq -sc 'group_by(.class)\|map({(.[0].class):length})\|add' data/combos/[!_]*.json` |
+| Entries by card count (`uses.length`) | 1:26 · 2:476 · 3:202 · 4:61 · 5:17 · 6:5 · 8:2 · 11:1 | `jq -sr 'group_by(.uses\|length)\|map("\(.[0].uses\|length):\(length)")\|join(" · ")' data/combos/[!_]*.json` |
+| Entries declaring `anyBodies` | **92** | `jq -s 'map(select(.anyBodies))\|length' data/combos/[!_]*.json` |
+| Distinct cards used by some entry | **902** | `jq -s '[.[].uses[].card]\|unique\|length' data/combos/[!_]*.json` |
+| Sources cited | **2430** | `jq -s 'map(.sources\|length)\|add' data/combos/[!_]*.json` |
 | Synergy rules | **222** | `node -pe 'require("./data/synergies.json").synergies.length'` |
-| Anchor–partner pairs produced | **6455** (5545 before Radiance, #664) | `npm run synergies \| tail -1` |
+| Anchor–partner pairs produced | **6411** (6455 on 2026-11-25; 5545 before Radiance, #664) | `npm run synergies \| tail -1` |
 | Printings in the pool | **1408** (1189 before Radiance, #664) | `node -pe 'require("./data/cards.json").cards.length'` |
 | Flat corpus lines | **1116** | `wc -l < data/corpus_flat.txt` |
-| Errata replacements | **57** | `node -pe 'require("./data/errata.json").entries.length'` |
-| Legality rows (ban/restricted) | **21** | `node -pe 'require("./data/legality.json").entries.length'` |
-| Hand walks archived | **108** | `ls docs/phase0/walks/*.md \| grep -v README \| wc -l` |
-| Run plays | **16** | `ls docs/plays/*.md \| wc -l` |
-| Tests | **710 in 52 files** | `npm test` |
+| Errata replacements | **59** | `node -pe 'require("./data/errata.json").entries.length'` |
+| Legality rows (ban/restricted) | **45** | `node -pe 'require("./data/legality.json").entries.length'` |
+| Hand walks archived | **154** | `ls docs/phase0/walks/*.md \| grep -v README \| wc -l` |
+| Run plays | **138** | `ls docs/plays/*.md \| wc -l` |
+| Tests | **1706 in 108 files** | `npm test` |
 | Adversarial check | exit 0 | `npm run adversarial` |
 | Typecheck | clean | `npm run typecheck` |
 
-All 766 entries are `verified`: somebody walked the loop by hand against card text and the Core
-Rules, and left the walk document in `docs/phase0/walks/`. `candidate` still exists in the schema for
-what comes out of a hunt and has not been walked yet, but there is none today.
+746 entries are `verified`: somebody walked the loop by hand against card text and the Core Rules,
+and left the walk document in `docs/phase0/walks/`. The other **44 are `candidate`**
+(`jq -s 'map(select(.status=="candidate"))|length' data/combos/[!_]*.json`). A candidate today is a
+line synthesized from a target rather than extracted (#200's slices) or a once-verified entry demoted
+by a re-walk, a run play or a rules reading; most say which, and why, in their `notes`.
 
 ---
 
@@ -169,8 +172,10 @@ the 2026-09-25 cutover; Supabase itself was deleted on 2026-10-30 (#238).
 
 ## 4. How it deploys
 
-**Production is at `beb15b2` since 2026-09-21** (sub-project A of the 2026-09-20 program plan: PR #223
-merged, the branch's full history restored on the remote, 14 of 14 RLS checks on the hosted project,
+**Production is at `2f5b678` since 2026-12-17T18:45:30Z**: the newest Production deployment, read on
+2026-12-17 with the deployments command in CLAUDE.md "Verify", and its `Vercel` commit status reads
+`success Deployment has completed`. On 2026-09-21 it was `beb15b2` (sub-project A of the 2026-09-20
+program plan: PR #223 merged, the branch's full history restored on the remote, 14 of 14 RLS checks on the hosted project,
 `scripts/promote.sh` gate green, deploy read live once — 16 plays served, CSP and HSTS present — and a
 signed-in smoke on production: Piltover URL import, save, rename, delete, the other deck untouched,
 console clean). Before that it had served `88470b1` (2026-09-14) for a week.
@@ -272,9 +277,9 @@ at `#/plays`; a play links to a combo entry by naming its id in the prose, and t
 The full index — date, issue, entries it left behind — is in
 [`docs/phase0/walks/README.md`](phase0/walks/README.md).
 
-**85 walk files exist on disk today (`ls docs/phase0/walks/*.md | grep -v README | wc -l`); that
-README's own table lists 62 of them.** This session owns `docs/status.md`, not
-`phase0/walks/README.md`, so the missing rows are recorded here instead of being merged into that
+**On 2026-09-13, 85 walk files existed on disk (`ls docs/phase0/walks/*.md | grep -v README | wc -l`,
+154 at this document's sha, §2); that README's own table listed 62 of them.** This session owns
+`docs/status.md`, not `phase0/walks/README.md`, so the missing rows are recorded here instead of being merged into that
 file — whoever next owns the README should fold this table in and delete it from here. **The table
 below covers 18 of them and is itself now behind: five more walks have landed since 2026-09-09.**
 
@@ -313,21 +318,15 @@ below covers 18 of them and is itself now behind: five more walks have landed si
 
 ---
 
-## 7. What is open today
+## 7. What is open
 
-| Issue | What |
-|---|---|
-| #187 | Walk: the Core Rules blocks this catalogue has never cited |
-| #191 | Walk: uncited Core Rules sub-rules 500–829, mined by worked example |
-| #200 | Synthesise combos and run plays instead of only extracting them |
-| #218 | `bodyCheck`'s approximation fails flattering, and the mitigation that covers it is one edit from disappearing |
+**`gh issue list --state open` is the live list, and this document keeps no copy of it**: issues open
+and close faster than this file is edited, so a table here goes stale the way every count does. The four the
+2026-09-20 photo named as open — #187, #191, #200 and #218 — are all closed
+(`gh issue view <n> --json state` prints `CLOSED` for each, 2026-12-17).
 
-`gh issue list --state open` is the live list; **this table is a photo of 2026-09-20 and goes stale
-the way every count here does.** Closed since the 2026-09-13 photo: #137, #143, #195, #196, #198,
-#199, #201, #205, #206, #207, #216, #217, #219, #220, #221, #222.
-
-The mechanic lenses are all swept, as are the six unit-domain hunts (Order / Fury / Chaos / Body /
-Calm / Mind) and the legend hunt, so what remains open is residual: pending citations, two veins of
+As of 2026-09-20: the mechanic lenses are all swept, as are the six unit-domain hunts (Order / Fury /
+Chaos / Body / Calm / Mind) and the legend hunt, so what remains open is residual: pending citations, two veins of
 never-cited rules, and quality audits over the newest entries. **The card vein is spent** — roughly
 926 deckable names with only a few dozen walkable ones left — which is why the rules file replaced it
 as the source of new work, and why #200's synthesis direction (design from a target rather than from
