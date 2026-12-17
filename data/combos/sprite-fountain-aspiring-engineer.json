@@ -30,7 +30,7 @@
     "notable": [
       "THE SPRITES ARE ATTACKERS, NEVER HOLDERS. 816.1.b makes [Temporary] 'At the start of this permanent's controller's Beginning Phase, before scoring, kill this' - so a Sprite made on your turn dies before the next Scoring Step and can never Hold. The source says the same thing in its own words: 'attack in, it becomes temporary'.",
       "THE FOUNTAIN KILLS ITSELF, AND THAT IS THE SECOND SPRITE. It carries [Temporary] too, so at the start of your Beginning Phase it dies and its [Deathknell] repeats the play effect: another Sprite. The card is two bodies for one payment, and the second one arrives on the turn you get it back.",
-      "THE SPRITES ENTER READY, WHICH IS NOT A READY. The Fountain says 'play a READY 3 Might Sprite unit token', overriding 143.4 - but 416.1 defines Readying as marking something already on the board, so this gives back no exhaust and cannot be substituted for by any of the sixteen cards in the pool that ready something.",
+      "THE SPRITES ENTER READY, WHICH IS NOT A READY. The Fountain says 'play a READY 3 Might Sprite unit token', overriding 143.4 - but 416.1 defines Readying as marking something already on the board, so this gives back no exhaust and cannot be substituted for by any of the forty-six cards in the pool (fifty-five base codes) whose own text readies a unit, gear, rune or legend other than themselves (#1124).",
       "THE ENGINEER IS THE ONLY REASON IT REPEATS, and it costs a card and a body every time: 3 Energy + 1 Power for a 3 Might unit whose whole job is the fetch. One Fountain cycle per Engineer.",
       "185 is why the Sprites cannot pay for anything: they are not cards, so no recycle, discard or 'return a card' cost can ever take one."
     ]
