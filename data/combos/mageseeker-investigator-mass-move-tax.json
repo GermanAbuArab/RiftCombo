@@ -1,6 +1,6 @@
 {
   "id": "mageseeker-investigator-mass-move-tax",
-  "name": "Mageseeker Investigator is the only card in the pool that prices 144.3 — the simultaneous move a swarm uses to arrive as one action",
+  "name": "Mageseeker Investigator is the only card in the pool that prices 144.3 per extra unit — the simultaneous move a swarm uses to arrive as one action",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
@@ -9,7 +9,7 @@
       "quantity": 3,
       "role": "engine",
       "zone": "BATTLEFIELD",
-      "note": "Order unit, E4 M4. 'Opponents must pay :rb_rune_rainbow: for each unit beyond the first to move multiple units to my battlefield at the same time.' It keys on 144.3 — 'Players may perform multiple Units' standard move simultaneously. This is treated as one game action performed on multiple Units', with 144.3.a requiring a shared destination and 144.3.c paying the exhausts together. Swept: no other card in the pool refers to moving multiple units at the same time."
+      "note": "Order unit, E4 M4. 'Opponents must pay :rb_rune_rainbow: for each unit beyond the first to move multiple units to my battlefield at the same time.' It keys on 144.3 — 'Players may perform multiple Units' standard move simultaneously. This is treated as one game action performed on multiple Units', with 144.3.a requiring a shared destination and 144.3.c paying the exhausts together. Re-swept against data/cards.json on 2026-12-17: one other card taxes that move, RAD-062 Gravity Field (Mind gear, E5, [Deploy]) - 'Opponents must pay :rb_energy_1::rb_rune_rainbow: to move one or more units to this battlefield.' - and it charges once per move, one unit or many, so a six-body arrival pays it once where the Investigator charges five rainbow. The Investigator stays the only per-extra-unit price. Gravity Field is Mind, so it stands beside this mono-Order line only under an Order/Mind legend (Chem-Baroness, Deceiver, Herald of the Arcane, Lady of Luminosity - Starter, Starry-Eyed Songstress)."
     },
     {
       "card": "VEN-118",
@@ -60,5 +60,5 @@
   ],
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-07, issue #180 — the first entry to use UNL-163 or VEN-118. Card text verbatim from data/corpus_flat.txt. 144.3 is the paragraph this walk's own might-of-demacia-four-body-conquer-draw is built on, and the Investigator is the only card in the pool that prices it — the two entries are the two sides of one rule and each names the other's shape. Trap check: the entry states what the tax does NOT catch (a single arrival, a unit played rather than moved, 355.2.b's open-battlefield cards) rather than selling it as a lock; 144.2 and 315.1.b are cited so the split-the-move counterplay is priced honestly; 815.1.c.2 is cited for the Tank half; produces is empty, as on the other denial entries the vocabulary does not yet cover (issue #157)."
+  "notes": "HAND-WALKED 2026-09-07, issue #180 — the first entry to use UNL-163 or VEN-118. Card text verbatim from data/corpus_flat.txt. 144.3 is the paragraph this walk's own might-of-demacia-four-body-conquer-draw is built on, and the Investigator is the only card in the pool that prices it per extra unit (RAD-062 Gravity Field, re-measured 2026-12-17, charges a flat :rb_energy_1::rb_rune_rainbow: per move to its battlefield, one unit or many) — the two entries are the two sides of one rule and each names the other's shape. Trap check: the entry states what the tax does NOT catch (a single arrival, a unit played rather than moved, 355.2.b's open-battlefield cards) rather than selling it as a lock; 144.2 and 315.1.b are cited so the split-the-move counterplay is priced honestly; 815.1.c.2 is cited for the Tank half; produces is empty, as on the other denial entries the vocabulary does not yet cover (issue #157)."
 }
