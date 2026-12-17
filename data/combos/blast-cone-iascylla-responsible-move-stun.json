@@ -26,7 +26,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Iascylla is mono-Calm and Blast Cone mono-Chaos, so 103.2.b.1 needs a Calm/Chaos legend. The census run against data/cards.json on 2026-09-12 gives exactly THREE names, and the pair has no fourth: Unforgiven (OGN-259/OGN-305), Blade Dancer (SFD-195/SFD-246), Gloomist (UNL-193/UNL-232).",
+      "Iascylla is mono-Calm and Blast Cone mono-Chaos, so 103.2.b.1 needs a Calm/Chaos legend. The census run against data/cards.json on 2026-09-12 gave three names; re-run 2026-12-17 (jq on data/cards.json, type legend with domains exactly calm and chaos) it gives four names on eight bases: Unforgiven (OGN-259/OGN-305), Blade Dancer (SFD-195/SFD-246), Gloomist (UNL-193/UNL-232) and RAD-149 The Exile (RAD-149/RAD-173, 'Units you play to battlefields you control enter ready').",
       "Neither card is Signature (data/cards.json, signature=false on both), so 103.3.d.2 forces no legend, and neither appears in data/legality.json in either format - checked 2026-09-12."
     ],
     "notable": [

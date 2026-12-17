@@ -9,7 +9,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BASE",
-      "note": "Chaos unit, E3 M3. 'When you play a card from face down, play a Gold gear token exhausted.' 811.1.c.3 makes playing from face down a distinct event, and this is the only card that watches it."
+      "note": "Chaos unit, E3 M3. 'When you play a card from face down, play a Gold gear token exhausted.' 811.1.c.3 makes playing from face down a distinct event, and four cards watch it for any card (jq on data/cards.json, text matching 'when you play a card from face down', 2026-12-17): this one, RAD-153 Agony's Embrace (also RAD-175; body/chaos legend, 'Once each turn, when you play a card from face down, draw 1'), RAD-090 Evelynn, Consuming (body unit, 'ready me and give me +1 Might this turn') and UNL-023 Katarina, Reckless (fury unit, 'deal 2 to an enemy unit'). The Broker is the only one of the four that makes a Gold. Elnuk Herd, Edge of Night, Evelynn, Entrancing and Tornado Warrior watch only themselves being played from face down."
     },
     {
       "card": "VEN-097",
