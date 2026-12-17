@@ -9,7 +9,7 @@
       "quantity": 3,
       "role": "payoff",
       "zone": "ATTACHED",
-      "note": "Fury/Chaos Equipment, E2 P1, M+3, and a SIGNATURE card tagged Draven. '[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.) [Equip] :rb_rune_rainbow: ... [Temporary] (If this is unattached, kill it at the start of its controller's Beginning Phase, before scoring.)' The largest Might Bonus in the pool, and the [Temporary] clause is conditional on being unattached."
+      "note": "Fury/Chaos Equipment, E2 P1, M+3, and a SIGNATURE card tagged Draven. '[Quick-Draw] (This has [Reaction]. When you play it, attach it to a unit you control.) [Equip] :rb_rune_rainbow: ... [Temporary] (If this is unattached, kill it at the start of its controller's Beginning Phase, before scoring.)' Its +3 is level with six other cards (RAD-150, SFD-056, SFD-161, SFD-190, SFD-191, UNL-188) and behind the pool's two +4s, UNL-019 Blighted Battleaxe (Fury) and SFD-178 Blade of the Ruined King (Order), by the mightBonus field of data/cards.json on 2026-12-17, and the [Temporary] clause is conditional on being unattached."
     },
     {
       "card": "SFD-008",
