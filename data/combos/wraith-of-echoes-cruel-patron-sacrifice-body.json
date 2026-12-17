@@ -16,7 +16,7 @@
       "quantity": 3,
       "role": "engine",
       "zone": "HAND",
-      "note": "Order unit, E4 M6. 'As an additional cost to play me, kill a friendly unit.' Might 6 for 4 Energy and no Power — the best raw Might-per-Energy rate in the pool, and the cost is exactly one death. In no entry before this."
+      "note": "Order unit, E4 M6. 'As an additional cost to play me, kill a friendly unit.' Might 6 for 4 Energy and no Power, a rate of 1.5, and the cost is exactly one death. Three units print a better Might-per-Energy rate (re-measured over data/cards.json 2026-12-17, #1082): UNL-171 Galio, Indefatigable (E3 P1 M6, but 'I don't deal combat damage'), VEN-029 Ol' Poro (E2 M4, but 'I can't be played on your first, second, or third turns') and OGN-150 Kraken Hunter (E3 P2 M5); among units with no Power cost only Ol' Poro beats it. In no entry before this."
     }
   ],
   "needs": [],
