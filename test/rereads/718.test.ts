@@ -44,9 +44,10 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     expect(n.get("811.1.d.5")).toBe(core(OLD).get("811.1.d.3"));
     expect(n.get("811.1.d.1")).toBe(core(OLD).get("811.1.d.1"));
     // The one exception to 811.1.d.1, a card that plays a unit "even from face down" to any battlefield, is played by no entry.
+    // resonating-strike names it (#1001) only as one of the cards that lift 355.2.a's default, beside the two it plays.
     // warden-tianna-base-lock names it (#1003) only as one of the 355.2.b grants its base-only lock forbids, any battlefield included.
     expect(combos.combos.filter((e) => (e as Entry & { uses: { card: string }[] }).uses.some((u) => /^RAD-154/i.test(u.card))).map((e) => e.id)).toEqual([]);
-    expect(combos.combos.filter((e) => /RAD-154|Last Caress/.test(JSON.stringify(e))).map((e) => e.id)).toEqual(["warden-tianna-base-lock"]);
+    expect(combos.combos.filter((e) => /RAD-154|Last Caress/.test(JSON.stringify(e))).map((e) => e.id)).toEqual(["resonating-strike-sunlit-guardian-hidden-reinforcement", "warden-tianna-base-lock"]);
     expect(JSON.stringify(byId("warden-tianna-base-lock"))).toContain("RAD-154 Last Caress is the one card that lets a face-down unit go elsewhere");
 
     const cards = (JSON.parse(read("data/cards.json")) as { cards: { base: string; type: string[]; text?: string }[] }).cards;
