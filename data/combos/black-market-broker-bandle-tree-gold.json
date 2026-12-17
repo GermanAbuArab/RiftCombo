@@ -23,7 +23,7 @@
       "quantity": 1,
       "role": "battlefield",
       "zone": "BATTLEFIELD",
-      "note": "Colorless battlefield. 'You may hide an additional card here.' The only card in the pool that raises 811.1.b's one-facedown-per-battlefield cap, and it does so by rule 002 (card text supersedes rules text). Two slots once you control it."
+      "note": "Colorless battlefield. 'You may hide an additional card here.' One of two cards in the pool that raise 811.1.b's one-facedown-per-battlefield cap, and it does so by rule 002 (card text supersedes rules text). Two slots once you control it. The other, measured 2026-12-17 with a data/cards.json filter and a data/corpus_flat.txt grep, is RAD-108 Bushwhack Trap, Chaos gear, E1, so legal under Heart of the Tempest: '[Deploy] (Play this only to a battlefield. When an opponent holds here, kill this.) While you or an ally control this battlefield, that player may hide an additional card here.' Its slot goes only to its controller or an ally, while that player controls the battlefield. This entry's arithmetic counts the Tree's two slots only; a Trap beside them is not walked."
     },
     {
       "card": "SFD-154",
@@ -43,7 +43,7 @@
   "prerequisites": {
     "easy": [
       "Legend is Heart of the Tempest (VEN-155) — the only Order/Chaos legend in the pool, confirmed again on 2026-09-05 by listing every Legend row in the corpus.",
-      "Cards with [Hidden] in hand to feed the slots. Order/Chaos has 15 legal names (16 print [Hidden]; OGN-168 Fight or Flight is banned in constructed and 2v2)."
+      "Cards with [Hidden] in hand to feed the slots. Order/Chaos has 20 legal names (21 print [Hidden]; OGN-168 Fight or Flight is banned in constructed and 2v2), re-counted 2026-12-17 by distinct name with a data/cards.json filter and a data/corpus_flat.txt count that agree. Radiance added five: RAD-095, RAD-100, RAD-102, RAD-103 and RAD-107. The most any legal two-domain deck holds is 23, in Mind/Chaos."
     ],
     "notable": [
       "Battlefield entries: a player provides three battlefields and only one is used (487.4.a) — randomly in Duel (487.5) and Skirmish (489.5), chosen in Match (488.5) — and 103.5.c plus Tournament Rules 402.1 forbid bringing two of the same name, so there is no way to raise the odds. Bandle Tree and The Grand Plaza are both yours, so this entry and spiderling-swarm-grand-plaza cannot share a board.",
@@ -64,7 +64,7 @@
     "Re-hide two cards: −2 Power. Net +4 Gold banked per turn, and the Gold is gear, so 167's Rune Pool wipe never touches it."
   ],
   "netPerIteration": "+4 Gold gear tokens (4 rainbow Power, banked) per turn with 3 Brokers and 2 slots, plus whatever the two flipped cards do",
-  "terminatesIn": "engine only — 811.1.b's \"Beginning on the next turn\" caps flips at one per slot per turn, and each flip burns a card with [Hidden]; a two-domain deck has 15 such names, so the engine runs for a stack of turns and then stops",
+  "terminatesIn": "engine only — 811.1.b's \"Beginning on the next turn\" caps flips at one per slot per turn, and each flip burns a card with [Hidden]; this Order/Chaos deck has 20 legal such names (the most in any two-domain deck is 23, in Mind/Chaos), so the engine runs for a stack of turns and then stops",
   "sources": [
     {
       "title": "Hunt lens [Hidden]/[Ambush] — issue #40 (GitHub)",
@@ -87,5 +87,5 @@
   ],
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md), issue #40 candidate 1. Card text verbatim from data/corpus_flat.txt. REWRITTEN from the #40 candidate in three places: (1) the ceiling is the [Hidden] card count, not the slot count — #40 wrote the cycle as a perpetual steady state and it is not; (2) the flip can be taken on the opponent's turn (811.1.b + 811.6), which #40 never says; (3) Bandle Tree and The Grand Plaza exclude each other by 487.4.a, so this entry and spiderling-swarm-grand-plaza are alternatives. Stands on R25 = A only, already ruled. Distinct from treasure-hunter-industrialist-gold and yeti-brambleback-renata-gold, which share Renata but make their Gold off a move and off a conquer respectively."
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-hidden-ambush-candidates.md), issue #40 candidate 1. Card text verbatim from data/corpus_flat.txt. REWRITTEN from the #40 candidate in three places: (1) the ceiling is the [Hidden] card count, not the slot count — #40 wrote the cycle as a perpetual steady state and it is not; (2) the flip can be taken on the opponent's turn (811.1.b + 811.6), which #40 never says; (3) Bandle Tree and The Grand Plaza exclude each other by 487.4.a, so this entry and spiderling-swarm-grand-plaza are alternatives. Stands on R25 = A only, already ruled. Distinct from treasure-hunter-industrialist-gold and yeti-brambleback-renata-gold, which share Renata but make their Gold off a move and off a conquer respectively. [2026-12-17, #1003: RAD-108 Bushwhack Trap is a second lift on the one-facedown cap (uses[2]), and Order/Chaos holds 20 legal [Hidden] names now, not 15 (prerequisites.easy[1], terminatesIn). The 2026-09-05 walk quote in sources keeps that day's count. Prose only: no step, quantity or class changed.]"
 }
