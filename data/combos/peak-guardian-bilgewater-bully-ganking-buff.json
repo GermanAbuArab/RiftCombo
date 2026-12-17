@@ -16,7 +16,7 @@
       "quantity": 3,
       "role": "payoff",
       "zone": "BATTLEFIELD",
-      "note": "Body unit, E6 M6. 'While I'm buffed, I have [Ganking].' One of only two cards in the pool whose text reads 'While I'm buffed' (OGN-065 Wizened Elder is the other; recounted 2026-12-17, #1131), so it wants to CARRY its own buff rather than spend one; cards that reward OTHER buffed units (OGN-063 Spirit's Refuge, OGN-151 Lee Sin, Centered, OGN-240 / RAD-183 Sett, Kingpin) are not counted; the buff is a counter, so the keyword lasts as long as it is not spent."
+      "note": "Body unit, E6 M6. 'While I'm buffed, I have [Ganking].' One of only two cards in the pool whose text reads 'While I'm buffed' (OGN-065 Wizened Elder is the other; recounted 2026-12-17, #1131), so it wants to CARRY its own buff rather than spend one; the eight other non-token base codes whose text reads 'buffed' (OGN-063 Spirit's Refuge, OGN-151 Lee Sin, Centered, OGN-228 Vanguard Helm, OGN-240 / RAD-183 Sett, Kingpin, OGN-269 / OGN-310 The Boss, RAD-027 Iridescent Avian) do not print it and are not counted; the buff is a counter, so the keyword lasts as long as it is not spent."
     }
   ],
   "needs": [],
