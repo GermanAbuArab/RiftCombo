@@ -16,7 +16,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "HAND",
-      "note": "Calm unit, E3 M2. 'When you play me, stun a unit.' The cheapest stun in the pool, and it brings a body."
+      "note": "Calm unit, E3 M2. 'When you play me, stun a unit.' The cheapest stun that comes with a body: three other units at E3 stun, and each charges extra for it (UNL-052 Nami, Headstrong a Calm Power as an additional cost, VEN-135 Kennen, Keeper of Balance 2 Energy on its trigger, UNL-194 Shadow 1 Energy, 1 Power and an exhaust), and every other unit that stuns costs E4 or more. It is not the cheapest stun: seven spells that stun cost E2 or less, the cheapest RAD-028 Ki Burst (Calm, E1, 'As an additional cost to play this, exhaust a friendly unit. [Stun] a unit.') and UNL-134 Existential Dread (Chaos, E1 P1), with OGN-050 Rune Prison at E2 P1 and SFD-040 Thwonk! at E2 (re-counted 2026-12-17, #1096)."
     },
     {
       "card": "OGN-262",
