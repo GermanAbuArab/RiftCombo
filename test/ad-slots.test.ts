@@ -165,7 +165,7 @@ describe("the ad slots with a publisher id and ads on (#292)", () => {
 
   it("are left off a thin page, which is noindex (#272 §2)", () => {
     const real = combos[0]!;
-    const ctx: ComboContext = { card: () => undefined, feature: () => undefined, playsAbout: () => [] };
+    const ctx: ComboContext = { card: () => undefined, legality: () => undefined, upcoming: () => [], feature: () => undefined, playsAbout: () => [] };
     const thin: Combo = { ...real, id: "thin-test-entry", steps: ["Play the card."], notes: "", prerequisites: { easy: [], notable: [] } };
     expect(comboPage(thin, ctx, FAKE)).not.toContain("ad-slot");
     expect(comboPage(real, ctx, FAKE)).toContain("ad-slot");

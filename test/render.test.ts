@@ -4,13 +4,14 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { loadCatalogue } from "../src/load.js";
 import { BUDGET_MS } from "./budget.js";
-import { authoredWords, comboPage, CURRENT_RULES_VERSION, rulesLine, rulesNotice, THIN_WORDS, type ComboContext } from "../src/render/combo.js";
+import { CardIndex } from "../src/cards.js";
+import { authoredWords, banNotice, comboPage, CURRENT_RULES_VERSION, rulesLine, rulesNotice, THIN_WORDS, type ComboContext } from "../src/render/combo.js";
 import { AD_LOADER_SCRIPT, isAdPath } from "../src/render/ad-loader.js";
 import { adsenseAccountMeta, clip, DISCLAIMER, ORIGIN, PRIVACY_CHOICES_LINK, PRIVACY_CHOICES_SCRIPT, withAdsenseAccount, withPrivacyChoices } from "../src/render/layout.js";
 import { guideBody, SITE_LD, sourcesBody } from "../src/render/pages.js";
 import { playArticle, type Play } from "../src/render/play.js";
 import { fileOf, renderSite, type BuiltPage, type SiteInput } from "../src/render/site.js";
-import type { Combo } from "../src/types.js";
+import type { Combo, LegalityEntry } from "../src/types.js";
 // @ts-expect-error plain .mjs shared with scripts/build-web.mjs.
 import { slimCard } from "../scripts/web-card-fields.mjs";
 // @ts-expect-error same.
@@ -208,7 +209,7 @@ describe("the landing at / (#288)", () => {
 
 describe("the thin-content line (#272 §2)", () => {
   const real = combos[0]!;
-  const ctx: ComboContext = { card: () => undefined, feature: () => undefined, playsAbout: () => [] };
+  const ctx: ComboContext = { card: () => undefined, legality: () => undefined, upcoming: () => [], feature: () => undefined, playsAbout: () => [] };
   const thin: Combo = { ...real, id: "thin-test-entry", steps: ["Play the card."], notes: "", prerequisites: { easy: [], notable: [] } };
 
   it("puts noindex on an entry with under 200 authored words, and only on such an entry", () => {
@@ -235,7 +236,7 @@ describe("the thin-content line (#272 §2)", () => {
 });
 
 describe("the walked-against line (#645)", () => {
-  const ctx: ComboContext = { card: () => undefined, feature: () => undefined, playsAbout: () => [] };
+  const ctx: ComboContext = { card: () => undefined, legality: () => undefined, upcoming: () => [], feature: () => undefined, playsAbout: () => [] };
 
   it("keeps the walk date apart from the numbering, which a renumbering alone moves", () => {
     expect(rulesLine({ rulesVersion: "2026-07-16", walkedVersion: "2026-07-16" })).toBe("Walked against Core Rules 2026-07-16");
@@ -269,7 +270,7 @@ describe("the walked-against line (#645)", () => {
 });
 
 describe("the rules-version notice (#649)", () => {
-  const ctx: ComboContext = { card: () => undefined, feature: () => undefined, playsAbout: () => [] };
+  const ctx: ComboContext = { card: () => undefined, legality: () => undefined, upcoming: () => [], feature: () => undefined, playsAbout: () => [] };
 
   it("names the text an entry carries and lifts when it moves to the current one", () => {
     expect(rulesNotice({ rulesVersion: "2026-07-16", status: "verified" })).toBe(
@@ -303,6 +304,84 @@ describe("the rules-version notice (#649)", () => {
       }
     }
     expect(rulesNotice({ rulesVersion: "2026-07-16", status: "verified" })).not.toMatch(/wrong|incorrect|error|invalid|outdated/i);
+  });
+});
+
+describe("the ban notice (#1142)", () => {
+  /** A context over the real pool and the given rows, read for `asOf` as the site build reads it. */
+  const ctxOf = (legality: LegalityEntry[], asOf?: string): ComboContext => {
+    const idx = new CardIndex(input.cards, legality, asOf);
+    return {
+      card: (b) => idx.get(b), legality: (b, f) => idx.legality(b, f), upcoming: (b, f) => idx.upcoming(b, f),
+      feature: () => undefined, playsAbout: () => [],
+    };
+  };
+  const real = ctxOf(input.legality);
+  const byId = (id: string) => combos.find((c) => c.id === id)!;
+  const row = (r: Pick<LegalityEntry, "format" | "status" | "since" | "bases">): LegalityEntry =>
+    ({ entity: "unit", name: "fixture", codes: r.bases, source: "fixture", ...r });
+
+  it("says a card banned in both formats on one day in one line, under the meta line", () => {
+    const html = comboPage(byId("baited-hook-sprite-queen-free-unit"), real);
+    expect(html).toContain("Banned in Constructed and 2v2 since 2026-11-23: Baited Hook.");
+    expect(html).toMatch(/<p class="meta">[^<]*<\/p>\n<div class="ban-notice"><p>Banned in Constructed and 2v2 since 2026-11-23: Baited Hook\.<\/p><\/div>/);
+  });
+
+  it("draws nothing for an entry none of whose cards the list names", () => {
+    const c = byId("charm-evacuate-conquer");
+    // The precondition, checked rather than assumed: no row of data/legality.json names any of its cards.
+    const listed = new Set(input.legality.flatMap((e) => e.bases));
+    expect(c.uses.length).toBeGreaterThan(0);
+    expect(c.uses.filter((u) => listed.has(u.card))).toEqual([]);
+    expect(comboPage(c, real)).not.toContain("ban-notice");
+  });
+
+  it("is on every built page whose entry uses a listed card, and on no other", () => {
+    const idx = new CardIndex(input.cards, input.legality);
+    let shown = 0;
+    for (const c of combos) {
+      const listed = c.uses.some((u) => (["constructed", "2v2"] as const).some((f) => idx.legality(u.card, f) || idx.upcoming(u.card, f).length));
+      const html = pages.find((p) => p.path === `/combos/${c.id}`)!.html;
+      expect(html.includes('<div class="ban-notice">'), c.id).toBe(listed);
+      if (listed) shown++;
+    }
+    // 26 on 2026-12-17 at d87e22c: 25 entries using a card banned in both formats, one the 2v2-restricted OGS-019.
+    expect(shown).toBeGreaterThan(0);
+  });
+
+  it("calls a restriction a restriction, never a ban", () => {
+    const lines = banNotice([{ card: "OGS-019" }], ctxOf([row({ format: "2v2", status: "restricted", since: "2026-07-24", bases: ["OGS-019"] })], "2026-12-17"));
+    expect(lines).toHaveLength(1);
+    expect(lines[0]).toMatch(/^Restricted in 2v2 since 2026-07-24: /);
+    expect(lines[0]).not.toContain("Banned");
+  });
+
+  it("says a ban announced for a later day as from that day", () => {
+    const look = ctxOf([row({ format: "constructed", status: "banned", since: "2027-01-05", bases: ["OGN-242"] })], "2026-12-17");
+    expect(banNotice([{ card: "OGN-242" }], look)).toEqual(["Banned from 2027-01-05 in Constructed: Baited Hook."]);
+    // The same row read on its own day is in force.
+    const then = ctxOf([row({ format: "constructed", status: "banned", since: "2027-01-05", bases: ["OGN-242"] })], "2027-01-05");
+    expect(banNotice([{ card: "OGN-242" }], then)).toEqual(["Banned in Constructed since 2027-01-05: Baited Hook."]);
+  });
+
+  it("groups cards by status, date and formats, and never puts a card on a line for a format it is legal in", () => {
+    const look = ctxOf([
+      row({ format: "constructed", status: "banned", since: "2026-11-23", bases: ["OGN-242", "SFD-048"] }),
+      row({ format: "2v2", status: "banned", since: "2026-11-23", bases: ["OGN-242"] }),
+      row({ format: "2v2", status: "restricted", since: "2026-07-24", bases: ["OGS-019"] }),
+    ], "2026-12-17");
+    const uses = [{ card: "OGS-019" }, { card: "SFD-048" }, { card: "OGN-242" }, { card: "OGN-242" }, { card: "OGN-043" }];
+    expect(banNotice(uses, look)).toEqual([
+      "Banned in Constructed since 2026-11-23: Stellacorn Herder.",
+      "Banned in Constructed and 2v2 since 2026-11-23: Baited Hook.",
+      "Restricted in 2v2 since 2026-07-24: Wuju Bladesman - Starter.",
+    ]);
+    expect(banNotice([{ card: "OGN-043" }], look)).toEqual([]);
+  });
+
+  it("is the one function the drawer calls too, with the route's merged pieces", () => {
+    const main = readFileSync(join(root, "web", "main.ts"), "utf8");
+    expect(main).toContain("${banNoticeHtml(pieces, { card: (b) => cards.get(b), legality: (b, f) => cards.legality(b, f), upcoming: (b, f) => cards.upcoming(b, f) })}");
   });
 });
 

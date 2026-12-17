@@ -301,6 +301,12 @@ textarea::placeholder, input::placeholder { color: var(--faint); }
 .score-short { display: block; margin: 4px 0 0; font-size: 0.71875rem; line-height: 1.45; color: var(--muted); }
 .chip-meta.illegal { color: var(--danger-text); }
 
+/* What the ban list says about a line's cards today (#1142), under the meta line of the page and the
+   drawer alike. It reads above the rules-version notice through size, weight and the text colour, and
+   takes no accent or domain colour: a ban is information, not an action. */
+.page .ban-notice, .drawer .ban-notice { margin: -8px 0 18px; }
+.page .ban-notice p, .drawer .ban-notice p { margin: 0 0 2px; font: 600 0.8125rem/1.45 var(--font); color: var(--text); max-width: 65ch; }
+
 /* Drawer */
 .drawer {
   position: absolute; top: 0; right: 0; bottom: 0; width: 348px; padding: 20px 22px 28px; overflow-y: auto; scrollbar-width: thin;

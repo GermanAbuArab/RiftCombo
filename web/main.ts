@@ -13,7 +13,7 @@ import type { Card, Combo, Deck, Domain, Feature, Format, LegalityEntry, Synergy
 import { gate, initAccount } from "./account.js";
 import { initDecks } from "./decks.js";
 import { loadPlays, playsAbout } from "./plays.js";
-import { comboSections, CURRENT_RULES_VERSION } from "../src/render/combo.js";
+import { banNoticeHtml, comboSections, CURRENT_RULES_VERSION, FORMAT_LABEL } from "../src/render/combo.js";
 import { accountsEnabled } from "./neon.js";
 import type { SavedDeck } from "../src/saved.js";
 import { esc } from "../src/html.js";
@@ -514,8 +514,6 @@ const addRow = (a: { card: string; quantity: number }) => {
   </div>`;
 };
 
-const FORMAT_LABEL: Record<Format, string> = { constructed: "Constructed", "2v2": "2v2" };
-
 /**
  * The ban list, first thing in the panel, because somebody bringing a list to a tournament wants
  * that before any combo. Legality is format-scoped, so this is read again on every format change
@@ -982,6 +980,7 @@ function showDetail(id: string | null) {
     </div>
     <p class="meta">${copies} card${copies === 1 ? "" : "s"} · ${
       esc(legendDomains.join(" + ") || "any legend")}${status === "verified" ? " · verified" : " · " + esc(status)}</p>
+    ${banNoticeHtml(pieces, { card: (b) => cards.get(b), legality: (b, f) => cards.legality(b, f), upcoming: (b, f) => cards.upcoming(b, f) })}
     ${short ? `<p class="score-short">${esc(short)}</p>` : ""}
     <h3>Pieces <span class="h3-hint">(have / need)</span></h3><div class="card-list">${rows}</div>
     ${produces.length ? `<h3>Payoff</h3><div class="pills">${produces.map((f) => featuresById.get(f)).filter((f): f is Feature => !!f && f.status === "STANDALONE").map((f) => `<span class="pill" data-feature="${esc(f.id)}">${esc(f.name)}</span>`).join("")}</div>` : ""}
