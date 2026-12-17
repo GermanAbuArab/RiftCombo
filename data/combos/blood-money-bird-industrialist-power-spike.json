@@ -9,7 +9,7 @@
       "quantity": 1,
       "role": "payoff",
       "zone": "HAND",
-      "note": "Order spell, E2. '[Action] Kill a unit at a battlefield with 2 Might or less. … If it was a friendly unit, play two Gold gear tokens exhausted.' The only card in the pool that converts a body into Power."
+      "note": "Order spell, E2. '[Action] Kill a unit at a battlefield with 2 Might or less. … If it was a friendly unit, play two Gold gear tokens exhausted.' One of two cards in the pool that turn a friendly unit of your choice into Power you can spend on anything, and the only one this line's Calm/Order identity can hold: the other, OGN-113 Malzahar, Fanatic, reads 'Kill a friendly unit or gear, :rb_exhaust:: [Action] — [Add] :rb_rune_rainbow::rb_rune_rainbow:.' and is Mind (re-measured against data/cards.json on 2026-12-17; see the first notable). SFD-155 Honest Broker turns only itself into a Gold, and OGN-231 Commander Ledros and UNL-170 Atakhan take a body only off their own cost."
     },
     {
       "card": "SFD-171",
