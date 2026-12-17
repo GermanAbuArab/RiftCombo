@@ -9,7 +9,7 @@
       "quantity": 3,
       "role": "payoff",
       "zone": "HAND",
-      "note": "Mind spell, E4 P1. '[Repeat] :rb_energy_4::rb_rune_mind: (You may pay the additional cost to repeat this spell's effect, and may make different choices.) Choose one — • Deal 4 to a unit in a base. • Kill a gear.' One of only three cards in the pool that name a unit IN A BASE as a target."
+      "note": "Mind spell, E4 P1. '[Repeat] :rb_energy_4::rb_rune_mind: (You may pay the additional cost to repeat this spell's effect, and may make different choices.) Choose one — • Deal 4 to a unit in a base. • Kill a gear.' One of only three cards in the pool by name, five by base code, that name a unit IN A BASE as a target: SFD-077 itself, SFD-116, SFD-233 and RAD-181 Yone, Blademaster, and UNL-182 Curtain Call (counted over data/cards.json on 2026-12-17, #1120)."
     },
     {
       "card": "SFD-211",
@@ -74,7 +74,7 @@
   ],
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-07, issue #170, from `marai-spire-repeat-discount` and the Core-Rules-named sweep; SFD-077 Rocket Barrage was in zero entries and is 206's second worked example. Card text verbatim from data/corpus_flat.txt; the 'in a base' family was swept over the corpus and is three cards. Trap check: [Repeat] is stated as exactly one extra execution (820.1.b) so nothing is claimed as an engine; the Spire's 'While you control this battlefield' is priced against 190.1 as a cost rather than a freebie, and the ledger is given both with and without it; 487.5 and 103.5.c are cited for the battlefield's randomness; 155 keeps the spell out of a Showdown.",
+  "notes": "HAND-WALKED 2026-09-07, issue #170, from `marai-spire-repeat-discount` and the Core-Rules-named sweep; SFD-077 Rocket Barrage was in zero entries and is 206's second worked example. Card text verbatim from data/corpus_flat.txt; the 'in a base' family was swept over the corpus and is three cards by name, five by base code (re-counted over data/cards.json on 2026-12-17, #1120). Trap check: [Repeat] is stated as exactly one extra execution (820.1.b) so nothing is claimed as an engine; the Spire's 'While you control this battlefield' is priced against 190.1 as a cost rather than a freebie, and the ledger is given both with and without it; 487.5 and 103.5.c are cited for the battlefield's randomness; 155 keeps the spell out of a Showdown.",
   "anyBodies": {
     "count": 1,
     "note": "Bring Marai Spire as one of your three battlefields and, if it is the one 487.5 selects, take Control of it — 190.1 means its clause is dead until you do"
