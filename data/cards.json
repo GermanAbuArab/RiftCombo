@@ -1,7 +1,7 @@
 {
  "source": "https://content.publishing.riotgames.com/publishing-content/v2.0/public/channel/riftbound_website/list/riftbound_gallery_cards",
- "resultsUpdatedAt": "2026-12-14T16:43:01.657032053Z",
- "built": "2026-12-14T16:42:59.223Z",
+ "resultsUpdatedAt": "2026-12-17T16:00:12.499531383Z",
+ "built": "2026-12-17T16:00:13.209Z",
  "count": 1408,
  "cards": [
   {
@@ -19920,7 +19920,7 @@
     "Noxus"
    ],
    "orientation": "portrait",
-   "artist": "League Splash Team",
+   "artist": "Six More Vodka",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8fa3f1fe63392c4744152d98ff781497a4d17b74-744x1039.png?accountingTag=RB",
    "errata": [
     {
@@ -33704,7 +33704,7 @@
     "Bilgewater"
    ],
    "orientation": "portrait",
-   "artist": "Six More Vodka",
+   "artist": "League Splash Team",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/14a9712798a0b13bfa29ed841f171a21e7fdf035-744x1039.png?accountingTag=RB",
    "signature": false
   },
@@ -38178,7 +38178,7 @@
     "Akali"
    ],
    "orientation": "portrait",
-   "artist": "Wild Rift Splash Team",
+   "artist": "League Splash Team",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/92d8ad4bc4724da89f32348f290600f632f24e9e-744x1039.png?accountingTag=RB",
    "signature": false
   },
@@ -41469,7 +41469,7 @@
     "Shadow Isles"
    ],
    "orientation": "portrait",
-   "artist": "Six More Vodka",
+   "artist": "Envar Studio",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2453848e7069e994498c828d72c33df6905f38e5-744x1039.png?accountingTag=RB",
    "signature": false
   },
@@ -44283,7 +44283,7 @@
     "Mel"
    ],
    "orientation": "portrait",
-   "artist": "Envar Studio",
+   "artist": "Minji Kim",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f56cf2a3755318e1dc6afd01736f2a4d759cd4a1-744x1039.png?accountingTag=RB",
    "signature": false
   },
@@ -44315,7 +44315,7 @@
     "Mel"
    ],
    "orientation": "portrait",
-   "artist": "Envar Studio",
+   "artist": "Minji Kim",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/174a22326c894454cb5878f4ce3603d43f9e599f-744x1040.png?accountingTag=RB",
    "signature": false
   },
@@ -44819,7 +44819,7 @@
     "Lux"
    ],
    "orientation": "portrait",
-   "artist": "Envar Studio",
+   "artist": "Wild Rift Splash Team",
    "image": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b9778ec229e052268ea66213ca2dbf60612b2862-744x1039.png?accountingTag=RB",
    "signature": false
   },
