@@ -25,8 +25,8 @@
   ],
   "prerequisites": {
     "easy": [
-      "Allay is mono-Calm and the Monument mono-Body, so 103.2.b.1 needs a Calm/Body legend and the census gives four names: Blind Monk (OGN-257), Wuju Bladesman - Starter (OGS-019), Grandmaster at Arms (SFD-193), Wuju Master (UNL-191).",
-      "LEGALITY, READ OUT OF data/legality.json AND NOT TYPED: the file holds exactly one non-banned row, and it is in this list - OGS-019 Wuju Bladesman - Starter is RESTRICTED in 2v2 (since 2026-07-24) and carries no restriction in constructed. The other three Calm/Body names carry nothing in either format, and neither UNL-041 nor SFD-104 appears in the file at all. Neither is Signature, so 103.3.d.2 narrows nothing."
+      "Allay is mono-Calm and the Monument mono-Body, so 103.2.b.1 needs a Calm/Body legend and the census gives five names: Blind Monk (OGN-257), Wuju Bladesman - Starter (OGS-019), Grandmaster at Arms (SFD-193), Wuju Master (UNL-191), Pride of Nazumah (RAD-147).",
+      "LEGALITY, READ OUT OF data/legality.json AND NOT TYPED: the file holds exactly one non-banned row, and it is in this list - OGS-019 Wuju Bladesman - Starter is RESTRICTED in 2v2 (since 2026-07-24) and carries no restriction in constructed. The other four Calm/Body names carry nothing in either format, and neither UNL-041 nor SFD-104 appears in the file at all. Neither is Signature, so 103.3.d.2 narrows nothing."
     ],
     "notable": [
       "THE THREE PARAGRAPHS THAT PRICE IT. 809.1.b: 'It is formatted as \"Deflect [X]\".' 809.1.b.2: 'The X is referred to as the Deflect Value.' 809.1.b.3: 'If X is omitted, it is presumed to be 1.' Both grants here print a bare [Deflect], so each is worth exactly 1, and 809.2 adds them: 'If a Game Object has Deflect, or has been granted Deflect, and is granted Deflect by an additional source, the Deflect Value of all granted Deflect keywords is summed.' Two grants, Deflect 2 on every friendly body at Allay's battlefield - and Allay herself is at 3, since her printed keyword joins the sum.",

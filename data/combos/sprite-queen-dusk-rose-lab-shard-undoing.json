@@ -33,7 +33,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Mind + Order: Sprite Queen is mono-Mind and Shard of Undoing mono-Order (103.2.b.3 admits each on its own), so the legend must hold both, and the pool prints exactly four names — OGN-265 Herald of the Arcane, OGS-021 Lady of Luminosity, SFD-201 Chem-Baroness and UNL-199 Deceiver. Dusk Rose Lab is colourless and constrains nothing.",
+      "Mind + Order: Sprite Queen is mono-Mind and Shard of Undoing mono-Order (103.2.b.3 admits each on its own), so the legend must hold both, and the pool prints exactly five names — OGN-265 Herald of the Arcane, OGS-021 Lady of Luminosity, SFD-201 Chem-Baroness, UNL-199 Deceiver and RAD-151 Starry-Eyed Songstress. Dusk Rose Lab is colourless and constrains nothing.",
       "Dusk Rose Lab is one of your three battlefields. 487.4.a: a player provides three and only 1 is used; 487.5 makes that 1 random in a Duel. 103.5.c and Tournament Rules 402.1 forbid bringing two copies of a battlefield name, so there is no way to raise the odds.",
       "None of the three carries a [BANNED marker in data/corpus_flat.txt, and none is a Signature card, so no legend is forced by 103.3.d.2."
     ],

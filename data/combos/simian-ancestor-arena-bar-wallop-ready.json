@@ -30,8 +30,8 @@
   "produces": [],
   "prerequisites": {
     "easy": [
-      "Calm + Body: Simian Ancestor is mono-Calm, Arena Bar and Wallop mono-Body (103.2.b.3), so the legend must hold both and the pool prints exactly four names — OGN-257 Blind Monk, OGS-019 Wuju Bladesman - Starter, SFD-193 Grandmaster at Arms and UNL-191 Wuju Master (103.2.b.2).",
-      "OGS-019 Wuju Bladesman - Starter is RESTRICTED in 2v2 (data/legality.json), a cap and not a ban; the other three legends are unrestricted. None of the three cards in uses[] is banned or restricted in either format, and none is a Signature card.",
+      "Calm + Body: Simian Ancestor is mono-Calm, Arena Bar and Wallop mono-Body (103.2.b.3), so the legend must hold both and the pool prints exactly five names — OGN-257 Blind Monk, OGS-019 Wuju Bladesman - Starter, SFD-193 Grandmaster at Arms, UNL-191 Wuju Master and RAD-147 Pride of Nazumah (103.2.b.2).",
+      "OGS-019 Wuju Bladesman - Starter is RESTRICTED in 2v2 (data/legality.json), a cap and not a ban; the other four legends are unrestricted. None of the three cards in uses[] is banned or restricted in either format, and none is a Signature card.",
       "Simian Ancestor must already be exhausted when the Arena Bar buffs him, or the ready is worth nothing."
     ],
     "notable": [
