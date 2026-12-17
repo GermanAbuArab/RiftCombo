@@ -16,7 +16,7 @@
       "quantity": 3,
       "role": "engine",
       "zone": "BOARD",
-      "note": "Order unit, E3 P1 M3. 'Your [Deathknell] effects trigger an additional time.' One of exactly three trigger multipliers in the pool, and the only one that reads a death."
+      "note": "Order unit, E3 P1 M3. 'Your [Deathknell] effects trigger an additional time.' One of four trigger multipliers in the pool (three before RAD; recounted 2026-12-17, #1080: OGN-236, RAD-017 Detonation Amplifier, UNL-029 Red Brambleback, UNL-087 Blue Sentinel), and one of the two that read a death. The other, RAD-017 ('Friendly [Deathknell] effects here trigger an additional time.'), is Fury gear, which 103.2.b.1 keeps out of the Chaos/Order deck this line plays, so here Karthus is the only one."
     }
   ],
   "needs": [],
