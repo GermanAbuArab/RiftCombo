@@ -9,7 +9,7 @@
       "quantity": 1,
       "role": "payoff",
       "zone": "BATTLEFIELD",
-      "note": "Chaos unit, E5 M4. '[Empower] — Discard a spell (Pay the cost: Empower me. Use only if not Empowered.) When I become [Empowered], banish an enemy unit at a battlefield with 3 Might or less.' Her [Empower] cost is a CARD, not Energy and not Power — one of five [Empower] costs in the pool that spend no Energy and no Power, so by resources it ties at best (corrected 2026-12-17, #1095): VEN-007 Punching Poro '[Empower] — Discard 1' (a looser card than Mel's spell), VEN-054 Questionable Tome and VEN-087 Hextech Disc '[Empower] — :rb_exhaust:', and VEN-124 Escaped Grayback '[Empower] — Kill a friendly unit'."
+      "note": "Chaos unit, E5 M4. '[Empower] — Discard a spell (Pay the cost: Empower me. Use only if not Empowered.) When I become [Empowered], banish an enemy unit at a battlefield with 3 Might or less.' Her [Empower] cost is a CARD, not Energy and not Power — one of five names (six base codes) whose [Empower] cost spends no Energy and no Power, measured over data/cards.json 2026-12-17 — Mel herself is VEN-110 / VEN-188 — so by resources it ties at best (corrected 2026-12-17, #1095): VEN-007 Punching Poro '[Empower] — Discard 1' (a looser card than Mel's spell), VEN-054 Questionable Tome and VEN-087 Hextech Disc '[Empower] — :rb_exhaust:', and VEN-124 Escaped Grayback '[Empower] — Kill a friendly unit'."
     },
     {
       "card": "VEN-035",
