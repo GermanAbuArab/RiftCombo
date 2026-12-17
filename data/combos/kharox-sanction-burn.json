@@ -25,13 +25,13 @@
   ],
   "prerequisites": {
     "easy": [
-      "Legend domains cover Calm and Chaos (Unforgiven OGN-259, Blade Dancer SFD-195, Gloomist UNL-193)."
+      "Legend domains cover Calm and Chaos (Unforgiven OGN-259, Blade Dancer SFD-195, Gloomist UNL-193, The Exile RAD-149 / RAD-173)."
     ],
     "notable": [
       "Kharox Empowered (6E + 2 Chaos). Each Sanction (3E+1P) in mode two: he becomes Empowered again at end of turn → Burn 3 and a free unit from their trash. Three Sanctions a turn: 9 cards.",
       "828.1.d is exact and is the whole line: \"If the Dependent Ability is a Triggered Ability whose condition is 'When I become Empowered,' or a permutation thereof, it will be active and trigger when its source becomes Empowered.\" Every crossing re-fires the Burn.",
       "CITATION CORRECTED: the entry credited 432.2.c for \"Burn Out recycles their trash before the point\". 432.2.c is the point step; the recycle is 432.2.b, and the sequence is a (perform the action), b (recycle trash into the Main Deck), c (an opponent gains 1 point), d (finish the action). The substance stands - milling is not a kill - but the line number was wrong.",
-      "Domains are Calm (Sanction) and Chaos (Kharox); three Calm/Chaos legends exist to carry it: OGN-259 Unforgiven, SFD-195 Blade Dancer, UNL-193 Gloomist."
+      "Domains are Calm (Sanction) and Chaos (Kharox); four Calm/Chaos legends exist to carry it (three before RAD; recounted 2026-12-17, #1066): OGN-259 Unforgiven, SFD-195 Blade Dancer, UNL-193 Gloomist, RAD-149 / RAD-173 The Exile."
     ]
   },
   "steps": [

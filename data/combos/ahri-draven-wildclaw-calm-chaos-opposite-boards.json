@@ -33,7 +33,7 @@
   "produces": [],
   "prerequisites": {
     "easy": [
-      "Calm/Chaos. GENERATED from cards.json 2026-09-14 by .scratch-gap3/legendq.ts, not typed: 127 legend printings scanned, and the pool prints exactly THREE Calm/Chaos legend NAMES - Unforgiven (OGN-259, OGN-305); Blade Dancer (SFD-195, SFD-246); Gloomist (UNL-193, UNL-232).",
+      "Calm/Chaos. Recounted over data/cards.json on 2026-12-17 (#1066; GENERATED 2026-09-14 by .scratch-gap3/legendq.ts from 127 legend printings and three names, before RAD): 145 legend printings scanned, and the pool prints exactly FOUR Calm/Chaos legend NAMES - Unforgiven (OGN-259, OGN-305); Blade Dancer (SFD-195, SFD-246); Gloomist (UNL-193, UNL-232); The Exile (RAD-149, RAD-173).",
       "A battlefield you ALREADY control at the start of the turn, with the three Ahri standing on it. No battlefield card is named, so 487.5's random selection never touches this line.",
       "The opponent garrisoning the OTHER battlefield, with summed Might under 13. That is the line's real gate and it is measured below."
     ],
