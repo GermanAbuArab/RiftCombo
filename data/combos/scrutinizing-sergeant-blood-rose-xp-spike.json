@@ -1,6 +1,6 @@
 {
   "id": "scrutinizing-sergeant-blood-rose-xp-spike",
-  "name": "Scrutinizing Sergeant — the pool's only XP faucet that scales with the board",
+  "name": "Scrutinizing Sergeant — the pool's only card that pays XP for each friendly unit, in one trigger on play",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
@@ -30,6 +30,7 @@
     ],
     "notable": [
       "He counts UNITS, and a token unit is one: 185.1 makes 'token' an intrinsic category of Game Objects 'in the same way “card” is', and 185.2.b says outright 'Token units have a Might.' So a Recruit or Sprite swarm is the payload. Six bodies on the board is 6 XP on one play, and he is himself the seventh — the count is taken as his trigger resolves, so he is already on the board (817.1.c's 'the permanent entering the Board' logic; his own trigger is a play trigger and 420.4.a fires it when the play completes).",
+      "He is not the only XP source that grows with a unit count: UNL-213 Gardens of Becoming ('Units here have \":rb_exhaust:: Gain 1 XP.\"') pays 1 XP for each of your units there that exhausts, and UNL-192 Alpha Strike ('Then for each unit this kills, do this: Gain 1 XP.') pays for each enemy unit it kills. What he alone does is count every friendly unit and pay it all in one trigger, on play.",
       "SPENDING XP TURNS YOUR LEVEL ABILITIES OFF, and this is the trap that decides how the faucet may be used. 730.2: 'To Spend XP, reduce the value of XP marked on the Player spending it.' 824.1.d: 'The Dependent Ability will be Inactive as soon as the controlling player has less than [N] XP.' So a deck built on a [Level N] threshold must NOT spend, and a deck built on Blood Rose must not care about a threshold. The two uses are exclusive; that was registered on wuju-master-blood-rose-level in 2026-09-04 and it applies here in full.",
       "Nothing in the pool converts XP into points, so no XP line is ever more than an ENGINE — CLAUDE.md's standing finding, unchanged by the size of this faucet.",
       "Blood Rose's other half — 'When you play a unit, you may pay E1 to gain 1 XP' — makes the Sergeant's own play worth an extra XP, and a token is played without being a card — 350.2, 'Tokens are not cards, but can still be Played', with 185.2.a giving the steps — so 'When you play a unit' fires on tokens while any 'played a card' clause does not.",
