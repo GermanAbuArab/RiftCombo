@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Insightful Investigator is mono-Chaos and Blood Rose is mono-Body, so 103.2.b.2 needs a legend covering both. Measured over data/cards.json on 2026-12-17 (#1066; three before RAD, on 2026-09-12) there are exactly FOUR Body/Chaos legend names: Bounty Hunter, Battle Mistress, Voidreaver and Agony's Embrace (RAD-153 / RAD-175).",
+      "Insightful Investigator is mono-Chaos and Blood Rose is mono-Body, so 103.2.b.2 needs a legend covering both. Measured over data/cards.json on 2026-12-17 (#1066; three before RAD, on 2026-09-12) there are exactly FOUR Body/Chaos legend names: Bounty Hunter, Battle Mistress, Voidreaver and RAD-153 / RAD-175 Agony's Embrace.",
       "Neither is a Signature card (checked against data/cards.json), and neither appears in data/legality.json in any format - checked 2026-09-12, and data/legality.json's only non-banned row is the Wuju Bladesman starter legend, restricted in 2v2, which is Calm/Body and not a legend this line can use.",
       "Blood Rose has to be on the board before the Investigator is played, because its trigger watches that play. It is E1 and a gear, so 149.1 has it enter ready and it can be cast the turn before for one Energy.",
       "The opponent has to hold a card. The reveal happens whether or not you pay, so the information is free and only the removal costs XP."
