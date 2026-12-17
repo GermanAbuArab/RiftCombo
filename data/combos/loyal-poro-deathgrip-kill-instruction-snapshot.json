@@ -1,6 +1,6 @@
 {
   "id": "loyal-poro-deathgrip-kill-instruction-snapshot",
-  "name": "429.1.a.1.b snapshots a dying unit's location and attributes BEFORE the Kill Instruction completes - so Deathgrip's own requirement guarantees the Poro did not die alone",
+  "name": "429.1.a.1.b snapshots a dying unit's location and attributes BEFORE the Kill Instruction completes - so the second friendly body set at the Poro's location guarantees it did not die alone (740.2.a); Deathgrip's other friendly unit can be anywhere",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
@@ -16,7 +16,7 @@
       "quantity": 3,
       "role": "engine",
       "zone": "HAND",
-      "note": "Order spell, E2. '[Reaction] (Play any time, even before spells and abilities resolve.) Kill a friendly unit. If you do, give +:rb_might: equal to its Might to another friendly unit this turn. Draw 1.' Its own effect REQUIRES another friendly unit, which is what makes the Poro's condition self-satisfying."
+      "note": "Order spell, E2. '[Reaction] (Play any time, even before spells and abilities resolve.) Kill a friendly unit. If you do, give +:rb_might: equal to its Might to another friendly unit this turn. Draw 1.' Its +Might rider names 'another friendly unit' but no location, and 740.2.a scopes 'alone' to the same location, so Deathgrip by itself does not keep the Poro from dying alone; the second body played to the Poro's location in the first step does."
     }
   ],
   "needs": [],
@@ -32,7 +32,7 @@
     "notable": [
       "THE RULE, AND IT IS THE PRECISE PARAGRAPH FOR SOMETHING THIS PROJECT HAS BEEN SOURCING ELSEWHERE. 429.1.a.1.b: 'When a unit with a Deathknell or other ability that triggers on its own death is to be put in the Trash due to a Kill Instruction, it first has any such ability added to the chain as a Pending Item. Note the unit's location, attributes, and other relevant information to process those abilities when finalized before completing this Kill Instruction.' Riot's example is SFD-148 Draven, Audacious. 429.1.a, .a.1, .a.1.a, .a.1.b and .a.2 are cited by no entry and no synergy rule in this project.",
       "AND IT SPLITS KILLING IN TWO, WHICH THE CATALOGUE USES IMPLICITLY AND NEVER STATES. 429.1.a.1: an ACTIVE Kill is 'when the action is taken when instructed by a game effect or as a cost for a card or ability' - so a kill paid as a cost is a Kill Instruction and gets the snapshot. 429.1.a.2: a PASSIVE Kill is 'as a result of Lethal Damage or as a consequence for any other state' - combat deaths and 143.2.b cleanup deaths, which are not Kill Instructions at all.",
-      "SO THE PORO'S CONDITION IS SELF-SATISFYING HERE, AND THAT IS THE ENTRY. Deathgrip's effect is 'give +Might equal to its Might to ANOTHER friendly unit' - the spell cannot do its job without a second friendly body, and 429.1.a.1.b notes the board BEFORE the Poro leaves it. 740.2.a's 'no other friendly units at the same location' is therefore false at the moment that matters, so 'If I didn't die alone' is satisfied by construction. Put the second body at the Poro's location and the draw is guaranteed rather than hoped for.",
+      "SO THE PORO'S CONDITION IS SATISFIED BY THE SETUP, AND THAT IS THE ENTRY. The first step puts a second friendly body at the Poro's location, and 429.1.a.1.b notes the board BEFORE the Poro leaves it, so 740.2.a's 'no other friendly units at the same location' is false at the moment that matters and 'If I didn't die alone' is satisfied. Deathgrip does not do this by itself: its rider gives +Might to 'another friendly unit' and names no location for it, so with the Poro at a battlefield and the only other friendly unit in base, Deathgrip still kills the Poro and the Poro died alone - no draw. Put the second body at the Poro's location and the draw is guaranteed rather than hoped for; that same body then takes the +3 Might.",
       "ARITHMETIC WITH THE QUANTITIES DECLARED. Two Energy, at [Reaction] speed (813.1.c.1, any Closed State on any player's turn): the Poro dies, its Deathknell draws 1, Deathgrip gives +3 Might (the Poro's Might) to the other body this turn, and Deathgrip itself draws 1. TWO CARDS AND +3 MIGHT FOR 2 ENERGY, and the +3 lands at instant speed inside a combat.",
       "THE ORDER OF THE TWO DRAWS IS SETTLED AND WORTH KNOWING. 429.1.a.1.b puts the Deathknell on the chain as a Pending Item BEFORE the Kill Instruction completes, so it is finalized while Deathgrip is still resolving; 340.1 then resolves the newest finalized item first. Either way both draws happen - the point is that the Deathknell is not lost to the body reaching the trash first.",
       "AND 359.3.e.14.b IS THE ONE THING THAT BREAKS IT. Deathgrip reads 'Kill a friendly unit. IF YOU DO, give +Might ...' - Riot uses that exact card to show that an 'if you do' rider 'directly references the game action', so if the Poro's death is REPLACED (a heal-exhaust-recall save), the +Might does not happen. The Deathknell does not happen either, because 808.1.d.1 removes it when the permanent never reaches the Trash. Do not point Deathgrip at a body you have shielded.",
