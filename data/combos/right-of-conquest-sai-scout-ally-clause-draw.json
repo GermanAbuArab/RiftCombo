@@ -1,6 +1,6 @@
 {
   "id": "right-of-conquest-sai-scout-ally-clause-draw",
-  "name": "One of five cards in the pool that name an ally, so its ceiling is 3 in a Duel and 5 in 2v2 — and Sai Scout is the cheapest second battlefield",
+  "name": "One of five cards (seven base codes) in the pool that name an ally, so its ceiling is 3 in a Duel and 5 in 2v2 — and Sai Scout is the cheapest second battlefield",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
@@ -62,5 +62,5 @@
   ],
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. UNL-015 Right of Conquest and OGN-174 Sai Scout were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.2, 143.4, 144.2, 170.11.a, 170.11.b, 170.11.c, 190.3.a.1, 194.1.d, 323.5, 323.8, 344.2, 348.2.a, 348.2.a.1, 355.2.b, 417.1, 432.1.a, 432.1.c, 487.4, 491.8, 491.8.c opened in the Core Rules file. The four ally-naming cards were swept over the whole corpus and are named; this CONFIRMS rather than corrects the catalogue's standing count of four. Sai Scout was refused in §10 of this walk as half of a duplicate CONQUER line behind an evacuator; here it is the walker on a battlefield that is already open, which is the job 355.2.b actually gives it. No unruled reading."
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. UNL-015 Right of Conquest and OGN-174 Sai Scout were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.2, 143.4, 144.2, 170.11.a, 170.11.b, 170.11.c, 190.3.a.1, 194.1.d, 323.5, 323.8, 344.2, 348.2.a, 348.2.a.1, 355.2.b, 417.1, 432.1.a, 432.1.c, 487.4, 491.8, 491.8.c opened in the Core Rules file. The ally-naming cards were swept over the whole corpus and are named; at authoring there were four, which CONFIRMED rather than corrected the catalogue's standing count then. Radiance added RAD-108 Bushwhack Trap: five names on seven base codes (re-measured 2026-12-17, #1130; prerequisites.notable[0] names them). Sai Scout was refused in §10 of this walk as half of a duplicate CONQUER line behind an evacuator; here it is the walker on a battlefield that is already open, which is the job 355.2.b actually gives it. No unruled reading."
 }
