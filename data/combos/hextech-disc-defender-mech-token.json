@@ -9,7 +9,7 @@
       "quantity": 2,
       "role": "engine",
       "zone": "BOARD",
-      "note": "Body gear, E4 P1. '[Empower] — exhaust. Disempower this, 1 Energy, exhaust: Play a 3 Might Mech unit token to your base.' It is one of exactly two Empower sources in the pool whose [Empower] costs nothing but an exhaust AND that disempower themselves (re-measured 2026-12-17 over every non-token [Empower] card in data/cards.json); the other is VEN-054 Questionable Tome, Mind gear, E3: '[Empower] — exhaust. Disempower this, 1 Energy, exhaust: Draw 1.' Those two are the ones that can be re-armed every turn (441.1.b would otherwise lock each after the first), and the Tome's Mind sits inside this entry's Mind/Body identity."
+      "note": "Body gear, E4 P1. '[Empower] — exhaust. Disempower this, 1 Energy, exhaust: Play a 3 Might Mech unit token to your base.' It is one of exactly two Empower sources in the pool whose [Empower] costs nothing but an exhaust AND that disempower themselves (re-measured 2026-12-17 over every non-token [Empower] card in data/cards.json); the other is VEN-054 Questionable Tome, Mind gear, E3: '[Empower] — exhaust. Disempower this, 1 Energy, exhaust: Draw 1.' So each can be re-armed every turn for no more than its own exhaust (441.1.b would otherwise lock each after the first), and the Tome's Mind sits inside this entry's Mind/Body identity."
     },
     {
       "card": "VEN-149",
