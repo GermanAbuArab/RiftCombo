@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Any Order legend: both cards are mono-Order, so 103.2.b.1 admits them under every legend carrying Order, and the pool prints seventeen such legend names. Neither card is a Signature card, so 103.3.d.2 forces nothing.",
+      "Any Order legend: both cards are mono-Order, so 103.2.b.1 admits them under every legend carrying Order, and the pool prints twenty such legend names (thirty-eight base codes, measured 2026-12-17 over data/cards.json), eighteen without OGS-021 Lady of Luminosity - Starter and OGS-023 Might of Demacia - Starter. Neither card is a Signature card, so 103.3.d.2 forces nothing.",
       "Neither card is banned or restricted in either format.",
       "Viktor must already be on the board and must not be the unit you kill — his clause reads 'another'."
     ],

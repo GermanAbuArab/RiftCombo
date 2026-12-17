@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Calm + Chaos, and the pool prints three such legends: UNL-193 Gloomist (Vex's own), OGN-259 Unforgiven and SFD-195 Blade Dancer.",
+      "Calm + Chaos, and the pool prints four such legend names (eight base codes, measured 2026-12-17 over data/cards.json): UNL-193 and UNL-232 Gloomist (Vex's own), OGN-259 and OGN-305 Unforgiven, SFD-195 and SFD-246 Blade Dancer, and RAD-149 and RAD-173 The Exile.",
       "Both at a battlefield - each clause reads 'While I'm at a battlefield' and neither asks that you control it or that they share one."
     ],
     "notable": [
