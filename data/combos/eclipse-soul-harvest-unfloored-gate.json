@@ -16,7 +16,7 @@
       "quantity": 3,
       "role": "payoff",
       "zone": "HAND",
-      "note": "Order spell, E2 P1. 'Kill a unit at a battlefield with 3 :rb_might: or less.' The cheapest Might gate in the pool, and the number the reduction is aimed at. In no entry before this."
+      "note": "Order spell, E2 P1. 'Kill a unit at a battlefield with 3 :rb_might: or less.' Not the cheapest Might gate in the pool: OGN-169 Gust (Chaos, E1, returns a unit with 3 Might or less) and SFD-162 Blood Money (Order, E2, kills a unit with 2 Might or less) cost less, and VEN-127 Lacerate (Order, E2 P1, kills at 3 Might or less) ties it. 3 is the number the reduction is aimed at. In no entry before this."
     }
   ],
   "needs": [],

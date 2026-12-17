@@ -23,7 +23,7 @@
       "quantity": 3,
       "role": "engine",
       "zone": "HAND",
-      "note": "Calm/Chaos spell, E1 P1. '[Reaction] Give a unit +2 [M] this turn and another unit -2 [M] this turn.' The cheapest choose in the pool, and it chooses two units at once."
+      "note": "Calm/Chaos spell, E1 P1. '[Reaction] Give a unit +2 [M] this turn and another unit -2 [M] this turn.' The cheapest spell that chooses two units at once: no spell of one rune chooses two (OGN-004 Cleave, E1, chooses one)."
     }
   ],
   "needs": [],
