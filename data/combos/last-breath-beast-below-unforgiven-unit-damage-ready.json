@@ -16,7 +16,7 @@
       "quantity": 1,
       "role": "payoff",
       "zone": "BATTLEFIELD",
-      "note": "Chaos unit, E7 P2 M8. 'When you play me, return another friendly unit and an enemy unit to their owners' hands.' The largest Might in mono-Chaos, and therefore the largest shot Last Breath can fire. In zero entries before this walk."
+      "note": "Chaos unit, E7 P2 M8. 'When you play me, return another friendly unit and an enemy unit to their owners' hands.' The body chosen here for its cost (notable[3]), not the largest mono-Chaos Might: UNL-147 Baron Nashor (also UNL-238; Chaos, E10 P3 M12) prints 12, and since Last Breath readies a FRIENDLY unit, Nashor's 'can't be chosen by enemy spells and abilities' does not stop him being the shooter. In zero entries before this walk."
     },
     {
       "card": "OGN-259",
@@ -68,5 +68,5 @@
   ],
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. OGN-260 Last Breath and SFD-132 Beast Below were both in ZERO entries; OGN-259 Unforgiven is the forced legend. Card text verbatim from data/corpus_flat.txt; 103.2.b.1, 103.3.b, 103.3.d.1, 103.3.d.2, 144.2, 144.4, 359.3.f.2, 359.3.f.2.a, 381, 416.1, 418.6.b.3, 457, 713, 806.1.b opened in the Core Rules file. The 'largest Might in mono-Chaos' claim was checked against cards.json. No unruled reading."
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. OGN-260 Last Breath and SFD-132 Beast Below were both in ZERO entries; OGN-259 Unforgiven is the forced legend. Card text verbatim from data/corpus_flat.txt; 103.2.b.1, 103.3.b, 103.3.d.1, 103.3.d.2, 144.2, 144.4, 359.3.f.2, 359.3.f.2.a, 381, 416.1, 418.6.b.3, 457, 713, 806.1.b opened in the Core Rules file. CORRECTED 2026-12-17 (#1040): uses[1] called Beast Below the largest mono-Chaos Might and so the largest shot Last Breath can fire, a claim this note said was checked against cards.json; UNL-147 Baron Nashor (Chaos, Might 12) prints more, so uses[1] now calls Beast Below the body chosen for its cost and names Nashor. No unruled reading."
 }
