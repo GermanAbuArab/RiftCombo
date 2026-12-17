@@ -27,7 +27,7 @@
   "prerequisites": {
     "easy": [
       "Sprite Queen is mono-Mind and the battlefield is Colorless, so 103.2.b.3 admits any legend with Mind in its pair.",
-      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "At walk time (2026-09-07) both cards were unbanned and unrestricted in either format, and neither is a Signature card. Since 2026-11-23 SFD-207 Emperor's Dais is banned in Constructed and 2v2 (data/legality.json), so this deck, as written, cannot be built in either format.",
       "The battlefield is not guaranteed: 487.4.a has each player provide three and 487.5 selects randomly, and 103.5.c forbids a second copy of the same name. State it in any list that depends on it. 190.1 also makes a battlefield you provide start UNCONTROLLED, and 190.6.d ignores every instruction of an uncontrolled battlefield's abilities that refers to 'you'."
     ],
     "notable": [
@@ -68,5 +68,5 @@
       "date": "2026-09-07"
     }
   ],
-  "notes": "HAND-WALKED 2026-09-07 (issue #193, part 3). The first entry to use SFD-207 Emperor's Dais. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.5.c, 143.4, 190.1, 190.3.a.1, 190.6.d, 315.2.a, 319.6, 323.5, 466.2.c.3, 467.2.b, 468.5, 468.5.d, 471.1, 472, 473.1, 487.4.a, 487.5, 816.1.b, 816.1.c. Third entry in the conquer-cycle family after sprite-queen-targon-peak-conquer-cycle and treasure-hoard-renata-conquer-gold, and the one whose battlefield leaves its OWN replacement body - which is why it can choose between holding and re-conquering, where a bare bounce would hand the battlefield back under 323.5. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading."
+  "notes": "HAND-WALKED 2026-09-07 (issue #193, part 3). The first entry to use SFD-207 Emperor's Dais. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.5.c, 143.4, 190.1, 190.3.a.1, 190.6.d, 315.2.a, 319.6, 323.5, 466.2.c.3, 467.2.b, 468.5, 468.5.d, 471.1, 472, 473.1, 487.4.a, 487.5, 816.1.b, 816.1.c. Third entry in the conquer-cycle family after sprite-queen-targon-peak-conquer-cycle and treasure-hoard-renata-conquer-gold, and the one whose battlefield leaves its OWN replacement body - which is why it can choose between holding and re-conquering, where a bare bounce would hand the battlefield back under 323.5. Ban check at walk time (2026-09-07): both cards were unbanned and unrestricted; neither is a Signature card. Since 2026-11-23 SFD-207 Emperor's Dais is banned in Constructed and 2v2 (data/legality.json), so this line, as written, cannot be built in either format. No unruled reading."
 }
