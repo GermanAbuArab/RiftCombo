@@ -21,7 +21,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "The Candlelit Sanctum is Colorless and it is the only card in this entry, so 103.2.b puts no constraint on the legend at all — any of the 49 names can run it. The constraint comes from whatever conquer engine feeds it."
+      "The Candlelit Sanctum is Colorless and it is the only card in this entry, so 103.2.b puts no constraint on the legend at all — any of the 58 legend names can run it (measured over data/cards.json on 2026-12-17, #1065; 49 before RAD, whose nine legends are the base codes RAD-139 to RAD-155, odd). The constraint comes from whatever conquer engine feeds it."
     ],
     "notable": [
       "IT MAKES YOUR NEXT DRAW A KNOWN CARD, WHICH THE REST OF THE FAMILY DOES NOT. Recycle one of the two and the other goes back on top by your own choice of order, and 315.4.b then draws it in your Draw Phase. The project's deck-manipulation survey concluded that 'no deck-manipulation card in the pool turns a draw probability into a certainty' because 417.1.a and 417.5 send recycled cards to the BOTTOM — that holds for tutoring a NAMED card, and this is the one card that refines it: you cannot choose from the deck, but you can choose which of the top two you take.",

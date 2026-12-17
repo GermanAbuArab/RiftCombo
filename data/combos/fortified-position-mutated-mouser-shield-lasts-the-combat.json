@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Mutated Mouser is mono-Calm and Fortified Position is colourless, so 103.2.b.1 is satisfied by any legend carrying Calm - the census gives sixteen names, among them Nine-Tailed Fox (OGN-255), Blind Monk (OGN-257), Unforgiven (OGN-259), Radiant Dawn (OGN-261) and Fire Below the Mountain (SFD-189).",
+      "Mutated Mouser is mono-Calm and Fortified Position is colourless, so 103.2.b.1 is satisfied by any legend carrying Calm - the census over data/cards.json gives nineteen names (measured 2026-12-17, #1065; sixteen before RAD), among them Nine-Tailed Fox (OGN-255), Blind Monk (OGN-257), Unforgiven (OGN-259), Radiant Dawn (OGN-261), Fire Below the Mountain (SFD-189) and RAD's three, Lady of Clockwork (RAD-145 / RAD-171), Pride of Nazumah (RAD-147 / RAD-172) and The Exile (RAD-149 / RAD-173).",
       "Neither card is Signature (checked against data/cards.json) and neither appears in data/legality.json in either format.",
       "The battlefield has to come up: 487.4.a has each player provide three and only one of yours is used, 487.5 and 489.5 say it is selected RANDOMLY, and 103.5.c plus Tournament Rules 402.1 forbid three copies of the same battlefield name - so this line is a draw, not a certainty."
     ],

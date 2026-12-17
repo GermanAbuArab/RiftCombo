@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Body + Order. Computed over the 94 legend base codes in cards.json, that is five legend names and nine base codes: OGN-269 / OGN-310 The Boss (Sett), OGS-023 Might of Demacia - Starter (Garen), SFD-205 / SFD-251 Grand Duelist (Fiora), UNL-203 / UNL-237 Keeper of the Hammer (Poppy), VEN-153 / VEN-196 Matriarch of War (Ambessa). Nothing here is Signature (103.3.d.2).",
+      "Body + Order. Computed over the 112 legend base codes in cards.json (re-run 2026-12-17, #1065; five names and nine codes out of 94 before RAD), that is six legend names and eleven base codes: OGN-269 / OGN-310 The Boss (Sett), OGS-023 Might of Demacia - Starter (Garen), RAD-155 / RAD-176 Exemplar of Demacia (Jarvan IV), SFD-205 / SFD-251 Grand Duelist (Fiora), UNL-203 / UNL-237 Keeper of the Hammer (Poppy), VEN-153 / VEN-196 Matriarch of War (Ambessa). Nothing here is Signature (103.3.d.2).",
       "A battlefield you already control, because Peak Guardian's second sentence is conditional on where he lands and 355.2.a's default play locations are 'the controller's Base or a Battlefield the controller controls'."
     ],
     "notable": [
