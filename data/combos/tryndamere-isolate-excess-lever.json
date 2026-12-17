@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Any Fury/Chaos legend. The pool prints FIVE names across twelve printings, measured against data/cards.json rather than typed: Loose Cannon (OGN-251 / OGN-301), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185 / SFD-242), Bloodharbor Ripper (UNL-185 / UNL-228), Master of Shadows (VEN-143 / VEN-191). OGN-034 is mono-Fury and UNL-124 is mono-Chaos, so the union is exactly {fury, chaos} under 103.2.b and every one of the five is legal.",
+      "Any Fury/Chaos legend. The pool prints SIX names across fourteen printings, measured against data/cards.json rather than typed (re-measured 2026-12-17, #1068; five across twelve before RAD): Loose Cannon (OGN-251 / OGN-301), Dark Child - Starter (OGS-017), Hexplosives Expert (RAD-141 / RAD-169), Glorious Executioner (SFD-185 / SFD-242), Bloodharbor Ripper (UNL-185 / UNL-228), Master of Shadows (VEN-143 / VEN-191). OGN-034 is mono-Fury and UNL-124 is mono-Chaos, so the union is exactly {fury, chaos} under 103.2.b and every one of the six is legal.",
       "Neither card appears in data/legality.json, whose 21 rows were checked on 2026-09-14; neither carries the Signature supertype, so 103.3.d.2 imposes no legend of its own."
     ],
     "notable": [

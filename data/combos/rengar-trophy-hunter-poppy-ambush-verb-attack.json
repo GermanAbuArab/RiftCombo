@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Rengar is mono-Body and Poppy mono-Order, so 103.2.b.1 needs a Body/Order legend and the census gives five names: The Boss (OGN-269), Might of Demacia - Starter (OGS-023), Grand Duelist (SFD-205), Keeper of the Hammer (UNL-203), Matriarch of War (VEN-153).",
+      "Rengar is mono-Body and Poppy mono-Order, so 103.2.b.1 needs a Body/Order legend and the census gives six names: The Boss (OGN-269), Might of Demacia - Starter (OGS-023), Exemplar of Demacia (RAD-155), Grand Duelist (SFD-205), Keeper of the Hammer (UNL-203), Matriarch of War (VEN-153).",
       "Neither card is Signature (checked against data/cards.json), so 103.3.d.2 narrows nothing, and neither appears in data/legality.json in any format."
     ],
     "notable": [
