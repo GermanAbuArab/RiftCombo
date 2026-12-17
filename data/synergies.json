@@ -5813,12 +5813,12 @@
     },
     {
       "id": "sprite-queen-conquer-battlefield-cycle",
-      "name": "Sprite Queen vacates a conquer battlefield in your own Beginning Phase and retakes it before anyone can stop her",
+      "name": "Sprite Queen vacates a conquer battlefield in your own Beginning Phase and her new Sprite walks back in to retake it in your Main Phase",
       "anchor": "UNL-084",
       "partner": {
         "textMatches": "[Ww]hen you conquer here"
       },
-      "why": "315.2.b.2 mandatorily Holds every battlefield you control at the start of your Beginning Phase, and 472 caps Scoring at once per battlefield per turn, so a \"When you conquer here\" battlefield pays exactly once in the game unless you give it up on purpose. Sprite Queen's \"at the start of your Beginning Phase, play a ready 3 Might Sprite unit token with [Temporary] to your base\" dies BEFORE the old Sprite's replacement arrives (816.1.c: the Trigger Condition is the Beginning Phase starting, so the new Sprite born at that instant has already missed it and dies only next turn), which opens a Cleanup (319.6) in a Neutral Open state (310.1) that strips Control under 323.5 — before 315.2.b Holds anything. The new Sprite then walks in during the Main Phase and 190.3.a.1 -> 344.2 -> 348.2.a -> 348.2.a.1 produce a bloodless Conquer, re-firing the battlefield's trigger. 144.1.a/b/c and 312.2.a leave no state in which the opponent both holds priority and may move, so the whole cycle runs with zero exposure and pays for itself every turn.",
+      "why": "315.2.b.2 mandatorily Holds every battlefield you control at the start of your Beginning Phase, and 472 caps Scoring at once per battlefield per turn, so a \"When you conquer here\" battlefield pays exactly once in the game unless you give it up on purpose. Sprite Queen's \"at the start of your Beginning Phase, play a ready 3 Might Sprite unit token with [Temporary] to your base\" dies BEFORE the old Sprite's replacement arrives (816.1.c: the Trigger Condition is the Beginning Phase starting, so the new Sprite born at that instant has already missed it and dies only next turn), which opens a Cleanup (319.6) in a Neutral Open state (310.1) that strips Control under 323.5 — before 315.2.b Holds anything. The new Sprite then walks in during the Main Phase and 190.3.a.1 -> 344.2 -> 348.2.a -> 348.2.a.1 produce a bloodless Conquer, re-firing the battlefield's trigger. 144.1.a/b/c and 312.2.a keep the opponent from making a Standard Move into the open battlefield, but the walk-in is itself a move to an empty battlefield, and so a Showdown under 316.8.b.1 (\"Showdowns that occur as a result of a player moving to an empty Battlefield are a stand-alone Phase and do not create a Combat.\"), a Non-Combat Showdown (316.8.b.1.a), in which 312.2.b gives the opponent Priority once they gain Focus. A [Reaction] there takes the Sprite off the battlefield before the Conquer: OGN-169 Gust, \"Return a unit at a battlefield with 3 Might or less to its owner's hand\", reaches exactly the Sprite's 3 Might, and RAD-098 Siren's Song, \"Move an enemy unit that moved this turn\", fits because the Sprite moved this turn. With no Sprite left at the battlefield, 348.2.a hands nobody Control, so that walk-in conquers nothing and fires no trigger; unanswered, the cycle pays for itself every turn.",
       "basis": {
         "rules": [
           "315.2.b.2",
@@ -5832,7 +5832,9 @@
           "144.1.a",
           "144.1.b",
           "144.1.c",
-          "312.2.a"
+          "312.2.a",
+          "312.2.b",
+          "316.8.b.1"
         ],
         "combos": [
           "emperors-dais-sprite-queen-conquer-cycle",
@@ -7648,7 +7650,7 @@
           }
         ]
       },
-      "why": "Fourteen of the 66 battlefields carry a when-you-conquer-here trigger, and most of them fire once a game, because 315.2.b.2 makes the Hold mandatory, 470 caps Scoring at once per battlefield per turn and 348.2.a refuses Control to a player who already has it. The fix is to stop controlling it on purpose: 816.1.b makes [Temporary] short for \"At the start of this permanent's controller's Beginning Phase, before scoring, kill this.\", 319.6 then 323.6 (\"Players lose control of any controlled Battlefields without their Units occupying them if the turn is in an Open State and there is no Showdown or Combat ongoing there\") strip Control in the same Cleanup, and the battlefield is open again for a Main-Phase walk-in. It costs nothing in exposure, because 144.1.a-c with 312.2.a leave the opponent no state in which they both hold priority and may move a body in. What it buys is the TRIGGER and never a second point — 470 is untouched. Treasure Hoard is the cheapest payoff to cycle (1 Energy for a Gold gear token, exhausted, so 187.5's own exhaust makes it Power only from your next Awakening unless SFD-171 Renata Glasc, Industrialist is out, R25 = A). The disposable body must be a UNIT and it must be the ONLY one there, which is why the six excludes below are excludes and not partners.",
+      "why": "Fourteen of the 66 battlefields carry a when-you-conquer-here trigger, and most of them fire once a game, because 315.2.b.2 makes the Hold mandatory, 470 caps Scoring at once per battlefield per turn and 348.2.a refuses Control to a player who already has it. The fix is to stop controlling it on purpose: 816.1.b makes [Temporary] short for \"At the start of this permanent's controller's Beginning Phase, before scoring, kill this.\", 319.6 then 323.6 (\"Players lose control of any controlled Battlefields without their Units occupying them if the turn is in an Open State and there is no Showdown or Combat ongoing there\") strip Control in the same Cleanup, and the battlefield is open again for a Main-Phase walk-in. It is exposed once a turn, in the walk-in: 144.1.a-c with 312.2.a leave the opponent no Standard Move into the open battlefield, but the walk-in is itself a move to an empty battlefield, and so a Showdown under 316.8.b.1 (\"Showdowns that occur as a result of a player moving to an empty Battlefield are a stand-alone Phase and do not create a Combat.\"), a Non-Combat Showdown (316.8.b.1.a), in which 312.2.b gives the opponent Priority once they gain Focus. A [Reaction] there takes the walking body off the battlefield before the Conquer, whatever its Might: RAD-098 Siren's Song reads \"Move an enemy unit that moved this turn\", and OGN-169 Gust returns one with 3 Might or less. Answered, the walk-in conquers nothing and the trigger does not fire. What it buys is the TRIGGER and never a second point — 470 is untouched. Treasure Hoard is the cheapest payoff to cycle (1 Energy for a Gold gear token, exhausted, so 187.5's own exhaust makes it Power only from your next Awakening unless SFD-171 Renata Glasc, Industrialist is out, R25 = A). The disposable body must be a UNIT and it must be the ONLY one there, which is why the six excludes below are excludes and not partners.",
       "basis": {
         "rules": [
           "816.1.b",
@@ -7660,6 +7662,8 @@
           "315.2.b.2",
           "144.1.b",
           "312.2.a",
+          "312.2.b",
+          "316.8.b.1",
           "187.5"
         ],
         "combos": [
