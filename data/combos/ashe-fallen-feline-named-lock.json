@@ -16,7 +16,7 @@
       "quantity": 1,
       "role": "payoff",
       "zone": "BATTLEFIELD",
-      "note": "Order, E2 P1 M3. 'When you play me, name a spell. While I'm at a battlefield, opponents can't play spells with that name.' The only card in the whole pool that names anything."
+      "note": "Order, E2 P1 M3. 'When you play me, name a spell. While I'm at a battlefield, opponents can't play spells with that name.' The only card in the whole pool that names a card - here a spell. The pool's two other naming effects name or guess something else: UNL-138 The List names a tag and RAD-064 Scrutinizing Scope has an opponent guess a card type."
     }
   ],
   "needs": [],
