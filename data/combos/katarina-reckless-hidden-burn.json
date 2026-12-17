@@ -9,7 +9,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BATTLEFIELD",
-      "note": "Fury unit, E5 P1 M5. 'When you hide a card, ready me. When you play a card from face down, deal 2 to an enemy unit.' The only card in the pool that pays for the ACT of hiding, which Core 422.1/422.2 make a Discretionary Action distinct from playing (811.1.c.1: 'Hide is not a subset of Play')."
+      "note": "Fury unit, E5 P1 M5. 'When you hide a card, ready me. When you play a card from face down, deal 2 to an enemy unit.' The only UNIT in the pool that pays for the ACT of hiding, which Core 422.1/422.2 make a Discretionary Action distinct from playing (811.1.c.1: 'Hide is not a subset of Play'). It is not the only card. Re-measured 2026-12-17, a data/cards.json filter and a data/corpus_flat.txt grep for a trigger on hiding ('when you hide' and kin) return the same two, and the other is the battlefield RAD-157 Bandle Scouts' Academy: 'When you hide a card here, play a Gold gear token exhausted.' Katarina fires on a hide at any battlefield, the Academy only on a hide there."
     },
     {
       "card": "SFD-121",
