@@ -128,7 +128,7 @@ export function banNotice(uses: readonly { card: string }[], look: BanLookup): s
       for (const { ahead, e } of rows) {
         const k = `${ahead}|${e.status}|${e.since}|${base}`;
         const fact = facts.get(k) ?? { ahead, e, base, formats: [] };
-        fact.formats.push(f);
+        if (!fact.formats.includes(f)) fact.formats.push(f);
         facts.set(k, fact);
       }
     }

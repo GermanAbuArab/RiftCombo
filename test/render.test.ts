@@ -379,6 +379,11 @@ describe("the ban notice (#1142)", () => {
     expect(banNotice([{ card: "OGN-043" }], look)).toEqual([]);
   });
 
+  it("names a format once when two announced rows say the same of the same card", () => {
+    const twice = row({ format: "constructed", status: "banned", since: "2027-01-05", bases: ["OGN-242"] });
+    expect(banNotice([{ card: "OGN-242" }], ctxOf([twice, { ...twice }], "2026-12-17"))).toEqual(["Banned from 2027-01-05 in Constructed: Baited Hook."]);
+  });
+
   it("is the one function the drawer calls too, with the route's merged pieces", () => {
     const main = readFileSync(join(root, "web", "main.ts"), "utf8");
     expect(main).toContain("${banNoticeHtml(pieces, { card: (b) => cards.get(b), legality: (b, f) => cards.legality(b, f), upcoming: (b, f) => cards.upcoming(b, f) })}");
