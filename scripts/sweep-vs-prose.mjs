@@ -120,11 +120,12 @@ for (const e of db.combos) {
 
 // ---------------------------------------------------------------- the three diffs
 // Each candidate predicate reads the CARD'S OWN TEXT. The `gate` column is the reason a candidate is
-// excluded, and it is printed rather than applied: eight of the ten mass candidates are excluded by
-// the very clauses adversarial-check.mjs already names by hand in its own comments. The ninth gate,
-// "in bases", came with `RAD-079 Avalanche` ("Deal 3 to all units in bases", named since #1006): an
-// answer there is a card cast "at a garrison standing on a battlefield you control", and a sweep of the
-// bases never reaches one.
+// excluded, and it is printed rather than applied: nine of the ten mass candidates are excluded by
+// adversarial-check.mjs itself. Eight by the very clauses it names by hand in its own comments; the
+// ninth, `RAD-079 Avalanche` ("Deal 3 to all units in bases", named since #1006), by its POSITIVE
+// predicate, which needs "to all (enemy) units at battlefields" because an answer is a card cast "at a
+// garrison standing on a battlefield you control". Keep that gate the literal "in bases": `OGN-250
+// Stormbringer` reads "a friendly unit in your base" and is a real answer.
 const GATE = /when i attack|when i attack or defend|in combat|\[Deathknell\]|at my battlefield|to all units you control|\bin bases\b/i;
 const SETS = [
   { key: "massAnswer", set: massSet, clean: false,
