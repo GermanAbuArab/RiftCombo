@@ -169,6 +169,14 @@ export const CITE_NEW = {
       by: "#832",
       ids: ["ahri-trinity-svellsongur-hold"],
     },
+    // 103.2.b.5 permits a card with no Domain in any Domain Identity; 07-16's 103.1.b has no such
+    // paragraph. The Danger Zone entry stands on it for The Academy, a battlefield with no domain,
+    // as a legal [Repeat] granter under the Fury/Mind Mechanized Menace legend (#1002).
+    "103.2.b.5": {
+      as: "9f0d5671cca7f163",
+      by: "#1002",
+      ids: ["danger-zone-dangerous-duo-mech-reaction-pump"],
+    },
   },
   tournament: {},
 };
