@@ -1,6 +1,6 @@
 {
   "id": "sumpworks-map-opponent-scores",
-  "name": "A [Temporary] permanent played on YOUR turn survives the whole of theirs - which is the only window this card has",
+  "name": "A [Temporary] permanent played on YOUR turn survives the whole of theirs - so this [Reaction] covers the most played on your own turn, not in a window on theirs",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
@@ -60,5 +60,5 @@
       "date": "2026-09-07"
     }
   ],
-  "notes": "HAND-WALKED 2026-09-07 (issue #188). The first entry to use UNL-085 Sumpworks Map. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 143.4, 312.2.a, 335, 471, 472, 473.1.a.1, 487.4, 813.1.c.1, 816.1.b, 816.1.c, 816.2. The entry exists because the card's three keywords point in opposite directions: [Reaction] invites you to hold it, and [Temporary]'s clock - which runs on YOUR Beginning Phase - means holding it is what wastes it. A single-card entry on the precedent of sinister-poro-attack-evacuate. Ban check: not banned or restricted, not a Signature card. No unruled reading."
+  "notes": "HAND-WALKED 2026-09-07 (issue #188). The first entry to use UNL-085 Sumpworks Map. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 143.4, 312.2.a, 335, 471, 472, 473.1.a.1, 487.4, 813.1.c.1, 816.1.b, 816.1.c, 816.2. The entry exists because the card's three keywords point in opposite directions: [Reaction] invites you to hold it, and [Temporary]'s clock - which runs on YOUR Beginning Phase - means holding it is what wastes it. A single-card entry on the precedent of sinister-poro-attack-evacuate. Ban check: not banned or restricted, not a Signature card. No unruled reading. Name corrected 2026-12-16 (#955): it called your own turn 'the only window this card has', but 813.1.c.1 also lets it into a Closed State on their turn, and a Showdown on their turn is open to it as well, as the second notable says; your own turn is the window that covers all of theirs."
 }
