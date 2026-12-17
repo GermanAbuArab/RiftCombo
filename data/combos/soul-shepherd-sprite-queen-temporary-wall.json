@@ -9,7 +9,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BASE",
-      "note": "Mind unit, E5 M3. 'Your token units have +1 Might.' A sweep of all 935 base codes for a static +Might on token units returns this one row — it is the only card in the pool that does it."
+      "note": "Mind unit, E5 M3. 'Your token units have +1 Might.' A sweep of all 1223 non-token base codes for a static +Might on token units (re-run 2026-12-17, #1008; 935 when written) returns this one row — it is the only card in the pool that does it. The sweep's one other grant to token units, UNL-058 Lillia, Protector of Dreams, gives them [Tank], not Might."
     },
     {
       "card": "UNL-084",
@@ -67,5 +67,5 @@
   ],
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
-  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §17), issue #153, from the orphan rule soul-shepherd-token-buff. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 143.2.b, 144.2, 185, 186.1, 467.2.c.3, 702.3, 703, 816.1.b. The one uniqueness claim in this entry was swept over all 935 BASE codes, not grep rows, per the correction in walk document §11a: exactly one base code prints a static +Might on token units. Trap check: no attack of your own; no [Repeat]; the [Temporary] death is stated as a scheduled loss rather than hidden; 185 / 186.1 are applied to the tokens explicitly; no recall; nothing added in Awaken, so 167 does not bite; the Shepherd's +1 is a continuous modifier and NOT a 702 buff, so it never collides with 702.3 (the same distinction #102 drew for Lee Sin, Centered). Depends on no unruled reading."
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §17), issue #153, from the orphan rule soul-shepherd-token-buff. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 143.2.b, 144.2, 185, 186.1, 467.2.c.3, 702.3, 703, 816.1.b. The one uniqueness claim in this entry was swept over all the pool's BASE codes (935 when walked; 1223 non-token on the 2026-12-17 re-run, #1008, with the same single row), not grep rows, per the correction in walk document §11a: exactly one base code prints a static +Might on token units. Trap check: no attack of your own; no [Repeat]; the [Temporary] death is stated as a scheduled loss rather than hidden; 185 / 186.1 are applied to the tokens explicitly; no recall; nothing added in Awaken, so 167 does not bite; the Shepherd's +1 is a continuous modifier and NOT a 702 buff, so it never collides with 702.3 (the same distinction #102 drew for Lee Sin, Centered). Depends on no unruled reading."
 }

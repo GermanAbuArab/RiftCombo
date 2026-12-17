@@ -28,7 +28,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "The two cards are Order and Colorless, and the intended feed (sprite-queen-targon-peak-conquer-cycle) is Mind, so the shell is Mind/Order: SFD-201/SFD-249 Chem-Baroness, UNL-199/UNL-235 Deceiver, OGN-265/OGN-308 Herald of the Arcane, OGS-021 Lady of Luminosity. Every one of the four covers Order, which is all 103.2.b asks of the two cards in uses[]."
+      "The two cards are Order and Colorless, and the intended feed (sprite-queen-targon-peak-conquer-cycle) is Mind, so the shell is Mind/Order: SFD-201/SFD-249 Chem-Baroness, UNL-199/UNL-235 Deceiver, OGN-265/OGN-308 Herald of the Arcane, OGS-021 Lady of Luminosity, RAD-151/RAD-174 Starry-Eyed Songstress. Every one of the five covers Order (re-counted 2026-12-17, #1008: four before Radiance), which is all 103.2.b asks of the two cards in uses[]."
     ],
     "notable": [
       "IT NEEDS A REPEATABLE CONQUER AT THIS BATTLEFIELD, WHICH IS WHY IT DECLARES needs. 472 caps Scoring at once per battlefield per turn and 315.2.b.2 makes the Hold mandatory, so a battlefield you take and keep fires its conquer clause exactly once in the game. The feed written for it is sprite-queen-targon-peak-conquer-cycle, which vacates and retakes the battlefield every turn; swap Targon's Peak for Treasure Hoard there and this entry is the payoff. Any other conquer engine in the catalogue works only if the Conquer lands on THIS battlefield.",

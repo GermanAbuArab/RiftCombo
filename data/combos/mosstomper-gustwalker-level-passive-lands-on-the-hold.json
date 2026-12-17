@@ -25,7 +25,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Mosstomper is mono-Calm and Gustwalker mono-Mind, so 103.2.b.1 needs a Calm/Mind legend and the census gives four names: Nine-Tailed Fox (OGN-255), Fire Below the Mountain (SFD-189), Bashful Bloom (UNL-189), Curator of the Sands (VEN-145).",
+      "Mosstomper is mono-Calm and Gustwalker mono-Mind, so 103.2.b.1 needs a Calm/Mind legend and the census gives five names: Nine-Tailed Fox (OGN-255), Fire Below the Mountain (SFD-189), Bashful Bloom (UNL-189), Curator of the Sands (VEN-145), Lady of Clockwork (RAD-145) (re-counted 2026-12-17, #1008: four before Radiance).",
       "Neither card is Signature (checked against data/cards.json) and neither appears in data/legality.json in either format.",
       "A deck that SPENDS no XP. 730.2 and 824.1.d make a [Level N] rung a threshold you hold, not a price you pay, so a single XP sink switches both bodies back off."
     ],
