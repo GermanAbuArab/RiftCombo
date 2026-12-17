@@ -26,7 +26,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Both cards are mono-Chaos, so 103.2.b.1 is satisfied by any legend carrying Chaos. The census run against data/cards.json on 2026-09-12 gives sixteen names; among them Unforgiven (OGN-259), Bounty Hunter (OGN-267), Blade Dancer (SFD-195), Gloomist (UNL-193) and Heart of the Tempest (VEN-155).",
+      "Both cards are mono-Chaos, so 103.2.b.1 is satisfied by any legend carrying Chaos. The census run against data/cards.json on 2026-12-17 (#1064; sixteen before RAD, on 2026-09-12) gives nineteen names; among them Unforgiven (OGN-259), Bounty Hunter (OGN-267), Blade Dancer (SFD-195), Gloomist (UNL-193), Heart of the Tempest (VEN-155) and the three RAD added, Hexplosives Expert (RAD-141), The Exile (RAD-149) and Agony's Embrace (RAD-153).",
       "Neither card is Signature (data/cards.json, signature=false on both) and neither appears in data/legality.json in either format - checked 2026-09-12."
     ],
     "notable": [
