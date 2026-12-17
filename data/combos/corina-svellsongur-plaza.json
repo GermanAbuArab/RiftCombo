@@ -16,7 +16,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BATTLEFIELD",
-      "note": "Order unit, E7 P1 M6. '[Accelerate] … When I move to a battlefield, play three 1 Might Recruit unit tokens here.' Three tokens on one event is the maximum in the pool; the 13 other cards that drop tokens 'here' drop one or two."
+      "note": "Order unit, E7 P1 M6. '[Accelerate] … When I move to a battlefield, play three 1 Might Recruit unit tokens here.' Three tokens on one event is the most any card plays 'here', at its own location: the 12 other non-token cards whose text plays a token 'here' (OGN-106, OGN-211, OGN-218, OGN-222, RAD-009, RAD-049, SFD-153, SFD-157, SFD-207, UNL-033, UNL-048, UNL-081; recounted 2026-12-17, #1131) play one or two, two only on OGN-218 and UNL-081. It is not the pool's maximum: OGS-015 Recruit the Vanguard and UNL-044 Flurry of Feathers play four unit tokens and SFD-174 Trove Golem four Gold gear tokens, none of them 'here'."
     },
     {
       "card": "SFD-059",
