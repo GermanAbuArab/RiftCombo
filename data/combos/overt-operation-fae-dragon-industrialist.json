@@ -32,7 +32,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Legend domains must cover Body and Order (103.2.b.1): OGN-153 and SFD-101 are Body, SFD-171 is Order. Five legends qualify: OGN-269 The Boss, OGS-023 Might of Demacia - Starter, SFD-205 Grand Duelist, UNL-203 Keeper of the Hammer, VEN-153 Matriarch of War.",
+      "Legend domains must cover Body and Order (103.2.b.1): OGN-153 and SFD-101 are Body, SFD-171 is Order. Six legends qualify (re-counted 2026-12-17, #1000): OGN-269 The Boss, OGS-023 Might of Demacia - Starter, RAD-155 Exemplar of Demacia, SFD-205 Grand Duelist, UNL-203 Keeper of the Hammer, VEN-153 Matriarch of War.",
       "Bodies on the board to hold the buffs. 702.3 caps it at one buff per body, so the ceiling is the number of units, never the number of buffers."
     ],
     "notable": [
