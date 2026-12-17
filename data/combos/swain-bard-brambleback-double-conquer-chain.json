@@ -33,7 +33,7 @@
   ],
   "prerequisites": {
     "easy": [
-      "Legend domains cover Fury and Mind. Measured over data/cards.json 2026-09-09, the pool prints THREE Fury/Mind legend names across six base codes: Daughter of the Void (OGN-247 / OGN-299), Mechanized Menace (SFD-181 / SFD-240), Virtuoso (UNL-181 / UNL-226).",
+      "Legend domains cover Fury and Mind. Measured over data/cards.json 2026-12-17, the pool prints FOUR Fury/Mind legend names across eight base codes: Daughter of the Void (OGN-247 / OGN-299), Mechanized Menace (SFD-181 / SFD-240), Virtuoso (UNL-181 / UNL-226), Boy Who Shattered Time (RAD-139 / RAD-168).",
       "None of the three cards is Signature (checked on the signature field in data/cards.json), and no legend in the pool carries the Swain tag or the Bard tag, so 103.3.d.2 forces no legend and all three names are open."
     ],
     "notable": [
