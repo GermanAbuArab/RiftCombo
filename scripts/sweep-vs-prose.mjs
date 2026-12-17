@@ -120,9 +120,12 @@ for (const e of db.combos) {
 
 // ---------------------------------------------------------------- the three diffs
 // Each candidate predicate reads the CARD'S OWN TEXT. The `gate` column is the reason a candidate is
-// excluded, and it is printed rather than applied: eight of the nine mass candidates are excluded by
-// the very clauses adversarial-check.mjs already names by hand in its own comments.
-const GATE = /when i attack|when i attack or defend|in combat|\[Deathknell\]|at my battlefield|to all units you control/i;
+// excluded, and it is printed rather than applied: eight of the ten mass candidates are excluded by
+// the very clauses adversarial-check.mjs already names by hand in its own comments. The ninth gate,
+// "in bases", came with `RAD-079 Avalanche` ("Deal 3 to all units in bases", named since #1006): an
+// answer there is a card cast "at a garrison standing on a battlefield you control", and a sweep of the
+// bases never reaches one.
+const GATE = /when i attack|when i attack or defend|in combat|\[Deathknell\]|at my battlefield|to all units you control|\bin bases\b/i;
 const SETS = [
   { key: "massAnswer", set: massSet, clean: false,
     pred: /(deal[^.]{0,25}\b\d+\b[^.]{0,60}|kill[^.]{0,60})\b(all|each other|every|all other)\b[^.]{0,30}\bunits?\b/i,
@@ -180,7 +183,7 @@ if (selftest) {
     ["mass set canNOT see the known miss", massSet.has("UNL-072"), false],
     ["diff RETURNS the known finding", ungated.some((r) => r.base === "UNL-072"), true],
     ["diff returns NO NOISE: exactly one ungated candidate", ungated.length, 1],
-    ["and the other 8 are excluded by a gate adversarial-check names by hand", mass.length - ungated.length, 8],
+    ["and the other 9 are excluded by a gate, 8 of them ones adversarial-check names by hand", mass.length - ungated.length, 9],
     ["gear diff returns the bounce family", genuineOnly(diff(SETS[1])).some((r) => r.base === "SFD-135"), true],
     ["protection set is CLEAN", genuineOnly(diff(SETS[2])).length, 0],
   ];
