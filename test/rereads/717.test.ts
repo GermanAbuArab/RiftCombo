@@ -23,7 +23,7 @@ describe("351 to 359: thirteen re-read, 358.3.a left open (#717)", () => {
     const tenNine = (e: Entry) => JSON.stringify(e).includes("checked on execution of the instruction, unless specified otherwise by the effect");
     // morgana quotes a non-Riot source verbatim, which keeps it and its 07-16 words on 07-16.
     expect(f2.filter((e) => e.rulesVersion === NEW).filter((e) => !tenNine(e)).map((e) => e.id)).toEqual([]);
-    expect(f2.filter((e) => e.rulesVersion === NEW).length).toBe(11);
+    expect(f2.filter((e) => e.rulesVersion === NEW).length).toBe(12);
     expect(f2.filter((e) => e.rulesVersion === OLD).map((e) => [e.id, tenNine(e)])).toEqual([["morgana-apothecary-hextech-ray-doubling-ladder", false]]);
     const blade = JSON.stringify(onNew.find((e) => e.id === "hidden-blade-tactical-retreat-linked-instruction-draw")!);
     for (const id of ["359.3.e.14.a", "359.3.e.14.b"]) {
