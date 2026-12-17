@@ -16,7 +16,7 @@
       "quantity": 1,
       "role": "payoff",
       "zone": "BOARD",
-      "note": "Order gear, E2. 'When a buffed friendly unit dies, buff another friendly unit.' Swept over the whole corpus: the only card whose trigger turns a death back into a buff."
+      "note": "Order gear, E2. 'When a buffed friendly unit dies, buff another friendly unit.' Swept over the whole corpus at the walk; re-swept 2026-12-17 (#1079) over every line of data/corpus_flat.txt naming both a death and a buff, it is one of TWO cards whose trigger turns a death back into a buff, with RAD-131 Demacian Illuminators (Order unit, E3 P1 M3, 'When one or more friendly units die, [Buff] a friendly unit.'), and the only one gated on the dying unit being buffed."
     }
   ],
   "needs": [],
