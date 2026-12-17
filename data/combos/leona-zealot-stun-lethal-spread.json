@@ -62,7 +62,7 @@
     "At step 3d of the end of turn cleanup the stuns clear (424.1.a.2); 424.1.a.1 means the same bodies can be stunned again next turn, one card each."
   ],
   "netPerIteration": "every stunned attacker at Leona's battlefield costs exactly 1 damage to kill instead of its printed Might, and deals none back - so N stun cards convert N enemy bodies into N points of your defenders' summed Might",
-  "terminatesIn": "engine only - the stun clears at cleanup 3d (424.1.a.2), 424.1.a.1 forbids re-stunning while it is on, one card is needed per body since no card in the pool stuns two enemies in one resolution, and nothing here gains a point",
+  "terminatesIn": "engine only - the stun clears at cleanup 3d (424.1.a.2), 424.1.a.1 forbids re-stunning while it is on, each body needs its own stun and a card gives one stun plus one per [Repeat] cost paid, each payable once (820.1.c.3), so the bodies stunned are bounded by the cards and Energy in hand, and nothing here gains a point (re-counted 2026-12-17, #1096: a [Repeat] does stun a second enemy from one card - this entry's own SFD-040 Thwonk! takes two different attackers, 820.2.a, UNL-134 Existential Dread is the pool's other printed [Repeat] stun, and SFD-078 Temporal Portal, UNL-216 The Academy and UNL-146 Syndra, Transcendent grant [Repeat] to a spell; until then this field said one card per body)",
   "rulesVersion": "2026-10-09",
   "walkedVersion": "2026-07-16",
   "sources": [
