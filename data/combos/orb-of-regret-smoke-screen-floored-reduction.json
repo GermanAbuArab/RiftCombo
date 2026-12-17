@@ -43,7 +43,7 @@
     "Play Orb of Regret (1 Energy) early. Its cost is an exhaust, so from your next Awakening (416.3.a) it is -1 Might every turn for free.",
     "Hold Smoke Screen. Its [Reaction] permission (813.1.c.1) lets you cast it after the opponent has finished pumping.",
     "Aim it at the body at its LARGEST: 479.4.b snapshots the reduction at the moment of application, so -4 on a 2 Might body is worth -1 forever this turn.",
-    "479.4.e.2.a applies decreases last within an evaluation, so a pump that resolves after yours does not undo it.",
+    "479.4.e.2.a applies decreases last but does not change the sum, and Smoke Screen's floor was snapshotted when it applied (479.4.b), so a [Reaction] pump that resolves after it adds in full: OGN-058 Discipline ('[Reaction] (Play any time, even before spells and abilities resolve.) Give a unit +2 :rb_might: this turn. Draw 1.'), played in response to the Might-gated kill you use the smaller number for, takes a 2 Might body Smoke Screened to 1 up to 2 + 2 - 1 = 3. A pump that resolves BEFORE Smoke Screen is measured into the snapshot instead (2 + 2 - 3 = 1), which is why step 3 aims it after their pumps.",
     "Use the smaller number for what it unlocks - a Might-gated kill, or a cheaper combat assignment under 467.2.c.4 - because neither card can kill on its own."
   ],
   "netPerIteration": "-1 Might every turn from the gear and -4 once per Smoke Screen, both floored at 1 and both aimed after the opponent has committed",
