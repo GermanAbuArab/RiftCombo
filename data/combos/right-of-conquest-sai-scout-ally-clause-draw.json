@@ -1,6 +1,6 @@
 {
   "id": "right-of-conquest-sai-scout-ally-clause-draw",
-  "name": "One of exactly four cards in the pool that name an ally, so its ceiling is 3 in a Duel and 5 in 2v2 — and Sai Scout is the cheapest second battlefield",
+  "name": "One of five cards in the pool that name an ally, so its ceiling is 3 in a Duel and 5 in 2v2 — and Sai Scout is the cheapest second battlefield",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
@@ -29,7 +29,7 @@
       "An OPEN battlefield for the Scout — 170.11.c requires BOTH conditions, unoccupied and uncontrolled, so an evacuated-but-still-controlled battlefield is not one."
     ],
     "notable": [
-      "IT IS ONE OF EXACTLY FOUR CARDS IN THE POOL THAT NAME AN ALLY, SWEPT AND NAMED: `SFD-201 Chem-Baroness` (Mind/Order), `SFD-217 Seat of Power` (Colourless battlefield), `UNL-015 Right of Conquest` (Fury) and `UNL-193 Gloomist` (Calm/Chaos). No card in the pool uses the words 'teammate' or 'partner'. So this card's text is format-sensitive by design and its ceiling moves between formats.",
+      "IT IS ONE OF FIVE CARDS IN THE POOL THAT NAME AN ALLY, SWEPT AND NAMED: `RAD-108 Bushwhack Trap` (Chaos gear, 'While you or an ally control this battlefield, that player may hide an additional card here.'), `SFD-201 Chem-Baroness` (Mind/Order), `SFD-217 Seat of Power` (Colourless battlefield), `UNL-015 Right of Conquest` (Fury) and `UNL-193 Gloomist` (Calm/Chaos); with the second printings `SFD-249` Chem-Baroness and `UNL-232` Gloomist that is seven base codes (re-counted 2026-12-17, #1095: the entry said four, before Radiance added RAD-108). No card in the pool uses the words 'teammate' or 'partner'. So this card's text is format-sensitive by design and its ceiling moves between formats.",
       "THE CEILING, PER FORMAT, WITH THE ARITHMETIC: 487.4 puts two battlefields on a Duel table, so 'draw 1, then draw 1 for each battlefield you or allies control' is 1 to 3 cards. In 2v2 (491), where teammates run independent decks (491.8) and Control is not shared (491.8.c) but the clause counts allies' battlefields anyway, the same card reads up to 5. It is the rare card that is strictly better in the format whose Victory Score is higher.",
       "THE SCOUT IS THE CHEAPEST WAY TO THE SECOND BATTLEFIELD BECAUSE IT NEEDS NO BODY AND NO COMBAT. 355.2.b: 'Some Game Effects may grant players permission to play Units to locations that are not normally Valid. Such locations become Valid for the purposes of Playing the Unit.' So the Scout is PLAYED there — 143.4's entering exhausted costs nothing, 144.2's exhaust is never paid, and 190.3.a.1 then applies Contested. With no opposing units present 323.8 stages no Combat and 344.2 opens a Showdown instead, which 348.2.a.1 makes 'a Conquer if that player has not yet scored that Battlefield this turn'.",
       "BUT 'OPEN' IS TWO CONDITIONS AND THE ENTRY WILL NOT BLUR THEM. 170.11.a: occupied means a Unit is present; 170.11.b: uncontrolled means no player controls it; 170.11.c: 'Battlefields can be \"open.\" This means they are unoccupied and uncontrolled.' A garrison walked home leaves the battlefield unoccupied immediately but uncontrolled only at the next Cleanup (323.5) — so an evacuation and a Scout are a two-step sequence, never one action.",
