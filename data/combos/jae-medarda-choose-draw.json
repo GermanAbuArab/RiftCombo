@@ -1,6 +1,6 @@
 {
   "id": "jae-medarda-choose-draw",
-  "name": "Jae Medarda turns every spell that chooses him into an extra card — 1 Energy per card, the cheapest in the pool",
+  "name": "Jae Medarda turns every spell that chooses him into an extra card — 1 Energy per card",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
