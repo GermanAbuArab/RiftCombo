@@ -23,7 +23,7 @@
       "quantity": 1,
       "role": "ready",
       "zone": "BOARD",
-      "note": "Body unit, E5 P1 M5. 'The first time I move each turn, you may ready something else that's exhausted.' The pool's only ready with no type restriction, and 144.2 makes the move that triggers it cost nothing but her own exhaust. It reaches the LEGEND: 107.4.c makes the Champion Legend a Game Object, 107.4.b keeps it out of any location but the Legend Zone sits under 107. The Board, and 415.1 readies Game Objects on the board — the Core Rules say so themselves at 355.10.a, 'Ready a legend targets a legend, because the Legend Zone is Public.'"
+      "note": "Body unit, E5 P1 M5. 'The first time I move each turn, you may ready something else that's exhausted.' One of two readies in the pool with no type restriction (the other, VEN-068 Jayce, Brilliant Inventor, is paid for by playing him or a non-token gear), and the only one whose trigger is free: 144.2 makes the move that triggers it cost nothing but her own exhaust. It reaches the LEGEND: 107.4.c makes the Champion Legend a Game Object, 107.4.b keeps it out of any location but the Legend Zone sits under 107. The Board, and 415.1 readies Game Objects on the board — the Core Rules say so themselves at 355.10.a, 'Ready a legend targets a legend, because the Legend Zone is Public.'"
     }
   ],
   "needs": [],
