@@ -23,14 +23,14 @@
       "quantity": 3,
       "role": "engine",
       "zone": "HAND",
-      "note": "Mind spell, E1, [Reaction]. 'Return a friendly unit to its owner's hand. Its owner channels 1 rune exhausted.' Playing it is hand -1 and the return is hand +1, so it is a pure units -1 with the hand untouched — the only such dial in the identity."
+      "note": "Mind spell, E1, [Reaction]. 'Return a friendly unit to its owner's hand. Its owner channels 1 rune exhausted.' Playing it is hand -1 and the return is hand +1, so it is a pure units -1 with the hand untouched — the only such dial this entry runs; VEN-052 Mesmerize's first mode duplicates it (notable[8])."
     },
     {
       "card": "SFD-087",
       "quantity": 3,
       "role": "engine",
       "zone": "HAND",
-      "note": "Mind spell, E2 P3, [Reaction]. 'Draw 3.' Hand -1 on the play and +3 on the resolution: net hand +2, units untouched. The only Reaction-speed hand INCREASE in mono-Mind."
+      "note": "Mind spell, E2 P3, [Reaction]. 'Draw 3.' Hand -1 on the play and +3 on the resolution: net hand +2, units untouched. The only Reaction-speed hand INCREASE this entry runs; OGN-083 Consult the Past, also mono-Mind, is (0,+1) (notable[8])."
     }
   ],
   "needs": [],
