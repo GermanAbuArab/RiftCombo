@@ -16,7 +16,7 @@
       "quantity": 3,
       "role": "enabler",
       "zone": "BATTLEFIELD",
-      "note": "Order unit, E4 M4, and the pool's only mono-Order card with no rules text at all. It is in uses[] because the chain needs an ATTACKER standing there when the last defender dies — 468.3.a asks who has units remaining, and a spell cannot answer that on its own."
+      "note": "Order unit, E4 M4, and the pool's only mono-Order non-rune card with no rules text at all (jq on data/cards.json, domains exactly order and text null: OGN-219 plus the Order Rune printings OGN-214, OGN-214a, RAD-R06, VEN-R06, 2026-12-17). It is in uses[] because the chain needs an ATTACKER standing there when the last defender dies — 468.3.a asks who has units remaining, and a spell cannot answer that on its own."
     }
   ],
   "needs": [],
@@ -35,7 +35,7 @@
       "THE ATTACKER HAS TO SURVIVE TO THE STEP, WHICH IS WHY A BODY IS IN uses[] AND NOT IN A NOTABLE. 468.3.a asks who 'has units remaining'; if the defender's removal answers yours first there is no winner and 468.3.d is No Result. Vanguard Sergeant is chosen for being the cheapest mono-Order body with no text to lose — the line wants a garrison, not a payoff.",
       "TWO NAMED MEMBERS OF THE SAME FAMILY ARE BANNED IN BOTH FORMATS (`OGN-168 Fight or Flight` and `SFD-122 Called Shot`, both marked `[BANNED constructed:banned, 2v2:banned]` in `data/corpus_flat.txt`), which is worth knowing before a list is built on the shape.",
       "AND THE LADDER'S OTHER RUNGS ARE PRICED THE SAME WAY: `SFD-158 Sandshifter` is a body and gated at Might 3; `VEN-131 Decree of Unity` is E2 + 1 Power and gated on an enemy Chaos unit or gear; `OGN-225 Solari Chief` kills at any Might but needs the target already stunned, and 424.1.a.2 clears a stun at cleanup step 3d so both halves must be cast the same turn. Blast of Power is the only rung that is both ungated and playable in a Showdown.",
-      "SCOPED AGAINST ITS TWIN: `blast-of-power-bloodless-conquer` is the one-card version of this argument and merged seven minutes earlier; it carries the full 468.5 / 468.5.e chain, the zero-excess-damage consequence and the 472 + 487.4 ceiling. What THIS entry adds is a job for OGN-219 Vanguard Sergeant, the pool’s only mono-Order card with no rules text - a refusal of him as “a body that reads no other card” was correctly re-scoped here, because a bloodless conquer reads no text at all."
+      "SCOPED AGAINST ITS TWIN: `blast-of-power-bloodless-conquer` is the one-card version of this argument and merged seven minutes earlier; it carries the full 468.5 / 468.5.e chain, the zero-excess-damage consequence and the 472 + 487.4 ceiling. What THIS entry adds is a job for OGN-219 Vanguard Sergeant, the pool’s only mono-Order non-rune card with no rules text - a refusal of him as “a body that reads no other card” was correctly re-scoped here, because a bloodless conquer reads no text at all."
     ]
   },
   "steps": [

@@ -1,6 +1,6 @@
 {
   "id": "azir-sovereign-token-gather",
-  "name": "Azir, Sovereign — the only card that empties your base onto a battlefield",
+  "name": "Azir, Sovereign — the only card that empties your base onto a battlefield on every attack",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
@@ -9,7 +9,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BATTLEFIELD",
-      "note": "Order unit, E4 M4, [Accelerate] 1 Energy + 1 Order Power. 'When I attack, you may move any number of your token units to this battlefield.' Issue #48 measured the whole pool: this is the only card that relocates tokens in bulk."
+      "note": "Order unit, E4 M4, [Accelerate] 1 Energy + 1 Order Power. 'When I attack, you may move any number of your token units to this battlefield.' Issue #48 found no other bulk token mover; the pool now has two that move any number of your units onto a battlefield (jq on data/cards.json, text matching 'move any number of (your )?(token )?units', 2026-12-17): this one (SFD-177/SFD-177a) and SFD-079 Bard, Mercurial (also SFD-228), 'When you play me, if you paid the additional cost, move any number of your units to an open battlefield' - tokens included, once, on play, for exhausting your legend. Azir is the only one that repeats the move, on every attack. (Flash and Emperor's Divide move friendly units to base, not onto a battlefield.)"
     }
   ],
   "needs": [
