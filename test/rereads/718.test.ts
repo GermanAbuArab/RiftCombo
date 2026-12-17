@@ -43,8 +43,10 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     // 07-16 811.1.d.3 is 10-09 811.1.d.5, and 811.1.d.1 puts a hidden permanent where it was hidden in both.
     expect(n.get("811.1.d.5")).toBe(core(OLD).get("811.1.d.3"));
     expect(n.get("811.1.d.1")).toBe(core(OLD).get("811.1.d.1"));
-    // The one exception to 811.1.d.1, a card that plays a unit "even from face down" to any battlefield, is in no entry.
-    expect(combos.combos.filter((e) => /RAD-154|Last Caress/.test(JSON.stringify(e))).map((e) => e.id)).toEqual([]);
+    // The one exception to 811.1.d.1, a card that plays a unit "even from face down" to any battlefield, is in one entry:
+    // the Warden's, whose base-only lock forbids any battlefield as well (#1003).
+    expect(combos.combos.filter((e) => /RAD-154|Last Caress/.test(JSON.stringify(e))).map((e) => e.id)).toEqual(["warden-tianna-base-lock"]);
+    expect(JSON.stringify(byId("warden-tianna-base-lock"))).toContain("RAD-154 Last Caress is the one card that lets a face-down unit go elsewhere");
 
     const cards = (JSON.parse(read("data/cards.json")) as { cards: { base: string; type: string[]; text?: string }[] }).cards;
     const hidden = new Map(cards.filter((c) => /^\[?Hidden\]? \(Hide now/.test(c.text ?? "")).map((c) => [c.base, c.type]));
