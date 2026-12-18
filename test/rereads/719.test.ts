@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error plain .mjs shared with scripts/remap-rules.mjs, which cannot import TypeScript.
 import { hash } from "../../scripts/rules-editions.mjs";
-import { NEW, OLD, REREADS, type Entry, type Row, byId, citersOn07, core, ledger, onNew, pinsOf } from "./shared.js";
+import { NEW, OLD, REREADS, type Entry, type Row, byId, citersOn07, core, ledger, onNew } from "./shared.js";
 
 // The ten paragraphs of #719, each at its 10-09 number: 441.1.c.1 goes to 442.1.c.1, not to the
 // diff's nearest match 427.1.b.2, which is Buff's sentence.
@@ -63,7 +63,7 @@ describe("Ten reworded Core paragraphs, 411.1 to 444.2, re-read (#719)", () => {
       expect(moved.some((s) => s.includes(now)), now).toBe(true);
   });
 
-  it("keeps on 07-16 the 2 citers that other paragraphs or their own 07-16 words still pin, none by the ten (#719; #1157 re-walked rell-magnetic-recurve-bow-per-attack)", () => {
+  it("keeps none of the ten's citers on 07-16 (#719; #1157 re-walked rell-magnetic-recurve-bow-per-attack, #1159 the last two)", () => {
     // 21 at #719; #718 moved eight of them, whose last pins were its own paragraphs (811.x, 805.2.b, 817.1.b),
     // and #845 one more, katarina-lotus-trap-sudden-storm-board-cap, re-cited to 811.1.d.2's spell half.
     // #859 moved two more, crumbling-sands-decree-of-focus-conditional-reactions and swain-svellsongur-conquer-burst,
@@ -74,12 +74,7 @@ describe("Ten reworded Core paragraphs, 411.1 to 444.2, re-read (#719)", () => {
     // minah-ride-the-wind-mutual-discard and undercover-agent-karthus-empty-hand-draw (422.4).
     // #818 re-walked here-to-help-warden-fizzle-still-played by hand at 10-09 under R38 = A (#815).
     const left = [...new Set(Object.keys(TO).flatMap((id) => citersOn07(`core ${id}`)))].sort();
-    expect(left).toEqual(["ava-achiever-temporal-breach-trove-golem", "gemcraft-seer-nocturne-vision-replacement-deploy"]);
-    for (const id of left) {
-      const e: Entry = byId(id);
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-      expect(pinsOf(id)!.filter((p) => Object.keys(TO).some((n) => p === `core ${n} reworded in ${NEW}`)), id).toEqual([]);
-    }
+    expect(left).toEqual([]); // #1159 re-walked ava-achiever-temporal-breach-trove-golem and gemcraft-seer-nocturne-vision-replacement-deploy by hand at 10-09.
     // A paraphrase that calls the instruction ignored next to the number is the rows' `was`: on 10-09 it is Negated,
     // the word #861 gave the four that said it.
     for (const [id, path, to] of [

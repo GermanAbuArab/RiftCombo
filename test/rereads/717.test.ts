@@ -21,10 +21,10 @@ describe("351 to 359: thirteen re-read, 358.3.a left open (#717)", () => {
   it("puts the moved quotes of 359.3.f.2 and 359.3.e.14 in their 10-09 words (#717)", () => {
     const f2 = combos.combos.filter((e) => JSON.stringify(e).includes("will be checked on execution of the instruction"));
     const tenNine = (e: Entry) => JSON.stringify(e).includes("checked on execution of the instruction, unless specified otherwise by the effect");
-    // morgana quotes a non-Riot source verbatim, which keeps it and its 07-16 words on 07-16.
+    // #1160 re-walked morgana on 10-09 by hand, so no quoter of the paragraph is left on 07-16.
     expect(f2.filter((e) => e.rulesVersion === NEW).filter((e) => !tenNine(e)).map((e) => e.id)).toEqual([]);
-    expect(f2.filter((e) => e.rulesVersion === NEW).length).toBe(12);
-    expect(f2.filter((e) => e.rulesVersion === OLD).map((e) => [e.id, tenNine(e)])).toEqual([["morgana-apothecary-hextech-ray-doubling-ladder", false]]);
+    expect(f2.filter((e) => e.rulesVersion === NEW).length).toBe(13);
+    expect(f2.filter((e) => e.rulesVersion === OLD).map((e) => [e.id, tenNine(e)])).toEqual([]);
     const blade = JSON.stringify(onNew.find((e) => e.id === "hidden-blade-tactical-retreat-linked-instruction-draw")!);
     for (const id of ["359.3.e.14.a", "359.3.e.14.b"]) {
       for (const [was, now] of Object.entries((REREADS.core![id]! as Row & { part: Record<string, string> }).part)) expect([blade.includes(was), blade.includes(now)], id).toEqual([false, true]);
