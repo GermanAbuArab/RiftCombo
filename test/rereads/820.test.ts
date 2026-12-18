@@ -5,16 +5,11 @@ import { NEW, OLD, REREADS, type Entry, type Row, byId, citersOn07, ledger, pins
 
 const row = REREADS.tournament!["505.2"]! as Row & { ids: string[] };
 const WALKS = ["recycle-draw", "new-token", "fixed-cards"].map((w) => `docs/phase0/walks/2026-12-02-505-2-${w}.md`);
-// The six the row moves, and the seven it lists that other pins keep on 07-16, each with the pin that does.
+// The six the row moves, the six #1156 moved once their text pins were cleared, and the one it lists that another pin keeps on 07-16, with the pin that does.
 const MOVED = ["garen-fiora-malzahar-facebreaker-recruits", "jayce-mesmerize-renata", "lux-infinite-energy", "pursuer-herald-recruits", "renata-bubble-bot-ready", "reveler-svellsongur-jhin-infinite-power"];
+const LATER = ["gemdragon-henge-vi-blind-fury", "jhin-virtuoso-ekko-malzahar-vi", "lady-luminosity-loop-comet", "renata-mastermind-points", "threshold-reveler-infinite-energy", "twilight-reveler-eye-facebreaker-recruits"];
 const HELD: Record<string, string> = {
-  "gemdragon-henge-vi-blind-fury": "416.5 is in both books, its sentence names neither, and the two readings move differently",
   "jhin-fiora-facebreaker-recall": "423.1 is in both books, its sentence names neither, and the two readings move differently",
-  "jhin-virtuoso-ekko-malzahar-vi": "416.5 is in both books, its sentence names neither, and the two readings move differently",
-  "lady-luminosity-loop-comet": "416.5 is in both books, its sentence names neither, and the two readings move differently",
-  "renata-mastermind-points": "416.1 is in both books, its sentence names neither, and the two readings move differently",
-  "threshold-reveler-infinite-energy": ".uses[0].note prints core 464.2.b in its 2026-07-16 form",
-  "twilight-reveler-eye-facebreaker-recruits": "423 is in both books, its sentence names neither, and the two readings move differently",
 };
 
 describe("Tournament 505.2 re-read for the 13 INFINITEs the #810-#812 walks found to hold (#820)", () => {
@@ -27,7 +22,7 @@ describe("Tournament 505.2 re-read for the 13 INFINITEs the #810-#812 walks foun
     expect(verdicts.size).toBe(14);
     expect([...verdicts].filter(([, v]) => v !== "holds")).toEqual([["lux-infinite-power", "candidate"]]);
     expect([...row.ids].sort()).toEqual([...verdicts.keys()].filter((id) => id !== "lux-infinite-power").sort());
-    expect([...MOVED, ...Object.keys(HELD)].sort()).toEqual([...row.ids].sort());
+    expect([...MOVED, ...LATER, ...Object.keys(HELD)].sort()).toEqual([...row.ids].sort());
     expect([row.to, row.from, row.as]).toEqual(["505.2", hash(tr(OLD).get("505.2")!), hash(tr(NEW).get("505.2")!)]);
   });
 
@@ -43,7 +38,7 @@ describe("Tournament 505.2 re-read for the 13 INFINITEs the #810-#812 walks foun
     }
   });
 
-  it("keeps on 07-16 the seven another pin holds, and lux-infinite-power by this row alone", () => {
+  it("keeps on 07-16 the one another pin holds, and lux-infinite-power by this row alone; #1156 moved the other six", () => {
     const named = (id: string) => (pinsOf(id) ?? []).filter((p) => /\b505\.2\b/.test(p));
     for (const [id, pin] of Object.entries(HELD)) {
       expect([byId(id).rulesVersion, id in ledger.entries, named(id)], id).toEqual([OLD, false, []]);
@@ -52,5 +47,6 @@ describe("Tournament 505.2 re-read for the 13 INFINITEs the #810-#812 walks foun
     const lux = byId("lux-infinite-power") as Entry & { status: string };
     expect([lux.rulesVersion, lux.status, pinsOf(lux.id)]).toEqual([OLD, "candidate", ["tournament 505.2 re-read for the entries its row lists, and it does not list lux-infinite-power"]]);
     expect(citersOn07("tournament 505.2").sort()).toEqual(["lux-infinite-power", ...Object.keys(HELD)].sort());
+    for (const id of LATER) expect([byId(id).rulesVersion, id in ledger.entries, pinsOf(id)], id).toEqual([NEW, true, undefined]);
   });
 });
