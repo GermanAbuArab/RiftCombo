@@ -55,7 +55,7 @@
     "Spirit Wheel: pay 1 Energy and exhaust it, draw 1. Three copies are three draws off this one choose.",
     "Blade Dancer: exhaust her and pay one rainbow Power, ready the chosen unit. In your Main Phase that is a second Standard Move for it.",
     "At end of turn Sanction disempowers the body, which is what makes the same target legal again next turn (442.1.b would otherwise refuse it forever).",
-    "Do NOT expect any of this from a card paying its own [Empower]. 827.1.b.1 makes the source not a target, so all 45 self-empowering base codes in the pool fire neither payoff and pay no [Deflect].",
+    "Do NOT expect any of this from a card paying its own [Empower]. 827.1.b.1 makes the source not a target, so all 47 self-empowering base codes in the pool fire neither payoff and pay no [Deflect].",
     "Three Sanction and three Spirit Wheel (103.3.b); one legend. Each payoff costs its own exhaust, so each pays once per turn (416.3.a). Nothing here loops and nothing here scores."
   ],
   "netPerIteration": "one card drawn, one friendly unit readied, and one [Empowered][>] ability switched on for the turn, for 3 Energy + 1 Calm Power + 1 Energy + 1 rainbow Power - none of which a self-paid [Empower] would have produced",
