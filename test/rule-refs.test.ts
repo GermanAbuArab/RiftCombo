@@ -164,12 +164,14 @@ describe("every rule paragraph the catalogue cites exists in a rules document we
 
   it("resolves a 10-09-only number in an entry on 07-16 only where CITE_NEW names that entry (#816)", () => {
     const ahead = hits.filter((h) => !resolves(h.ref, h.edition) && citedAhead(h)).map((h) => `${h.ref} ${h.id}`);
-    expect([...new Set(ahead)].sort()).toEqual(["355.17.a karthus-glasc-mixologist-double-reanimate", "355.17.a rell-magnetic-recurve-bow-per-attack"]);
-    // The same number in a 07-16 entry the row does not name, and an undeclared one in an entry it names.
-    const other = combos.combos.find((e) => e.rulesVersion === OLD && !CITES_NEW.core!["355.17.a"]!.ids.includes(e.id))!;
+    // Its two citers, rell-magnetic-recurve-bow-per-attack and karthus-glasc-mixologist-double-reanimate, were
+    // walked again by hand on 10-09 (#1157), so no 07-16 entry cites ahead now and 355.17.a has no declaration.
+    expect([...new Set(ahead)].sort()).toEqual([]);
+    // A 10-09-only number in a 07-16 entry no row names, and an undeclared one in an entry on 07-16.
+    const other = combos.combos.find((e) => e.rulesVersion === OLD)!;
     const red = collect("combos", [{ id: other.id, rulesVersion: OLD, notes: "See 10-09 Core 355.17.a." } as Entry]);
     expect(red.filter((h) => !resolves(h.ref, h.edition) && !citedAhead(h)).map((h) => `${h.ref} in ${h.id}`)).toEqual([`355.17.a in ${other.id}`]);
-    expect(citedAhead({ ref: "358.3.b", id: "rell-magnetic-recurve-bow-per-attack", edition: OLD })).toBe(false);
+    expect(citedAhead({ ref: "355.17.a", id: "rell-magnetic-recurve-bow-per-attack", edition: OLD })).toBe(false);
   });
 
   it("names a shipped edition on every entry", () => {
@@ -315,15 +317,16 @@ describe("a moved entry cites a paragraph new in 2026-10-09 only where it is dec
   });
 });
 
-describe("an entry still on 2026-07-16 cites a declared paragraph new in 2026-10-09 ahead of its move (CITE_NEW, #816)", () => {
+describe("a paragraph new in 2026-10-09 that an entry on 2026-07-16 cites ahead of its move (CITE_NEW, #816)", () => {
   const byId = new Map(combos.combos.map((e) => [e.id, e]));
   const cites = (e: Entry, n: string) => (citations(e) as { tok: string }[]).some((c) => c.tok === n);
-  const decl = CITES_NEW.core!["355.17.a"]!;
+  const WALKED = ["rell-magnetic-recurve-bow-per-attack", "karthus-glasc-mixologist-double-reanimate"];
 
-  it("names only 07-16 entries outside the ledger, each citing it: 355.17.a in the two whose 358.3.a Here to Help example it replaces", () => {
+  it("names no entry outside the ledger now: the two 355.17.a cited ahead were walked again by hand on 10-09 (#1157)", () => {
     const held = BOOKS.flatMap((b: string) => Object.entries(CITES_NEW[b] ?? {}).flatMap(([n, d]) => d.ids.filter((who) => !(who in ledger.entries)).map((who) => `${b} ${n} ${who}`)));
-    expect(held).toEqual(["core 355.17.a rell-magnetic-recurve-bow-per-attack", "core 355.17.a karthus-glasc-mixologist-double-reanimate"]);
-    for (const who of decl.ids) expect([byId.get(who)!.rulesVersion, cites(byId.get(who)!, "355.17.a")], who).toEqual([OLD, true]);
+    expect(held).toEqual([]);
+    expect("355.17.a" in CITES_NEW.core!).toBe(false);
+    for (const who of WALKED) expect([byId.get(who)!.rulesVersion, byId.get(who)!.walkedVersion, who in ledger.entries, cites(byId.get(who)!, "355.17.a")], who).toEqual([NEW, NEW, false, true]);
   });
 
   it("holds every declaration to the 10-09 text it was read on, at a number 07-16 does not have", () => {
@@ -332,11 +335,7 @@ describe("an entry still on 2026-07-16 cites a declared paragraph new in 2026-10
         expect([(paragraphs(OLD, b) as Map<string, string>).has(n), hash((paragraphs(NEW, b) as Map<string, string>).get(n) ?? "")], `${b} ${n}`).toEqual([false, d.as]);
   });
 
-  it("is no 07-16 citation to the remap: no pin and no ledger number, where an entry it does not name is pinned on it", () => {
-    for (const who of decl.ids) {
-      const p = plan(byId.get(who)!) as { pins: string[]; ledger: Map<string, unknown> };
-      expect([p.pins.filter((x) => x.includes("355.17")), p.ledger.has("355.17.a")], who).toEqual([[], false]);
-    }
+  it("pins an undeclared 10-09-only number in a 07-16 entry", () => {
     expect(plan({ id: "x", rulesVersion: OLD, notes: "See 10-09 Core 355.17.a." }).pins).toEqual([`355.17.a resolves in neither ${OLD} book`]);
   });
 
@@ -482,14 +481,16 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     }
   });
 
-  it("keeps on 07-16 an entry that quotes an issue's 07-16 number, which the move would renumber (#658)", () => {
+  it("left the remap an entry that quotes an issue's 07-16 number, which the move would renumber: hand re-walked on 10-09 with the quote kept (#658, #1157)", () => {
     // Issue #89 wrote 415.3.a; 10-09 prints that text as 416.3.a and gives 415.3.a to other words, so a
     // move would put 416.3.a in the issue's mouth.
     const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
     expect(core(NEW).get("416.3.a")).toBe(core(OLD).get("415.3.a"));
     expect(core(NEW).get("415.3.a")).not.toBe(core(OLD).get("415.3.a"));
+    // #1157 walked it again on 10-09 by hand: its own words cite Core 416.3.a, the issue's keep 415.3.a.
     const e = combos.combos.find((x) => x.id === "blade-dancer-irelia-defiant-dance")!;
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
+    expect([e.rulesVersion, e.walkedVersion, e.id in ledger.entries]).toEqual([NEW, NEW, false]);
+    expect(JSON.stringify(e)).toContain("the Awakening Phase rule (Core 416.3.a in the 2026-10-09 rules)");
     expect(JSON.stringify(e)).toContain("it says '415.3.a gives Blade Dancer one free readying per turn'");
   });
 
@@ -528,9 +529,10 @@ describe("reworded paragraphs re-read and held let their citations move (REREAD)
     const core = (v: string) => paragraphs(v, "core") as Map<string, string>;
     expect(core(OLD).get("465.2.c.5")!.replace("this way, replacement effects", "this way, passive abilities and replacement effects")).toBe(core(NEW).get("467.2.c.5"));
     expect([core(OLD).get("368.1"), core(NEW).get("368.1")]).toEqual(["Passive Abilities can be Replacement Effects.", "Passive Abilities can be Replacement Effects."]);
-    // Its one citer stays on 07-16, pinned by 811.1.d.2 and a non-Riot quote, not by 465.2.c.5.
+    // Its one citer was pinned by 811.1.d.2 and a walk quote, not by 465.2.c.5; #1157 walked it again on 10-09 by hand.
     const e = combos.combos.find((x) => x.id === "lotus-trap-morgana-excess-damage")!;
-    expect([e.rulesVersion, e.id in ledger.entries]).toEqual([OLD, false]);
+    expect([e.rulesVersion, e.walkedVersion, e.id in ledger.entries]).toEqual([NEW, NEW, false]);
+    expect(JSON.stringify(e)).toContain(core(NEW).get("467.2.c.3"));
   });
 
   it("moves 347.1.b and 347.2.b citations, whose 'Focus passes to the next Player' is 346's 'the next Player gains' (#659)", () => {

@@ -138,14 +138,6 @@ export const CITE_NEW = {
       by: "#804",
       ids: ["gutter-palace-reaction-dials", "jinx-rebel-unlicensed-armory-repeatable-shield", "vex-mocking-blast-cone-drag-and-tank", "master-yi-unstoppable-gardens-level-ladder", "udyr-wildman-pit-rookie-modes", "void-drone-sarcophagus-zone-discount", "flash-gem-jammer-move-both-ways"],
     },
-    // 355.17.a's two examples finalize a Dune Drake, a unit with no [Reaction], as Here to Help
-    // resolves, which carries the point 07-16 358.3.a's deleted Here to Help example made for these
-    // two. Both are still on 07-16 (358.3.a), so they cite it ahead of their move (#816).
-    "355.17.a": {
-      as: "0615f688c46b6d88",
-      by: "#816",
-      ids: ["rell-magnetic-recurve-bow-per-attack", "karthus-glasc-mixologist-double-reanimate"],
-    },
     // 355.17.b makes a play restriction binding at Finalization and takes Perched Grimwyrm as its own
     // example; 07-16 has no such paragraph. The Grimwyrm entry plays it only to a battlefield conquered
     // this turn by it (#809). The Warden-Saboteur entry's Warden half stands on it through R40 (#868):
