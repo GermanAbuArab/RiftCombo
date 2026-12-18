@@ -169,14 +169,6 @@ export const CITE_NEW = {
       by: "#1002",
       ids: ["danger-zone-dangerous-duo-mech-reaction-pump"],
     },
-    // 103.3.d.2 requires every Signature card to carry the Champion tag of the deck's Champion Legend;
-    // 07-16 has no such paragraph. The Tryndamere entry stands on it for UNL-188 Hextech Gauntlets, a
-    // Vi Signature card, under the Vi legend UNL-187 Piltover Enforcer (#1172).
-    "103.3.d.2": {
-      as: "c347bceabf75d17b",
-      by: "#1172",
-      ids: ["tryndamere-hextech-gauntlets-enforcer"],
-    },
   },
   tournament: {},
 };
