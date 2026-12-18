@@ -36,17 +36,18 @@ const MOVED = [
   "vanguard-captain-manufactor-plaza",
   "zed-clone-eye-recruits",
 ];
-// Still held by a pin this issue does not touch, which the walk names.
-const HELD: Record<string, string[]> = {
-  "spiderling-swarm-grand-plaza": [".sources[2].quote quotes a non-Riot source verbatim and carries a number that would change"],
-};
+// Still held by a pin the walk names: none since #1158 moved the last three.
+const HELD: Record<string, string[]> = {};
+// Held by ".sources[2].quote quotes a non-Riot source verbatim and carries a number that would change"
+// until #1161 re-walked it by hand on 10-09; the remap does not read a re-walked entry.
+const REWALKED = ["spiderling-swarm-grand-plaza"];
 const WALK = "docs/phase0/walks/2026-12-03-both-books-label.md";
 const BOTH = /is in both books, its sentence names neither|names a block in both books/;
 
 describe("Name the book next to a number both 07-16 books print: 28 entries (#858)", () => {
-  it("pins none of the 28 on a number in both books, moves 27, and holds 1 only by the pin the walk names", () => {
+  it("pins none of the 28 on a number in both books, moves 27, holds none, and 1 is re-walked (#1161)", () => {
     const pinned = new Map((pinnedEntries() as { id: string; pins: string[] }[]).map((r) => [r.id, r.pins]));
-    const ids = [...MOVED, ...Object.keys(HELD)];
+    const ids = [...MOVED, ...Object.keys(HELD), ...REWALKED];
     expect(new Set(ids).size).toBe(28);
     for (const id of ids) expect((pinned.get(id) ?? []).filter((p) => BOTH.test(p)), id).toEqual([]);
     for (const id of MOVED) expect(pinned.has(id), id).toBe(false);
@@ -56,6 +57,7 @@ describe("Name the book next to a number both 07-16 books print: 28 entries (#85
       expect([[...pinned.get(id)!].sort(), byId(id).rulesVersion], id).toEqual([[...pins].sort(), OLD]);
       for (const p of pins) expect(walk, id).toContain(p);
     }
+    for (const id of REWALKED) expect([pinned.has(id), byId(id).rulesVersion, byId(id).walkedVersion], id).toEqual([false, NEW, NEW]);
   }, BUDGET_MS); // pinnedEntries runs the whole remap plan (~2.4 s CPU, #719)
 
   it("moves 27 to 10-09 by the remap, their walk still 07-16, each with a clean ledger row in its own file", () => {
@@ -72,8 +74,8 @@ describe("Name the book next to a number both 07-16 books print: 28 entries (#85
     const tryn = strings(byId("tryndamere-call-to-glory-trapping-grounds")).join("\n");
     expect(tryn).toContain("rather than the Core 702 usually cited");
     expect(tryn).not.toMatch(/\b702\.x\b/);
-    // The labels ride the remap: #714's row takes atlas-sentinel-gold's 07-16 Core 204.3.a to 10-09 Core 204.1.c (#1158), and the held one keeps its 07-16 number.
+    // The labels ride the remap: #714's row takes atlas-sentinel-gold's 07-16 Core 204.3.a to 10-09 Core 204.1.c (#1158); the re-walked one keeps its label on its 10-09 number (#1161).
     expect(strings(byId("power-nexus-atlas-sentinel-gold")).join("\n")).toContain("Core 204.1.c IS THE FIRST AND CLEANER SOURCE");
-    expect(strings(byId("spiderling-swarm-grand-plaza")).join("\n")).toContain("Main Deck of at least 40 cards (Core 103.2)");
+    expect(strings(byId("spiderling-swarm-grand-plaza")).join("\n")).toContain("Main Deck of at least 40 cards (Core 103.3)");
   });
 });
