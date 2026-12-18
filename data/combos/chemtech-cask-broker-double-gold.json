@@ -9,7 +9,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BOARD",
-      "note": "Mind gear, E1. 'When you play a spell on an opponent's turn, you may exhaust me to play a Gold gear token exhausted.' The only card in the pool that charges for a spell on the opponent's turn, and the only Power source whose installation cost never touches Power."
+      "note": "Mind gear, E1. 'When you play a spell on an opponent's turn, you may exhaust me to play a Gold gear token exhausted.' The only card in the pool whose trigger names a spell you play on the opponent's turn and pays a resource for it (OGN-117/VEN-176 Viktor, Innovator names a card played on that turn but pays a 1 :rb_might: Recruit unit token). Installing it never touches Power, but that is not rare: RAD-052 Resource Extractor is another E1 Mind gear that plays a Gold gear token."
     },
     {
       "card": "SFD-121",
