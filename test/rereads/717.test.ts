@@ -31,16 +31,17 @@ describe("351 to 359: thirteen re-read, 358.3.a left open (#717)", () => {
     }
   });
 
-  it("leaves 358.3.a with no row, and the two citers #818 did not re-walk on 07-16 (#717, #815, #818)", () => {
+  it("leaves 358.3.a with no row; #818 and #1157 re-walked its three citers by hand at 10-09 (#717, #815, #818, #1157)", () => {
     expect("358.3.a" in REREADS.core!).toBe(false);
     // 10-09 drops the skipped-as-impossible sentence and the Here to Help example, and new 355.17 reads such a play anew.
     expect(core(OLD).get("358.3.a")).toContain("On resolution, that game action will be skipped as it is an impossible instruction.");
     expect(core(NEW).get("358.3.a")).not.toContain("impossible instruction");
     expect(core(NEW).get("358.3.a")).toContain("the move instruction will be negated");
-    // R38 = A (#815): 355.17 sends the unit to base, so no row; #818 re-walked here-to-help-warden-fizzle-still-played by hand at 10-09.
+    // R38 = A (#815): 355.17 sends the unit to base, so no row; #818 re-walked here-to-help-warden-fizzle-still-played by hand at 10-09,
+    // and #1157 the other two, which now say 10-09 358.3.a no longer carries the Here to Help example.
     for (const id of ["rell-magnetic-recurve-bow-per-attack", "karthus-glasc-mixologist-double-reanimate"]) {
       const e = byId(id);
-      expect([e.rulesVersion, e.id in ledger.entries, JSON.stringify(e).includes("358.3.a")], id).toEqual([OLD, false, true]);
+      expect([e.rulesVersion, e.walkedVersion, e.id in ledger.entries, JSON.stringify(e).includes("358.3.a")], id).toEqual([NEW, NEW, false, true]);
     }
   });
 
