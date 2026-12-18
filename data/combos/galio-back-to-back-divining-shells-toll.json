@@ -16,7 +16,7 @@
       "quantity": 3,
       "role": "enabler",
       "zone": "HAND",
-      "note": "Order spell, E3, [Reaction]. 'Give two friendly units each +2 :rb_might: this turn.' The cheapest +4 summed Might in Order, and one of two that put it on exactly two bodies: SFD-151 Bonds of Strength ('Give two friendly units each +1 :rb_might: this turn') reaches +4 only with its [Repeat] :rb_energy_2: paid, 4 Energy in all. RAD-152 Encore (Mind/Order) gives 'up to two units each +1 :rb_might: this turn', +2 at most, and OGS-024 Decisive Strike and OGN-233 Grand Strategem pump every friendly unit, not two."
+      "note": "Order spell, E3, [Reaction]. 'Give two friendly units each +2 :rb_might: this turn.' The cheapest +4 summed Might in Order, and one of two that put it on exactly two bodies: SFD-151 Bonds of Strength ('Give two friendly units each +1 :rb_might: this turn') reaches +4 only with its [Repeat] :rb_energy_2: paid, 4 Energy in all. OGS-024 Decisive Strike and OGN-233 Grand Strategem pump every friendly unit, not two. One reading is open: RAD-152 Encore (Mind/Order, E3) has 'Give up to two units each +1 :rb_might: this turn.' among its 'Choose two' modes, which is +2 if the two choices must be different modes. The 10-09 Core Rules do not say whether 'Choose two' may take the same mode twice; if it may, Encore also reaches +4 on two bodies at E3 and ties Back to Back."
     },
     {
       "card": "UNL-161",
