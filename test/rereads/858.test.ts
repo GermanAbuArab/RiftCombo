@@ -6,6 +6,7 @@ import { pinnedEntries } from "../../scripts/lib/remap.mjs";
 import { NEW, OLD, type Entry, byId, ledger, ledgerFaults, read, root, strings } from "./shared.js";
 
 // 28 entries held on 07-16 because a number both books print stood in a sentence that named neither (#858).
+// Moved by the remap: 24 by #858, and heimerdinger-ultrasoft-poro-plaza and the two power-nexus gold and rune entries by #1158 once their text pins were fixed.
 const MOVED = [
   "altar-unity-industrialist-recruit-faucet",
   "awaken-ready-body-triple-trigger",
@@ -17,11 +18,14 @@ const MOVED = [
   "gardens-becoming-wuju-xp-faucet",
   "hall-of-legends-bloodharbor-double-ripper",
   "heimerdinger-herald-legend-recruits",
+  "heimerdinger-ultrasoft-poro-plaza",
   "herald-heimerdinger-armory-plaza",
   "kayn-back-alley-bar-double-move",
   "last-rites-stack-arena-reanimator",
   "plaza-armory-miss-fortune",
+  "power-nexus-atlas-sentinel-gold",
   "power-nexus-atlas-sentinel-time-warp",
+  "power-nexus-rune-recycle-any-identity",
   "power-nexus-sentinel",
   "power-nexus-sentinel-renata-mastermind",
   "ready-recruits-grand-plaza",
@@ -36,18 +40,16 @@ const MOVED = [
 const HELD: Record<string, string[]> = {
   "spiderling-swarm-grand-plaza": [".sources[2].quote quotes a non-Riot source verbatim and carries a number that would change"],
 };
-// Held by the text pins the walk names until #1158 fixed the text, and then moved by the remap.
-const LATER = ["heimerdinger-ultrasoft-poro-plaza", "power-nexus-atlas-sentinel-gold", "power-nexus-rune-recycle-any-identity"];
 const WALK = "docs/phase0/walks/2026-12-03-both-books-label.md";
 const BOTH = /is in both books, its sentence names neither|names a block in both books/;
 
 describe("Name the book next to a number both 07-16 books print: 28 entries (#858)", () => {
-  it("pins none of the 28 on a number in both books, moves 24 and #1158 three more, and holds 1 only by the pin the walk names", () => {
+  it("pins none of the 28 on a number in both books, moves 27, and holds 1 only by the pin the walk names", () => {
     const pinned = new Map((pinnedEntries() as { id: string; pins: string[] }[]).map((r) => [r.id, r.pins]));
-    const ids = [...MOVED, ...LATER, ...Object.keys(HELD)];
+    const ids = [...MOVED, ...Object.keys(HELD)];
     expect(new Set(ids).size).toBe(28);
     for (const id of ids) expect((pinned.get(id) ?? []).filter((p) => BOTH.test(p)), id).toEqual([]);
-    for (const id of [...MOVED, ...LATER]) expect(pinned.has(id), id).toBe(false);
+    for (const id of MOVED) expect(pinned.has(id), id).toBe(false);
     const walk = read(WALK);
     for (const id of ids) expect(walk, id).toContain(`\`${id}\``);
     for (const [id, pins] of Object.entries(HELD)) {
@@ -56,8 +58,8 @@ describe("Name the book next to a number both 07-16 books print: 28 entries (#85
     }
   }, BUDGET_MS); // pinnedEntries runs the whole remap plan (~2.4 s CPU, #719)
 
-  it("moves 24 to 10-09 by the remap, and #1158 three more, their walk still 07-16, each with a clean ledger row in its own file", () => {
-    for (const id of [...MOVED, ...LATER]) {
+  it("moves 27 to 10-09 by the remap, their walk still 07-16, each with a clean ledger row in its own file", () => {
+    for (const id of MOVED) {
       const e: Entry = byId(id);
       expect([e.rulesVersion, e.walkedVersion], id).toEqual([NEW, OLD]);
       expect(existsSync(new URL(`data/rules-remap-${NEW}/${id}.json`, root)), id).toBe(true);
