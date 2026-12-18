@@ -1,0 +1,71 @@
+{
+  "id": "find-your-center-leona-zealot-catch-up",
+  "name": "Five cards read 'within 3 points of the Victory Score' and they do not all read the same player's score",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-047",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Calm spell, E3. '[Action] ... If an opponent's score is within 3 points of the Victory Score, this costs :rb_energy_2: less. Draw 1 and channel 1 rune exhausted.' One Energy for a card and a rune once you are behind."
+    },
+    {
+      "card": "OGN-079",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Calm unit, E6 P1 M6. 'If an opponent's score is within 3 points of the Victory Score, I enter ready. Stunned enemy units here have -8 :rb_might:, to a minimum of 1 :rb_might:.' The same clause on a body, buying a turn of tempo exactly when a turn matters."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Calm, so 103.2.b.3 admits any legend with Calm in its pair.",
+      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "An opponent at 5 or more points under 194.3's Victory Score of 8, or 8 or more under 491.3's 11 in 2v2. Both cards are blank before that."
+    ],
+    "notable": [
+      "THE CLAUSE IS A FAMILY OF FIVE AND IT SPLITS BY WHOSE SCORE. Swept: `grep -in \"within 3 points\"` returns OGN-047 Find Your Center and OGN-079 Leona, Zealot (both Calm, both reading an OPPONENT's score - a comeback clause), SFD-201 Chem-Baroness (reading YOURS - a closing clause), UNL-116 Poppy, Paragon and VEN-091 Corrupted Dragon. Same six words, opposite meanings; a deck that mixes them is running half its cards for the wrong half of the game.",
+      "AND THE THRESHOLD MOVES BETWEEN FORMATS. 194.3 puts the Victory Score at 8, so 'within 3' is an opponent at 5. 491.3 puts it at 11 in 2v2, so the same clause reads an opponent at 8 - three points later in a longer game. Every entry in this catalogue that quotes a point total states which format it means, and this pair is a case where the CONDITION itself moves.",
+      "WHAT THE DISCOUNT ACTUALLY BUYS. Find Your Center at 1 Energy for 'Draw 1 and channel 1 rune exhausted' is two resources for one, and the rune half is not dead late: 164.2.b's cost is the RECYCLE and not the rune's exhaust, so a rune channelled exhausted is 1 Power of its domain at [Reaction] speed immediately and 1 Energy from your next Awakening (416.3.a). 161.2.a caps the Rune Deck at exactly twelve and 431.3 channels 'as many as possible', so late in a game the channel half is the part that stops paying, not the draw.",
+      "AND WHAT 'I ENTER READY' IS WORTH ON A SIX-DROP. 143.4 makes units enter exhausted and 144.2 makes that exhaust the Standard Move's cost, so Leona lands and walks in the same turn - which on a 6 Might body is the difference between contesting a battlefield this turn and next. 416.1 is why it is worth exactly one turn: 'enters ready' is a play-time property and never hands an exhaust back later.",
+      "HER SECOND CLAUSE IS A DIFFERENT CARD AND IS ALREADY CATALOGUED. 'Stunned enemy units here have -8 :rb_might:, to a minimum of 1' is walked as leona-zealot-stun-might-collapse and leona-zealot-stun-lethal-spread; this entry is about the FIRST clause, which those two do not use, and the two axes want different decks - one wants stun effects, this one wants to be losing.",
+      "THE FLOOR ON THAT SECOND CLAUSE IS WORTH KNOWING EVEN HERE. 479.4.b snapshots a floored reduction at the size it is applied to, so -8 to a minimum of 1 aimed at a 3 Might body generates -2 and is remembered at -2 for the turn even if that body grows. It is an enormous number that behaves like a small one against small targets.",
+      "WHAT IT IS NOT. Nothing here scores; 471 defines Scoring as Conquer or Hold. These are cards that make losing cheaper, not cards that win."
+    ]
+  },
+  "steps": [
+    "Run both only in a deck that expects to be behind - both clauses are blank while the opponent is under 5 points (194.3), or under 8 in 2v2 (491.3).",
+    "Once an opponent is within 3 of the Victory Score, Find Your Center costs 1 Energy: draw 1 and channel 1 rune exhausted.",
+    "That rune is 1 Power of its domain at once (164.2.b, whose cost is the recycle) and 1 Energy from your next Awakening (416.3.a).",
+    "Leona, Zealot (6 Energy + 1 Power) now enters ready, so she can pay 144.2's exhaust and contest a battlefield the turn she lands.",
+    "Do not build the deck around her second clause here - the stun axis is a different pair of entries and a different shell."
+  ],
+  "netPerIteration": "a card and a rune for 1 Energy, and a 6 Might body that moves the turn it lands - both only while an opponent is within 3 of the Victory Score",
+  "terminatesIn": "engine only - three of each by 103.3.b, and both cards are blank until the opponent is at 5 points (194.3) or 8 in 2v2 (491.3); nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-calm-mind-order.md, batch 8)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #188). The first entry to use OGN-047 Find Your Center. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 143.4, 144.2, 161.2.a, 164.2.b, 194.3, 416.1, 416.3.a, 431.3, 471, 479.4.b, 491.3. UNIQUENESS SWEPT, NOT ASSUMED: the 'within 3 points' family is five cards, all named, and they do not all read the same player's score - two read an opponent's, one reads yours, which is the trap. Distinct from the two catalogued Leona entries, which use her SECOND clause; this one uses the first, and the two axes want different decks. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading."
+}

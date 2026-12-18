@@ -1,0 +1,64 @@
+{
+  "id": "svellsongur-corrupt-enforcer-trash-fill",
+  "name": "Corrupt Enforcer × three Svellsongur — four discards a move, and the combat you must not win",
+  "class": "ENGINE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "SFD-123",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Chaos unit, E3 P1 M4. 'When I move to a battlefield, discard 1. When I win a combat, draw 1.' BOTH triggers are copied."
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Calm gear, E3 P1, M+0, [Equip] 1 Energy + 1 Calm Power. Three on the Enforcer give 3 + 1 = 4 instances of his whole text (R36 = B, #706)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm and Chaos — OGN-259 Unforgiven, SFD-195 Blade Dancer, UNL-193 Gloomist. Unforgiven doubles as the mover that walks him home."
+    ],
+    "notable": [
+      "FOUR DISCARDS WITH NO DRAWS ATTACHED, WHICH IS WHAT SEPARATES IT FROM THE MERCHANT. svellsongur-traveling-merchant-discard pairs every discard with a draw and so carries a hard 432.1.a clock; the Enforcer's move trigger is 'discard 1' alone. The only limit is your hand, so the deck is never touched and no Burn Out is possible from this half.",
+      "THE OTHER HALF IS THE HAZARD, AND IT IS NOT OPTIONAL. 'When I win a combat, draw 1' is copied three times too, and it carries no 'may' — win one combat with him on the board and you draw 4, which out of a 39-card deck (103.3, 103.3.a.1) is a Burn Out waiting to happen once the deck runs low: 432.1.a gives the opponent a point (194.1.d) and 432.2.b then recycles your whole trash into the deck, erasing everything the discards put there. Keep him out of combats, or accept the draw and count.",
+      "The discard is the product. 423.1.b makes a 'When I am discarded' ability execute AFTER the discard, i.e. from the trash, and 385.1 / 385.2 let a Triggered Ability outside the board self-describe its context — which is why OGN-006 Flame Chompers is a synergy rule of its own and why [Flow] spells (829.1.b) and 'return a unit from your trash' bodies want a big outlet. #95 measured that none of the lens's 31 outlets was free and repeatable within a turn; this one is.",
+      "Flame Chompers itself is NOT available here: it is Fury, and 103.2.b is a subset test against the legend's two domains, so a Calm/Chaos shell cannot run it. The on-identity payoffs are the Chaos half of the trash lens, and VEN-165 Shadow Temple is colourless — but see shadow-temple-sentinel-burn for what stacking two trash faucets does to the deck.",
+      "He must move TO A BATTLEFIELD to fire — 'When I move to a battlefield', not 'when I move' — so a walk home does nothing and the repeat needs him returned to base each turn (144.4 makes the Standard Move base-to-battlefield only, and Unforgiven's '2 Energy, exhaust: Move a friendly unit to or from its base' is the return leg).",
+      "Cost, counted whole: the Enforcer 3 Energy + 1 Chaos Power, each Svellsongur 3 Energy + 1 Calm Power to play PLUS 1 Energy + 1 Calm Power to [Equip]. 15 Energy, 1 Chaos Power and 6 Calm Power."
+    ]
+  },
+  "steps": [
+    "Play Corrupt Enforcer (3 Energy + 1 Chaos Power) and attach Svellsongur A, B and C to him in any order: 2, then 3, then 4 instances of his whole text (435.1.c, 478.2, 479.3.c, 481.1, 482.3; R6 = A).",
+    "Main Phase: standard-move him from his base to a battlefield you control (144.1.a, 144.2, 144.4.a). 190.3.a.1 opens nothing there.",
+    "The four move triggers resolve one at a time, each discarding a card from your hand. Stop being able to pay when the hand empties — nothing else happens.",
+    "Spend the trash: [Flow] replays (829.1.b), recycle-from-trash costs, 'return a unit from your trash' bodies, and any 'When I am discarded' text, which 423.1.b executes from the trash.",
+    "Do NOT win a combat with him on the board unless you have counted the deck: four forced draws is 432.1.a once the deck holds three cards or fewer.",
+    "Walk him home with the legend and repeat next turn."
+  ],
+  "netPerIteration": "up to 4 cards from hand to trash per move, at no deck cost",
+  "terminatesIn": "engine — a deck-safe discard outlet, four cards a move, with a forced four-card draw attached to any combat win",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #724 - the R36 re-walk 3/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "AUTHORED 2026-09-06 from issue #160. SFD-123 was an uncatalogued partner of svellsongur-copy and of the three move rules. Card text verbatim from data/corpus_flat.txt; 103.2.b, 103.3, 103.3.a.1, 144.1.a, 144.2, 144.4, 144.4.a, 190.3.a.1, 194.1.d, 385.1, 385.2, 423.1.b, 432.1.a, 432.2.b, 435.1.c, 478.2, 479.3.c, 481.1, 482.3 and 829.1.b opened in the Core Rules file. Stands on R6 = A and R9; no new reading. The walk deliberately copied BOTH of the Enforcer's sentences rather than only the useful one — the same check svellsongur-rumble-scrapper-mechs turned up on the static side — and the second one is a drawback, which is why it is in the second notable rather than a footnote. [2026-11-27, #724 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on the Enforcer give four instances of his printed text, not eight: four discards a move, and a combat win draws four (was eight and eight). The line still works as a discard outlet, so the class stays ENGINE; 'the pool's largest' is dropped from terminatesIn, because it was measured at eight. Back to candidate rather than verified because the re-count reads the 2026-10-09 layers while the entry cannot move to that edition yet: it cites 190.3.a.1 (#713), whose re-read on the 2026-10-09 text is open, so it keeps its rules pin until it closes.] [2026-12-02, #713: the re-read of 190.3.a.1 found the same rule, so #713 no longer pins this entry, and the remap moved it to the 2026-10-09 rules. It stays a candidate here: going back to verified on the R36 walk is a change of its own.]"
+}

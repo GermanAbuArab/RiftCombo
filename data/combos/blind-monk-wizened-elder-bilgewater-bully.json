@@ -1,0 +1,81 @@
+{
+  "id": "blind-monk-wizened-elder-bilgewater-bully",
+  "name": "Two cards that only want to CARRY a buff, and a legend that hands one out every turn",
+  "class": "ENGINE",
+  "status": "verified",
+  "legends": [
+    "OGN-257"
+  ],
+  "uses": [
+    {
+      "card": "OGN-257",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "LEGEND",
+      "note": "Calm/Body legend (Lee Sin). 'E1, exhaust: Buff a friendly unit.' One buff a turn for one Energy, and 315.1.b readies the legend every Awaken; 107.4.c makes it a Game Object on the board, which is what 416.1 needs."
+    },
+    {
+      "card": "OGN-065",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E4 M4. 'While I'm buffed, I have an additional +1 Might.' With the buff's own +1 (703) that is M6 for one Energy, permanently."
+    },
+    {
+      "card": "OGN-125",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E6 M6. 'While I'm buffed, I have [Ganking].' M7 with the buff, and a keyword that 144.4.c otherwise reserves for cards that print it."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Calm + Body: OGN-257 Blind Monk is itself the legend, and both payoffs are single-domain (103.2.b.3).",
+      "Nothing has to be held and no battlefield of yours is needed."
+    ],
+    "notable": [
+      "These two are the only two \"While I'm buffed\" STATICS in the pool — a static on the carrier itself; four other cards read a buff being carried, but as a count, a grant or a replacement rather than a static on the carrier (OGN-240 Sett, Kingpin counts buffed units, OGN-063 Spirit's Refuge grants them [Deflect], OGN-228 Vanguard Helm and OGN-269 The Boss react to a buffed unit dying) (#167 precision, 2026-09-07), which is what the synergy rule found and no earlier buff rule had. Every other buff card in the catalogue is written from the granter's side.",
+      "702.3 is why this is a STATIC bonus and never an engine: 'There can only be one Buff on a Unit at a time', so one buff per body turns the bonus fully on and a second does nothing. Two bodies is two turns of the legend's ability and then it is done — the legend is free to buff something else afterwards.",
+      "The buff persists. 702.2.a: 'To Buff a Unit, a player chooses a Unit and then places a buff on it. That Unit is Buffed for as long as the buff remains on it.' So the E1 is paid once per body, not per turn. 705 removes it only when the unit leaves play.",
+      "Do NOT spend these buffs. The other Order and Calm buff lines in the catalogue — OGN-207 Call to Glory, OGN-230 Albus Ferros, SFD-101 Fae Dragon — pay you for spending a buff (702.2.b), and spending is exactly what switches these two off. The two uses are exclusive, and a deck has to pick one.",
+      "[Ganking] is not an extra move: 810.1.c.3, 'It does not give additional abilities or activations of Movement, only new options for the Standard Move.' What the Bully gains is the battlefield-to-battlefield destination of 144.4.c, not a second move — and in a Duel (487.4) there are only two battlefields, so it is worth exactly one alternative destination.",
+      "709 is not involved: 'becomes Mighty' is an event and both bodies are already at or above 5 with the buff, so this line feeds no Mighty payoff. Recorded because friendship-fiora-worthy-mighty-ready is the entry that does use that event and the two look similar."
+    ]
+  },
+  "steps": [
+    "Play Wizened Elder (E4) and Bilgewater Bully (E6).",
+    "Pay E1 and exhaust Blind Monk: buff Wizened Elder. 703 gives +1 and his own text adds another, so he is M6 permanently (702.2.a keeps the buff on him).",
+    "315.1.b readies the legend at your next Awaken. Pay E1 again: buff Bilgewater Bully. He is M7 and has [Ganking].",
+    "Both bonuses are now on for the rest of the game at a total cost of 2 Energy, and 702.3 means no further buff on either does anything.",
+    "The legend's ability is free from turn three onward for whatever else wants a buff — but never spend these two (702.2.b), or the statics switch off."
+  ],
+  "terminatesIn": "engine only — a permanent +1 Might and a permanent [Ganking] for one Energy each, then the legend's buff a turn for anything else. Nothing here scores.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06, issue #153 — the 55 synergy rules no catalogued entry stands on (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "702.2.a: 'To Buff a Unit, a player chooses a Unit and then places a buff on it. That Unit is Buffed for as long as the buff remains on it.' 702.3: 'There can only be one Buff on a Unit at a time.' 703: 'Each Buff individually contributes +1 Might to a Unit.' 810.1.c.3: 'It does not give additional abilities or activations of Movement, only new options for the Standard Move.'"
+    },
+    {
+      "title": "Issue #153 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/153",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §29), issue #153, from the orphan rule wizened-elder-buffed-payoff. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 107.4.c, 144.4.c, 315.1.b, 416.1, 487.4, 702.2.a, 702.2.b, 702.3, 703, 705, 709, 810.1.c.3. The entry's contribution over the rule is the exclusivity: carrying a buff and spending a buff are opposite uses of the same counter, and the catalogue's other buff lines all spend. Trap check: no attack; no [Repeat]; no [Temporary]; no token; no recall; 167 is not touched; 107.4.b does not bite, because nothing asks the legend to be at a location — only 107.4.c, that it is a Game Object. Depends on no unruled reading."
+}

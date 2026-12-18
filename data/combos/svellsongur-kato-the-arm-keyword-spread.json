@@ -1,0 +1,67 @@
+{
+  "id": "svellsongur-kato-the-arm-keyword-spread",
+  "name": "Kato the Arm × three Svellsongur — +12 Might on one body, or [Deflect] on four",
+  "class": "ENGINE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "SFD-112",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E4 P1 M3, [Deflect]. 'When I move to a battlefield, give another friendly unit my keywords and +Might equal to my Might this turn.'"
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm gear, E3 P1, M+0, [Equip] 1 Energy + 1 Calm Power. Three on Kato give 3 + 1 = 4 instances (R36 = B, #706), each choosing its own recipient."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm and Body — OGN-257 Blind Monk, OGS-019 Wuju Bladesman, SFD-193 Grandmaster at Arms, UNL-191 Wuju Master."
+    ],
+    "notable": [
+      "TWO DIFFERENT PRODUCTS OUT OF THE SAME FOUR INSTANCES, AND YOU PICK PER INSTANCE. 'Another friendly unit' is chosen separately each time, so all four may be aimed at ONE body for +12 Might this turn, or spread across four bodies for +3 and [Deflect] each. The choice is made on resolution, one instance at a time.",
+      "KATO'S MIGHT IS READ AT EXECUTION AND SVELLSONGUR DOES NOT MOVE IT. 359.3.f.2 — 'Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect' — and Svellsongur is printed M+0 (137.3), so every instance grants exactly +3. Anything that raises Kato before the instances resolve raises all four; a Might Bonus gear on him is worth four times its value here, which is the one upgrade path this entry has.",
+      "THE KEYWORD HALF IS THE PART THAT LASTS THE OPPONENT'S TURN. '+Might equal to my Might this turn' expires; [Deflect] granted to four bodies is a tax on every removal spell they aim at any of them — 809.1.c makes an opponent pay 1 rainbow Power to choose a [Deflect] unit with a spell or ability, and 809.1.c.1 lets that Power be any domain. Four taxed bodies is four extra Power for a removal that chooses all four of them; a sweep that chooses no unit pays no [Deflect] tax (809.1.c).",
+      "It gives 'my keywords', so what travels is exactly what Kato has: [Deflect]. Svellsongur's [Equip] is not a keyword he carries — 818.1 makes Equip an Activated Ability, not a passive keyword — so nothing else rides along. Each copy carries [Deflect] because it is printed on Kato; a keyword another effect grants him is not copied by any Svellsongur (R36 = B), and each instance's 'my keywords' still hands it on, because it reads Kato's keywords when it executes.",
+      "He must MOVE TO A BATTLEFIELD each turn to fire, which the Standard Move does for his own exhaust (144.2, base to battlefield under 144.4.a); a repeat needs him walked home by an effect mover, and 421.3.a puts the exhaust cost only on the Standard Move so an exhausted Kato can be moved by one.",
+      "He is a 3-Might body with [Deflect] of his own, carrying three gears that add no Might; 137.3.a detaches all three and the three copied instances the instant he dies. Cost, counted whole: Kato 4 Energy + 1 Body Power, each Svellsongur 3 Energy + 1 Calm Power to play PLUS 1 Energy + 1 Calm Power to [Equip]. 16 Energy, 1 Body Power and 6 Calm Power."
+    ]
+  },
+  "steps": [
+    "Play Kato the Arm (4 Energy + 1 Body Power) and attach Svellsongur A, B and C to him in any order: 2, then 3, then 4 instances (435.1.c; R6 = A).",
+    "Main Phase: standard-move him to a battlefield (144.1.a, 144.2, 144.4.a).",
+    "The four instances are placed together and resolve one at a time. For each, choose another friendly unit: it gains [Deflect] and +3 Might this turn (359.3.f.2 reads Kato's Might on execution).",
+    "Aim them all at one body for a 3-Might unit at 15, or at four different bodies to put [Deflect] on the whole garrison before the opponent's turn.",
+    "Walk him home and repeat next turn; he readies at Awaken (315.1.b)."
+  ],
+  "netPerIteration": "4 grants of [Deflect] and +3 Might per move, aimed one at a time",
+  "terminatesIn": "engine — a Might spike or a garrison-wide removal tax; it scores nothing by itself",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #725 - the R36 re-walk 4/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "AUTHORED 2026-09-06 from issue #160. SFD-112 was an uncatalogued partner of svellsongur-copy and of the three move rules. Card text verbatim from data/corpus_flat.txt; 137.3, 137.3.a, 144.1.a, 144.2, 144.4.a, 315.1.b, 359.3.f.2, 421.3.a, 435.1.c, 478.2, 479.3.c, 481.1, 482.3, 809.1.c, 809.1.c.1 and 818.1 opened in the Core Rules file. Stands on R6 = A and R9; no new reading. The '+Might this turn' is a continuous modifier, not a 702 buff, so 702.3 never caps it and eight instances on one body really do stack — the same distinction CLAUDE.md draws for Lee Sin, Centered and Soul Shepherd. [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on Kato give four instances of his move trigger, not eight: +12 Might on one body (a 3-Might unit at 15, was 27), or [Deflect] and +3 on four bodies (was eight). The keyword he hands on is his printed [Deflect], which the copies carry; a keyword granted to Kato is not copied (notable[3]). The line still works at four, so the class stays ENGINE. Back to candidate rather than verified because the re-count reads the 2026-10-09 layers while the entry cannot move to that edition yet: it cites 359.3.f.2 (#717), whose re-read on the 2026-10-09 text is open, so it keeps its rules pin until it closes.] [2026-12-02, #717: the re-read of 359.3.f.2 found the same rule, so no re-read pins this entry any longer, and the remap moved it to the 2026-10-09 rules. It stays a candidate here: going back to verified on the R36 walk is a change of its own.]",
+  "anyBodies": {
+    "count": 1,
+    "note": "For each, choose another friendly unit: it gains [Deflect] and +3 Might this turn (359.3.f.2 reads Kato's Might on execution)"
+  }
+}

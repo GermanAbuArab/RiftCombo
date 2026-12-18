@@ -1,0 +1,66 @@
+{
+  "id": "azir-aphelios-attach",
+  "name": "Emperor of the Sands × Aphelios, Exalted — rune value on every attach",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-247",
+      "quantity": 1,
+      "role": "engine",
+      "note": "Legend. Sand Soldiers you play have [Weaponmaster]; 1 Energy, exhaust: play a 2 Might Sand Soldier token if you played an Equipment this turn."
+    },
+    {
+      "card": "SFD-049",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "When you attach an Equipment to me, choose one that hasn't been chosen this turn — Ready 2 runes / Channel 1 rune exhausted / Buff a friendly unit."
+    },
+    {
+      "card": "SFD-153",
+      "quantity": 1,
+      "role": "enabler",
+      "note": "Any Equipment works; Eye of the Herald is Order and legal here. Weaponmaster re-attaches it for one rune less."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend is Emperor of the Sands (SFD-247, Calm/Order)."
+    ],
+    "notable": [
+      "Hard cap: 'that hasn't been chosen this turn' allows at most three triggers per turn — 2 readied runes + 1 channeled + 1 buff. Not a loop; the Rune Deck is 12 (161.2.a).",
+      "WHAT KILLS IT, AND IT IS NOT NAMED ANYWHERE ELSE IN THIS ENTRY. 718.5.b: \"Attached cards still can be chosen or targeted by game effects while Attached.\" The whole cycle is ONE Equipment being moved between carriers, so the Eye of the Herald is a single point of failure that is targetable on every turn of it - 718.2 and 721.2 make its printed text Inactive while attached and neither protects the card. Kill it and there is nothing left to re-attach, which ends the three-modes-a-turn cap the notable above describes at zero. Measured over every printing: FIFTEEN names kill a gear, they cover ALL SIX domains and NONE is colourless, so no opponent identity lacks one - the cheapest are OGN-179 Acceptable Losses (Chaos, E1, [Action]) and SFD-005 Detonate (Fury, E1 + 1 Power) - and ZERO of the fifteen carry [Reaction], so none reaches the Beginning-Phase Hold window (312.2.a with 813.1.c.1) - the answer has to be cast a turn early, which is also the turn in which to defend it. In its own Calm/Order colours the answer is OGN-224 Salvage (Order, E2 + 1 Power, [Action]) or SFD-032 Disarming Rake (Calm, E3 + 1 Power)."
+    ]
+  },
+  "steps": [
+    "Attach an Equipment to Aphelios: pick Ready 2 runes.",
+    "Play a Sand Soldier with the legend; Weaponmaster moves the Equipment onto it for a rune less.",
+    "Re-attach to Aphelios: pick Channel 1. Third attach: Buff."
+  ],
+  "terminatesIn": "engine only, capped at three modes per turn",
+  "sources": [
+    {
+      "title": "Hunt v2 lens L6, entry C8 (docs/phase0/hunt2/L6-equipment-legends.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "REFUTE pass 2026-09-03 (docs/phase0/hunt2/REFUTE-2026-09-03.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Hand walk 2026-09-04 (docs/phase0/walks/2026-09-04-virtuoso-and-two-attach.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-04"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "Calm/Order had no entry. Listed at the lens's own cap; the refute spec (§27) is what limits it. REFUTE 2026-09-03: WOUNDED — per turn roughly −1 Energy, −2 Order Power recycled, +2 runes readied, +1 channelled: about even. The legend's exhaust makes one Sand Soldier per turn, so the third mode needs a second Equipment played from hand. HAND-WALKED 2026-09-04 (docs/phase0/walks/2026-09-04-virtuoso-and-two-attach.md). 435.1.g/i is the rule the line turns on: attaching a card to its current Top-Most Card does nothing, so the Equipment has to hop onto the Sand Soldier and back for a second Aphelios trigger, and Weaponmaster's 1 rainbow less makes that hop free. The three-mode cap plus the legend's exhaust (one Sand Soldier a turn) is what forces a second Equipment from hand for the third mode. Depends on no unruled reading."
+}

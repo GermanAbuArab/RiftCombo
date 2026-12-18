@@ -1,0 +1,88 @@
+{
+  "id": "yasuo-stellacorn-svellsongur-draw",
+  "name": "Svellsongur on the Stellacorn Herder — two draws per move, and the legend is the second move",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-259",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Calm/Chaos legend (Yasuo). '2 Energy, exhaust: Move a friendly unit to or from its base.' The second move, and the only one that costs no exhaust from the unit."
+    },
+    {
+      "card": "SFD-048",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BASE",
+      "note": "Calm unit, E4 M3. 'When I move, draw 1.'"
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Calm Equipment. Copies the Herder's text into its Effect Text; 435.1.c appends it back, so 'When I move, draw 1' exists twice. One Svellsongur, two instances (R36 = B, #706: v + 1)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Calm and Chaos: OGN-259 Unforgiven IS the legend, and both other cards are Calm."
+    ],
+    "notable": [
+      "FOUR DRAWS, AND THE ARITHMETIC IS TWO MOVES TIMES TWO INSTANCES. Standard Move (144.1.a, cost is her exhaust) is move one; the legend's ability moves her back and costs 2 Energy and the LEGEND's exhaust, not hers, so it is move two. Two instances of the trigger fire on each: 4 cards for 2 Energy. That is the figure the source gives.",
+      "THE LEGEND'S ABILITY IS WHAT MAKES IT TWO AND NOT ONE. Without it she has one Standard Move a turn. 381 permits the activation in the Main Phase and 448.1 makes it a Move, so the trigger fires; 458 never applies because it is not a recall.",
+      "IT IS DRAWS, AND DRAWS ARE A LIABILITY AT THE BOTTOM. Four a turn empties a deck fast, and 432.1.a plus 194.1.d turn the fifth into a point for the opponent. This is the same ceiling that keeps twilight-reveler-svellsongur-stellacorn-draw an ENGINE.",
+      "SHE IS A 3 MIGHT BODY WITH NO PROTECTION standing at a battlefield every turn; the source's own framing is that she is the best card in the deck 'if she gets to live'.",
+      "Different line from twilight-reveler-svellsongur-stellacorn-draw, which readies her with attack triggers instead of moving her with a legend, and from yasuo-syren-unforgiven-point, which uses the same legend to move Yasuo for a point rather than the Herder for cards."
+    ]
+  },
+  "steps": [
+    "Equip Svellsongur to Stellacorn Herder (1 Energy + 1 Calm Power). She now has 'When I move, draw 1' twice.",
+    "Standard Move her from base to a battlefield (144.1.a, 144.4.a), exhausting her. Both instances fire: draw 2.",
+    "Activate the legend (2 Energy, exhaust the legend): move her back to her base. Both instances fire again: draw 2.",
+    "Four cards for 2 Energy. Repeat every turn - she readies in the Awaken (315.1.b) and so does the legend."
+  ],
+  "netPerIteration": "+4 cards per turn for 2 Energy, from two moves times two copies of the trigger",
+  "terminatesIn": "engine only - four cards a turn until the Main Deck runs out, at which point 432.1.a and 194.1.d take over",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — IcecreaamTCG, \"YASUO IN SPIRITFORGE?! Combo Purple Yasuo deck profile + Gameplay\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=5TYZL9hkxFw&t=126",
+      "date": "2026-03-05",
+      "quote": "[2:06] Then Stel[la]corn [Herder]. I think it's actually the best card of the deck by far. Like we'll see in the game play. There were so many games that I ended the game with like 15 cards easily, right? The moment that you put the S[v]ell[songur], you move her and then you use your ability to move her again, you draw four cards.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #725 - the R36 re-walk 4/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. The source's 'four cards' is exact and the walk shows where each comes from: two moves, two instances. What the entry adds is the ceiling - CLAUDE.md has carried 'infinite draw is a liability' since the first session, and this is the second entry after twilight-reveler-svellsongur-stellacorn-draw where it decides how the line is described rather than what class it gets. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; the legend's move is a Move and not a Recall (448.1, 458); 143.4 delays the first turn only. Depends on R6 (ruled A). [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. One Svellsongur gives two instances of the Herder's move trigger under that reading as before, so the line's count is unchanged: two moves times two instances, four cards for 2 Energy a turn. Stays verified on the rules it was walked on: it cites 381 (#715), whose re-read on the 2026-10-09 text is open, and it moves when it closes.]"
+}

@@ -1,0 +1,8 @@
+{
+  "why": "\"must register a Main Deck\" became \"must use a Main Deck\": the composition (40 cards with the champion, 1 Legend, 12 runes, 3 battlefields of unique names) is word for word, and registering is still 401.1, word for word in both editions. `was` keeps on 07-16 an entry that prints the 07-16 clause (#716).",
+  "to": "402.1",
+  "from": "6be83075a0989d9b",
+  "as": "9929d2faca567a16",
+  "by": "#716",
+  "was": "must register a Main Deck"
+}

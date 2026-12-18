@@ -1,0 +1,72 @@
+{
+  "id": "renekton-stare-down-evacuate",
+  "name": "Stare Down evacuates the whole garrison and never chooses it — so [Deflect] does not tax the Conquer",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-107",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Body spell, E2. 'Choose a friendly unit and a battlefield. Move all enemy units at that battlefield with less Might than the chosen unit to their base. Gain 1 XP.' The pool's only evacuation whose reach is a variable you control. In no entry before this walk; charm-evacuate-conquer names it in its alternatives table and calls it 'the Body twin of this entry, not a version of it'."
+    },
+    {
+      "card": "VEN-092",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BASE",
+      "note": "Body unit, E5 M4. ':rb_energy_1:: Give me +1 Might this turn.' The yardstick. He does NOT have to be at the battlefield and does NOT have to be ready — the spell chooses a friendly unit and a battlefield separately, and his ability has no exhaust in its cost."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Body, so ANY legend with Body runs the line (103.2.b.1). This is the cheapest domain requirement in the lens and the issue does not state it.",
+      "One ready friendly unit at your base to walk in afterwards. Its Standard Move is the only other cost (144.4.a, 144.2 / 421.3.a)."
+    ],
+    "notable": [
+      "THE YARDSTICK DOES NOT MOVE, WHICH IS WHY THE PACKAGE IS 5 ENERGY AND NOT 8. Issue #97 prices this at 8 Energy because it walks Renekton to 10 to buy [Ganking] so that he is the body that enters. He does not have to be. 'Choose a friendly unit and a battlefield' is two independent choices with no clause tying one to the other, so Renekton can stand at your base, exhausted, and still set the threshold. The body that enters is any ready friendly unit, base to battlefield by 144.4.a with its own exhaust as the whole cost (144.2 / 421.3.a). 810.1.c.3 is why [Ganking] adds nothing here: 'It does not give additional abilities or activations of Movement, only new options for the Standard Move.'",
+      "THE VICTIMS ARE NOT TARGETS, SO [Deflect] NEVER TAXES THIS — the walk's own addition, and the sharpest thing in the lens. 355.10.d: a game object is not a target when 'It is programmatically selected based on its characteristics rather than chosen by the spell or ability's controller', with the worked example \"'Kill all units at a battlefield' targets a battlefield, but does not target any units.\" 'All enemy units at that battlefield with less Might than the chosen unit' is exactly that shape. Deflect keys on choosing (809.1.c 'that TARGET [me/this]', 809.1.d 'that choose the Game Object'), so a garrison of [Deflect] bodies is evacuated for free. renekton-public-execution-gate is the opposite case and pays the tax — that is why they are two entries, not two versions of one.",
+      "THE ORDER IS MANDATORY, NOT PREFERRED, exactly as in charm-evacuate-conquer. Stare Down carries neither [Action] nor [Reaction], so 155 ('A spell can be played during an Open State outside of Showdowns on its controller's turn') confines it to the Main Phase: evacuate first, enter second. Enter first and the very next Cleanup stages the Combat at 323.8 and opens it at 323.12 with no gap, and 155 then bars the spell outright.",
+      "THE CONQUER, RULE BY RULE. Stare Down MOVES the garrison home — 457 defines a Recall as relocation 'without it being a Move', so this is not one and 323.5 reads the departure: 'Players lose control of any controlled Battlefields without their Units occupying them if the turn is in an Open State and there is no Showdown or Combat ongoing there.' The battlefield is now uncontrolled and unoccupied, which is both halves of 170.11.c ('Battlefields can be \"open.\" This means they are unoccupied and uncontrolled'). Your unit walks in (144.4.a) and applies Contested (452, 190.3.a.1). The next Cleanup stages a Showdown (323.7) and NO Combat, because 323.8 requires 'Units present controlled by opposing players'. 323.11 opens it, 348.2.a establishes Control and 348.2.a.1 says outright 'This results in a Conquer'. 473.1 gives the point.",
+      "THE ARITHMETIC WITH THE QUANTITIES DECLARED. Against a garrison of M6 and M5, Renekton needs 7: three activations, 3 Energy. Stare Down is 2 Energy. TOTAL 5 ENERGY AND ZERO POWER, plus a Standard Move you already had, and the whole garrison goes home. Against a garrison whose largest body is M9, 6 Energy of pump takes him to 10 and the Empower comes free (442.2). Gain 1 XP is real and free; nothing in this entry spends XP.",
+      "WHAT REFUTES IT, KEPT IN FULL. (a) 479.4.e.2.a applies decreases last, so an Eclipse on Renekton shrinks the set — and here it shrinks it at EXECUTION, since 355.10.d means the set is computed then and not at finalization. (b) 347.1 lets the opponent play cards in the open Showdown: a body returned there makes the battlefield Contested by two players again. (c) Stare Down moves to their base, it does not banish — the same bodies are back next turn. This buys a point, not a board."
+    ]
+  },
+  "steps": [
+    "Main Phase, Neutral Open State. Pay 1 Energy per point of Might on Renekton at your base until his Might exceeds the largest body in the enemy garrison. Exhausted is fine.",
+    "Play Stare Down for 2 Energy, choosing Renekton and the enemy battlefield. The enemy units are selected by criteria, not chosen (355.10.d), so no [Deflect] cost is added.",
+    "It resolves: every enemy body under Renekton's Might moves to their base, and you gain 1 XP.",
+    "The Cleanup strips their Control of that battlefield (323.5); it is now open in the sense of 170.11.c.",
+    "Standard-Move a ready friendly unit from your base into it (144.4.a; the cost is its own exhaust, 144.2 / 421.3.a). 452 and 190.3.a.1 apply Contested.",
+    "The next Cleanup stages a Showdown (323.7) and no Combat (323.8), and 323.11 opens it. Everyone passes, 348.2.a establishes Control and 348.2.a.1 makes it a Conquer: 1 point by 473.1."
+  ],
+  "netPerIteration": "the whole enemy garrison under a threshold you buy at 1 Energy a point sent home, then one Conquer, with no damage dealt or taken and no [Deflect] paid",
+  "terminatesIn": "engine only — one point per casting, bounded by three copies (103.3.b) and by 472's one Score per battlefield per turn",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Lente de buff y Might — issue #97 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/97",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-might-buff-lens.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-might-buff-lens.md), issue #97 candidate 2. REWRITTEN ON TWO POINTS. (1) The issue prices the package at 8 Energy on the belief that Renekton must be Empowered for [Ganking] so he can be the entering body; the spell chooses a friendly unit and a battlefield independently, so he can sit exhausted at the base and any ready body walks in — 5 Energy and 0 Power against a M6+M5 garrison, and the domain is any Body legend rather than the issue's implied Body shell. (2) The walk adds the rule the issue does not have: 355.10.d makes the evacuated units non-targets, so 809.1.c/809.1.d never tax Stare Down, which is exactly what separates this entry from renekton-public-execution-gate. Card text verbatim from data/corpus_flat.txt. Citations opened and read: 103.2.b.1, 103.3.b, 144.2, 144.4.a, 155, 170.11.c, 190.3.a.1, 323.5, 323.7, 323.8, 323.11, 323.12, 347.1, 348.2.a, 348.2.a.1, 355.10.d, 421.3.a, 442.2, 452, 457, 472, 473.1, 479.4.e.2.a, 809.1.c, 809.1.d, 810.1.c.3. Ban check: UNL-107 and VEN-092 carry no [BANNED marker. Arithmetic against its own declared quantities: 3 Energy of pump + 2 Energy for the spell against a M6+M5 garrison. Trap check: NO attack is declared — the Conquer comes from a Showdown and no Attacker designation is ever handed out, so 807.1.d/383.4.e/463 cannot bite; all spending is Main Phase (167); no [Repeat]; no [Temporary]; no token; the move is a Move and not a Recall (457), which is what lets 323.5 read it; no battlefield of its own. Depends on no unruled reading."
+}

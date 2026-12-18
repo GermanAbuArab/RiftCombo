@@ -1,0 +1,77 @@
+{
+  "id": "kaisa-survivor-arena-draw",
+  "name": "Reckoner's Arena turns Kai'Sa's conquer draw into a hold draw — a card every turn she stands there",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-039",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E4 M4, [Accelerate] (1 Energy + 1 Fury to enter ready). 'When I conquer, draw 1.' On its own it pays only on the turn you take a battlefield."
+    },
+    {
+      "card": "OGN-286",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BOARD",
+      "note": "Colorless battlefield. 'When you hold here, activate the conquer effects of units here.' It converts the conquer trigger into a per-turn one."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains need Fury; the source builds it under a Kai'Sa legend and the Arena is Colorless, so 103.2.b.1 never touches it."
+    ],
+    "notable": [
+      "THE ARENA IS WHAT MAKES A CONQUER TRIGGER REPEAT, and that is the whole entry. A Conquer happens once per battlefield you take (471.1); a Hold happens every turn you keep it (471.2, 315.2.b.2). 'Activate the conquer effects of units here' is the bridge.",
+      "THE BATTLEFIELD IS RANDOM AND CANNOT BE DOUBLED UP: random 1 of 3 in Duel (487.5) and Skirmish (489.5), chosen in Match (488.5); 103.5.c and Tournament Rules 402.1 forbid a second copy by name.",
+      "[Accelerate] IS WHY SHE CAN CONQUER THE TURN SHE LANDS. 143.4 makes units enter exhausted; 805 lets the additional cost of 1 Energy + 1 Fury override it. Without it the first draw waits a turn.",
+      "IT IS ONE CARD A TURN, WHICH IS THE HONEST FIGURE. The Arena activates conquer effects once per Hold, and 'When I conquer, draw 1' is one draw. The source's 'you get to draw every single turn that you hold' is exactly right and nothing multiplies it.",
+      "Cheapest Arena payload in the catalogue: 4 Energy and no Power against ivern-arena-sentinel-hold's board or kennen-stargazer-arena-flow's three cards."
+    ]
+  },
+  "steps": [
+    "Take Reckoner's Arena with Kai'Sa, Survivor, paying [Accelerate] (1 Energy + 1 Fury) so she enters ready and can conquer the same turn. 'When I conquer, draw 1' pays once.",
+    "Survive the opponent's turn.",
+    "Your Beginning Phase Holds the Arena (315.2.b.2): 1 point.",
+    "The Arena activates the conquer effects of units there - Kai'Sa's draw fires again.",
+    "Repeat every turn she holds."
+  ],
+  "netPerIteration": "+1 card and +1 point per turn from one battlefield, for a 4 Energy body",
+  "terminatesIn": "engine only - a card a turn while she holds",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Mabi TCG, \"Riftbound TCG: Kai'Sa Daughter of the Void Deck Profile & How To Play (OGN)\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=qiuK1lC2utk&t=806",
+      "date": "2025-11-06",
+      "quote": "[13:25] this character specifically works really well with the [Reckoner's] arena. When you hold, conquer the effects there, so every turn if this character is at this, you get to draw every single turn that you hold. That's hella powerful. So accelerate is really strong.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. OGN-039 Kai'Sa, Survivor appeared in no entry before this. It is the plainest use of Reckoner's Arena in the catalogue and it is worth having precisely because the other three Arena entries all pay for something else on top - this one measures what the battlefield is worth on its own. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation is needed, since a Conquer comes from Establishing Control (468.5.d) or a Showdown (348.2.a.1); no [Repeat]; no [Temporary]; no token; no recall. Depends on no unruled reading."
+}

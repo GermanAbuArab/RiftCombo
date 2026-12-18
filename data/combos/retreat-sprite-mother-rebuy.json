@@ -1,0 +1,72 @@
+{
+  "id": "retreat-sprite-mother-rebuy",
+  "name": "Retreat on the Sprite Mother — the token stays, the trigger comes back, and a rune is channelled",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-104",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Mind spell, E1, [Reaction]. 'Return a friendly unit to its owner's hand. Its owner channels 1 rune exhausted.' A bounce, not a Recall: it goes to HAND, so 457 does not apply and the channelled rune is a partial refund."
+    },
+    {
+      "card": "OGN-106",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E4 P1 M3. 'When you play me, play a ready 3 Might Sprite unit token with [Temporary] here.' The Sprite is a separate permanent, so bouncing the Mother leaves it standing — the exact shape the synergy rule is about."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "temporary-body-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both mono-Mind (103.2.b.3), so any legend carrying Mind runs the pair.",
+      "Sprite Mother must be AT a battlefield when she is played, since her token is played 'here'."
+    ],
+    "notable": [
+      "'Here' is read on execution (359.3.f.2), so the Sprite is born AT THE BATTLEFIELD, not at the base — that is the whole reason this is worth a card, because #48 measured the walk from the base as the bottleneck on every token line, and it also enters READY.",
+      "The token is not the Mother. Bouncing her returns one permanent to hand and leaves the other on the board; replaying her makes a second Sprite there. Ledger per cycle: E1 for Retreat plus E4 + 1 Power for the replay, against one ready 3 Might body at a battlefield and one rune channelled exhausted.",
+      "The channelled rune is a real refund, and 431.2's own worked example is this wording. It enters exhausted, so it is not Energy this turn — but 164.2.b ('[Reaction][>] Recycle this: Add [C]') carries no exhaust in its cost, so it recycles for 1 Power immediately, and 161.2.b returns it to the Rune Deck.",
+      "Retreat is a [Reaction] (813.1.c.1), which makes this a save as well as a rebuy: the Mother can be pulled out of a combat or off a removal spell in a Closed State. The Sprite she left behind stays where it was.",
+      "816.1.b still kills every Sprite at the start of your Beginning Phase before scoring, so this stacks bodies WITHIN a turn and never across turns. Three Retreats (103.3.b) is at most three extra Sprites, all of them gone by your next Scoring Step.",
+      "185 and 186.1: the Sprites are tokens, never reach the trash, and nothing here recycles or reanimates one.",
+      "THE PARAGRAPH THAT AUTHORISES THE NAMED DESTINATION, ADDED BESIDE 355.2.a RATHER THAN INSTEAD OF IT (#204, from #187 batch 18). 355.2.a is the DEFAULT for playing a card - 'By default, Valid locations include the controller's Base or a Battlefield the controller controls' - and it is what this entry already cites. It is not a permission for a token-creating effect to NARROW that, and the paragraph that is has been cited by nothing in 766 entries: 184.2, 'The effect may restrict the location to which the token may be played.' That is what makes a printed 'here' a legal instruction rather than a contradiction of the default. The system is three paragraphs - 184.2 narrows, 355.2.a defaults, 355.2.b widens - and this catalogue was citing two of the three. Both are true here and the pair is the finding."
+    ]
+  },
+  "steps": [
+    "Play Sprite Mother to a battlefield you control (355.2.a). Her trigger plays a ready 3 Might [Temporary] Sprite HERE (359.3.f.2).",
+    "Cast Retreat for E1 returning Sprite Mother to your hand. The Sprite stays on the battlefield — it is its own permanent.",
+    "Channel 1 rune exhausted from Retreat's second sentence (431.2). Recycle it for 1 Power at once if you need it (164.2.b), or keep it as next turn's Energy.",
+    "Replay Sprite Mother for E4 + 1 Power to the same battlefield: a second ready 3 Might Sprite lands there.",
+    "Repeat with the second and third Retreat inside the same turn. At the start of your next Beginning Phase 816.1.b kills all of them before scoring."
+  ],
+  "terminatesIn": "engine only — up to three extra ready 3 Might bodies at a battlefield in one turn, each for E5 + 1 Power minus a channelled rune, and all of them dead by your next Scoring Step (816.1.b). Nothing here scores.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06, issue #153 — the 55 synergy rules no catalogued entry stands on (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "359.3.f.2: 'Information referenced in an instruction in this way will be checked on execution of the instruction, unless specified otherwise by the effect.' 431.2: 'The Game Effect that instructs a player to channel 1 or more runes may specify the conditions or circumstances under which those runes enter the board. Example: A spell reads \"Channel 1 rune exhausted.\"' 164.2.b: '[Reaction][>] Recycle this: Add [C].' 816.1.b: 'At the start of this permanent's controller's Beginning Phase, before scoring, kill this.'"
+    },
+    {
+      "title": "Issue #153 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/153",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §28), issue #153, from the orphan rule retreat-replays-a-body. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 103.3.b, 161.2.b, 164.2.b, 185, 186.1, 355.2.a, 359.3.f.2, 431.2, 457, 813.1.c.1, 816.1.b. The bounce is to HAND and is explicitly NOT a Recall (457 defines a Recall as relocation to the Base), which is the trap that would otherwise put the Mother at your base and cost the 'here'. Trap check: no attack; no [Repeat]; the [Temporary] deadline is stated rather than hidden; no token is recycled; nothing is added in Awaken, so 167 does not bite. Sibling: portal-rescue-trove-golem-industrialist replays a body at [Action] speed by banishing it, which erases a Deathknell (108.6.c); Retreat does not, because the card reaches the hand."
+}

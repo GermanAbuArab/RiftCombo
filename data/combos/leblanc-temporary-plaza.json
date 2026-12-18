@@ -1,0 +1,81 @@
+{
+  "id": "leblanc-temporary-plaza",
+  "name": "LeBlanc keeps Temporary bodies alive — The Grand Plaza with Keeper of Masks",
+  "class": "ALT_WIN",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-090",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Your [Temporary] effects at my battlefield don't trigger — the start-of-Beginning-Phase kill (816.1.b) never fires here."
+    },
+    {
+      "card": "UNL-081",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "[Hidden] [Temporary] When you play me, play two Reflection unit tokens here. Then do this: They become copies of me (errata 2026-04-03). Three units for 2 Energy (0 from Hidden)."
+    },
+    {
+      "card": "OGN-293",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "When you hold here, if you have 7+ units here, you win the game."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "win-the-game"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains cover Mind (LeBlanc and Keeper are both Mind)."
+    ],
+    "notable": [
+      "You control The Grand Plaza (random 1 of 3 in Duel, chosen in Match) with LeBlanc on it.",
+      "355.2.a makes a battlefield you control a default play location for units, so all three Keepers go straight to the Plaza and their Reflections appear 'here'. [Ambush] (822.1.b) is only needed for battlefields you do NOT control.",
+      "811.1.b caps hidden cards at one per battlefield, so exactly one Keeper is free; the other two cost 2 Energy each.",
+      "The Reflections copy the Keeper's Might 1 (re-walked 2026-11-26 on the 2026-10-09 rules, #708): 'They become copies of me' names no trait, so 479.1.b replaces every trait, and 479.1.b.1 lists Might among the copyable traits. They stay tokens (185.1.a). Any single point of damage still removes one (142.4.b, 143.2.b), and killing LeBlanc un-suppresses every [Temporary] at once. Survive one opponent turn, or close the window with Time Warp.",
+      "323.6.a — THE FREE KEEPER IS DESTROYED IF THE PLAZA CHANGES HANDS. The one Keeper of Masks hidden at the Plaza is removed and placed in its owner's trash by a Cleanup (323.6.a) or the moment another player establishes Control (468.5.c). Losing the Plaza costs the card as well as the position.",
+      "ONE ENERGY ANSWERS THE MIGHT-1 BODY THIS LINE NEEDS (Keeper of Masks (M1)). OGN-133 Flurry of Blades is Body, E1: \"[Reaction] (Play any time, even before spells and abilities resolve.) Deal 1 to all units at battlefields.\" 143.2.b kills on marked damage at or above Might, so it kills every 1-Might body on the board SIMULTANEOUSLY however many there are - the binding constraint is Might PER BODY, not the number of bodies, so no amount of going wider answers it - and 813.1.c.1 lets it land in any Closed State on either player's turn. THE NAMED REPAIR WORKS ON THE 2026-10-09 RULES, AND BY EXACTLY THE BAR (re-walked 2026-11-26, #708; on the 2026-07-16 rules it did nothing, because R27 kept a copy at the token's 0 Might, 187.6). The garrison is `UNL-090 LeBlanc` at Might 4, THREE `UNL-081 Keeper of Masks` at printed Might 1 — unit CARDS — and SIX Reflection tokens that copy the Keeper's Might 1 (479.1.b, 479.1.b.1). With no answer `OGN-133` takes NINE OF THE TEN BODIES, leaving LeBlanc alone against a bar of seven. `UNL-077 Soul Shepherd` reads *\"Your token units have +1 :rb_might:\"* — TOKEN units — so it never touches the three Keepers, and it lifts the six Reflections from 1 to 2, which 1 damage does not kill (143.2.b): Flurry takes the three Keepers and leaves LeBlanc and six Reflections, SEVEN against a bar of seven, eight if the Shepherd itself (Might 3) was played to the Plaza. The identity is mono-Mind, so the Shepherd is LEGAL, and at 5 Energy it is the cheap answer; with no body to spare, a second point of damage on any Reflection that turn still breaks the count. `UNL-147 Baron Nashor` (mono-Chaos, E10 + 3 Power) is the other answer: *\"Other friendly units have +2 :rb_might:\"*, board-wide with no location clause, so the Keepers reach 3 and the Reflections 3 and Flurry kills nothing. He costs this deck its second domain — and UNLIKE THE GUTTER PALACE SIBLING his own body is harmless here, because he enters at the Baron Pit (187.9), so he is not one of the Plaza's seven, and the Plaza asks for 7+ rather than EXACTLY, so an extra body cannot overshoot it.",
+      "THE PARAGRAPH THAT AUTHORISES THE NAMED DESTINATION, ADDED BESIDE 355.2.a RATHER THAN INSTEAD OF IT (#204, from #187 batch 18). 355.2.a is the DEFAULT for playing a card - 'By default, Valid locations include the controller's Base or a Battlefield the controller controls' - and it is what this entry already cites. It is not a permission for a token-creating effect to NARROW that, and the paragraph that is has been cited by nothing in 766 entries: 184.2, 'The effect may restrict the location to which the token may be played.' That is what makes a printed 'here' a legal instruction rather than a contradiction of the default. The system is three paragraphs - 184.2 narrows, 355.2.a defaults, 355.2.b widens - and this catalogue was citing two of the three. Both are true here and the pair is the finding.",
+      "THE BATTLEFIELD CAVEAT, WHICH THIS ENTRY WAS THE ONE OF 119 THAT DID NOT STATE IT (2026-09-13). `OGN-293 The Grand Plaza` is in `uses`, and a battlefield is not a card you simply draw. IN A DUEL 487.4.a has each player provide three and 487.5 \"randomly selects one (1) of their three (3) Battlefields\", so the Plaza arrives roughly ONE GAME IN THREE. IN A MATCH 488.5 drops the word randomly - \"Each player selects one (1) of their three (3) Battlefields\" - so game 1 is a FREE CHOICE and the line is available whenever it wants, and then the battlefields used are \"to be removed and not selected again for this Match\" if a player won, so it executes in at most ONE GAME OF THREE and cannot be repeated. 103.5.c forbids the obvious dodge of bringing three copies of one name. THIS MATTERS MOST IN THIS CLASS RATHER THAN LEAST: the sentence the site puts in front of a player here is that you win the game, and the card that wins it is the one card in the list whose presence is not the player's to guarantee. 170.3, 170.4 and 185.2.e are the compensation - once it IS on the board nothing in the game removes it.",
+      "OPPONENT BOARD AND KILL PRICE - ADDED 2026-10-27 (#503). THE BOARD IT WINS ON: nothing of theirs that can bring 4 Might of attackers to the Plaza on their own turn. Seven of the ten must survive their whole turn, because 383.2.a.1 counts them when the Hold happens in your next Beginning Phase (315.2.b.2); a body of theirs ready in their base after their Awaken can Standard Move to the Plaza (144.2, 144.4.a), a body at their own battlefield cannot (144.4.a, 144.4.b) unless it has Ganking (144.4.c.1), and a body they play that turn enters exhausted (143.4) unless it has [Accelerate]. THE KILL PRICE: the line builds ten units, so the attacker has to kill 10 - 6 = 4. LeBlanc has [Backline] (826) so she is assigned damage last (467.2.c.6), and the cheapest four are 1-Might bodies, Reflections or Keepers (the Reflections copy the Keeper's Might, 479.1.b.1), 1 damage each since lethal is non-zero damage of at least Might (142.4.b): 4 damage, not 13. Killing LeBlanc herself by combat does not shortcut it, because [Backline] forces all nine others first, 9 damage, then her 4; only a non-combat kill of LeBlanc un-suppresses [Temporary] and takes nine units at the start of your Beginning Phase."
+    ]
+  },
+  "steps": [
+    "Conquer the Plaza; play LeBlanc there.",
+    "Play Keeper of Masks to the Plaza three times: each brings two Reflection copies. Ten units.",
+    "Opponent's turn passes.",
+    "Your Beginning Phase: the Temporary kill does not trigger at LeBlanc's battlefield; you Hold with 7+ units → win (195)."
+  ],
+  "terminatesIn": "win the game",
+  "sources": [
+    {
+      "title": "Hunt v2 lens L1, entry C2 (docs/phase0/hunt2/L1-state-loops.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "REFUTE pass 2026-09-03 (docs/phase0/hunt2/REFUTE-2026-09-03.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Hand walk 2026-09-04 (docs/phase0/walks/2026-09-04-r6-r10-r28-batch.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-04"
+    },
+    {
+      "title": "Hand walk 2026-11-26, issue #708 - the copy layer and Might on the 2026-10-09 rules (docs/phase0/walks/2026-11-26-issue708-copy-might-rewalk.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-26"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "notes": "What is new versus the Recruit the Vanguard line: the cheapest bodies in Mind are [Temporary] and normally never survive to a Hold. Sprite Burst / Sprite Call (3 Might Temporary Sprites) are fatter optional bodies; Zilean at the Plaza adds one token per play. HAND-WALKED 2026-09-04 (docs/phase0/walks/2026-09-04-r6-r10-r28-batch.md). Stands on R10 = A, ruled the same day: 816.1 makes [Temporary] a Triggered Ability keyword and 383 makes Triggered Abilities effects, so LeBlanc's \"Your [Temporary] effects at my battlefield don't trigger\" reaches it. Count is 3 Keepers + 6 Reflections + LeBlanc = 10 units against a bar of 7, and UNL-T06's \"I don't get that card's play effects\" stops the copies from re-firing Keeper's play trigger. CITATION ADDED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-contradictions.md), issue #62 section 5 item 4, which audited every Grand Plaza entry against the rule a source claimed had changed. This was the only one of the twelve OGN-293 entries that never cited it. 383.2.a.1: \"Any additional conditional statement immediately after the Condition must be true in order for the Condition to be fulfilled. Such a conditional statement is part of the Trigger Condition and not the Effect.\" So the Plaza's \"if you have 7+ units here\" is measured when the Hold trigger is placed, and nothing can be added in response to it. This line already satisfies it and the count is not close: 3 Keepers + 6 Reflections + LeBlanc is 10 bodies against a bar of 7, all of them on the board through the opponent's whole turn. No class or quantity change. RE-WALKED 2026-11-26 on the 2026-10-09 rules (docs/phase0/walks/2026-11-26-issue708-copy-might-rewalk.md, #708): the six Reflections copy the Keeper's Might 1 (479.1.b, 479.1.b.1) instead of staying at 0, the count of ten against a bar of seven holds, the kill price stays 4 damage, and Soul Shepherd becomes a working answer to Flurry of Blades (seven bodies left, exactly the bar); still no class or quantity change."
+}

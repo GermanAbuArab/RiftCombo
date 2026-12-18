@@ -1,0 +1,11 @@
+{
+  "why": "10-09 adds \"the turn after it is hidden\". 811.1.b is the same in both editions (\"Beginning on the next turn, this gains [Reaction] and you may play this, ignoring its base cost.\"), so under 07-16 a card hidden this turn already could not be played until the next one. No pool card reads [Reaction] on a facedown card the turn it is hidden. The only one that reads [Reaction] on cards, VEN-160 Mystic Vortex, charges at the play. `part` rewrites a quote of the first clause. `was` keeps on 07-16 an entry that says 811.6 gives every facedown card Reaction (#718).",
+  "to": "811.6",
+  "from": "453bd6704be902db",
+  "as": "f1fae3389cf0214d",
+  "by": "#718",
+  "was": "every facedown card",
+  "part": {
+    "A card that is Hidden gains Reaction while facedown or played from facedown": "A card that is Hidden gains Reaction the turn after it is hidden while facedown or played from facedown"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "why": "479.1.b keeps the worked example word for word; \"by default, those are the printed traits\" and \"its copyable traits are updated\" are 479.1.b.1's \"printed—or if a copy effect is applied, copied—traits\". WHICH traits are copyable is deleted 477.1.b.1.a, which changed (#654).",
+  "to": "479.1.b",
+  "from": "8b271bae920b0b09",
+  "as": "a5c785d16ceb6342",
+  "by": "#654",
+  "was": "printed traits|are updated"
+}

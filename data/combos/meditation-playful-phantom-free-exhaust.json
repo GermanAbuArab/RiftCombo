@@ -1,0 +1,70 @@
+{
+  "id": "meditation-playful-phantom-free-exhaust",
+  "name": "Exhausting a friendly unit costs nothing on the opponent's turn, because 144.1.b forbids the move and combat never reads the state",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-048",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Calm spell, E2. '[Reaction] ... As an additional cost to play this, you may exhaust a friendly unit. If you do, draw 2. Otherwise, draw 1.' Optional, so 203.3 never makes it uncastable - the only question is what the exhaust costs."
+    },
+    {
+      "card": "OGN-049",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E5 M5. No rules text at all. Five Might for five Energy and nothing else - which is exactly the body whose exhaust is worth nothing to anybody."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Calm, so 103.2.b.3 admits any legend with Calm in its pair.",
+      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "A READY friendly unit when the spell is played - exhausting requires one, and an already-exhausted body cannot pay."
+    ],
+    "notable": [
+      "THE ADDITIONAL COST IS FREE ON THE OPPONENT'S TURN, AND THREE PARAGRAPHS SAY WHY. 144.1.b forbids the Standard Move outside your own Main Phase, so a ready body has nothing to spend its readiness on during their turn. Combat does not read the state either: neither 466.2.c.3, which hands out the designations, nor 467.2.b, which assigns damage, filters by exhaustion - an exhausted defender fights at its full Might. And 416.3.a readies it again in your own Awakening. So on their turn the exhaust is a cost you pay with nothing, and Meditation is a flat Draw 2 for 2 Energy at [Reaction] speed (813.1.c.1).",
+      "ON YOUR OWN TURN IT IS NOT FREE, WHICH IS THE OTHER HALF. 144.2 makes exhausting the unit the Cost of a Standard Move and 421.3.a repeats it, so a body you tap for Meditation is a body that does not walk this turn. The rule is simple: cast it on their turn, or on yours only after every move you meant to make.",
+      "203.3 NEVER BITES, BECAUSE THE COST IS OPTIONAL. 'If the game action associated with a Cost is impossible ... they cannot pay the Cost and they will not execute the linked Effect' - but the card reads 'you MAY exhaust a friendly unit ... Otherwise, draw 1', so an empty board makes it a 2-Energy cantrip rather than an uncastable card. Contrast SFD-044 Legion Quartermaster in this same lane, whose additional cost has no 'may' and whose card is therefore uncastable with no gear out.",
+      "AND A VANILLA BODY IS THE PERFECT FUEL, WHICH TURNS A BLANK CARD INTO A USE. OGN-049 Playful Phantom has no rules text at all - swept, it is one of the very few printed blanks in the domain - so its exhaust has no opportunity cost beyond the Standard Move it was not going to make on the opponent's turn anyway. A 5 Might body that also converts one card into two every time you hold Meditation up is doing more than its stat line.",
+      "THE RATE, WITH THE QUANTITIES DECLARED. 2 Energy for two cards, three times a game (103.3.b), on any turn where a friendly unit is ready - which is every opponent's turn on which your board survived. Against the alternative of casting it on your own turn, the price is one Standard Move.",
+      "WHAT IT IS NOT. Nothing here scores; 471 defines Scoring as Conquer or Hold. And Meditation draws, so 432.1.a applies with an empty deck - two cards is two chances to Burn Out."
+    ]
+  },
+  "steps": [
+    "Keep a ready body on the board at the end of your turn - a Playful Phantom that has already reached its battlefield is ideal.",
+    "On the opponent's turn, in any Closed State, play Meditation (2 Energy) under its [Reaction] permission (813.1.c.1).",
+    "Pay the optional additional cost by exhausting that body: 144.1.b means it had no legal move to make anyway, and neither 466.2.c.3 nor 467.2.b cares about the state in combat.",
+    "Draw 2. 416.3.a readies the body again at your own Awakening.",
+    "On your own turn, only tap a unit you have already finished moving - 144.2 makes the exhaust the Standard Move's cost."
+  ],
+  "netPerIteration": "two cards for 2 Energy on any opponent's turn, at no cost beyond a Standard Move that was illegal anyway",
+  "terminatesIn": "engine only - three Meditations by 103.3.b; nothing here scores, and with an empty deck the second card is a Burn Out (432.1.a)",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-calm-mind-order.md, batch 9)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #188). The first entry to use OGN-048 Meditation or OGN-049 Playful Phantom. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 144.1.b, 144.2, 203.3, 416.3.a, 421.3.a, 432.1.a, 466.2.c.3, 467.2.b, 471, 813.1.c.1. The entry rescues a printed blank: OGN-049 has no rules text, and the reason it is in uses[] rather than refused is that a body with no abilities has no opportunity cost when tapped. The optional-versus-mandatory contrast with SFD-044 Legion Quartermaster (same lane, batch 8) is stated in both entries. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading."
+}

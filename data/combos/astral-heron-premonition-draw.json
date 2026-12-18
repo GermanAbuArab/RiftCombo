@@ -1,0 +1,81 @@
+{
+  "id": "astral-heron-premonition-draw",
+  "name": "Astral Heron discounts Premonition — three cards for one Power",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-044",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E7 M7. 'When you play your first card each turn, if I'm at a battlefield, the next card you play this turn costs 2 Energy + 2 rainbow Power less.' Note the errata'd wording: 'the next card you play this turn', not 'your next card' (Riot, Vendetta errata 2026-07-23)."
+    },
+    {
+      "card": "SFD-087",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Mind spell, E2 P3, [Reaction] Draw 3. Under the discount it is 0 Energy + 1 Power."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains cover Calm and Mind: OGN-255 Nine-Tailed Fox, SFD-189 Fire Below the Mountain, UNL-189 Bashful Bloom, VEN-145 Curator of the Sands."
+    ],
+    "notable": [
+      "THE DISCOUNT IS FOR YOUR SECOND CARD, NOT YOUR FIRST. The trigger is 'When you play your first card each turn' and it discounts 'the next card you play this turn'. Premonition has to be the second play of the turn, so a cheap first card is part of the price.",
+      "'if I'm at a battlefield' IS A CONDITION, NOT AN EFFECT. 383.2.a.1: an additional conditional statement immediately after the Condition is part of the Trigger Condition, and its own worked example is Sona, Harmonious's 'at the end of your turn, if I'm at a battlefield'. So the Heron has to be standing at a battlefield at the moment you play your first card, not later - and a 7-Might body parked at a battlefield is a target.",
+      "ONE DISCOUNT PER TURN. It is one trigger on one card, not a standing reduction.",
+      "Arithmetic against the declared quantities: Premonition's base cost is 2 Energy + 3 Power; 356.4 applies the discount of 2 Energy + 2 rainbow Power; the remainder is 0 Energy + 1 Power for Draw 3. That is the source's claim, exactly."
+    ]
+  },
+  "steps": [
+    "Have Astral Heron at a battlefield before your first play of the turn.",
+    "Play any cheap card. The Heron's trigger fires and marks the next card for 2 Energy + 2 rainbow Power less.",
+    "Play Premonition: 0 Energy + 1 Power, Draw 3. Its [Reaction] timing means the discounted play can also happen inside a showdown, which is when three cards for one Power is worth the most."
+  ],
+  "netPerIteration": "3 cards for 1 Power, once per turn",
+  "terminatesIn": "engine only — one discounted card per turn; nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube - Zelonius, \"The MOST BROKEN Card Combos in Riftbound Vendetta!\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ftJBJZFevI0&t=186",
+      "date": "2026-08-01",
+      "quote": "[3:06] less. So, with Astral [3:08] Heron, you can play this card for one [3:11] power. You can draw three cards for one [3:13] power. That is a crazy combo. One power [3:15] to draw three cards is nutty.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riot Games — Vendetta Errata Updates (Astral Heron reworded to \"the next card you play this turn\")",
+      "kind": "riot",
+      "url": "https://playriftbound.com/en-us/news/announcements/vendetta-errata-updates",
+      "date": "2026-07-23",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Internet mining lens — issue #46 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/46",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md), issue #46 section 3. The source's number is exact and the walk confirms it against 356.4. What the source does not say, and what makes or breaks the line in play, is in the notables: the discount lands on the SECOND card of the turn, and 'if I'm at a battlefield' is a Trigger Condition under 383.2.a.1 measured when the first card is played. Opening Riot's Vendetta errata page for a different question (issue #46 section 5, the alleged [Temporary]-on-Equipment errata, which does not exist) confirmed as a side effect that this card was reworded on 2026-07-23 and that our corpus already carries the new text. Card text verbatim from data/corpus_flat.txt. Depends on no unruled reading."
+}

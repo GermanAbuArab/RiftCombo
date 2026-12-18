@@ -1,0 +1,77 @@
+{
+  "id": "pack-of-wonders-treasure-trove",
+  "name": "Pack of Wonders returns the Treasure Trove, and leaving the board is what the Trove pays for",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-181",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Chaos gear, E2. 'exhaust: Return another friendly gear, unit, or facedown card to its owner's hand.' Once a turn, and it readies in the Awaken."
+    },
+    {
+      "card": "OGN-186",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Chaos gear, E2. 'When this leaves the board, draw 1 and channel 1 rune exhausted. 1 Chaos Power, exhaust: Kill this.' It pays on LEAVING, which is what makes a bounce a payoff instead of a tempo loss."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are Chaos, so any legend with Chaos works; the source's is Ezreal, Prodigal Explorer."
+    ],
+    "notable": [
+      "'When this leaves the board' IS BROADER THAN A DEATH TRIGGER, AND THAT IS THE ENTIRE PAIRING. Returning the Trove to hand is a zone change off the board (124), so the trigger pays - a card and an exhausted rune - and then you replay it for 2 Energy. The Trove's own 'Kill this' costs 1 Chaos Power; the Pack costs an exhaust and nothing else.",
+      "IT IS ONE CYCLE A TURN. Pack of Wonders carries an exhaust in its cost, so 315.1.b readies it in your next Awaken and no amount of Energy buys a second bounce. The source is explicit and correct: 'not infinite, but it is an engine that continuously bring back units and grind the opponent out'.",
+      "THE RUNE ARRIVES EXHAUSTED, so the cycle is 2 Energy now for a card plus next turn's Energy, not a refund.",
+      "'Another friendly gear, unit, or facedown card' - the Pack cannot bounce itself, and the facedown clause is what makes it a Hidden-deck card as well; the catalogue already has two other Pack of Wonders entries, on Bewitching Spirit and on Fizz, and none of the three share a second card.",
+      "323.6 recalls unattached non-unit gear at battlefields at every Cleanup, so both of these live at your base and never travel."
+    ]
+  },
+  "steps": [
+    "Pack of Wonders and Treasure Trove both on the board.",
+    "Exhaust Pack of Wonders: return Treasure Trove to your hand.",
+    "The Trove leaves the board, so its trigger pays: draw 1 and channel 1 rune exhausted.",
+    "Replay Treasure Trove (2 Energy).",
+    "Both ready in your next Awaken (315.1.b) and the cycle repeats."
+  ],
+  "netPerIteration": "+1 card and +1 rune channelled exhausted per turn, for 2 Energy and one exhaust",
+  "terminatesIn": "engine only - one bounce a turn, capped by Pack of Wonders' own exhaust",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — AliEldrazi Riftbound, \"Is Ezreal, Prodigal Explorer the best Legend in Spiritforged?\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=j8dulEGp1qo&t=358",
+      "date": "2025-12-29",
+      "quote": "[5:58] [not] infinite, but it is a[n] engine that continuously bring back units and grind the opponent out. The best card to use a Pack of Wonders is going to be Treasure Trove. This is a gear that says when this leaves the board, draw one and channel one [rune] exhausted. You can pay one purple power to kill it and get its ability.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. OGN-186 Treasure Trove appeared in no entry before this. The source draws its own boundary - 'not infinite, but it is an engine' - and the walk agrees for a reason it does not give: Pack of Wonders carries an exhaust in its cost, so it is one bounce per turn no matter how much Energy is available. That is the same test that keeps several other entries out of INFINITE. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; a return to hand is not a Recall (457); the channelled rune is exhausted, so 167 never applies. Depends on no unruled reading."
+}

@@ -1,0 +1,8 @@
+{
+  "why": "The rule, its other four examples, 355.10.d.1 and 355.10.d.2 are word for word; the two legend examples moved to new 355.10.g with the same answers. `was` keeps on 07-16 an entry that prints a legend example next to the number (#658).",
+  "to": "355.10.d",
+  "from": "5c14c5e4197debd4",
+  "as": "f6bdc5169864e94c",
+  "by": "#658",
+  "was": "one legend|two friendly legends|[Rr]eady (?:your|a friendly) legend"
+}

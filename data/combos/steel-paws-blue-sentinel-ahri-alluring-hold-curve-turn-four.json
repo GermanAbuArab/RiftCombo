@@ -1,0 +1,75 @@
+{
+  "id": "steel-paws-blue-sentinel-ahri-alluring-hold-curve-turn-four",
+  "name": "Two Steel Paws take both battlefields on turn two and Blue Sentinel lands beside one the same turn; its turn-three rainbow pays Ahri, Alluring from the Champion Zone onto that battlefield, and the Sentinel fires her hold point twice, so the Calm/Mind Hold curve reaches eight on the turn-four Hold — a win a turn before the free curve, on any battlefield",
+  "class": "CHAIN",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "VEN-043",
+      "quantity": 2,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E1, M0. '[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.) [Empower] :rb_energy_7: (:rb_energy_7:: Empower me. Use only if not Empowered.) [Empowered][>] I have +7 :rb_might:.' Two on T1 for the two runes; on T2 each walks onto an empty battlefield and conquers it (144.4.a, 471.1), the free Hold curve."
+    },
+    {
+      "card": "UNL-087",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E4, 1 Mind Power, M4. '[Shield 2] (+2 :rb_might: while I'm a defender.) Your hold effects for holding here trigger an additional time. When I hold, [Add] :rb_rune_rainbow: at the start of your next Main Phase. (Abilities that add resources can't be reacted to.)' Played on T2, after the Conquer of A, straight onto A (355.2.a), for all four runes, one Mind rune recycled for its Power (164.2.b). Its T3 hold trigger adds the rainbow after the pool empties (316.2-316.4), which pays Ahri's Calm Power (135.2.e.5.b); at the T4 Hold it makes Ahri's trigger fire twice (R1 = A)."
+    },
+    {
+      "card": "OGN-066",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm champion unit, E5, 1 Calm Power, M4. 'When I hold, you score 1 point.' The Chosen Champion under OGN-255 Nine-Tailed Fox (tag Ahri, 103.3.a.2), played from the Champion Zone (108.3.d) on T3 for the five runes and the Sentinel's rainbow, onto A (355.2.a). At the T4 Hold her trigger (383.4.d.2.a) fires twice beside the Sentinel: two points by 194.1.c, which 472 does not cap (R2 = A)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend's Domain Identity is Calm/Mind (103.2.b.3): Steel Paws and Ahri, Alluring are mono-Calm and Blue Sentinel is mono-Mind. Synthesized for Calm/Mind (#905), the fourteenth legend pair of the identity-first pass, and walked with OGN-255 Nine-Tailed Fox (Calm/Mind, tag Ahri), so Ahri is the Chosen Champion and is never drawn; under any other Calm/Mind legend she is drawn.",
+      "Both battlefields empty on T2 and yours at the T3 and T4 Beginning Phases, with Blue Sentinel alive at A for both Holds and Ahri beside it at the second. Any battlefield 487.5 picks: the line scores no battlefield's ability.",
+      "A Mind rune among the four on the board on T2 for the Sentinel's Power: certain with a Rune Deck of twelve Mind runes (103.4.a.1), 96.97% with six Mind and six Calm."
+    ],
+    "notable": [
+      "THE RUNES, GOING FIRST: 2 on T1 (both Paws). 4 on T2: the Paws walk for their exhaust (144.2), and the Sentinel's E4 exhausts all four and recycles one of them for its Mind Power (417.1.b sends it to the Rune Deck), so 3 stay. 5 after the T3 Channel: all five pay Ahri's E5, and the Sentinel's rainbow, added at the start of the Main Phase after the pool empties (316.3, 316.4), pays her Calm Power (135.2.e.5.b).",
+      "THE POINTS: T2 Conquer A and B, 2. T3 Hold A and B (315.2.b.2, 471.2), 4. T4 Hold A and B, 6, and Ahri's hold trigger twice with the Sentinel at A (383.4.d.2.a, R1 = A), 8. Her points are 194.1.c gains (R2 = A), which neither 472 nor the Final Point rule binds (473.1.a.1); the cleanup wins the game (194.2).",
+      "AGAINST THE FREE CURVE: the free Calm/Mind curve (two Steel Paws on T1) is 6 after the T4 Hold and wins at the T5 Hold. This line is 8 at the T4 Hold, one turn ahead, in every game whose cards come, with no battlefield needed: slice 7's mono-Calm Ahri line (ahri-alluring-power-nexus-hold-curve-turn-four) reaches T4 only on a Power Nexus, one game in three. It spends the four T2 runes and the five T3 runes the free curve leaves idle.",
+      "TURN CLOCK: npm run -s adversarial -- --turns prints 'T 4 vs T5 baseline          CHAIN    calm/mind    steel-paws-blue-sentinel-ahri-alluring-hold-curve-turn-four', and node scripts/adversarial-check.mjs --price VEN-043:2,UNL-087:1,OGN-066:1 prints 'price VEN-043x2 UNL-087x1 OGN-066x1: all T3, last unit T3, unitLast true, pays T4, income 0'. The clock charges the first Hold after the last card is paid, T4, and that Hold is the eighth point: the clock and the hand count agree, a turn ahead of the T5 baseline.",
+      "WALKED: against the Calm/Order Radiant Dawn deck and draws of slices 7 to 13, going first, it does not win on T4: T2's four runes all go to the Sentinel, so B is left to a lone 0-Might Steel Paws and their Daring Poro takes it on their T2 (Nine-Tailed Fox's -1 still leaves it 2); A, with the Sentinel and from T3 Ahri, defends at 10 and holds, so Hold A makes 3 after T3, and Hold A plus Ahri twice 6 at the T4 Hold; Lillia, Fae Fawn, Accelerated with the T4 rainbow, kills the Poro at B and retakes it, 7 after T4, and their 7 Might after Fox cannot take A's 10 on their T4, so the T5 Hold wins, the free curve's turn (docs/plays/2026-12-15-blue-sentinel-lands-on-turn-two-so-ahri-alluring-scores-twice-at-the-turn-four-hold-and-calm-mind-wins-unopposed-and-a-daring-poro-on-the-lone-steel-paws-holds-it-to-turn-five.md).",
+      "BREAKS TO, priced against the target: a unit of theirs that can attack on their T2 takes the battlefield left to a lone Steel Paws (0 Might), a point and two Holds. OGN-213 Hidden Blade (Order, E2 P1) or OGN-229 Vengeance (Order, E4 P2) on Blue Sentinel before the T3 Hold leaves no rainbow and, with twelve Mind runes, no Calm Power for Ahri: the free curve, 6 at the T4 Hold; on the Sentinel after Ahri lands it costs one of her two T4 points, on Ahri both; neither has [Deflect], so no surcharge. SFD-162 Blood Money (Order, E2, 2 Might or less) and UNL-159 Soul Harvest (Order, E2 P1, 3 Might or less) reach only a Steel Paws, for one rainbow more for its [Deflect] (809.1.b.3, 809.1.c, 809.1.c.1). Losing A costs both Ahri points and A's Holds. OGN-045 Defy and VEN-045 Helm of Suppression find nothing: the line plays no spell. OGN-133 Flurry of Blades (Body, E1, no Power, not a Signature card, not banned or restricted in either format of data/legality.src.json, retrieved 2026-11-16): '[Reaction] (Play any time, even before spells and abilities resolve.) Deal 1 to all units at battlefields.' It chooses nothing (355.10.d: 'Kill all units at battlefields' doesn't target anything), so it pays nothing for [Deflect] (809.1.c, 809.1.d), and its one damage kills both 0-Might Paws at once (142.4.b, 143.2.b, 370.1.a.2); the Sentinel's 4 Might and Ahri's survive it. Its first window is our own T2, from a rune left ready on their T1: [Reaction] carries Action's permission to play in a Showdown (813.1.b, 316.8.c), and the second Paws' walk onto B opens one (190.3.a.1, 344.2). In the steps' order, both walks before the Sentinel, B is never conquered (348.2.a), A is lost at the next Cleanup (323.5), and the Sentinel has no battlefield to be played onto (355.2.a): 1 point and no Hold. Reordered, with the Sentinel onto A between the two walks, one battlefield stays: Flurry in B's Showdown leaves A to the Sentinel, and in A's it takes only the first Paws, B is conquered and the Sentinel goes there; either way 1 after T2, 2 after T3 and, with Ahri twice, 5 after T4. Their first turn with a Paws at a battlefield is their T2, which costs B (323.5): 6 at the T4 Hold, the walk's result and the free curve's T5; on their T3, 7 at the T4 Hold, the same T5. Body is outside the walked Calm/Order deck; any legend pair with Body runs it.",
+      "HOW OFTEN: going first with no mulligan, two Steel Paws among the first 5 cards and a Blue Sentinel among the first 6, in 1.154% of deals, counted exactly; 1,000,000 simulated deals read 1.15% (39-card draw pile, 3 Steel Paws, 3 Blue Sentinel; Ahri in the Champion Zone); no battlefield is asked of 487.5."
+    ]
+  },
+  "steps": [
+    "T1: two Steel Paws (E1 each) to base (143.4: they enter exhausted).",
+    "T2: Paws 1 walks onto empty battlefield A and Conquers; Paws 2 walks onto empty B and Conquers (144.4.a, 471.1): 2. Blue Sentinel (E4 from the four runes, one Mind rune recycled for its Power, 164.2.b) onto A (355.2.a). Three runes stay.",
+    "T3 Beginning Phase: Hold A and B (471.2): 4. The Sentinel's hold trigger schedules a rainbow for the start of the Main Phase, which lands after the pool empties (316.3, 316.4).",
+    "T3 Main Phase: Ahri, Alluring from the Champion Zone (108.3.d), E5 from the five runes and her Calm Power from the rainbow (135.2.e.5.b), onto A (355.2.a).",
+    "T4 Beginning Phase: Hold A and B: 6. Ahri's hold trigger, fired twice by Blue Sentinel at A: 8, and the cleanup wins the game (194.2)."
+  ],
+  "terminatesIn": "8 points at the T4 Hold unopposed: two Conquers on T2, the Hold of both battlefields on T3 and T4, and Ahri's hold point fired twice by Blue Sentinel at the T4 Hold",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "accessed": "2026-12-15",
+      "quote": "315.2.b.2: '1. The Turn Player Holds all Battlefields they Control.' 355.2.a: 'By default, Valid locations include the controller’s Base or a Battlefield the controller controls.' 164.2.b: '[Reaction][>] Recycle this: Add [C].' 316.3: '1. Each player's Rune Pool empties. Any unspent Energy and Power are lost.' 316.4: '2. At the start of Main Phase game effects take place.' 135.2.e.5.b: 'When Added to a player’s Rune Pool, [A] can be spent to pay a Power cost of any Domain.' 108.3.d: 'The Chosen Champion can be played from here as normal, following the rules of Playing a Card.' 383.4.d.2.a: 'The Hold Abilities of Units are put on the Chain as Pending Items after the Unit these effects correspond to are present at a Battlefield when a player maintains control of it and Gains 1 Victory Point during their Beginning Phase from Holding.' 473.1.a.1: 'Notably, points Gained from sources that are not Conquer are not beholden to these restrictions.'"
+    },
+    {
+      "title": "Play 2026-12-15 (docs/plays/2026-12-15-blue-sentinel-lands-on-turn-two-so-ahri-alluring-scores-twice-at-the-turn-four-hold-and-calm-mind-wins-unopposed-and-a-daring-poro-on-the-lone-steel-paws-holds-it-to-turn-five.md), issue #905",
+      "kind": "manual-walk",
+      "date": "2026-12-15",
+      "quote": ""
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "SYNTHESIZED 2026-12-15 for #905, the fourteenth slice of shape 2 (identity-first) of #200: Calm/Mind had twenty-one finishers, and the only INFINITE, BURST or CHAIN paying by T4 was slice 7's mono-Calm Ahri line, which needs Power Nexus; the slice asked for a BURST or CHAIN shape that beats the T5 free curve. No BURST reaches 8 by T4: one Hold beside a Sentinel is worth 1 + 2N for N Ahri, and eight asks three Ahri, E19 P4 with the Sentinel, against 12 Energy by T3. Renata Glasc, Mastermind on T3 scores once on T4 (7); Svellsongur on Ahri leaves no rune for the equip before the T4 Hold (7); Power Nexus asks four rainbow at a T3 Hold that has three runes. This CHAIN is slice 12's shape with the four-cost slot spent on a multiplier: the free curve plus Blue Sentinel on T2 and Ahri on T3, eight at the T4 Hold. Status candidate: hand-walked against card text and the 2026-10-09 Core Rules in the play the second source names, not reviewed by a human."
+}

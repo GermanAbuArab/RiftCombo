@@ -1,0 +1,70 @@
+{
+  "id": "strike-down-blighted-battleaxe-detach-before-it-bites",
+  "name": "Strike Down spends the Battleaxe's Might and then detaches it — which is exactly how you dodge the Battleaxe's own end-of-turn bill",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-107",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Body spell, E3 P1. 'Choose an equipped friendly unit. It deals damage equal to its Might to an enemy unit. Then detach an Equipment from it.' In zero entries before this walk."
+    },
+    {
+      "card": "UNL-019",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "ATTACHED",
+      "note": "Fury gear, E4, Might Bonus +4, [Equip] :rb_energy_1::rb_rune_fury:. '[Effect] At the end of your turn, if I didn't conquer this turn, unattach this and deal 4 to me.' In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Body + Fury, so four legend names (103.2.b.2): Relentless Storm (OGN-249), Purifier (SFD-183), Pridestalker (UNL-183), Butcher of the Sands (VEN-141).",
+      "A unit to carry the Battleaxe — the bigger it is, the bigger the shot, since 435.1.d adds the Might Bonus to the carrier."
+    ],
+    "notable": [
+      "THE DETACH IS THE POINT, NOT THE COST. The Battleaxe's [Effect] is appended to the CARRIER — 435.1.c: 'The Top-Most card has all Effect Text of all cards Attached to it appended to its Rules Text' — so 'unattach this and deal 4 to me' is 4 damage to YOUR OWN unit at the end of any turn it did not conquer. Strike Down's last clause, 'Then detach an Equipment from it', removes the Battleaxe before that end-of-turn trigger exists: no attachment, no appended text, no bill. A spell whose drawback line is the answer to the other card's drawback line.",
+      "THE SHOT IS THE CARRIER'S FULL MIGHT INCLUDING THE BONUS. 435.1.d: 'The Top-Most Card has its Might modulated by the Might Bonus of all cards Attached to it', so a 3-Might body wearing the Battleaxe is 7 and deals SEVEN to an enemy unit — 143.2.b kills at Might, so that clears almost anything in the pool for 3 Energy and 1 Body Power.",
+      "AND IT IS UNIT DAMAGE, NOT SPELL DAMAGE. 418.6.b.3 — whose worked example is Challenge — makes damage dealt by a specified unit come from the unit, not from the spell that instructed it. So Strike Down is in the same family as `unyielding-spirit-challenge-unit-damage` and survives a blanket 'prevent all spell and ability damage'. It also means the shot is one-way: the enemy unit does NOT deal damage back, unlike Challenge.",
+      "RE-ARMING IS CHEAP AND IS AN ACTIVATED ABILITY. 818.1 makes [Equip] an Activated Ability with a cost, and the Battleaxe's is 1 Energy + 1 Fury Power, so the detached gear goes back on next turn for that price — and 818.1 also means attaching is never PLAYING, so no 'when you play a gear' trigger fires on the re-equip.",
+      "381 confines that re-equip to your own Main Phase in an Open State, since [Equip] carries neither [Action] nor [Reaction]. Strike Down itself has no timing keyword either, so the whole line is a Main Phase line.",
+      "The Battleaxe's conquer clause is still worth knowing on the turns you do not cast Strike Down: conquer with the carrier and the bill is waived entirely. The pairing is for the turns you cannot conquer, which is most of them."
+    ]
+  },
+  "steps": [
+    "Play the Blighted Battleaxe (4 Energy) and [Equip] it to a unit for 1 Energy + 1 Fury Power (818.1). The carrier's Might rises by 4 (435.1.d) and inherits the Battleaxe's end-of-turn clause (435.1.c).",
+    "In your Main Phase, cast Strike Down (3 Energy + 1 Body Power) choosing that unit.",
+    "It deals damage equal to its full Might — printed plus the +4 — to an enemy unit. 418.6.b.3 makes that unit damage, and nothing is dealt back.",
+    "Then detach an Equipment from it: take the Battleaxe off.",
+    "At the end of your turn the Battleaxe is no longer attached, so the 'deal 4 to me' clause is not on your unit at all.",
+    "Re-equip next turn for 1 Energy + 1 Fury Power (381 confines it to your own Main Phase)."
+  ],
+  "terminatesIn": "engine — a one-way shot equal to a boosted body's Might, and the Battleaxe's own end-of-turn bill dodged, once per Strike Down; nothing here scores",
+  "netPerIteration": "-1 card, -3 Energy -1 Body Power, damage equal to the carrier's boosted Might to one enemy unit, and 4 damage to your own body avoided",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Body / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "435.1.c: 'The Top-Most card has all Effect Text of all cards Attached to it appended to its Rules Text.' 435.1.d: 'The Top-Most Card has its Might modulated by the Might Bonus of all cards Attached to it.' 418.6.b.3: 'When a spell or ability specifies a Unit as the source of the Damage for the Deal action, it is not in addition to the spell or ability that instructed it.' 818.1: 'Equip is an Activated Ability keyword.' 818.1.c.2: 'Equip is functionally short for \"[Cost]: Attach this gear to a unit you control.\"' 381: 'All Activated Abilities can only be activated on the appropriate Player's Turn and during an Open State.' 143.2.b: 'If a Unit ever has nonzero damage marked on it equalling or exceeding its Might, it is Killed.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173. SFD-107 Strike Down and UNL-019 Blighted Battleaxe were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.2, 143.2.b, 381, 418.6.b.3, 435.1.c, 435.1.d, 818.1, 818.1.c.2 opened in the Core Rules file. Both cards legal in both formats; neither is Signature. No unruled reading. 435.1.c is what decides who 'me' refers to in the Battleaxe's clause — the carrier, because the Effect Text is appended to the carrier's Rules Text — and that is the reading the entry stands on.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Play the Blighted Battleaxe (4 Energy) and [Equip] it to a unit for 1 Energy + 1 Fury Power (818.1)"
+  }
+}

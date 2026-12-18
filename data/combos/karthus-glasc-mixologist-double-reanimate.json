@@ -1,0 +1,83 @@
+{
+  "id": "karthus-glasc-mixologist-double-reanimate",
+  "name": "Glasc Mixologist reanimates three times for one Power",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-165",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Order unit, E5 P1 M5. '[Deathknell] — You may play a unit with cost no more than 3 Energy and no more than 1 Power from your trash, ignoring its cost.'"
+    },
+    {
+      "card": "OGN-236",
+      "quantity": 2,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "'Your [Deathknell] effects trigger an additional time.' Two copies make every Deathknell run three times (R1 = A with stacking; 808.1.b.1 gives 'the Deathknell effect' a referent, and the seven 'redundant' clauses in the Core Rules are all keyword-specific, so no general rule collapses repeated passives). 365.1 requires Karthus to be on the Board at the instant of the kill. Not [Unique] — only SFD-190/191/192 are."
+    },
+    {
+      "card": "SFD-178",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Gear, Order, E3 P1 M+4. '[Equip] — 1 Order Power, Kill a friendly unit.' 818.1.c.2 makes Equip '[Cost]: Attach this gear to a unit you control', and 377 — 'Activated Abilities are repeatable effects with a cost' — is why there is no cap per turn: the printed cost carries no exhaust and no once-per-turn. Killing as a cost still fires the Deathknell (428.1.a.1, 428.1.a.1.b). Alternate the attach between two bodies, because 434.1.g makes re-attaching to the current carrier a no-op, and never point it at the body you are killing (355.5 chooses the target before 359.3.e.2 checks it)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mono-Order: any legend whose Domain Identity covers Order (103.1.b)."
+    ],
+    "notable": [
+      "Three free units out of the trash for 1 Order Power, once per Mixologist. One Karthus gives two. Three copies (103.2.b) is nine bodies across a game, at 5 Energy + 1 Power each. CORRECTED 2026-10-26 (#465, from the run play docs/plays/2026-10-24-the-blade-and-the-mixologist-land-on-the-same-turn-the-three-come-out-of-a-trash-their-attack-filled-and-one-rune-on-a-karthus-makes-it-two.md): each firing also pays the [Equip]'s Order Power, so it is 5 Energy and 2 Power per Mixologist, beside the Blade's own E3 and 1 Order Power once. netPerIteration counts the firing alone (the kill's 1 Order Power) and is unchanged.",
+      "CORRECTION to the issue, which said the bodies land at your base. The Mixologist names no location, so 355.2.a applies: 'Valid locations include the controller's Base or a Battlefield the controller controls'. You choose.",
+      "They still enter EXHAUSTED (143.4). Renata Glasc, Industrialist does not help here — 'Your tokens enter ready' reaches tokens, and these are cards.",
+      "This is bodies, not tempo, and it has to say so: you cannot bolt [Accelerate] on, because 'ignoring its cost' collides with 356.5.a. That is the same reasoning by which reksai-sarcophagus-accelerated-recursion picked Cursed Sarcophagus and rejected this Mixologist.",
+      "Against UNL-148 Cursed Sarcophagus, which is one body per turn and you PAY the costs: this is three at once and free, but once per Mixologist. Different shape, and the Sarcophagus is Chaos so the two never share a deck with Karthus.",
+      "WHERE THE KARTHUS STAND - ADDED 2026-10-26 (#465, from the run play docs/plays/2026-10-24-the-blade-and-the-mixologist-land-on-the-same-turn-the-three-come-out-of-a-trash-their-attack-filled-and-one-rune-on-a-karthus-makes-it-two.md). The entry did not say. 365.1 ('Passive Abilities of Permanents are typically only active while on the Board.') lets them work from base, and at base every \"at a battlefield\" card in the walked Fury/Chaos pool misses them (OGN-169 Gust, OGN-009 Hextech Ray, UNL-014 Monster Harpoon among the E1 ones). That is the line's main defence.",
+      "NO ANSWER WAS NAMED - ADDED 2026-10-26 (#465, from the run play docs/plays/2026-10-24-the-blade-and-the-mixologist-land-on-the-same-turn-the-three-come-out-of-a-trash-their-attack-filled-and-one-rune-on-a-karthus-makes-it-two.md). From the walked Fury/Chaos census (247 legal cards), not every deck's answers. The cheapest is one rune: VEN-107 Decree of Discord (Chaos, E1 + 1 Chaos Power): 'Return any number of enemy Order (:rb_rune_order:) units with total Might 5 or less to their owners' hands.' Two Karthus are 6 Might, so it takes one, from base, and the Deathknell runs twice: two bodies instead of three. OGN-029 Falling Star (Fury, E2 + 2 Fury Power): 'Deal 3 to a unit. Deal 3 to a unit.' kills both Karthus (M3) for two runes: one body, though both Karthus are then eligible fuel. There is no free answer: in the walk the only fuel was what their own attack killed, so not attacking keeps the trash empty (419.3.c) at the price of the Conquer."
+    ]
+  },
+  "steps": [
+    "Board: two Karthus, Blade of the Ruined King, and Glasc Mixologist (5 Energy + 1 Power). Trash holds units costing at most 3 Energy and 1 Power. CORRECTED 2026-10-26 (#465, from the run play docs/plays/2026-10-24-the-blade-and-the-mixologist-land-on-the-same-turn-the-three-come-out-of-a-trash-their-attack-filled-and-one-rune-on-a-karthus-makes-it-two.md): when the pieces arrive matters. Played on the turn of the kill, the Blade and the Mixologist are never on the board in one of the opponent's Main Phases: on your turn they get Priority only on a chain, where 309.1.a reads 'Only cards and abilities with the Reaction keyword can be played or activated in a Closed State.', and once the Mixologist leaves the chain (359.2) you pay the [Equip] at once. Played a turn early, the Blade dies to OGN-179 Acceptable Losses (Chaos, E1: '[Action] (Play on your turn or in showdowns.) Each player kills one of their gear.') and the Mixologist returns to hand from VEN-107 Decree of Discord (one rune). Together they cost E8 and two Order Power, and the [Equip] a third, so in the walk (Hand of Noxus going first, a Karthus on T2 and T3, the Vanguard Captain alone on T4) T5 was the first turn with eight Energy. HOW THE TRASH FILLS: the entry did not say. In the walk only the opponent's attack filled it. The Blade can fill it too, at one Order Power and one friendly unit per use, and a dead Karthus is eligible fuel (E3, 1 Power).",
+    "Activate the Blade's [Equip] for 1 Order Power, attaching elsewhere and killing the Mixologist as the cost. CORRECTED 2026-10-26 (#465, from the run play docs/plays/2026-10-24-the-blade-and-the-mixologist-land-on-the-same-turn-the-three-come-out-of-a-trash-their-attack-filled-and-one-rune-on-a-karthus-makes-it-two.md): the Blade is the TIMING, not the trigger. Any death of the Mixologist fires his Deathknell, 808.1.d.2: 'The trigger will be added to the chain as a Pending Item before the card with an ability that triggers on its own death is moved to the trash due to a Kill instruction or a Cleanup.' The opponent killing him gives the same three bodies; what the Blade adds is that you choose the turn.",
+    "His Deathknell goes on the chain before he reaches the trash (428.1.a.1.b) and runs three times (Karthus ×2).",
+    "Each instance plays one qualifying unit out of the trash ignoring its cost, to your base or to a battlefield you control (355.2.a). All three enter exhausted (143.4). CORRECTED 2026-10-26 (#465, from the run play docs/plays/2026-10-24-the-blade-and-the-mixologist-land-on-the-same-turn-the-three-come-out-of-a-trash-their-attack-filled-and-one-rune-on-a-karthus-makes-it-two.md): and a [Legion] card comes back with its Legion on whenever you have finalized another card that turn, 812.1.c: 'As long as a card different than the one with the Legion ability has been Finalized by you on the same turn then the Dependent Ability is Active on the card with Legion.' On the turn you play the Mixologist that is always true; in the walk OGN-217 Trifarian Gloryseeker came back a 3. The three plays happen while each instance resolves on the chain, and units have no [Reaction]: the same 358.4 reading settled on rell-magnetic-recurve-bow-per-attack covers them (419.3.a, 410.2.b, 312.1.b.1, and the 358.3.a worked example). [2026-12-02, #816: THE HERE TO HELP EXAMPLE IS GONE IN 10-09, AND A NEW PARAGRAPH CARRIES ITS POINT. The 10-09 text of 358.3.a drops 'On resolution, that game action will be skipped as it is an impossible instruction.' and the Here to Help example, and gives a Flash example in their place. Here to Help's cases are in 10-09 Core 355.17.a, quoted untruncated: 'If there are multiple mandatory requirements that do not conflict, players must make a choice that will satisfy those mandatory requirements. Any individual group of such complementary mandatory requirements that contains as many non-contradictory mandatory requirements as possible forms a set. If there are two or more sets of mandatory requirements that are mutually contradictory, choose one of those sets and ignore the rest. Example: Here to Help is played from facedown at Targon's Peak. Its controller chooses to play a Dune Drake from hand. The other battlefield is Dragon Roost. When finalizing Dune Drake, they choose to pay the [A][A] additional cost from Dragon Roost. There are two competing mandatory requirements here: playing Dune Drake to Targon's Peak, or playing it to Dragon Roost. Dune Drake's controller must choose one of those requirements to satisfy, and ignore the rest. Example: If Here to Help were played from hand, and its controller controlled both battlefields, if they paid the [A][A] additional cost, they would have no choice but to play Dune Drake to Dragon Roost as it would satisfy both mandatory requirements.' The text: 'When finalizing Dune Drake, they choose to pay the [A][A] additional cost from Dragon Roost.' OGN-131 Dune Drake has no [Reaction] ('When I attack, give me +2 :rb_might: this turn if there is a ready enemy unit here.'), and Here to Help plays it while the spell resolves on the chain, in a Closed State. The inference, which no sentence of 10-09 states: read through 358.4's [Reaction] check, the Drake would fail at every battlefield and both examples would be idle, so 10-09 too passes an instructed play through 358.4. The three units this step plays are the same case: instructed plays of units with no [Reaction] while each instance resolves. Its parent paragraph is not cited: 07-16 prints a different paragraph at that number, and every other number in this entry is a 07-16 number.]"
+  ],
+  "netPerIteration": "three free units out of the trash for 1 Order Power, once per Mixologist",
+  "terminatesIn": "engine — three bodies per Mixologist, nine across the three copies; it is a burst of bodies, not a loop",
+  "sources": [
+    {
+      "title": "Hunt lens — issue #36 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/36",
+      "date": "2026-09-05",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-07-16 (data/Riftbound-Core-Rules-2026-07-16.txt)",
+      "kind": "riot",
+      "date": "2026-07-16"
+    },
+    {
+      "title": "Hand walk 2026-09-05 (docs/phase0/walks/2026-09-05-death-and-return-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-05",
+      "quote": "355.2.a: 'By default, Valid locations include the controller's Base or a Battlefield the controller controls.' The Mixologist names no location, so the revived bodies are not stuck at base — but 143.4 still enters them exhausted."
+    },
+    {
+      "title": "Run play 2026-10-24, issue #458 (docs/plays/2026-10-24-the-blade-and-the-mixologist-land-on-the-same-turn-the-three-come-out-of-a-trash-their-attack-filled-and-one-rune-on-a-karthus-makes-it-two.md)",
+      "kind": "manual-walk",
+      "date": "2026-10-24"
+    }
+  ],
+  "rulesVersion": "2026-07-16",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-05 (docs/phase0/walks/2026-09-05-death-and-return-candidates.md), issue #36. One correction to the issue (the bodies are not confined to your base, 355.2.a) and one confirmation (they do enter exhausted, 143.4, and Renata does not reach them). Shares the Karthus + Blade skeleton with karthus-honest-broker-blade-gold, karthus-sacred-shears-blade-draw and karthus-machine-evangel-renata-plaza; this one pays in bodies. Trap check: no attack; no [Repeat]; no [Temporary]; no recall; no rune recycled for Power; the Power is spent in the Main Phase so 167 does not bite. No new rules reading — the stack is R1 = A. REVISED 2026-10-26 (#465, from the run play docs/plays/2026-10-24-the-blade-and-the-mixologist-land-on-the-same-turn-the-three-come-out-of-a-trash-their-attack-filled-and-one-rune-on-a-karthus-makes-it-two.md): its Leads applied as dated notes on steps 1, 2 and 4 and the first notable, plus two ADDED notables: where the Karthus stand, and the answers. Re-checked against data/corpus_flat.txt and the 2026-07-16 Core Rules (309.1.a, 359.2, 365.1, 808.1.d.2, 812.1.c, 419.3.c). The three plays from the trash are instructed plays on the chain, which the 358.4 reading settled on rell-magnetic-recurve-bow-per-attack covers. Each correction narrows a claim (when the pieces arrive, the Power per Mixologist, what the Blade adds) or adds one (Legion on); none removes the three bodies per Mixologist, so it stays verified. No unruled reading."
+}

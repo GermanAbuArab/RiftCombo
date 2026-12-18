@@ -1,0 +1,67 @@
+{
+  "id": "vex-mocking-masa-free-tank-arrival",
+  "name": "Masa stuns anywhere, so Vex teleports into the attack for free — and 190.3.a.1 makes her the Attacker with no exhaust paid",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-055",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E5 P1 M5. '[Shield] [Tank] When you [Stun] an enemy unit at a battlefield, you may move me to that battlefield.' The move is by EFFECT, so 421.3.a's exhaust cost never applies to it."
+    },
+    {
+      "card": "VEN-120",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Order unit, E4 M4. 'You may pay :rb_rune_order: as an additional cost to play me. When you play me, if you paid the additional cost, [Stun] an enemy unit at a battlefield.' In zero entries before this walk; the stun reaches ANY battlefield, wherever Masa himself is played."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Calm + Order, so four legend names (103.2.b.2): Radiant Dawn (OGN-261), Emperor of the Sands (SFD-197), Green Father (UNL-195), Eye of Twilight (VEN-147).",
+      "1 Order Power spare when Masa is played, for the optional additional cost that carries the stun.",
+      "Vex already on the board somewhere — her trigger relocates her, it does not deploy her."
+    ],
+    "notable": [
+      "THE MOVE IS FREE, AND THE RULE SAYS WHY. 421.3.a puts the cost of the Standard Move — 'Exhausting one or more Units' — on the Standard Move alone; Vex's relocation is an effect move, so nothing exhausts. 810.1.c.3 is the companion: '[Ganking] does not give additional abilities or activations of Movement, only new options for the Standard Move', which is why a move by effect never needed [Ganking] to go battlefield to battlefield in the first place.",
+      "AND ARRIVING IS ATTACKING. 190.3.a.1: 'Units moving to or being played to a battlefield apply Contested status if that Battlefield is not already Contested and that Unit's controller does not already control that battlefield', and 466.2.c.1 makes the Attacker 'the player whose unit(s) applied the Contested status'. So a 5-Might body enters an enemy battlefield as the Attacker on your turn without ever paying 144.2's exhaust — Masa's stun is the delivery mechanism.",
+      "IF THE COMBAT IS ALREADY OPEN SHE STILL JOINS IT. 466.2.c.3.a: a unit that 'becomes present at this Battlefield after this moment... will gain the Attacker or Defender designation during the Cleanup phase following the action that caused it to become present'; 319.8 makes a Cleanup Outstanding 'After a Move is completed' and 323.2.a hands out the designation there. So the Cleanup runs before the damage step and she is in it.",
+      "[TANK] IS THE REASON TO WANT HER THERE RATHER THAN A BIGGER BODY. 815.1.c.2: 'Units without Tank are invalid assignments until all units with Tank have lethal damage assigned to them.' Every other unit of yours at that battlefield is an illegal target for the opponent's assignment until Vex has taken lethal, so a garrison of small bodies survives behind her. Note the asymmetry with her [Shield]: 814.1.c is 'While I am a defender, I have +X [M]', so the +1 is worth nothing on the attack this entry sets up — she is a 5-Might Tank here, not a 6-Might one.",
+      "The stunned defender pays twice: 424.1.b keeps its Might out of 467.2.c's damage assignment, and it is still in the way, so 467.2.c.3's lethal-first rule spends your damage on a body that cannot answer.",
+      "Priced whole: 4 Energy + 1 Order Power puts a 4-Might body on the board, stuns a defender at a battlefield across the table, and relocates Vex into that battlefield as a free Attacker. Three copies of Masa (103.3.b) is three such arrivals a game; Vex is reusable every time anything of yours stuns."
+    ]
+  },
+  "steps": [
+    "Have Vex, Mocking on the board — at your base or at another battlefield; the entry only needs her somewhere.",
+    "Play Masa, Crashing Thunder (4 Energy) and pay the optional additional cost of 1 Order Power.",
+    "His play trigger stuns an enemy unit at the battlefield you intend to take.",
+    "Vex's trigger fires: move her to that battlefield. 421.3.a charges nothing, because this is not a Standard Move.",
+    "190.3.a.1 applies Contested and 466.2.c.1 makes you the Attacker; 466.2.c.3.a plus 319.8 and 323.2.a give her the designation at the Cleanup that follows the move.",
+    "In the damage step, 424.1.b keeps the stunned defender's Might out of the assignment and 815.1.c.2 forces every point of theirs onto Vex before any other body of yours."
+  ],
+  "terminatesIn": "engine — a 4-Might body, a stun at any battlefield and a free 5-Might [Tank] attacker delivered there, for 4 Energy and 1 Power; nothing here scores",
+  "netPerIteration": "-4 Energy -1 Order Power, +1 body at 4 Might, one enemy defender muted, Vex relocated into the combat for free",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #169 — matrix families rows 6-18, second pass (docs/phase0/walks/2026-09-07-families-rows-6-18.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "421.3.a: 'The Cost is Exhausting one or more Units.' 810.1.c.3: 'It does not give additional abilities or activations of Movement, only new options for the Standard Move.' 190.3.a.1: 'Units moving to or being played to a battlefield apply Contested status if that Battlefield is not already Contested and that Unit's controller does not already control that battlefield.' 466.2.c.1: 'The Attacker is the player whose unit(s) applied the Contested status to the Battlefield.' 466.2.c.3.a: 'If a Unit controlled by the Attacker or Defender becomes present at this Battlefield after this moment, it will gain the Attacker or Defender designation during the Cleanup phase following the action that caused it to become present, as appropriate for its controller.' 319.8: 'After a Move is completed'. 815.1.c.2: 'Units without Tank are invalid assignments until all units with Tank have lethal damage assigned to them.' 814.1.c: 'While I am a defender, I have +X [M].'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #169, second pass over matrix row 8 (trigger card UNL-055 Vex, Mocking, 21 partners, 3 entries before this walk). VEN-120 Masa, Crashing Thunder was in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.2, 103.3.b, 144.2, 190.3.a.1, 319.8, 323.2.a, 421.3.a, 424.1.b, 466.2.c.1, 466.2.c.3.a, 467.2.c, 467.2.c.3, 810.1.c.3, 814.1.c, 815.1.c.2 opened in the Core Rules file. Both cards legal in both formats. Card set UNL-055 + VEN-120 is not an existing uses[] set. No unruled reading. The [Shield]-is-dead-on-offence note is stated because the card prints [Shield] and [Tank] side by side and only one of them is live in this line."
+}

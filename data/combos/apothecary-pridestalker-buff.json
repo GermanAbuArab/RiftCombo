@@ -1,0 +1,81 @@
+{
+  "id": "apothecary-pridestalker-buff",
+  "name": "Grim Apothecary bounces a body so it can be replayed — every replay is another Pridestalker buff",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-021",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Fury unit, E3 M3, [Ambush]. 'When you play me, you may return a friendly unit at a battlefield to its owner's hand.' The return is optional and it is what makes the next play possible."
+    },
+    {
+      "card": "UNL-183",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Fury/Body legend (Rengar). 'When you play a unit, give a unit +1 Might this turn.' Every unit play is a buff, so the number of plays IS the payoff."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "The legend IS one of the two pieces, so the deck is Fury/Body by construction and the Apothecary (Fury) is inside it."
+    ],
+    "notable": [
+      "A THIRD BODY IS REQUIRED AND THE SOURCE SAYS SO OUTRIGHT: 'you can't do it obviously with each other, but you can do it if you have a third unit on the battlefield'. The Apothecary you just played needs a different friendly unit at a battlefield to bounce, or the cycle has nothing to return.",
+      "THE BUFF IS 'THIS TURN' AND SO IS THE WHOLE ENGINE. Pridestalker gives +1 Might this turn per unit played, so every point of Might bought here evaporates at end of turn. It is a combat-trick faucet, not a board.",
+      "IT IS BOUNDED BY ENERGY, NOT BY COPIES. Each replay is 3 Energy for the Apothecary (or the cost of whatever you bounced and replayed), so the Might you can buy in a turn is your unspent Energy divided by three - the source's own framing, 'if you have the runes to do it, you can do it'.",
+      "[Ambush] is what makes it usable on the opponent's turn: it plays as a [Reaction] to a battlefield where you already have units, so the buff can arrive inside a combat rather than before it.",
+      "UNL-183 already appears in pridestalker-mighty-draw, which is the other side of the same legend - that one converts a turn's unit plays into cards through Mighty units, this one converts them into Might. They share no other card."
+    ]
+  },
+  "steps": [
+    "Have a friendly unit at a battlefield besides the Apothecary you are about to play.",
+    "Play Grim Apothecary there with [Ambush] (3 Energy): Pridestalker gives +1 Might this turn to a unit of your choice.",
+    "The Apothecary's own play trigger returns a friendly unit at that battlefield to your hand - pick the one you intend to replay.",
+    "Replay it: another Pridestalker trigger, another +1 Might this turn.",
+    "Repeat while Energy lasts."
+  ],
+  "netPerIteration": "+1 Might this turn per unit played, at the Energy cost of the unit replayed",
+  "terminatesIn": "engine only - Might this turn, bounded by unspent Energy and gone at end of turn",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Hazmatt (Riftbound), \"Guide to Rengar in the Unleashed Meta [hazmatt.gg]\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=aePfGcia5fY&t=1920",
+      "date": "2026-06-02",
+      "quote": "[31:49] Another fun thing to do that uh, Rasha was telling me about is that you have uh, you can you can play Apothecary on the Apothecary. So, if you have another unit like in the middle, I don't have it listed here, but if you have a unit in the middle, you can just keep bouncing an Apothecary. If you just need a couple more might, you can trigger off the Rengar Leg[end] and just keep adding might over and over and over and over. So, you know, you can't do it obviously with each other, but you can do it if you have a third unit on the battlefield",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md), issue #62 section 2.6, which files it correctly as 'ENGINE acotado por runas' and correctly notes that UNL-183 already has an entry. It is catalogued anyway because the mechanism is different from pridestalker-mighty-draw and shares no card with it. The constraint the walk keeps from the source rather than smoothing over is the third body: the two Apothecaries cannot bounce each other into a loop. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; a return to hand is not a Recall (457). Depends on no unruled reading.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Have a friendly unit at a battlefield besides the Apothecary you are about to play"
+  }
+}

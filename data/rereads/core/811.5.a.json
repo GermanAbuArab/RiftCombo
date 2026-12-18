@@ -1,0 +1,10 @@
+{
+  "why": "Changed meaning, so no row. 07-16 811.5.a, \"This is independent of the state of being facedown.\", is gone. 10-09 811.5.a says the opposite for a facedown card: \"This is true as long as the card is not facedown. A facedown card is not a card with Hidden.\" #718 gave it no row. Its one citer, guerilla-warfare-ava-achiever-hidden-outside-facedown, reads [Hidden] only on cards in the trash and in hand, which are not facedown (129.4, 355.9.a.3). It was re-walked by hand to 2026-10-09 and holds (#844, docs/phase0/walks/2026-12-03-guerilla-warfare-811-5-a.md), so the remap does not read it. A row would say the paragraph means what it meant, and it does not: RAD-103 Gutter Guardian's board pick reads [Hidden] on a card that may be facedown. So any later 07-16 citer stays pinned until it is walked. R39 (#868, ruled A′ on #11 by the Mac thinker on 2026-12-02): a card’s \"[Hidden] cards\" names the facedown Hidden state, as 10-09 811.6, 323.6.a and 468.5.c use it, and 811.5.a, which says what a facedown card lacks (the keyword characteristic), does not redefine that state. So the paragraph reads into 10-09 811.5.a for warden-saboteur-hidden-lock only, whose 811.5.a citation is in its R33 notable (Noxus Saboteur’s \"Your opponents’ [Hidden] cards can’t be revealed here.\" still reaches the facedown card at his battlefield); it was re-walked on R39 in docs/phase0/walks/2026-12-03-warden-saboteur-r39.md. `ids` lists it; any other 07-16 citer stays pinned until it is walked.",
+  "to": "811.5.a",
+  "from": "589df4d8ade88a7d",
+  "as": "51edb79c2c37922e",
+  "by": "#868",
+  "ids": [
+    "warden-saboteur-hidden-lock"
+  ]
+}

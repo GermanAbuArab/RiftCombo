@@ -1,0 +1,5 @@
+[
+  "AUTHORED combos. Every entry was either walked by hand against card text and the Core Rules (status 'verified') or proposed by the Phase 0 hunt and not yet human-reviewed (status 'candidate'). Nothing here is inferred by code.",
+  "Cards are base codes (no alt-art suffix). quantity is a multiset requirement. needs/produces link combos into a DAG that src/combos.ts flattens into Variants.",
+  "rulesVersion is the Core Rules 'Last Updated' date the walk was done against."
+]

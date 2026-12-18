@@ -1,0 +1,11 @@
+{
+  "why": "\"without deploy\": Deploy (830) is new in 10-09, and 830.1.b.3 keeps a non-Unit Gear with Deploy out of the cleanup recall; 07-16 has no Deploy. No Equipment in data/cards.json has Deploy (0 of 43), nor does the Gold token (187.5) or any gear a citer names. `part` rewrites a quote of the first sentence; `was` keeps on 07-16 an entry that states the recall of a non-Unit Gear without the exception (#720).",
+  "to": "459.1",
+  "from": "663666f491cdef31",
+  "as": "14192f7c1c4c7775",
+  "by": "#720",
+  "was": "un-?attached non-Unit Gear(?! without deploy)",
+  "part": {
+    "When an un-attached non-Unit Gear is created or played at a battlefield, or is at a battlefield for any other reason, it is Recalled to its controller's base during the next Cleanup": "When an un-attached non-Unit Gear without deploy is created or played at a battlefield, or is at a battlefield for any other reason, it is Recalled to its controller's base during the next Cleanup"
+  }
+}

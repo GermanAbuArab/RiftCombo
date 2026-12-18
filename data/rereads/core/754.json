@@ -1,0 +1,7 @@
+{
+  "why": "\"the spell or ability\" became \"the chain item\", \"at that time\" is gone, and 10-09 adds \"even if it previously targeted the same Game Object\", the case 10-09 753's remake-all rule opens. 07-16 754 had no same-target case to state: 07-16 751.1 required a choice not made before, so a remade target was always a new one, and the case appears only with the 751.1 and 753 change, which is its own no-row read. A new target's Targeting Effects still trigger, the only case the one citer uses (#721).",
+  "to": "754",
+  "from": "265d938876acc728",
+  "as": "56acc48a9797b7b8",
+  "by": "#721"
+}

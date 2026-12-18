@@ -1,0 +1,58 @@
+{
+  "id": "eclipse-herald-zenith-blade",
+  "name": "Eclipse Herald × Zenith Blade — one spell stuns, readies him and walks him into the fight",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-059",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Calm unit, E7 P1 M7. 'When you stun an enemy unit, ready me and give me +1 Might this turn.'"
+    },
+    {
+      "card": "OGN-262",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Calm/Order spell, E3 P2, [Action]. 'Stun an enemy unit at a battlefield. You may move a friendly unit to that enemy unit's battlefield.'"
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Zenith Blade is a Calm/Order card and Eclipse Herald is mono-Calm, so the identity is Calm/Order — Radiant Dawn, Emperor of the Sands, Green Father, Eye of Twilight."
+    ],
+    "notable": [
+      "ONE CARD PAYS ALL THREE HALVES, WHICH IS WHY IT BEATS THE CHEAPER STUNS IN THE LIST. Zenith Blade stuns (so the Herald readies and grows), and then moves a friendly unit to that enemy unit's battlefield — and that friendly unit may be the Herald himself. OGN-050 Rune Prison stuns for 1 Energy less and does nothing else; OGN-238 Leona, Determined stuns for free but only on a battlefield she is already attacking.",
+      "THE ORDER INSIDE THE SPELL IS WHAT MAKES IT FREE. The stun resolves first, so the Herald's trigger has already readied him when the move half resolves; the move is an effect move (421.2.a) and 421.3.a puts the exhaust cost only on the Standard Move, so it costs him nothing either way. He arrives at 7 + 1 = 8 Might, unexhausted, at a battlefield whose biggest threat has just been blanked.",
+      "Moving him there makes him the Attacker: 190.3.a.1 applies Contested status to units moving to a battlefield whose control is not already yours, and 466.2.c.1 makes 'the player whose unit(s) applied the Contested status' the Attacker. That is the point — but it also means the ordinary trap applies, and an EMPTY enemy battlefield gives no Attacker designation at all (807.1.d, 383.4.e, 463), so there must be a garrison for the stun to have a target in the first place.",
+      "424.1.b is the whole defensive value: 'A Stunned Unit does not contribute its might to damage in the combat damage step.' 424.1.c is the limit — it still needs damage equal to its full Might to die (#61's correction) — so the Blade buys the Herald a safe attack, not a kill.",
+      "The ready is worth one extra Standard Move and nothing on defence, since combat does not read exhaustion (466.2.c.3, 467.2.b). Stated because a card that says 'ready me' reads like an untap engine and is not one: the +1 Might is a continuous modifier that stacks per stun event, and that is the half that compounds.",
+      "Three copies (103.3.b) and 3 Energy + 2 Power each — the Power is the real cost, two of it in one spell against #44's measured free floor of 2 Power a turn.",
+      "424.1.a.1 forbids stunning an already-stunned unit and 424.1.a.2 clears the stun at the end-of-turn cleanup, so nothing here locks anything down."
+    ]
+  },
+  "steps": [
+    "Have Eclipse Herald on the board (7 Energy + 1 Calm Power), at your base or anywhere.",
+    "Cast Zenith Blade (3 Energy + 2 Power) on your Main Phase, choosing an enemy unit at the battlefield you want to take.",
+    "The stun resolves: 424.1.b takes that unit's Might out of the coming combat damage step, and Eclipse Herald's trigger fires — he readies and gets +1 Might this turn.",
+    "Resolve the spell's second half: move Eclipse Herald to that battlefield. It is an effect move (421.2.a), so no exhaust is charged (421.3.a).",
+    "190.3.a.1 applies Contested and 466.2.c.1 makes you the Attacker. He fights at 8 Might against a garrison whose stunned member deals no damage back."
+  ],
+  "terminatesIn": "engine — a stun, a free ready and a free relocation into the attack, three times a game",
+  "sources": [
+    {
+      "title": "Two-card pair walk, cause/trigger matrix rows 6-15 (docs/phase0/walks/2026-09-06-proven-rule-instances.md §24)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-06 from rc-walk153b's cause/trigger matrix, trigger card OGN-059 Eclipse Herald (21 candidate partners, none refused by rule). Card text verbatim from data/corpus_flat.txt; 103.3.b, 190.3.a.1, 383.4.e, 421.2.a, 421.3.a, 424.1.a.1, 424.1.a.2, 424.1.b, 424.1.c, 463, 466.2.c.1, 466.2.c.3, 467.2.b and 807.1.d opened in the Core Rules file. Both cards checked against data/legality.json: legal in both formats. No unruled reading. Zenith Blade was chosen over the cheaper Rune Prison and the free Leona, Determined because it is the only partner in the list that pays the stun, the ready and the relocation out of one card."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "petty-officer-cleave-assault-four",
+  "name": "Riot's own worked example for 807.2 — Petty Officer prints [Assault], Cleave grants [Assault 3], and the values sum to 4",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-215",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Order unit, E5 M5. '[Assault] (+1 :rb_might: while I'm an attacker.)' 807.1.b.3 makes a bare [Assault] worth 1. He is the pool's named example for the summing rule and the reason it matters is that he PRINTS the keyword: a granted instance stacks onto a printed one rather than replacing it."
+    },
+    {
+      "card": "OGN-004",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Fury spell, E1. '[Action] (Play on your turn or in showdowns.) Give a unit [Assault 3] this turn. (+3 :rb_might: while it's an attacker.)' The other half of Riot's example. [Action] speed means it can be played after 466.2.c.3 has designated the attackers, so the +3 is committed with the combat already visible."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Petty Officer is mono-Order and Cleave is mono-Fury, so 103.2.b.2 fixes the identity at exactly Fury/Order: OGN-253/OGN-302 Hand of Noxus, UNL-187/UNL-229 Piltover Enforcer, SFD-187/SFD-243 Void Burrower."
+    ],
+    "notable": [
+      "THIS IS RIOT'S OWN WORKED EXAMPLE, WHICH IS THE STRONGEST CITATION SHAPE THIS PROJECT RECOGNISES. 807.2: 'If a Unit has Assault or has been granted Assault and is granted Assault by an additional source, the Assault Value of all granted Assault keywords is summed. Example: Petty Officer has Assault. It is chosen as the target of Cleave, which says \"Give a unit [Assault 3] this turn.\" After Cleave resolves, Petty Officer has Assault 4 this turn.' The interaction is ruled on the card, not inferred.",
+      "SO HE ATTACKS AT MIGHT 9 FOR ONE ENERGY. 807.1.c reads Assault as '+X Might while I am an attacker' and 467.2.c sums each side's Might at the damage assignment: M5 + 4 = 9, for E1 on the turn it matters.",
+      "IT NEEDS A REAL COMBAT. 807.1.d — 'Being an attacker means the Unit has gained the Attacker designation during Combat' — which 466.2.c.3 grants only inside a Combat that 323.8 staged, and 323.8 stages one only where units of opposing players are present. Walking onto an empty battlefield is not an attack and the whole 4 is worth nothing there.",
+      "CLEAVE CHOOSES, SO IT PAYS THE DEFLECT TAX IF AIMED AT AN ENEMY — but it is aimed at your own body here, and 809.1.c charges only for choosing what an OPPONENT controls, so nothing is added.",
+      "IT IS ONE TURN, NOT A BOARD STATE: 'this turn' expires, and 807.2 sums GRANTED instances, so three Cleaves on one body in one turn is Assault 10 while it lasts and Assault 1 the moment the turn ends. Three copies (103.3.b) is the cap either way.",
+      "THE SAME SUMMING RULE IS WHY SFD-183 PURIFIER'S 'your Equipment each give [Assault]' stacks per Equipment — the two entries are the granted-source and the per-card readings of one paragraph, and neither is a duplicate of the other."
+    ]
+  },
+  "steps": [
+    "Play Petty Officer (E5). His [Assault] is printed and worth 1 (807.1.b.3).",
+    "Move him to a garrisoned battlefield. 190.3.a.1 applies Contested, 323.8 stages the Combat and 466.2.c.3 gives him the Attacker designation.",
+    "Inside the combat, play Cleave (E1) as an [Action] (806.1.b) choosing him: he is granted [Assault 3] this turn.",
+    "807.2 sums the granted value with what he already has — Riot's example ends 'Petty Officer has Assault 4 this turn' — and 807.1.c reads that as +4 Might while he is the attacker.",
+    "467.2.c sums him at Might 9 for the damage assignment; 467.2.c.3 forces lethal onto one defender at a time and 467.2.c.4 caps each at the minimum needed."
+  ],
+  "terminatesIn": "engine only — +4 attacking Might for one Energy, on the turn it is spent; three Cleaves (103.3.b) and nothing here scores",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "807.2. If a Unit has Assault or has been granted Assault and is granted Assault by an additional source, the Assault Value of all granted Assault keywords is summed. Example: Petty Officer has Assault. It is chosen as the target of Cleave, which says \"Give a unit [Assault 3] this turn.\" After Cleave resolves, Petty Officer has Assault 4 this turn."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-order.md), issue #180",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #180 — the first entry to use OGN-215 or OGN-004, and the pair Riot names in 807.2's own example. Card text verbatim from data/corpus_flat.txt. It is a small effect and is written as one: +4 attacking Might for one Energy, for one turn. It is catalogued because the citation is a printed ruling on these two cards and because it is the granted-source reading of the same paragraph that purifier-veteran-poro-blade-stack reads per-Equipment — the two are cross-referenced so neither is mistaken for the other. Trap check: 807.1.d is cited so the Assault is never claimed on an empty battlefield (807.1.d / 383.4.e / 463); 'this turn' is stated as an expiry; 809.1.c is checked and found not to apply because the choice is your own body."
+}

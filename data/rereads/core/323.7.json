@@ -1,0 +1,16 @@
+{
+  "why": "Split. 323.6 keeps the recall, \"unless an effect would indicate otherwise\" being the new Deploy keyword's exception (830.1.b; 002 already put card text over the rules), \"Unattached\" now said of permanents in another base too; 323.6.a keeps the hidden-card sentence word for word. `was` keeps on 07-16 an entry that quotes the 07-16 recall list (#656).",
+  "from": "8799bb4ab45a34a4",
+  "by": "#656",
+  "was": "non-Unit Gear and non-Unit Runes|all Permanents and Runes in Bases",
+  "into": {
+    "323.6": {
+      "as": "925d69b9a0aa7ca4",
+      "ids": "RECALL"
+    },
+    "323.6.a": {
+      "as": "a960195e64f8937f",
+      "ids": "HIDDEN"
+    }
+  }
+}

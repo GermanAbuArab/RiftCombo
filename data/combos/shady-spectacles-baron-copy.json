@@ -1,0 +1,87 @@
+{
+  "id": "shady-spectacles-baron-copy",
+  "name": "Shady Spectacles copies Baron Nashor onto a token — the text and the Might",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-137",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Order Equipment, E4, [Equip] 1 Energy + 1 Order Power. 'As this is attached to a unit, choose another friendly unit. The equipped unit becomes a copy of that unit for as long as this is attached to it.' A Copy effect - Layer 1 (479.1). It names no trait, so 479.1.b replaces every trait of the equipped unit, its Might included."
+    },
+    {
+      "card": "UNL-147",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Chaos unit, E10 P3 M12. 'I can't be chosen by enemy spells and abilities. Other friendly units have +2 Might.' Must already be on the board: Spectacles copies a friendly unit in play."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "board-protection",
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Order and Chaos, and the pool holds exactly ONE such legend: VEN-155 Heart of the Tempest."
+    ],
+    "notable": [
+      "THE MIGHT IS COPIED TOO, AND THAT IS WHAT THE TRICK IS WORTH (re-walked 2026-11-26 on the 2026-10-09 rules, #708). Shady Spectacles names no trait, and 479.1.b reads: 'If no traits are specified by a Copy Effect, all traits of the Game Object are replaced with those of the Copied Game Object.' 479.1.b.1's example lists Might and Might Bonus among the copyable traits. A Recruit token wearing Shady Spectacles and copying Baron Nashor is a Baron Nashor of 12 printed Might, and the original Baron's 'Other friendly units have +2 Might' makes it 14 in the arithmetic layer (479.4); the Spectacles' own Might Bonus is 0. Until this walk the entry read the 2026-07-16 list of copyable traits, which had no Might (R27), and priced the copy at the token's 1. The source says 'this card then gets all of the effects of that card' and does not mention Might.",
+      "THE ON-PLAY EFFECT IS NOT COPIED EITHER, and here the source is right: 'As you play me, add the Baron Pit battlefield token' only happens when the card is played, and nothing is being played. No second Baron Pit.",
+      "WHAT YOU DO GET, and it is the measurable output: a second body that cannot be chosen by enemy spells and abilities, and a SECOND anthem - 'Other friendly units have +2 Might' - which stacks with the original's and also gives the original Baron +2. Both Barons stand at 14 Might: 12 copied or printed, plus 2 from the other one.",
+      "PRICE, WITH THE EQUIP COST AND THE POWER COUNTED: 4 Energy for Shady Spectacles plus 1 Energy + 1 Order Power to attach it = 5 Energy + 1 Order Power, against the 10 Energy + 3 Power a second Baron Nashor would cost. Requires the first Baron already in play, which is the real gate.",
+      "Duplicate names are not a problem: 479.1.b's own worked example ends with 'three units named Honest Broker in play'.",
+      "725.1 IS THE PARAGRAPH THIS WHOLE LINE STANDS ON, AND IT WAS NOT CITED (upgrade 2026-09-12, #191 batch 24). 718.2 makes an attached card`s printed Rules Text Inactive and 721.2 stops an Inactive ability applying - and the Spectacles` copy instruction sits in its RULES text, so on those two paragraphs alone it would never fire. 725.1 is the carve-out: *\"If an Attached card has a Passive or Replacement ability that applies during the process of Attaching or a Triggered ability that triggers off of Attaching, that text exists and can be processed as it Attaches.\"* This entry spoke about WHICH traits copy (479.1.b, 479.1.b.1) and was silent about why the instruction is Active at all. Measured by splitting each Equipment at its Effect marker, the population of 725.1 is exactly TWO cards: `SFD-059 Svellsongur` and `VEN-137 Shady Spectacles` - and all five entries that already cite 725.1 are Svellsongur ones.",
+      "485.4 IS THE PARAGRAPH THIS LINE`S CEILING ARGUMENT WAS DERIVED WITHOUT (upgrade 2026-09-12, #187 batch 7). This catalogue cites 487.4 two hundred and seventy-four times and 485.1 through 485.8 ZERO times - and 485 is where those field names are defined. **485.4: *\"Battlefield Count: Determines how many Battlefields are in play, contributed by players, during play.\"*** The Duel`s Count of 2 is a count of battlefields CONTRIBUTED BY PLAYERS, and a battlefield token added by a card is contributed by a CARD, so it is outside the Count by the field`s own definition rather than by an argument from 487.4 read against 487.4.a. 485.4.b is the general statement behind that pair (*\"This may involve utilizing less Battlefields than there are players\"*), and 485.6 - *\"Format: Conditions to win or additional rules added over play\"* - is the field 491.3`s Victory Score of 11 instantiates."
+    ]
+  },
+  "steps": [
+    "Baron Nashor is already on the board.",
+    "Play Shady Spectacles (4 Energy) and pay its [Equip] (1 Energy + 1 Order Power) to attach it to a cheap body - a Recruit token does.",
+    "Choose Baron Nashor. The equipped body becomes a copy of him, every trait replaced, his Might included (479.1.b, 479.1.b.1): a 12-Might Baron Nashor, 14 with the original's +2 (479.4).",
+    "Two untargetable 14-Might bodies and two +2 Might anthems, for 5 Energy + 1 Power."
+  ],
+  "terminatesIn": "engine only — a second copy of a unit's rules text on a cheap body, for as long as the Equipment stays attached",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "sources": [
+    {
+      "title": "YouTube - Zelonius, \"The MOST BROKEN Card Combos in Riftbound Vendetta!\" - the Recruit-into-Baron example, half right",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ftJBJZFevI0&t=86",
+      "date": "2026-08-01",
+      "quote": "[1:29] one of the best examples, and you can [1:31] only do this in Canada, of course, is [1:31] changing a recruit to Baron. [1:34] This card then gets all of the effects [1:37] of that card. The only thing it won't [1:39] get is the on play effect.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Internet mining lens — issue #46 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/46",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-26, issue #708 - the copy layer and Might on the 2026-10-09 rules (docs/phase0/walks/2026-11-26-issue708-copy-might-rewalk.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-26"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md), issue #46 section 3. The entry exists mostly for the correction: the source is right that the on-play effect does not transfer and silent about the thing that decides whether the trick is worth 5 Energy, which is the Might. RE-WALKED 2026-11-26 on the 2026-10-09 rules (docs/phase0/walks/2026-11-26-issue708-copy-might-rewalk.md, #708): the copy now takes Baron Nashor's Might with the rest of his traits (479.1.b, 479.1.b.1), where the 2026-07-16 text left it at the token's own (R27), so the line went from a 1-Might Baron to a 14-Might one. 479.1.d names Svellsongur's sentence a copy effect of the same layer, so the old contrast of a Layer 1 Copy against a Layer 2 append no longer holds; what stacked Svellsongur counts to on 2026-10-09 is R36 (#706), and this entry states no count. Card text verbatim from data/corpus_flat.txt. Depends on no unruled reading.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Play Shady Spectacles (4 Energy) and pay its [Equip] (1 Energy + 1 Order Power) to attach it to a cheap body - a Recruit token does"
+  }
+}

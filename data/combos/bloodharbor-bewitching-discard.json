@@ -1,0 +1,64 @@
+{
+  "id": "bloodharbor-bewitching-discard",
+  "name": "Bloodharbor Ripper × Bewitching Spirit — a discard every turn",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-185",
+      "quantity": 1,
+      "role": "engine",
+      "note": "Legend (Pyke, Fury/Chaos). 1 Energy, exhaust: Return a friendly unit at a battlefield to its owner's hand. Play a Gold gear token exhausted."
+    },
+    {
+      "card": "UNL-121",
+      "quantity": 2,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "When you play me, choose a player. They discard 1. Two copies so the bounce always has a Spirit at a battlefield to pick up."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "strip-opponent-hand"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend is Bloodharbor Ripper (UNL-185, Fury/Chaos); Bewitching Spirit is Chaos."
+    ],
+    "notable": [
+      "Each turn: bounce a Spirit with the legend (1 Energy, exhaust — so once per turn), replay it (3 Energy): the opponent discards 1 and you bank a Gold. Bounded by the legend's exhaust; an engine, not a loop.",
+      "The legend's ability costs an exhaust, so it runs once per turn - which is why the entry refuses the source's \"never-ending stream\" framing and calls it tempo. That is the right call and it is why this is ENGINE.",
+      "The Spirit must be AT A BATTLEFIELD for the legend to return it, so play it there rather than to base; 355.2.a makes a battlefield you control a valid destination for a played Unit. Cost is 4 Energy per discard (3 for the Spirit, 1 for the legend), plus a Gold that arrives exhausted and is therefore next turn's Power."
+    ]
+  },
+  "steps": [
+    "Play Bewitching Spirit to a battlefield: opponent discards 1.",
+    "Next turn, exhaust the legend to return the Spirit to hand and make a Gold token.",
+    "Replay the Spirit: discard again. Repeat every turn."
+  ],
+  "terminatesIn": "engine — one discard and one Gold per turn, no points",
+  "sources": [
+    {
+      "title": "TCGplayer — The Best Decks from Riftbound Regional Hartford (HowlingMines)",
+      "url": "https://www.tcgplayer.com/content/article/The-Best-Decks-from-Riftbound-Regional-Hartford/715aa271-6096-4dd1-8279-cd47ed33fa13/",
+      "kind": "article",
+      "date": "2026-06-25",
+      "quote": "There's a vicious Pyke - Bloodharbor Ripper control shell out there that cripples legends not named Master Yi - Wuju Bladesman with a never-ending stream of Bewitching Spirits",
+      "accessed": "2026-09-04"
+    },
+    {
+      "title": "REFUTE pass 2026-09-03 (docs/phase0/hunt2/REFUTE-2026-09-03.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Hand walk, 2026-09-04 — full pass against Core Rules 2026-07-16 (docs/phase0/walks/2026-09-04-four-engines.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-04"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "Quote, verified by hand through a reader proxy on 2026-09-03: 'Pyke - Bloodharbor Ripper control shell out there that cripples legends not named Master Yi - Wuju Bladesman with a never-ending stream of Bewitching Spirits.' Card text verified against the corpus: the legend's ability costs an exhaust, so the stream is one per turn — the source's 'never-ending' is tempo, not infinity. First Fury/Chaos entry in the catalogue. REFUTE 2026-09-03: SURVIVES — the legend bounces 'a friendly unit at a battlefield', so the Spirit must be at a battlefield you control (play it there, or move it the next turn). 4 Energy per turn for one discard and one exhausted Gold. HAND-WALKED 2026-09-04 (docs/phase0/walks/2026-09-04-four-engines.md), promoted to verified. Simple by design: card texts verified and the entry already corrected its own source downward. SOURCE READ IN FULL 2026-09-04: the whole TCGplayer article was opened through a reader proxy and the quote above confirmed verbatim (docs/phase0/walks/2026-09-04-source-verification-tcgplayer.md)."
+}

@@ -1,0 +1,8 @@
+{
+  "why": "\"and that has no ongoing Combat\" stages nothing at a battlefield in combat. Unchanged 316.8.b stages a showdown in the cleanup after Contested is applied, and a battlefield in combat is not Contested anew (190.3.a.1, 190.3.b.1) until its combat clears the status (468.5.a), so the clause settles the state reading of 07-16 323.8, a showdown staged at every cleanup of a combat, which would keep 468.5 from ever establishing control. `was` keeps on 07-16 an entry that quotes the 07-16 sentence whole (#656).",
+  "to": "323.7",
+  "from": "50b626f83ce25c72",
+  "as": "b5b84b03192f548d",
+  "by": "#656",
+  "was": "no state condition|Contested was applied to\\."
+}

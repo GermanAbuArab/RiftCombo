@@ -1,0 +1,72 @@
+{
+  "id": "dusk-rose-lab-leblanc-beginning-draw",
+  "name": "Dusk Rose Lab kills LeBlanc, Fragmented in your own Beginning Phase — three cards for nothing, before scoring",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-209",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BATTLEFIELD",
+      "note": "Colorless battlefield. 'At the start of your Beginning Phase, you may kill a unit you control here to draw 1. (This happens before scoring.)' The kill is free and repeats every turn."
+    },
+    {
+      "card": "UNL-172",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E3 P1 M3. '[Assault] [Deathknell][>] Draw 1. If it's your Beginning Phase, draw 2 instead.' The Lab's kill lands inside the Beginning Phase, so it is always the 'draw 2' branch."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains only need Order — LeBlanc is Order and the Lab is colorless, so any Order legend runs it.",
+      "You must CONTROL the Lab. 190.6.d: \"'You' in a battlefield's abilities refers to the battlefield's Controller, as does the implied 'you' in instructions that don't specify a player like 'draw 1.' If the battlefield has no Controller, 'you' refers to no one, and all such instructions are ignored.\" 190.1 makes a battlefield you brought start uncontrolled, so walking a body there is part of the cost."
+    ],
+    "notable": [
+      "THE SECOND BODY AT THE LAB IS AN INGREDIENT, AND THE CLEANUP IS ONE STEP LATER THAN IT LOOKS. Kill LeBlanc and 319.6 makes a Cleanup Outstanding — but her Deathknell is already a Pending Item on the Chain (808.1.d), so the turn is Neutral Closed (310.2) and 323.5's 'if the turn is in an Open State' is FALSE: control is not stripped there. The Deathknell resolves (340.1), the Chain empties, 319.1 makes a second Cleanup, and THAT one runs 323.5 and takes the Lab off you — still before 315.2.b.2 Holds. So with LeBlanc as your only body there you draw the three cards and lose the point; with a second body you keep both.",
+      "THE TIMING IS PRINTED ON BOTH CARDS AND CONFIRMED BY THE PHASE RULES. 315.2.a.1 ('At the start of Beginning Phase game effects take place') is the Beginning Step; 315.2.b.2 ('The Turn Player Holds all Battlefields they Control') is the Scoring Step after it; both are inside the Beginning Phase (315.2). So 'If it's your Beginning Phase, draw 2 instead' is live, and the Lab's own reminder text says '(This happens before scoring.)'.",
+      "ARITHMETIC WITH THE QUANTITIES DECLARED. 1 card from the Lab + 2 from the Deathknell = 3 CARDS FOR 0 ENERGY AND 0 POWER, at the start of each of three Beginning Phases. LeBlanc costs E3 + 1 Power on an earlier turn, so the line is 3 cards for 3 Energy + 1 Power spread over two turns. After the three copies are spent the Lab keeps paying 1 card a turn for any spare body — including a token, since killing a token is a kill (186.1 only says it ceases to exist afterwards).",
+      "BURN OUT IS THE CEILING AND IT ARRIVES EARLY. The three cards land in the Beginning Phase, BEFORE the Draw Phase (315.4.b, 'The Turn Player draws 1'). 432.1.a then draws what is left of a thin deck, 432.2.c gives an opponent a point and 194.1.d records it. Do not run this line on an empty deck.",
+      "A BATTLEFIELD IS RANDOM 1 OF 3 IN DUEL (487.5) AND SKIRMISH (489.5), CHOSEN IN MATCH (488.5), and 103.5.c plus Tournament Rules 402.1 forbid carrying two of a battlefield with the same name, so three copies are not a way to make it certain. 487.4.a: 'Each player provides three (3) Battlefields ... Only 1 will be used, chosen during setup.'",
+      "NOT A DUPLICATE OF karthus-leblanc-fragmented-temporary-draw. Same LeBlanc, different killer: that entry marks her with [Temporary] from Shadow's Call and doubles the Deathknell with two Karthus (R1 = A); this one needs no second card at all and repeats every turn the Lab is yours. They share no card but LeBlanc."
+    ]
+  },
+  "steps": [
+    "Bring Dusk Rose Lab and take control of it — 190.1 means it starts uncontrolled and its text is off until you do.",
+    "Play LeBlanc, Fragmented (3 Energy + 1 Power) and get her to the Lab, with at least one other unit of yours standing there.",
+    "Your next Beginning Phase, Beginning Step (315.2.a.1): the Lab's trigger goes on the Chain. Kill LeBlanc. Draw 1.",
+    "Her Deathknell triggers (808.1.d). It is your Beginning Phase, so it draws 2.",
+    "The second body keeps the Lab occupied, so 323.5 never strips your control and 315.2.b.2 Holds it in the Scoring Step for the point.",
+    "Repeat with the second and third LeBlanc; afterwards the Lab still trades any spare body for 1 card a turn."
+  ],
+  "netPerIteration": "3 cards at the start of your Beginning Phase for 0 Energy and 0 Power, on each of three turns; 1 card a turn afterwards for any spare body",
+  "terminatesIn": "engine only — three big turns, one per LeBlanc, then a permanent 1 card a turn; the ceiling is Burn Out (432.1.a), not the cards",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Lente del draw — issue #59 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/59",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-draw-lens-candidates.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-draw-lens-candidates.md), issue #59 candidate 2. UNL-209 Dusk Rose Lab appeared in no entry before this. Card text verbatim from data/corpus_flat.txt; 190.1, 190.6.d, 310.2, 315.2.a.1, 315.2.b.2, 315.4.b, 319.1, 319.6, 323.5, 340.1, 432.1.a, 432.2.c, 194.1.d, 487.4.a/487.5/488.5/489.5 and 103.5.c opened in the Core Rules. Ban check: neither card carries a [BANNED marker. THE WALK'S ADDITION over the hunt: the hunt said losing your last body at the Lab strips control 'before 315.2.b.2', which is true, but traced through 319/323 it happens at the SECOND Cleanup, not the first — the Deathknell holds the turn in a Closed State (310.2) and 323.5 is conditioned on an Open one. Trap check: no attack designation ([Assault] is a Might modifier, not a trigger); no [Repeat]; no [Temporary]; no Gold; no recall, so 808.1.d.1 never engages and the Deathknell is safe; the battlefield caveat is declared. Depends on no unruled reading."
+}

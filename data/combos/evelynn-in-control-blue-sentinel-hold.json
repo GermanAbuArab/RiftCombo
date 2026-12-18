@@ -1,0 +1,69 @@
+{
+  "id": "evelynn-in-control-blue-sentinel-hold",
+  "name": "Evelynn, In Control × Blue Sentinel — multiplied Hold points over a facedown card",
+  "class": "BURST",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "RAD-109",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E4 P1 M4. 'When I hold, if you control a facedown card here, score 1 point.' The pool's third unit that scores on its own hold, after OGN-066 Ahri, Alluring and VEN-138 Shen, Leader of the Kinkou Order, whose 'exactly one other unit' a five-body board cannot meet; one Energy cheaper than Ahri, with one condition Ahri does not have: a facedown card of yours in that battlefield's Facedown Zone (107.3.a)."
+    },
+    {
+      "card": "UNL-087",
+      "quantity": 2,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E4 P1 M4. 'Your hold effects for holding here trigger an additional time.' R1 = A with stacking: K Sentinels give each hold effect 1 + K instances."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "burst-points"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend's Domain Identity covers Mind and Chaos (103.2.b.4): four legend names print that pair, OGN-263 Swift Scout (Teemo), SFD-199 Prodigal Explorer (Ezreal), UNL-197 Scorn of the Moon (Diana) and VEN-151 Soul's Reflection (Mel).",
+      "One [Hidden] card hidden at the battlefield before the Hold, for one rainbow Power (811.1.b; 422.1: hiding places a card facedown at a battlefield you control). Any Mind or Chaos [Hidden] card does it - 26 base codes print the keyword in those two domains, five of them Radiance (RAD-095, RAD-100, RAD-102, RAD-103, RAD-107) - so the card is a deckbuilding requirement and not a named ingredient. It must stay facedown: playing it empties the zone."
+    ],
+    "notable": [
+      "THE ARITHMETIC, the same formula as ahri-blue-sentinel-hold: points per Hold = 1 + N x (1 + K), where N is the Evelynn count and K the Sentinel count, all present at the held battlefield (383.4.d.2.a). The 1 is the Hold Score, which 472 caps once per battlefield per turn; each Evelynn point is a 194.1.c gain that 472 does not touch (R2 = A) and that each Sentinel adds an instance of (R1 = A). N = 3, K = 2 gives 1 + 3 x 3 = 10. N = 2, K = 3 gives 9. N = 2, K = 2 gives 7, one short: the BURST needs five bodies either way. 103.3.b caps each name at 3.",
+      "COST: 3 x Evelynn (E4 P1) + 2 x Sentinel (E4 P1) = 20 Energy + 5 Power, plus one rainbow to hide the facedown card: 20 Energy + 6 Power, against ahri-blue-sentinel-hold's 23 Energy + 5 Power for the same 10 points. Spread over several turns, as that entry is.",
+      "ONE FACEDOWN CARD FEEDS ALL THREE EVELYNNS. The condition reads 'you control a facedown card here', and 107.3.b gives a Facedown Zone a maximum occupancy of one card, so three copies cannot ask for three cards and do not: each checks the same one. 107.3.c lets a card occupy the zone only while its controller controls the battlefield, which a Hold already requires.",
+      "WHAT BREAKS IT THAT DOES NOT BREAK THE AHRI BOARD: the facedown card. 107.3.d removes it at the next Cleanup if you lose control of the battlefield, which loses the Hold anyway; but an opponent's effect that makes you reveal or trash a facedown card, or your own decision to play it as a [Reaction] on their turn, turns all nine Evelynn points off and leaves the Hold Score's 1. Holding the card back is the price of the line. Not walked: which cards in the pool remove an opponent's facedown card (the walk names this as an open check, not a claim).",
+      "CONDITION TIMING, a reading to walk before promotion: 135.2.b.5.b treats 'if you control a facedown card here' as a conditional clause on the instruction that follows it, so it is checked when each instance executes. Nothing in the line moves the facedown card between the trigger and its executions, so both readings (trigger condition or execution condition) give the same 10."
+    ]
+  },
+  "steps": [
+    "Establish control of a battlefield, hide one [Hidden] card there for a rainbow Power (811.1.b), and assemble 3 Evelynn, In Control and 2 Blue Sentinel there: 20 Energy + 6 Power across several turns.",
+    "Keep control, and keep the card facedown, through the opponent's turn.",
+    "Your Beginning Phase: you Hold (471.2) and Score 1 point (472 caps it there).",
+    "Each of the 3 Evelynn hold triggers checks the facedown card and scores 1 point; the 2 Blue Sentinels make each one fire 1 + 2 = 3 times: 9 ability points on top of the Score. Total 10, past the Victory Score of 8 (194.3), and you win at the Cleanup (194.2)."
+  ],
+  "terminatesIn": "burst of ability points in one Hold",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "accessed": "2026-11-27",
+      "quote": "383.4.d.2.a: 'The Hold Abilities of Units are put on the Chain as Pending Items after the Unit these effects correspond to are present at a Battlefield when a player maintains control of it and Gains 1 Victory Point during their Beginning Phase from Holding.' 194.1.c: 'Spells, Triggered Abilities and Activated Abilities that instruct them to gain one or more points.' 472: 'A player may only Score, from either method, once per Battlefield per turn.' 473.1.a.1: 'Notably, points Gained from sources that are not Conquer are not beholden to these restrictions.' 107.3.b: 'Each Facedown Zone has a maximum occupancy of one card.' 107.3.c: 'Cards can only be placed in or occupy the Facedown Zone if the controller of the card also controls the associated Battlefield.' 107.3.d: 'If a player loses Control of a Battlefield, any cards in the Facedown Zone associated with that Battlefield are removed during the next Cleanup.' 422.1: 'Hiding a card is the act of placing a card facedown at a Battlefield you control.' 103.3.b: 'Your Main Deck can include up to 3 copies of the same named card.'"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-11-27"
+    },
+    {
+      "title": "Synthesis pass over Radiance 2026-11-27, issue #733 (docs/phase0/walks/2026-11-27-rad-synthesis.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27",
+      "quote": ""
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "SYNTHESIZED 2026-11-27 for #733, the Radiance pass of #200's synthesis method. CANDIDATE, not verified: card text and every paragraph above were read on 2026-10-09, but the line has not been walked as a game. It stands on the same two rulings as ahri-blue-sentinel-hold (R1 = A with stacking, R2 = A, issue #11) with RAD-109 in Ahri's seat; the one thing it adds is the facedown-card condition, read in the walk document. It moves the Sentinel Hold BURST into Mind/Chaos, an identity the Ahri board (Calm/Mind) cannot enter."
+}

@@ -1,0 +1,81 @@
+{
+  "id": "drag-under-attacker-focus-first-conquer",
+  "name": "345: the ATTACKER gains Focus as the Showdown begins, so the [Action] removal that empties the garrison resolves before the defender may answer",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-164",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Order spell, E5 P1. '[Action] (Play on your turn or in showdowns.) I cost :rb_energy_2: less to play from anywhere other than your hand. Kill a unit at a battlefield.' The [Action] keyword is what lets it be played inside the Showdown at all (343.1.a)."
+    },
+    {
+      "card": "OGN-222",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E3 M3. 'When I move to a battlefield, play a 1 :rb_might: Recruit unit token here. (It is also at the battlefield.)' The attacker who arrives with a second body, so the battlefield is held after the bloodless conquer and 323.5 cannot strip it back."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Order, so 103.2.b.3 admits them under any legend with Order among its two domains - measured over data/cards.json those include OGN-253 / OGN-302 Hand of Noxus (fury/order), OGN-261 / OGN-306 Radiant Dawn (calm/order), OGN-265 / OGN-308 Herald of the Arcane (mind/order), OGN-269 / OGN-310 The Boss (body/order), SFD-197 / SFD-247 Emperor of the Sands (calm/order), SFD-201 / SFD-249 Chem-Baroness (mind/order), SFD-205 / SFD-251 Grand Duelist (body/order), UNL-203 / UNL-237 Keeper of the Hammer (body/order) and VEN-153 / VEN-196 Matriarch of War (body/order).",
+      "Neither card is a Signature card (checked against data/cards.json), so 103.3.d.2 imposes no legend, and neither is banned or restricted in either format.",
+      "The line needs a garrison small enough that Drag Under empties it - one defender, or two with a second copy."
+    ],
+    "notable": [
+      "THE UNCITED PARAGRAPH IS 345, AND IT SETTLES WHO ACTS FIRST. 'As a Showdown begins, the player who applied Contested status to the Battlefield gains Focus.' 466.2.c.1 makes that same player the Attacker, so in every combat showdown in this catalogue the ATTACKER holds the first window and the defender's answer comes second. 341, 342 and 345 are cited by no entry and no synergy rule in this project, although several entries price an exchange inside a combat.",
+      "AND 343.1.a IS WHY THE KEYWORD EXISTS AT ALL. 'Cards of all Categories, by default, cannot be played during a Showdown State', with 343.1.b saying the same for card abilities. 159.2.a.1 then grants [Action] the Showdown window and 159.2.b.1 gives [Reaction] 'all cases and rules of Action' - which is the cleanest citation in the file for a permission this project usually sources to 806.1.b and 813.1.b.",
+      "FOCUS PASSES ONLY WHEN YOU ACTUALLY PLAY SOMETHING. 347.1.b: 'When that Chain closes, the next Player in Turn Order gains Focus', and 347.2.b passes it if you decline; 347.2.a ends the Showdown once 'all Players have passed once in sequence'. But 346.1 carves out the chain that opened from a triggered ability or an Add ability - 'Focus will not pass in this way' - so the combat's own attack triggers resolving does NOT cost the attacker the first window, and neither does topping up with an Add ability.",
+      "WHAT THAT BUYS IS THE #118 CHAIN, ONE WINDOW EARLIER. 467.1 gates the damage tasks on both Attacking and Defending units being present, so emptying the defender's side inside the opened Combat wins it with no damage step at all; 468.3.a resolves it and 468.5 / 468.5.d establish Control and make it a Conquer (471.1.b). Drag Under is an [Action] kill with no location clause beyond 'at a battlefield', and the attacker plays it first.",
+      "THE DEFENDER IS NOT HELPLESS AND THE ENTRY SAYS SO. 355.2.a lets them play to a battlefield they control, so a [Reaction] body - OGN-241 Shen, Kinkou is the pool's clearest, and his own parenthetical says 'including to a battlefield you control' - refills the garrison after your removal resolves. What 345 buys is the ORDER: you commit first with full information and they must have the answer in hand, rather than the reverse.",
+      "THE DRUMMER IS IN uses[] BECAUSE THE BATTLEFIELD HAS TO BE HELD. 'When I move to a battlefield, play a 1 :rb_might: Recruit unit token here' - so the attack arrives as two bodies, and 323.5 ('Players lose control of any controlled Battlefields without their Units occupying them') cannot take the battlefield back if the Drummer later leaves or dies. A lone attacker Conquers and then hands it over at the next Cleanup.",
+      "DRAG UNDER'S OWN DISCOUNT IS REAL BUT NOT ON THIS LINE. 'I cost :rb_energy_2: less to play from anywhere other than your hand' is a passive that 366.2.a keeps live 'in any zone from which the card with the ability can be played' - so it is 3 Energy out of the trash or Banishment and 5 from hand, which is what this line pays. And 206 keeps every cost GATE reading the printed 5, so the discount never squeezes it under one."
+    ]
+  },
+  "steps": [
+    "Play OGN-222 Noxian Drummer (3 Energy); 143.4 has him enter exhausted, so he moves from the following turn.",
+    "Standard-move him to the enemy battlefield. His trigger plays a 1 Might Recruit token there, so you arrive with two bodies. Contested applies (190.3.a.1), the Combat is staged (323.8) and opens (323.12), and 466.2.c.3 designates the attackers.",
+    "345 gives Focus to the player who applied Contested - you. 343.1.a would otherwise forbid playing anything here; 159.2.a.1 is what [Action] grants.",
+    "Play SFD-164 Drag Under (5 Energy + 1 Power) and kill the last defender. If the combat's own attack triggers went on the Chain first, 346.1 means resolving them did not cost you this window.",
+    "With no Defending units present, 467.1's damage tasks never run; 468.3.a resolves the combat, and 468.5 / 468.5.d establish your Control and make it a Conquer (471.1.b). You score, subject to 472's one Score per battlefield per turn.",
+    "The Drummer and the Recruit occupy the battlefield afterwards, so 323.5 cannot strip it back at the next Cleanup.",
+    "Expect a [Reaction] refill - OGN-241 Shen, Kinkou lands a Might 5 [Tank] after the attackers are declared. Focus order does not stop that; it only means you moved first."
+  ],
+  "netPerIteration": "one bloodless Conquer per turn, with the removal committed in the first window of the Showdown rather than in answer to theirs",
+  "terminatesIn": "engine only in itself - 472 caps Scoring at one per battlefield per turn and 487.4 puts two on a Duel table, so this is at most two points a turn and three Drag Under (103.3.b) is three such removals",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 345",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "As a Showdown begins, the player who applied Contested status to the Battlefield gains Focus."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 343.1.a",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Cards of all Categories, by default, cannot be played during a Showdown State."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 346.1",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Focus will not pass in this way if the chain opened as a result of a triggered ability being added to the chain, nor if it opened as a result of an Add ability being added to the chain."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #187, uncited-rules-blocks slice: 341-348 Showdowns). 341, 342 and 345 are cited by no entry and no synergy rule in this project; 343.1, 346.1, 347.1 and 347.2.b already are. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 103.3.b, 103.3.d.2, 143.4, 159.2.a.1, 159.2.b.1, 190.3.a.1, 206, 323.5, 323.8, 323.12, 343.1.a, 343.1.b, 345, 346.1, 347.1.b, 347.2.a, 347.2.b, 355.2.a, 366.2.a, 466.2.c.1, 466.2.c.3, 467.1, 468.3.a, 468.5, 468.5.d, 471.1.b, 472, 487.4. REPORT TO THE MANAGER: 345 settles who acts first in a combat showdown - the ATTACKER, because 466.2.c.1 makes the player who applied Contested the Attacker and 345 gives that player Focus - and no entry in the catalogue states it. Companion citation upgrade: 159.2.a.1 and 159.2.b.1 are the cleanest statements in the file of what [Action] and [Reaction] grant ('Grants all cases and rules of Action'), which the project sources to 806.1.b and 813.1.b. Distinct from void-burrower-play-from-deck, the only other entry using SFD-164. Trap check: the defender can still refill with a [Reaction] body under 355.2.a and the entry names Shen, Kinkou as the case; the Drummer is in uses[] because 323.5 would otherwise take the battlefield back; the discount on Drag Under is priced as not applying from hand; no unruled reading."
+}

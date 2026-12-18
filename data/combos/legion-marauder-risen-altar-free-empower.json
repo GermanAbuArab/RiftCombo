@@ -1,0 +1,72 @@
+{
+  "id": "legion-marauder-risen-altar-free-empower",
+  "name": "The pool's only either-or Empower cost meets the only either-or Empower discount, and they cancel exactly",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-074",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E2 M2. '[Empower] - :rb_energy_1: or :rb_rune_body: (Pay either cost: Empower me. Use only if not Empowered.) [Empowered][>] I have +1 :rb_might:.' Swept over every [Empower] cost in the pool: the only disjunctive one."
+    },
+    {
+      "card": "VEN-163",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BATTLEFIELD",
+      "note": "Colorless battlefield. '[Empower] costs of your units here cost :rb_energy_1: or :rb_rune_rainbow: less.' The only battlefield in the pool that discounts [Empower] costs, and its rebate is disjunctive too."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legion Marauder is mono-Body and Risen Altar is Colorless, so 103.2.b.3 admits any legend with Body in its pair: SFD-203/SFD-250 Battle Mistress, OGN-257/OGN-304 Blind Monk, OGN-267/OGN-309 Bounty Hunter, VEN-141/VEN-190 Butcher of the Sands, VEN-149/VEN-194 Defender of Tomorrow, SFD-205/SFD-251 Grand Duelist, SFD-193/SFD-245 Grandmaster at Arms, UNL-203/UNL-237 Keeper of the Hammer, VEN-153/VEN-196 Matriarch of War, OGS-023 Might of Demacia - Starter, UNL-183/UNL-227 Pridestalker, SFD-183/SFD-241 Purifier, OGN-249/OGN-300 Relentless Storm, OGN-269/OGN-310 The Boss, UNL-201/UNL-236 Voidreaver, OGS-019 Wuju Bladesman - Starter, UNL-191/UNL-231 Wuju Master.",
+      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "The battlefield is not guaranteed: 487.4.a has each player provide three and 487.5 selects randomly, and 103.5.c forbids a second copy of the same name. State it in any list that depends on the Altar.",
+      "And it must be a battlefield you CONTROL with the unit standing there. 190.1 makes a battlefield you provide start uncontrolled, and 190.6.d ignores every instruction of an uncontrolled battlefield's abilities that refers to 'you'."
+    ],
+    "notable": [
+      "TWO DISJUNCTIONS THAT LINE UP, AND BOTH WERE SWEPT. `grep -in \"\\[Empower\\]\" data/corpus_flat.txt | grep -i \" or \"` returns thirteen rows; twelve match on reminder text, and exactly ONE prints a disjunctive COST - VEN-074's ':rb_energy_1: or :rb_rune_body: (Pay either cost)'. The same grep is what surfaces VEN-163 Risen Altar, whose rebate is the mirror image: ':rb_energy_1: or :rb_rune_rainbow: less'. Whichever half of the Marauder's cost you elect, the Altar's matching half cancels it, and 356.6 ('Energy and Power costs can't be reduced below 0') holds it at zero rather than owing anything back.",
+      "WHY THE DISJUNCTION IS WORTH MORE THAN THE ONE ENERGY. 167 empties every player's Rune Pool at the start of each Main Phase, so what you actually have late in a turn is whichever of Energy or Power you did not spend. A cost that accepts either is payable on a turn a fixed cost is not - which is the whole practical difference on a 1-Energy ability, and it is the reason to notice the wording at all.",
+      "WHAT THE EMPOWER IS FOR, HONESTLY. The Marauder's own [Empowered] clause is '+1 :rb_might:' and that is not worth a card. What the free payment buys is the EVENT: 442.2.a, 'When a Game Object becomes Empowered as a result of the Empower game action, that is an event that can similarly be referenced by game effects and abilities.' Every 'when you empower something' payoff in the pool reads that event, and this is the cheapest way to produce one - free, at the Altar.",
+      "AND THE CEILING IS ALREADY ON RECORD, SO THIS IS A RATE AND NOT A MOTOR. 442.1.b: 'An Empowered Game Object can not be Empowered', with 442.1.c ('nothing additional happens') and 442.2 making the state permanent. So each Marauder is ONE event and three copies are three; the catalogued matriarch-of-war-empower-ready refused exactly this card as an engine for that reason - 'both are one Empower per copy, six in a whole game, which is not a motor' - and that verdict stands. Making the payment free changes the price of the events, never their number.",
+      "THE OTHER HALF OF WHAT A FREE EMPOWER BUYS, IN THIS DOMAIN. VEN-072 Guttural Roar gives a unit '+2 :rb_might: this turn. If it's [Empowered], give it +4 :rb_might: this turn instead' - 053.2 makes that condition read the TARGET - so an Empowered Marauder is a 3 Might body that takes +4 from a 2-Energy spell. That pairing is walked as guttural-roar-tools-of-empire-brutal-hunter on the expensive body; this entry is the cheap one, and the two name each other.",
+      "DISTINCT FROM THE CATALOGUED ALTAR ENTRY. risen-altar-ambessa-empower-power-rebate takes a POWER off VEN-136's two-rune [Empower] cost, where the rebate is worth a domain rune. Here the rebate meets a cost that is already a choice, and the point is that the two disjunctions match term for term - a different fact about the same battlefield.",
+      "WHAT IT IS NOT. Nothing here scores; 471 defines Scoring as Conquer or Hold and neither card touches either."
+    ]
+  },
+  "steps": [
+    "Take control of the Risen Altar - 190.1 makes a battlefield you provide start uncontrolled, so this means walking a body in and establishing Control (468.5).",
+    "Play Legion Marauder (2 Energy) and move it to the Altar; the Altar's text reads 'your units HERE'.",
+    "Activate its [Empower]. Elect either half of the cost, and the Altar's matching half reduces it to nothing (356.6 floors it at 0).",
+    "442.2.a makes that a 'becomes Empowered' EVENT for anything in the deck that reads one, and 442.2 makes the Marauder's +1 Might permanent.",
+    "Repeat with the second and third copies (103.3.b). 442.1.b means each body is one event and no more."
+  ],
+  "netPerIteration": "one free Empower event per Legion Marauder standing at the Altar, in whichever currency you have left",
+  "terminatesIn": "engine only - one Empower per body (442.1.b), three copies by 103.3.b, and the battlefield itself is one of three selected at random (487.5); nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-body.md, batch 4)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #186, batch 4). The first entry to use VEN-074 Legion Marauder. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 103.5.c, 167, 190.1, 190.6.d, 356.6, 442.1.b, 442.1.c, 442.2, 442.2.a, 468.5, 471, 487.4.a, 487.5. UNIQUENESS SWEPT, NOT ASSUMED: the disjunctive [Empower] cost is one card and the disjunctive [Empower] discount is one battlefield, both from the same grep, and the grep is written into the notable. The entry states the standing refusal rather than working around it: matriarch-of-war-empower-ready already refused this card as a motor, and a free payment changes the price of the events and not their number. Distinct from risen-altar-ambessa-empower-power-rebate, which is about a Power rebate on a two-rune cost. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading."
+}

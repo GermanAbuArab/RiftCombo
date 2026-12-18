@@ -1,0 +1,8 @@
+{
+  "why": "\"and gained 1 Victory Point\" is gone; 383.4.d.2.c, word for word in both editions, already triggered the Hold Effect when that point is negated or replaced, and 383.4.d keeps \"when a player scores Victory Points from Holding\". `was` keeps on 07-16 an entry that prints the 07-16 clause (#715).",
+  "to": "383.4.d.2.b",
+  "from": "b2e99b91e75e2a54",
+  "as": "ccfed4cead5fbaac",
+  "by": "#715",
+  "was": "Hold and gained 1 Victory Point"
+}

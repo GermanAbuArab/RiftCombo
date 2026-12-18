@@ -1,0 +1,63 @@
+{
+  "id": "svellsongur-traveling-merchant-discard",
+  "name": "Traveling Merchant × three Svellsongur — four discard-and-draws a move, and the deck it costs",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-185",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Chaos unit, E2 M2. 'When I move, discard 1, then draw 1.'"
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Calm gear, E3 P1, M+0, [Equip] 1 Energy + 1 Calm Power. Three on the Merchant give 3 + 1 = 4 instances (R36 = B, #706)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm and Chaos — OGN-259 Unforgiven, SFD-195 Blade Dancer, UNL-193 Gloomist. Unforgiven is also the mover, which is why it is the natural shell."
+    ],
+    "notable": [
+      "FOUR DISCARDS A MOVE IS A FREE, REPEATABLE DISCARD OUTLET, and #95's audit of the lens found that none of its 31 outlets was 'free and repeatable within a turn'. This one is, at the price of a card drawn back each time — so it is a filter and a trash-filler, not card advantage.",
+      "IT IS ALSO FOUR DRAWS, WHICH IS THE OPPOSITE OF svellsongur-apprentice-smith-gear-dig. 432.1.a: drawing in excess of the Main Deck is a Burn Out, 194.1.d gives the opponent a point, and 432.2.b then recycles your whole trash back into the deck — erasing everything the discards put there. Four a move against a 39-card deck (103.3 with 103.3.a.1 removing the Chosen Champion) is at most nine moves (9 x 4 = 36), fewer once the opening hand and each turn's draw come out of the same deck. This engine is a sprint and the entry says so.",
+      "The discard is what it is FOR. 423.1.b makes a 'When I am discarded' ability execute AFTER the discard, i.e. from the trash, and 385.1 / 385.2 let a Triggered Ability outside the board self-describe its context — which is why OGN-006 Flame Chompers ('When you discard me, you may pay 1 Fury: play me') is a whole synergy rule of its own, and why every '[Flow]' spell (829.1.b) and every 'return a unit from your trash' body wants this. The order inside each instance is fixed by the card: discard first, then draw, so a card drawn by instance k can be discarded by instance k+1.",
+      "It does NOT compose with a Flame Chompers shell, and the reason is Domain Identity rather than timing: Flame Chompers is Fury, this pair is Calm and Chaos, and 103.2.b is a subset test against the legend's two domains. The on-identity payoffs are the Chaos half of the trash lens — VEN-165 Shadow Temple is colourless and stacks with it, but see shadow-temple-sentinel-burn for the same fuse.",
+      "Two moves a turn with Unforgiven ('2 Energy, exhaust: Move a friendly unit to or from its base') is eight discard-and-draws, which empties a 39-card deck in under five turns (4 x 8 = 32, and the fifth turn's eight run it out). One move a turn is the sustainable setting.",
+      "A 2-Might body at M+0 (137.3) living at its base, with 137.3.a detaching all three gears when it dies. Cost, counted whole: the Merchant 2 Energy; each Svellsongur 3 Energy + 1 Calm Power to play PLUS 1 Energy + 1 Calm Power to [Equip]. 14 Energy and 6 Calm Power."
+    ]
+  },
+  "steps": [
+    "Play Traveling Merchant (2 Energy) and attach Svellsongur A, B and C to it: each copies only its printed text in the copy layer (479.1.d, 479.1.b.1), never the Effect Text another Svellsongur appended (479.1.c, 479.3.c), and 478.2 applies each copy once, so in any attach order (482.3) 2, then 3, then 4 instances of 'When I move, discard 1, then draw 1' (435.1.c; R36 = B; R6 = A as R36 narrows it).",
+    "Main Phase: standard-move it between its base and a battlefield you control (144.1.a, 144.2, 144.4.a).",
+    "Four instances resolve one at a time, each discarding a card and then drawing one. Count the Main Deck as you go.",
+    "Spend the trash the same turn — 432.2.b will recycle all of it back into the deck the moment a draw runs the deck out, and 194.1.d gives the opponent a point for it.",
+    "Repeat next turn, or stop: with one move a turn a 39-card deck runs out on the tenth turn at the latest, with two moves on the fifth, sooner with the opening hand and each turn's draw."
+  ],
+  "netPerIteration": "4 cards from hand to trash and 4 cards drawn per move, at 4 cards of Main Deck",
+  "terminatesIn": "engine — a free repeatable discard outlet, on a five-to-ten-turn Burn Out clock",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #725 - the R36 re-walk 4/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "notes": "AUTHORED 2026-09-06 from issue #160. OGN-185 was an uncatalogued partner of svellsongur-copy and of three move rules. Card text verbatim from data/corpus_flat.txt; 103.2.b, 103.3, 103.3.a.1, 137.3, 137.3.a, 144.1.a, 144.2, 144.4.a, 194.1.d, 385.1, 385.2, 423.1.b, 432.1.a, 432.2.b, 435.1.c, 478.2, 479.1.b.1, 479.1.c, 479.1.d, 479.3.c, 481.1, 482.3 and 829.1.b opened in the Core Rules file. Stands on R6 = A and R9; no new reading. Deliberately authored beside svellsongur-apprentice-smith-gear-dig as its mirror: the Smith REVEALS (432.1.c, no Burn Out at any deck size) and the Merchant DRAWS (432.1.a, a hard clock), on the same body count and the same price. Trap check: no attack; no token; nothing recycled as a cost; no [Temporary]; no [Repeat]; a Move is not a Recall (457); the [Equip] costs are counted. [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on the Merchant give four instances of its move trigger, not eight: four discard-and-draws a move (was eight), so the Burn Out clock slows from two-to-four turns to five-to-ten. The outlet still works, so the class stays ENGINE. notable[0] and terminatesIn no longer call it the pool's largest repeatable discard outlet, which was measured at eight and is not re-measured here. Moved to the 2026-10-09 rules: every other number it cites kept its words, and the walk re-read each on that text. R6 = A stands as R36 narrows it.]"
+}

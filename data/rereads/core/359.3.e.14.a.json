@@ -1,0 +1,11 @@
+{
+  "why": "\"or been negated\": a later linked instruction still executes after a replaced or impossible earlier one, which 07-16 359.3.e.14.b said of a replaced one; an Ignored one (a mistarget) still switches it off, and the Hidden Blade example is word for word. The per-target sentence is a multi-target case no citer has. `was` keeps on 07-16 an entry that prints the 07-16 clause (#717).",
+  "to": "359.3.e.14.a",
+  "from": "09f9d5dd2501fe5f",
+  "as": "de5f0524eb479855",
+  "by": "#717",
+  "was": "ignored for any reason",
+  "part": {
+    "In order for a later linked instruction to execute, its earlier linked instruction must have executed. If the earlier linked instruction is ignored for any reason, the later linked instruction will also be ignored": "In order for a later linked instruction to execute, its earlier linked instruction must have executed or been negated. If the earlier linked instruction is Ignored, the later linked instruction will also be Ignored. If any individual target of an earlier linked instruction is ignored, it will also be ignored by any later linked instruction"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "malzahar-wraith-centaur-sacrifice",
+  "name": "Malzahar's sacrifice read by two watchers at once — a card and four Might a turn",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-113",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E4 M3. 'Kill a friendly unit or gear, exhaust: [Action] — [Add] 2 rainbow.' 185.2.d — 'A token unit is a unit ... can be chosen or otherwise affected by spells or abilities that choose or affect units' — is why a token pays the kill without spending a card."
+    },
+    {
+      "card": "OGN-118",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BASE",
+      "note": "Mind unit, E6 P1 M5. 'The first time a friendly unit dies each turn, draw 1.' 383.1.b caps it at one execution per turn even when several deaths land at once, and its worked example is this card by name."
+    },
+    {
+      "card": "UNL-068",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E6 M5. 'When another friendly unit dies, give me +2 Might this turn.' No 'first time' clause, so unlike the Wraith it pays on EVERY death in the turn."
+    },
+    {
+      "card": "UNL-084",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Mind unit, E7 P1 M6. 'When you play me or at the start of your Beginning Phase, play a ready 3 Might Sprite unit token with [Temporary] to your base.' The renewable fodder: one free body a turn that was going to die anyway (816.1.b)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine",
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Everything here is mono-Mind (103.2.b.3), so any legend carrying Mind runs the whole line.",
+      "Malzahar must be AT a battlefield? No — his ability carries no such clause; only Renata Glasc, Mastermind does. He may stand at your base."
+    ],
+    "notable": [
+      "The two watchers are not the same shape and the entry keeps them apart. 383.1.b: 'If an ability triggers “the [Nth] time” something happens and that trigger condition is met multiple times simultaneously, the ability's controller picks one of those instances ... The ability triggers only once.' So the Wraith is one card per turn however many bodies die. Spectral Centaur has no such clause and grows +2 for every other friendly death in the turn.",
+      "383.2.c.2 is the trap on this family and it is why Spectral Centaur is the payoff rather than the fodder: 'A Game Object will not be able to successfully evaluate its Trigger Condition ... if it leaves the zone that its Trigger is active from at the same time that its Trigger is satisfied.' A watcher that dies in the same game action as the fodder never sees the death. Its worked example is Viktor, Leader.",
+      "Malzahar's cost carries HIS OWN exhaust, so this is once a turn, not a loop — 315.1.b readies him each Awaken and that is the whole clock. The synergy rule calls the outlet 'free, repeatable'; it is free (a token costs no card) but repeatable only across turns, and the entry says so.",
+      "The Sprite was going to die anyway. 816.1.b kills every [Temporary] at the start of your Beginning Phase before scoring, so killing it in your Main Phase costs nothing at all — CLAUDE.md's #115 finding that a body already condemned by 816.1.b is the cheapest fuel for a kill-as-cost hook.",
+      "185 and 186.1: the Sprite is a token and ceases to exist on reaching any Non-Board Zone, so it never lands in the trash and nothing downstream can recycle or reanimate it. The entry claims neither.",
+      "Ledger per turn: 2 rainbow Power, 1 card, and +2 Might on the Centaur, for one token that costs nothing. The Power is the reason this is worth the four cards — the project's loop rate is about 9 Energy per Power (#21)."
+    ]
+  },
+  "steps": [
+    "Play Sprite Queen. From then on a ready 3 Might [Temporary] Sprite appears at your base at the start of every Beginning Phase.",
+    "Play Wraith of Echoes and Spectral Centaur as the two watchers, and Malzahar, Fanatic as the outlet.",
+    "In your Main Phase, pay Malzahar's cost: kill the Sprite (185.2.d makes a token unit a legal choice) and exhaust him. [Add] 2 rainbow Power.",
+    "The death fires both watchers: the Wraith's first-time-each-turn trigger draws 1 (383.1.b), and Spectral Centaur gets +2 Might this turn.",
+    "315.1.b readies Malzahar at the next Awaken; 816.1.b kills last turn's leftover [Temporary] bodies and Sprite Queen mints the next Sprite in the same phase. Repeat every turn."
+  ],
+  "terminatesIn": "engine only — 2 rainbow Power, one card and +2 Might on the Centaur per turn, capped by Malzahar's own exhaust. Nothing here scores.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06, issue #153 — the 55 synergy rules no catalogued entry stands on (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "185.2.d: 'Tokens have a type. They follow all rules for their type unless otherwise specified. Example: A token unit is a unit ... can be chosen or otherwise affected by spells or abilities that choose or affect units, etc.' 383.1.b: 'If an ability triggers “the [Nth] time” something happens and that trigger condition is met multiple times simultaneously, the ability's controller picks one of those instances to serve as the trigger condition. The ability triggers only once, due to the chosen condition.' 383.2.c.2: 'A Game Object will not be able to successfully evaluate its Trigger Condition, however, if it leaves the zone that its Trigger is active from at the same time that its Trigger is satisfied.'"
+    },
+    {
+      "title": "Issue #153 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/153",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §24), issue #153, from the orphan rule malzahar-fanatic-friendly-death-payoff, which named seven watchers that had never been grouped. Two of them are used here, and the walk narrowed the rule: the outlet is FREE (a token costs no card) but repeatable only across turns, because Malzahar's own exhaust is in the cost. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 185, 185.2.d, 186.1, 315.1.b, 383.1.b, 383.2.c.2, 816.1.b. Trap check: no attack; no [Repeat]; the [Temporary] token is used as fuel with 816.1.b stated, not hidden; 185 / 186.1 exclude any recycle or reanimation of it; no recall, so 457 and 808.1.d.1 do not bite — and note that a would-die shield on the Sprite would switch this engine OFF rather than protect it; 167 is not touched, since the Power is added and spent in the same Main Phase. Depends on no unruled reading."
+}

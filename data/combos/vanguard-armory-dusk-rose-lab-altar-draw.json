@@ -1,0 +1,81 @@
+{
+  "id": "vanguard-armory-dusk-rose-lab-altar-draw",
+  "name": "The Armory puts a Recruit straight onto Dusk Rose Lab, the Lab eats it before scoring, and the Altar is already ready because Awaken runs first",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-169",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Order gear, E2. 'When a friendly unit dies, you may exhaust me to draw 1, then put a card from your hand on the top or bottom of your Main Deck.' Ready every Beginning Phase because 315.1 Awaken is a phase EARLIER than 315.2."
+    },
+    {
+      "card": "UNL-209",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BATTLEFIELD",
+      "note": "Colourless battlefield. 'At the start of your Beginning Phase, you may kill a unit you control here to draw 1. (This happens before scoring.)' A free death and a free card every turn, if a body of yours is standing there."
+    },
+    {
+      "card": "SFD-168",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Order gear, E7 P1. ':rb_exhaust:: Play three 1 :rb_might: Recruit unit tokens. (You may play them to different locations.)' The printed 'different locations' is what lets one Recruit be played straight onto the Lab, with no walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine",
+    "token-body-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Any Order legend: Altar of Memories and Vanguard Armory are both mono-Order (103.2.b.1) and Dusk Rose Lab is colourless. None is a Signature card, so 103.3.d.2 forces nothing.",
+      "None of the three is banned or restricted in either format.",
+      "Dusk Rose Lab is one of your three battlefields (487.4.a: three provided, 1 used; 487.5 makes it random in a Duel) and you must control it, since the Lab kills 'a unit you control here'."
+    ],
+    "notable": [
+      "AWAKEN IS A PHASE, NOT A STEP OF THE BEGINNING PHASE, AND THAT IS WHY THE ALTAR IS FREE. 315 lists 315.1 Awaken Phase ('The Turn Player readies all Game Objects they control that are able to be readied'), then 315.2 Beginning Phase, then 315.3 Channel and 315.4 Draw. So every readying has already happened when the Lab's kill fires 'at the start of your Beginning Phase', and the Altar's exhaust — its trigger's BASE COST under 383.3.b, paid to finalize under 383.3.b.1 — is always available for this death. A payoff with an exhaust in its cost is free once every turn against a scheduled Beginning-Phase death.",
+      "ARITHMETIC WITH THE QUANTITIES DECLARED. Per turn, after setup: exhaust the Armory for three Recruit tokens and put at least two of them on the Lab; at the start of your next Beginning Phase the Lab kills one and draws you 1; the Altar sees the friendly death, exhausts, draws 1 and puts a card from hand on top or bottom. Net: TWO cards drawn, one put back, so +1 card into hand and one card of top-of-deck selection, every turn, for zero Energy and zero Power. Setup is 9 Energy + 1 Order Power across the two gears.",
+      "PUT TWO ON THE LAB, NOT ONE — 323.5 IS WHY. 'Players lose control of any controlled Battlefields without their Units occupying them if the turn is in an Open State and there is no Showdown or Combat ongoing there.' The Lab's kill makes a Cleanup Outstanding (319.6); the Altar's trigger holds the state Neutral Closed (310.2) so 323.5 is false at that Cleanup, but once the Altar resolves and the Chain empties, 319.5 makes another Cleanup in a Neutral Open State (310.1) and that one takes the Lab off you — before 315.2.b.2 Holds. A second Recruit standing there keeps both the Lab and its Hold.",
+      "THE ARMORY'S TOKENS DO NOT HAVE TO WALK. Its reminder text is '(You may play them to different locations.)', which is a printed play-location permission, so 355.2.a's default never comes up and no Standard Move is needed. They still enter exhausted (143.4), which costs nothing here — the Lab kills one and the other is a garrison, and neither job needs them ready.",
+      "THE ALTAR IS A FILTER, NOT A SECOND CARD. 'Draw 1, then put a card from your hand on the top or bottom of your Main Deck' leaves the hand the same size; the value is the selection and the known top card for 315.4.b. The +1 card a turn in the arithmetic above is the LAB'S draw, not the Altar's. Do not double-count it.",
+      "AND THAT IS ALSO WHY IT NEVER BURNS YOU OUT ON ITS OWN ACCOUNT. 432.1.a makes a draw past the last card of the Main Deck a Burn Out and a point for the opponent (194.1.d); the Altar puts a card back before you get there, so only the Lab's draw shortens the deck — and the Lab's kill is a 'you may', so it can be declined once the deck is thin.",
+      "THE RECRUITS ARE UNITS AND THEY NEVER COME BACK. 185.2.b and 185.2.d make them real bodies for the Lab's 'a unit you control here' and for the Altar's 'a friendly unit dies'; 186.1 makes a killed token cease to exist on reaching the trash, so nothing reanimates it and 185 with 417.1 keeps it out of every recycle cost.",
+      "204.1.c IS THE FIRST AND CLEANER SOURCE FOR THIS, AND IT CARRIES THE WORKED EXAMPLE: \"On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect. It must be paid to finalize the triggered ability\", with Riot's example being Overzealous Fan - \"When I defend, you may kill me to move an attacking unit to its base\" - and the note that \"in order to finalize the ability to the chain, its controller must kill Overzealous Fan\". 383.3.b says the same thing later in the book. The companion is 204.3.a: a cost appearing in a SPELL, in an ACTIVATED ability, or in a LATER part of a trigger's effect is paid on resolution instead, which is the 205 \"pay X. If you do, Y\" family and the reason the two look alike on the card and behave differently on the chain."
+    ]
+  },
+  "steps": [
+    "Bring Dusk Rose Lab as one of your three battlefields (487.4.a) and take control of it.",
+    "Play Altar of Memories (2 Energy) and Vanguard Armory (7 Energy + 1 Order Power).",
+    "Each Main Phase, exhaust the Armory and play three 1 Might Recruit tokens, putting at least TWO of them at Dusk Rose Lab (its printed 'different locations' permission).",
+    "At the start of your next Beginning Phase the Awaken has already readied the Altar and the Armory (315.1.b).",
+    "The Lab's trigger fires before scoring: kill one Recruit standing there and draw 1.",
+    "That death triggers the Altar; pay its base cost by exhausting it (383.3.b.1), draw 1 and put a card from hand on top of your Main Deck.",
+    "A second Recruit is still at the Lab, so 323.5 does not strip it and 315.2.b.2 still Holds it. Refill with the Armory in the Main Phase and repeat every turn for nothing."
+  ],
+  "netPerIteration": "one net card into hand and one card of top-of-deck selection every turn, plus two spare Recruit bodies, for zero Energy and zero Power",
+  "terminatesIn": "engine only — one Lab kill and one Altar activation per turn (both capped by their own once-a-turn shape), unbounded in turns until Burn Out (432.1.a) on the Lab's draw alone; nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-families-rows-19-47.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #168, matrix group 26, friendly-dies x SFD-169, second partner). Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.1, 103.3.d.2, 143.4, 185, 185.2.b, 185.2.d, 186.1, 194.1.d, 310.1, 310.2, 315.1, 315.1.b, 315.2, 315.2.b.2, 315.3, 315.4.b, 319.5, 319.6, 323.5, 355.2.a, 383.3.b, 383.3.b.1, 417.1, 432.1.a, 487.4.a, 487.5. Distinct from trevor-altar-of-memories-beginning-draw, whose feeder is a Hold-gated [Temporary] Sprite (so it stops when you stop holding) and which has no second draw, and from altar-of-memories-overzealous-fan-off-turn-filter, which buys the OFF-turn activation: this is the mono-Order, Hold-independent version and it pairs the Altar's filter with the Lab's real card. Distinct from sprite-queen-dusk-rose-lab-shard-undoing, whose payoff on the same scheduled death is removal, not cards. Ban check: none of the three is banned or restricted. Trap check: the Altar is a filter and the entry refuses to double-count it; two Recruits go on the Lab because of 323.5, with the exact Cleanup chain given; the tokens need no walk because the Armory prints its own location permission; 186.1 keeps them out of the trash; the Lab's draw is the only thing shortening the deck and its kill is a 'you may'; no unruled reading.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Bring Dusk Rose Lab as one of your three battlefields (487.4.a) and take control of it"
+  }
+}

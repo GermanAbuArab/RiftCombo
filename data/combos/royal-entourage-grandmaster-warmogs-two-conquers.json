@@ -1,0 +1,86 @@
+{
+  "id": "royal-entourage-grandmaster-warmogs-two-conquers",
+  "name": "The Grandmaster's free reattach is once a turn — Royal Entourage makes it twice, which is exactly the number of Conquers a Duel allows",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-039",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "BOARD",
+      "note": "Calm unit, E3 P1 M4. 'When you play me, ready or exhaust a legend.' The ready half refunds the legend's exhaust inside your Main Phase, which is the only window this line needs."
+    },
+    {
+      "card": "SFD-193",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Calm/Body legend. ':rb_energy_1:, :rb_exhaust:: Attach a detached Equipment you control to a unit you control. :rb_exhaust:: Attach an attached Equipment you control to a unit you control.' The second ability costs nothing but the exhaust, and 818.1 keeps the whole thing an Activated Ability, so no [Equip] cost and no play trigger are ever paid."
+    },
+    {
+      "card": "SFD-108",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "ATTACHED",
+      "note": "Body Equipment, E1, M+1. '[Equip] :rb_rune_body: ... [Effect] When I conquer, buff me. (If I don't have a buff, I get a +1 :rb_might: buff.)' 435.1.c appends its Effect Text to whatever carries it, so 'me' is the carrier — the buff lands on the body it is attached to at the moment of the Conquer."
+    }
+  ],
+  "needs": [
+    "conquer-engine"
+  ],
+  "produces": [
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Grandmaster at Arms IS the legend, SFD-193 or SFD-245 (Calm/Body), so this is a one-legend line by construction. Royal Entourage is mono-Calm and Warmog's Armor mono-Body, so 103.2.b.3 holds with nothing to spare."
+    ],
+    "notable": [
+      "WHAT THE SECOND REATTACH IS WORTH, AND WHY IT IS NOT A THIRD. 471.1 defines a Conquer at a battlefield 'not yet Scored this turn', 472 caps Scoring at once per battlefield per turn and 487.4 puts two battlefields on a Duel table — so a turn holds at most TWO Conquers. One free reattach lets Warmog's buff the carrier at one of them; the second lets it buff a different carrier at the other. A third reattach has no Conquer left to attend, so a second Royal Entourage on the same turn is worth nothing.",
+      "THIS SHARPENS `jax-grandmaster-warmogs-buff`, which says 'one reattachment a turn, throttled by how often you conquer'. The throttle is not open-ended: 472 plus 487.4 name the number, and it is two.",
+      "416.1.c FORCES THE ORDER. The legend must be exhausted for the first reattach before Royal Entourage is played, because readying an already-ready object does nothing.",
+      "THE ATTACH IS FREE AND IS NEVER A PLAY. 818.1: 'Equip is an Activated Ability keyword.' The Grandmaster's second ability attaches directly, so the Equipment's own [Equip] cost (one Body rune) is paid once, on the way in, and never again; and because attaching is not playing, no 'when you play a gear' or [Weaponmaster] trigger fires off the shuttle.",
+      "AND IT CAN NEVER GO BACK ONTO THE SAME BODY. 435.1.g: 'Attaching a card to its current Top-Most Card will not have any effect.' So the two Conquers must be attended by two different carriers; on a one-battlefield board the second activation is dead.",
+      "702.3 IS WHY THE SHUTTLE EXISTS AT ALL. 'There can only be one Buff on a Unit at a time.' Left on one carrier, Warmog's second Conquer places nothing (702.3.a). Moving it is the only way one Equipment buffs a second body.",
+      "103.3.b caps Royal Entourage at three copies, each consumed on play, so the doubled turn happens three times a game."
+    ]
+  },
+  "steps": [
+    "Deck-build under a Grandmaster at Arms legend (SFD-193 or SFD-245) and pay Warmog's Armor's [Equip] of one Body rune once, onto a body headed for the first battlefield.",
+    "Conquer the first battlefield. 468.5 establishes Control and 468.5.d makes it a Conquer, so Warmog's '[Effect] When I conquer, buff me' places a +1 Might buff on its current carrier (435.1.c is why 'me' is the carrier).",
+    "In the same Main Phase, activate the legend's free ability: exhaust it and attach Warmog's to a body standing at the second battlefield. 435.1.f detaches it from the first carrier in the same action, and 435.1.g is why the destination has to be a different unit.",
+    "Play Royal Entourage and ready the legend. 416.1.c is why this comes after the exhaust, not before.",
+    "Conquer the second battlefield. Warmog's buffs its new carrier — a second body carrying a real 702 Buff counter, on the same turn, off one Equipment.",
+    "The legend is now ready again from the Entourage and its free ability is spent; 472 refuses a third Score at either battlefield this turn, so the turn is closed. 315.1.b readies the legend at the next Awakening."
+  ],
+  "terminatesIn": "engine only — two buffed carriers a turn instead of one, capped at two by 472 plus 487.4 and at three doubled turns a game by 103.3.b; nothing here scores",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "435.1.g. \"Attaching a card to its current Top-Most Card will not have any effect.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "818.1. \"Equip is an Activated Ability keyword.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "702.3. \"There can only be one Buff on a Unit at a time.\""
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-rules-second-pass.md), issue #170",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #170, from `royal-entourage-readies-your-legend` (anchor SFD-039, ZERO entries before this batch). Card text verbatim from data/corpus_flat.txt. The content is the CAP, not the doubling: `jax-grandmaster-warmogs-buff` left 'how often you conquer' open, and 472 with 487.4 closes it at two, which is exactly what one Royal Entourage buys and why a second on the same turn buys nothing. Trap check: 435.1.g is quoted so the shuttle is never claimed onto the same host; 818.1 is cited so no play trigger is smuggled in; 702.3 is cited as the reason a stationary Warmog's stops after one buff; `needs: conquer-engine` is declared because the entry consumes Conquers it does not produce."
+}

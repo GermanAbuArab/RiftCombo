@@ -1,0 +1,75 @@
+{
+  "id": "heroic-charge-solari-chief-stun-kill",
+  "name": "Order's only removal that ignores Might entirely - it is priced in a status, and the status lasts one turn",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-225",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Order unit, E5 P1 M4. 'When you play me, choose an enemy unit. If it is stunned, kill it. Otherwise, stun it.' A kill BY EFFECT keyed on a status: it removes a 10 Might body exactly as readily as a 1 Might one."
+    },
+    {
+      "card": "UNL-155",
+      "quantity": 3,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Order spell, E3, [Action]. 'Give a friendly unit +1 :rb_might: this turn and [Stun] an enemy unit at its location.' The cheap way to arm the Chief without spending a second Chief on the stun half."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Order, so 103.2.b.3 admits any legend with Order in its pair: SFD-201/SFD-249 Chem-Baroness, UNL-199/UNL-235 Deceiver, SFD-197/SFD-247 Emperor of the Sands, VEN-147/VEN-193 Eye of Twilight, SFD-205/SFD-251 Grand Duelist, UNL-195/UNL-233 Green Father, OGN-253/OGN-302 Hand of Noxus, VEN-155/VEN-197 Heart of the Tempest, OGN-265/OGN-308 Herald of the Arcane, UNL-203/UNL-237 Keeper of the Hammer, OGS-021 Lady of Luminosity - Starter, VEN-153/VEN-196 Matriarch of War, OGS-023 Might of Demacia - Starter, UNL-187/UNL-229 Piltover Enforcer, OGN-261/OGN-306 Radiant Dawn, OGN-269/OGN-310 The Boss, SFD-187/SFD-243 Void Burrower.",
+      "Neither card is banned or restricted in either format, and neither is a Signature card.",
+      "A friendly unit standing at the target's battlefield, because Heroic Charge stuns 'an enemy unit at its location' - the location of the friendly unit it pumped. Solari Chief's own choose carries no such restriction."
+    ],
+    "notable": [
+      "WHY THIS IS DIFFERENT FROM EVERY OTHER REMOVAL IN THE DOMAIN. Order's other kills are priced by Might or by cost - SFD-158 Sandshifter kills at '3 :rb_might: or less', VEN-127 Lacerate the same, OGN-229 Vengeance is E4 + 2 Power for an untargeted-in-name-only 'Kill a unit', OGS-012 Blast of Power E6 + 1 Power at a battlefield. Solari Chief's kill reads a STATUS, so the target's Might never enters the calculation. It is the same shape as a kill keyed on the word 'damaged': the threshold is in the enabler, not in the kill.",
+      "THE STUN DOES NOT MAKE THE BODY EASIER TO KILL, AND THAT IS THE POINT OF PAIRING IT WITH A KILL BY EFFECT. 424.1.b: 'A Stunned Unit does not contribute its might to damage in the combat damage step.' 424.1.c: 'A Stunned Unit must still have damage applied to it equal to, or greater than, its full might value to be killed.' So a stun buys survival in combat and never cheapens removal by damage - which is exactly why the payoff has to be an effect that kills outright.",
+      "THE ONE-TURN WINDOW, AND WHY A SECOND CHIEF ALSO WORKS. 424.1.a.2: 'Stunned Units lose the Stunned status during step 3d of the end of turn cleanup', so the stun and the kill are the SAME turn - Heroic Charge is [Action] (806.1.b: 'permission to be played or activated during' your turn or a showdown) and the Chief is a Main Phase play. 424.1.a.1: 'A Stunned Unit can not be Stunned again', so a second Solari Chief aimed at an already-stunned body takes the kill branch of its own text - two Chiefs are a complete kill with no spell at all, for E10 + 2 Power against the pairing's E8 + 1 Power. A third Chief on the same target does nothing.",
+      "BOTH HALVES CHOOSE, SO BOTH PAY THE DEFLECT TAX. 809.1.c prices [Deflect] as extra Power 'for each time they choose', and 809.1.c.1 lets the defender's Power be any Domain - so an Empowered VEN-122 Solari Sunhawk (see solari-sunhawk-eye-of-herald-deflect-carrier) costs 2 more on the Heroic Charge AND 2 more on the Chief. This line goes through a big body and stalls against a Deflect one; that is the honest trade against a Might-gated removal, which usually does not choose at all (355.10.d).",
+      "A THIRD ROUTE, AND WHY IT IS NOT IN uses[]. OGN-262 Zenith Blade (Calm/Order, E3 + 2 Power, [Action]) reads 'Stun an enemy unit at a battlefield. You may move a friendly unit to that enemy unit's battlefield' - it solves Heroic Charge's 'at its location' problem by bringing the body along, at the price of 2 Power and a Calm/Order legend. It is an alternative enabler, not a sixth card in this line, so it is stated here rather than priced by the matcher.",
+      "THE LEDGER. 3 Energy for Heroic Charge, 5 Energy + 1 Power for Solari Chief: 8 Energy + 1 Power for an unconditional kill of any single unit, plus a 4 Might body left on the board and +1 Might on one of yours for the turn. Three of each by 103.3.b, so three such kills a game before you are down to the two-Chief version.",
+      "WHAT IT IS NOT. Nothing here scores, and no stun engine in this pool is unbounded: 424.1.a.1 forbids re-stunning and 424.1.a.2 clears the status every cleanup, so the ceiling is copies."
+    ]
+  },
+  "steps": [
+    "Have a friendly unit at the battlefield holding the body you want gone - Heroic Charge stuns 'at its location', which is the location of the unit you pump.",
+    "Play Heroic Charge (3 Energy). Its [Action] permission (806.1.b) lets you do this in your Main Phase or inside a showdown; the target is stunned and one of yours gets +1 Might for the turn.",
+    "In the same turn - 424.1.a.2 clears the status at the end-of-turn cleanup - play Solari Chief (5 Energy + 1 Power) and choose the stunned body. Its own text takes the kill branch, whatever the body's Might.",
+    "If you have no Heroic Charge, two Solari Chiefs do the same job: the first finds the target unstunned and stuns it, the second finds it stunned and kills it (424.1.a.1 means the second cannot re-stun, so the kill branch is the only one left).",
+    "Repeat up to three times a game (103.3.b)."
+  ],
+  "netPerIteration": "one enemy unit of any Might removed for 8 Energy + 1 Power, leaving a 4 Might body behind",
+  "terminatesIn": "engine only - three removals by 103.3.b and no more, since 424.1.a.1 forbids re-stunning and 424.1.a.2 clears the status at every end-of-turn cleanup; nothing here scores",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Card text verbatim from data/corpus_flat.txt (built from Riot's gallery content API)",
+      "kind": "riot",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncatalogued-order.md, batch 5)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #180, batch 5). The first entry to use UNL-155 Heroic Charge. Card text verbatim from data/corpus_flat.txt. Citations opened and quoted: 103.2.b.3, 103.3.b, 355.10.d, 424.1.a.1, 424.1.a.2, 424.1.b, 424.1.c, 471, 806.1.b, 809.1.c, 809.1.c.1. The stun payoffs were swept with `grep -in stunned data/corpus_flat.txt`: OGN-072 Solari Shrine (Calm, a draw), OGN-079 Leona, Zealot (Calm, -8 Might to stunned units here), OGN-225 Solari Chief (Order, the kill), UNL-035 Monch (Calm, a discount) - Solari Chief is the only one in Order and the only one that removes. Ban check: neither card is banned or restricted; neither is a Signature card. No unruled reading.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Have a friendly unit at the battlefield holding the body you want gone - Heroic Charge stuns 'at its location', which is the location of the unit you pump"
+  }
+}

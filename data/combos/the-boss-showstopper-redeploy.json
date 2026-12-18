@@ -1,0 +1,97 @@
+{
+  "id": "the-boss-showstopper-redeploy",
+  "name": "The Boss buys a buffed unit back from death and Showstopper walks it out again — one save per conquer, one buff per body",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-269",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Body/Order legend. 'If a buffed unit you control would die, you may pay [R], exhaust me, and spend its buff to heal it, exhaust it, and recall it instead. (Send it to base. This isn't a move.) When you conquer, ready me.' The second sentence is what makes the first repeatable."
+    },
+    {
+      "card": "OGN-270",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Body/Order spell, E1 P1. 'Buff a friendly unit in your base, then move it to a battlefield. (If it doesn't have a buff, it gets a +1 [M] buff.)' Re-buffs and re-deploys exactly what the shield sent home."
+    },
+    {
+      "card": "OGN-240",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E4 P1 M5. '[Tank] I get +1 [M] for each buffed friendly unit at my battlefield.' Turns the ammunition into Might."
+    },
+    {
+      "card": "OGN-139",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E2 M1. 'When you play another unit, buff me.' A one Energy-per-Might body whose only job is to be buffed — and 702.3 caps her at one buff, so she is a 2 Might unit, not a growing one."
+    },
+    {
+      "card": "OGN-124",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BASE",
+      "note": "Body gear, E3. '[exhaust]: Buff an exhausted friendly unit.' The shield returns the unit EXHAUSTED, so this is the card that re-arms it without spending a Showstopper."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "board-protection",
+    "unit-delivery"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are exactly The Boss's own, Body and Order; every other card here is Body or Order.",
+      "No battlefield of its own, so 487.4.a's random draw never enters the price."
+    ],
+    "notable": [
+      "702.3 IS THE RULE THE HUNT NEEDED AND DID NOT HAVE: 'There can only be one Buff on a Unit at a time.' So the ammunition is not a stack of buffs on one body, it is the NUMBER OF BUFFED BODIES. That resolves the tension the hunt raised ('the same resource pays both halves'): every save spends exactly one buff, so Sett, Kingpin loses exactly 1 Might per save, and no more. 703 fixes the rate at +1 Might per buff.",
+      "808.1.d.1 APPLIES IN FULL, AND HERE IT IS A CHOICE. 'If the Permanent with the effect is not sent to the Trash, for example because its \"killed\" event was replaced with a recall, the triggered ability will be removed from the chain', and its worked example is this exact shape (Draven, Audacious saved by a Zhonya's Hourglass). So saving a body switches off its Deathknell. Unlike soraka-fiora-loop-shield, The Boss says 'you MAY pay', so the Deathknell is a decision each time and not a tax the entry pays blind.",
+      "457 IS THE SECOND TRAP AND IT IS SEPARATE FROM THE FIRST. 'A Recall is when a Permanent is relocated from anywhere to its Base without it being a Move.' The saved unit lands in your BASE, so any 'While I'm at a battlefield' text on it is off, and it also lands exhausted because The Boss says so outright. That is why Showstopper and Arena Bar are in the line at all.",
+      "WHAT MAKES IT REPEATABLE IS 'When you conquer, ready me', NOT A ONCE-PER-TURN CLAUSE. The exhaust is inside the shield's cost, so one save costs The Boss's readiness; 416.3.a gives it back once, 'during the Awakening Phase', and every Conquer after that gives it back again for free. Saves per turn cycle = 1 + the number of Conquers. A legend IS readied by this: 107.4.c makes the Champion Legend a Game Object on the board even though 107.4.b says the Legend Zone is not a location.",
+      "SHOWSTOPPER IS A MOVE BY EFFECT, WHICH IS WHY IT REACHES AN EXHAUSTED BODY. 421.3.a puts the exhaust cost only on the Standard Move and 144.4 only restricts its destinations, so 'move it to a battlefield' works on the exhausted unit the shield just sent home — the same fact #58 established, used here on the return leg. It also buffs it on the way, which re-arms the shield.",
+      "THE ARITHMETIC WITH THE QUANTITIES DECLARED. One full cycle: 1 rainbow Power + The Boss's exhaust + one spent buff (the save), then 1 Energy + 1 Power (Showstopper) to buff and redeploy. Two Power and one Energy per body saved and put back at a battlefield. With Cithria of Cloudfield, Sett, Kingpin and one more buffed body at his battlefield, Sett is a 5 + 3 = 8 Might [Tank]; each save drops him to 7 until the buff comes back.",
+      "THE CEILING IS THE SHOWSTOPPERS AND THE CONQUERS. 103.3.b caps Showstopper at 3 per turn, and Arena Bar's own exhaust caps its re-buff at one a turn. This is an engine, not a lock: nothing here readies The Boss without a Conquer.",
+      "OGN-151 LEE SIN, CENTERED COMPOUNDS HERE AND IS NOT IN uses ON PURPOSE (issue #111, walked 2026-09-06). 'Other buffed friendly units at my battlefield have +2 [M].' He is mono-Body, so 103.2.b.3 admits him under The Boss's Body/Order identity, and Sett, Kingpin is already at that battlefield. THE TWO EFFECTS STACK ON THE SAME BODIES BUT DO NOT FEED EACH OTHER: Lee Sin's +2 is a continuous Might modifier, not a 702 buff counter, so it never adds to Sett's own count and never collides with 702.3. 'Other' excludes Lee Sin himself, and he only counts FOR Sett if something buffs him — Arena Bar does it for free, since 143.4 leaves him exhausted unless the 805.1.b [Accelerate] cost (1 Energy + 1 Body Power) is paid. Price: E6, or E6 + 1 Energy + 1 Body Power to act the same turn. On the board declared above he takes the two 2 Might buffed bodies to 4 and the 8 Might Sett to 10. He stays out of uses because the card multiset is what the matcher and planDeck price, and a five-card line does not become a six-card line on the strength of a rider.",
+      "ONE ENERGY AT REACTION SPEED ANSWERS THE BODY THIS ENGINE STANDS ON (Cithria of Cloudfield (M1 x1)). OGN-133 Flurry of Blades is Body, 1 Energy: \"[Reaction] (Play any time, even before spells and abilities resolve.) Deal 1 to all units at battlefields.\" 143.2.b kills a unit whose marked damage equals or exceeds its Might and 142.4.b defines Lethal Damage as \"a non-zero amount greater than or equal to that Unit's Might\", so one damage is lethal to every body of Might 1 or less. RUNNING MORE COPIES IS NOT A DEFENCE: 370.1.a.2 makes events simultaneous when they \"are all the result of the same Game Action\", so the sweep kills every copy at once. And because it carries [Reaction], 813.1.c.1 lets it be played \"during Closed States on any player's turn\" - it never has to be cast a turn early the way the base-reaching removals do, and it can land in response to the very trigger this engine exists to fire. WHAT PROTECTS IT: this identity is fixed at body+order, so the following is the whole of what 103.2.b allows. already in this identity: OGN-243 Darius, Executioner ('Other friendly units have +1 Might HERE' - his battlefield only, and never himself); OGS-013 Garen, Commander (same clause as Darius, same limits) | colourless, so legal whatever the second domain is: OGN-294 Trifarian War Camp (colourless battlefield, 'Units here have +1 Might') - but 487.5 makes a battlefield you bring a 1-in-3, and 103.5.c forbids two of the same name. A single-target pump is no use against a sweep that hits every body at once, which is why only permanent, board-wide sources are listed."
+    ]
+  },
+  "steps": [
+    "Get a buffed unit to a battlefield — Showstopper does both halves for 1 Energy + 1 Power, or Cithria of Cloudfield buffs herself off any other unit you play.",
+    "When that unit would die, pay 1 rainbow Power, exhaust The Boss and spend the unit's buff: it is healed, exhausted and recalled to your base instead (457). Its Deathknell does not fire (808.1.d.1).",
+    "Conquer a battlefield: 'When you conquer, ready me' readies The Boss, so the shield is armed again this turn.",
+    "Re-arm the saved body: Showstopper buffs it in your base and moves it back to a battlefield (1 Energy + 1 Power), or exhaust Arena Bar to buff it where it stands for free.",
+    "Sett, Kingpin reads the buffed bodies at his battlefield and adds +1 Might for each.",
+    "At the next Awakening Phase 416.3.a readies The Boss again, so the floor is one save per turn cycle even with no conquer."
+  ],
+  "netPerIteration": "one buffed body saved from death and put back at a battlefield per cycle, for 1 rainbow Power + 1 Energy + 1 Power, plus one extra save for every Conquer in the turn",
+  "terminatesIn": "engine only — saves are bounded by Conquers plus one per turn, and redeploys by the three Showstoppers; nothing here scores a point by itself",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Corpus de 8.307 listas de torneo — issue #89 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/89",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue89-tournament-corpus.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue89-tournament-corpus.md), issue #89 candidate 2 — the group with the most support in the whole 8.307-list corpus (258 lists, 250 of them with Cithria) that touched nothing in the catalogue. All five cards appeared in NO entry before this. THE WALK'S ADDITION: 702.3 ('There can only be one Buff on a Unit at a time') is the rule that answers the hunt's own open question about the two halves competing for one resource — a save costs exactly one buffed body, so Sett loses exactly 1 Might, and Cithria of Cloudfield caps at 2 Might rather than growing. It also names Arena Bar as the re-arm that costs nothing, which the hunt listed without connecting to the 'exhaust it' half of the shield. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.3.b, 107.4.b, 107.4.c, 144.4, 416.3.a, 421.3.a, 457, 702.3, 703, 808.1.d.1. Ban check: none of the five carries a [BANNED marker. Trap check: 808.1.d.1 and 457 both bite and both are declared; the shield is a 'may', so unlike soraka-fiora-loop-shield it never erases a Deathknell against the player's will; no attack designation; no [Repeat]; no [Temporary]; no token; no Gold; no battlefield of its own. Depends on no unruled reading."
+}

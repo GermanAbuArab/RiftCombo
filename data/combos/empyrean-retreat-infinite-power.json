@@ -1,0 +1,68 @@
+{
+  "id": "empyrean-retreat-infinite-power",
+  "name": "Retreat / The Empyrean — infinite Power",
+  "class": "INFINITE",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "OGN-212",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Order gear, E2. 'Kill this: Recycle up to 4 cards from trashes.' Recycles itself and Retreat each pass; its play trigger makes a Recruit."
+    },
+    {
+      "card": "OGN-104",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Mind spell, E1. 'Return a friendly unit to its owner's hand. Its owner channels 1 rune exhausted.' Returns The Empyrean and channels back the rune recycled for Power."
+    },
+    {
+      "card": "RAD-060",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Mind unit, E8 M8. Shown off with a 1-Power card, it Predicts 1 and then draws 2: the whole randomly ordered pair Forge recycled, before anything is played from it."
+    }
+  ],
+  "needs": [
+    "infinite-energy"
+  ],
+  "produces": [
+    "infinite-power"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains cover Mind and Order."
+    ],
+    "notable": [
+      "CANDIDATE, AUTHORED 2026-12-02 (#828) as the replacement for lux-infinite-power, which Tournament Rules 505.2 at 2026-10-09 demoted (#810): Lecturing Yordle drew ONE of the two cards Forge recycles in random order (417.5) and the next step played the other. The Empyrean draws both before anything is played, so no step depends on which card was on top. Not walked by a second reader; walk: docs/phase0/walks/2026-12-02-infinite-power-hunt.md.",
+      "Main Deck empty and all twelve runes on the board between passes, the state lux-infinite-energy leaves (its own step: 'channel the recycled rune back exhausted (12 runes again)'). With the Rune Deck empty, Retreat's channel (431.1, the top rune) takes back exactly the rune recycled at step 1.",
+      "A card with a Power cost of 1 or more in hand to show off: Ekko, Recurrent (5 Energy + 1 Mind Power) sits in lux-infinite-energy's hand between its passes. Show off nothing and there is no draw; a card with no Power cost asks for a Predict 0, which this entry avoids.",
+      "The Predict looks at one of the two randomly ordered cards and always recycles none (437.1). This entry reads that as one identical action on the same set of cards, not a branch; a reading of 505.2.a's 'may not rely on probability' that counts a look at a random card would want a ruling.",
+      "The Power floats until the end of the turn (167), so the pass runs inside one Main Phase, under the same empty-deck clock as lux-infinite-energy.",
+      "BREAKS TO, priced against the target (no [Deflect] on Retreat, Forge or The Empyrean; Defy chooses a spell, not a permanent, 809.1.c): OGN-045 Defy (Calm, E1 P1, legal: no data/legality.json row) counters Retreat in the Closed State its play opens (309.1.a, 312.2.d, 813.1.c.1); The Empyrean stays on the board, no rune is channelled back, the pass cannot repeat. Cast on the line's own T6 (E1 + 1 Calm Power held from the opponent's T1, 315.3.b; after its 5th turn if the line goes first, 6th if second; same price). Ties at E1 P1: VEN-039 Crumbling Sands, VEN-152 Rebuttal; UNL-066 Moonlight Affliction (Mind, E7) kills The Empyrean in its play trigger's Closed State. Not breaks: RAD-041 Hush (needs Power cost 2+); SFD-045 Not So Fast, UNL-106 Repulse (only spells that choose their own caster's units); OGN-169 Gust (Might 3 or less); RAD-101 (Action, barred in a Closed State). Fuel: lux-infinite-energy needs OGN-110 Ekko, banned in Constructed since 2026-09-18. Walk: docs/phase0/walks/2026-12-15-shape3-infinite-1.md.",
+      "NOT BUILDABLE IN CONSTRUCTED TODAY (read 2026-12-15, #927): the line needs infinite-energy, and no producer of it in data/combos/ fits a legal Constructed deck built around this line's Mind/Order cards. The loop is legal under the rules and cannot be assembled from legal cards today, so its status (candidate) does not move. infinite-energy, 7 producers: lux-infinite-energy (Mind/Order) is banned, built on OGN-110 Ekko, Recurrent, whose data/legality.json row is {\"format\":\"constructed\",\"entity\":\"unit\",\"name\":\"Ekko, Recurrent\",\"codes\":[\"OGN-110\"],\"bases\":[\"OGN-110\"],\"status\":\"banned\",\"since\":\"2026-09-18\",\"source\":\"https://playriftbound.com/en-us/rules-hub/\"}; jhin-virtuoso-ekko-malzahar-vi (Fury/Mind) is banned, built on Ekko too, and outside the domains as well; desert-call-vi-sand-soldier-plaza (Calm/Fury) is banned, built on SFD-048 Stellacorn Herder, row {\"format\":\"constructed\",\"entity\":\"unit\",\"name\":\"Stellacorn Herder\",\"codes\":[\"SFD-048\"],\"bases\":[\"SFD-048\"],\"status\":\"banned\",\"since\":\"2026-11-23\",\"source\":\"https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026\"}, and outside the domains as well; gemdragon-henge-vi-blind-fury (Body/Fury), jhin-fiora-facebreaker-recall (Fury/Order), reveler-svellsongur-jhin-infinite-power (Calm/Fury) and threshold-reveler-infinite-energy (Calm/Fury) are outside the domains: each adds Fury, at least, to Mind/Order, and a deck's cards must abide by its legend's Domain Identity, two domains (103.2.b). The turn clock (npm run -s adversarial -- --turns) prints this row with \"NEEDS UNSATISFIABLE in two domains\", and with --as-of 2026-09-17, the day before Ekko's ban, it funds the row from lux-infinite-energy. If an unban or a new producer changes that clock line, this notable is revisited then. Walk: docs/phase0/walks/2026-12-16-needs-unsatisfiable.md."
+    ]
+  },
+  "steps": [
+    "Recycle a rune to add 1 Power of its domain (164.2.b). The Rune Deck now holds that rune.",
+    "Play Retreat (1 Energy) on The Empyrean: it returns to hand and you channel the recycled rune back exhausted (431.1).",
+    "Kill Forge of the Future: recycle Forge and Retreat. Deck: the 2 cards, in random order (417.5).",
+    "Play The Empyrean (8 Energy), showing off Ekko, Recurrent from hand: Predict 1 and recycle nothing, then draw 2 - the whole deck.",
+    "Play Forge (2 Energy): its play trigger makes a Recruit. Repeat from step 1."
+  ],
+  "netPerIteration": "-11 Energy, +1 Power of the recycled rune's domain, +1 Recruit token. Unbounded given infinite Energy.",
+  "terminatesIn": "infinite power (engine)",
+  "sources": [
+    {
+      "title": "Hunt 2026-12-02, issue #828 (docs/phase0/walks/2026-12-02-infinite-power-hunt.md)",
+      "kind": "manual-walk",
+      "date": "2026-12-02"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "AUTHORED 2026-12-02 from issue #828, the infinite-power hunt for the four Mind/Order needers left without a verified line by #810. Card text from data/cards.json; rules from the 2026-10-09 Core and Tournament Rules. Enters as candidate: no verified entry is added by #828."
+}

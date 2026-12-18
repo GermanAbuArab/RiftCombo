@@ -1,0 +1,8 @@
+{
+  "why": "\"can choose a subset\" is \"must choose a legal subset\", which its own example said in 07-16; new 355.11.b.1 makes the subset a largest one, and no citer chooses fewer targets than fit. `was` keeps on 07-16 an entry that prints \"can choose a subset\" (#658).",
+  "to": "355.11.b",
+  "from": "9abb927c53682792",
+  "as": "f1cd6b9ea920716b",
+  "by": "#658",
+  "was": "can choose a subset"
+}

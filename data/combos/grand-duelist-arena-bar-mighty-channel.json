@@ -1,0 +1,77 @@
+{
+  "id": "grand-duelist-arena-bar-mighty-channel",
+  "name": "Grand Duelist off the Arena Bar — a free rune for pushing one body over five",
+  "class": "ENGINE",
+  "status": "verified",
+  "legends": [
+    "SFD-205"
+  ],
+  "uses": [
+    {
+      "card": "SFD-205",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "LEGEND",
+      "note": "Body/Order legend (Fiora). 'When one of your units becomes [Mighty], you may exhaust me to channel 1 rune exhausted.' One activation a turn; 315.1.b readies the legend every Awaken."
+    },
+    {
+      "card": "OGN-124",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Body gear, E3. 'exhaust: Buff an exhausted friendly unit.' Free after it lands, once a turn, and it targets an EXHAUSTED body — which is exactly the body that just moved or attacked."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Body + Order: Grand Duelist is itself the legend and the Arena Bar is mono-Body (103.2.b.3).",
+      "A friendly unit at Might 4 that does not already carry a buff."
+    ],
+    "notable": [
+      "709 IS AN EVENT AND IT IS THE WHOLE CONSTRAINT. 'A Unit \"becomes Mighty\" at the moment its Might changes from being less than 5 to being 5 or greater', and its own second example says a Might-5 unit that gets +1 does not become Mighty. So the Arena Bar's buff only pays the Duelist when it lands on a body at exactly Might 4 — and 702.2.a keeps the buff there, so that body can never trigger it again.",
+      "The ceiling is therefore the number of DIFFERENT unbuffed Might-4 bodies you can present, one a turn, not the number of turns. 702.3 caps a unit at one buff, so the Arena Bar cannot re-cross a body it has already buffed. This is the same shape as friendship-fiora-worthy-mighty-ready's cap, reached from the Duelist's side instead of Fiora's.",
+      "The rune arrives EXHAUSTED, so it is not that turn's Energy: 315.1.b readies it at the next Awaken. It is worth 1 Power immediately if you want it, because 164.2.b is '[Reaction][>] Recycle this: Add [C]' with no exhaust in its cost — at the price of sending it to the Rune Deck (161.2.b). And 431.3 caps the whole line at what the Rune Deck still holds.",
+      "Different from the catalogued pairing on purpose. grand-duelist-fiora-mighty-crossings runs this legend with SFD-180 Fiora, Worthy and two more cards, where Fiora converts the same crossing into a READY and the Duelist into a rune. This entry is the two-card floor: no Fiora, no Order Power per crossing, and the Arena Bar's buff is free where Fiora's ready costs 1 Order Power each time.",
+      "arena-bar-fiora-untap already pairs the Arena Bar with Fiora; this is the Arena Bar with the LEGEND, which costs no card slot at all."
+    ]
+  },
+  "steps": [
+    "Play the Arena Bar (E3). It is gear, so 149.1 has it enter ready and it can fire the turn it lands.",
+    "Have a friendly unit at Might 4 with no buff on it — a body that has moved this turn is the natural target, since the Arena Bar requires an exhausted one.",
+    "Exhaust the Arena Bar: buff that unit. 703 gives +1 Might, taking it from 4 to 5.",
+    "709's event fires — it has become [Mighty]. Exhaust Grand Duelist and channel 1 rune exhausted.",
+    "315.1.b readies both the Arena Bar and the legend at your next Awaken. Repeat on a DIFFERENT unbuffed Might-4 body, since the first one keeps its buff (702.2.a) and can never cross again."
+  ],
+  "terminatesIn": "engine only — one channelled rune per turn while you still have unbuffed Might-4 bodies to cross, bounded by 702.3, by 709's event and by the Rune Deck (431.3). Nothing here scores.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06, issue #161 — the CAUSE/TRIGGER matrix, family slice rows 40-47 (docs/phase0/walks/2026-09-06-finisher-feeders.md §18)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "709: 'A Unit \"becomes Mighty\" at the moment its Might changes from being less than 5 to being 5 or greater. ... Example: A Unit with Might 5 that gets +1 [M] does not become Mighty, because it was already Mighty.' 702.2.a: 'To Buff a Unit, a player chooses a Unit and then places a buff on it. That Unit is Buffed for as long as the buff remains on it.' 431.3: 'If there aren't sufficient runes in the Rune Deck, channel as many as possible.'"
+    },
+    {
+      "title": "Issue #161 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/161",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-finisher-feeders.md §18), issue #161, from the CAUSE/TRIGGER matrix row 45. Card set checked first (SFD-205 + OGN-124: no exact match; the Duelist is in grand-duelist-fiora-mighty-crossings and the Arena Bar in the-boss-showstopper-redeploy and arena-bar-fiora-untap, none of which pairs the two). Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 143.4, 149.1, 161.2.b, 164.2.b, 315.1.b, 431.3, 702.2.a, 702.3, 703, 709. Trap check: no attack; no [Repeat]; no [Temporary]; no token; no recall; the channelled rune is stated as exhausted rather than assumed to be Energy, so 167 is not misread; 107.4.b does not bite, since nothing asks the legend to be at a location — only that it is a Game Object (107.4.c) for 416.1 to ready.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Have a friendly unit at Might 4 with no buff on it — a body that has moved this turn is the natural target, since the Arena Bar requires an exhausted one"
+  }
+}

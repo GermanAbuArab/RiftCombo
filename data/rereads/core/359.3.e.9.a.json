@@ -1,0 +1,11 @@
+{
+  "why": "A move between a base and a battlefield stays on The Board, one zone of Locations (106, 107, 421.1, word for word), so the moved body is still \"in the zone specified\" and the killed one has still left it; the Volibear, Flash, Repulse and Heedless Resurrection example is word for word. \"or from\" is a target chosen outside the board, which no citer has. `part` rewrites a quote of the rule without its example; `was` keeps on 07-16 an entry that prints the 07-16 clause (#717).",
+  "to": "359.3.e.9.a",
+  "from": "01b6936f449a6640",
+  "as": "fe804bf7cb19b7c9",
+  "by": "#717",
+  "was": "mistargeted choices, but not",
+  "part": {
+    "it will include any mistargeted choices, but not any targets that have changed to a non-board zone": "it will include any mistargeted choices in the zone specified implicitly or explicitly by the instruction that targeted them, but not any targets that have changed to or from a non-board zone"
+  }
+}

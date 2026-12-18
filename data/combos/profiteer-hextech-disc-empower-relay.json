@@ -1,0 +1,78 @@
+{
+  "id": "profiteer-hextech-disc-empower-relay",
+  "name": "Profiteer — an Empower moved from the cheapest source to the dearest target",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-082",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Body unit, E4 M4. 'When you play me, you may disempower something you control to empower a legend, unit, or gear.' A sweep of all 935 base codes for a disempower-to-empower relay returns this one row."
+    },
+    {
+      "card": "VEN-087",
+      "quantity": 1,
+      "role": "resource",
+      "zone": "BASE",
+      "note": "Body gear, E4 P1. '[Empower] — exhaust (Pay the cost: Empower this. Use only if not Empowered.)' Its Empower cost is an exhaust and nothing else, which makes it the cheapest place in Body to park an Empowered state until Profiteer moves it."
+    },
+    {
+      "card": "VEN-079",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Body unit, E5 M5. '[Empower] E5 + 1 Body. [Empowered][>] When I attack or defend, choose a unit here. Increase my Might to its Might this turn, then give me +1 Might this turn.' The relay hands her the state for free instead of E5 + 1 Body Power."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Everything here is mono-Body (103.2.b.3), so any legend carrying Body runs it.",
+      "The Hextech Disc enters exhausted by its own text, so its Empower is available from the turn after it is played, once 315.1.b has readied it."
+    ],
+    "notable": [
+      "The saving is exact and it is what the entry is for. Dame the Despoiler's printed [Empower] cost is E5 + 1 Body Power. The Hextech Disc's is one exhaust. Profiteer moves the state across for the price of a body you were going to play anyway, three times a game (103.3.b).",
+      "442.1.a makes Empowered binary and 442.2 makes it a board state, so what is moved is a real, permanent thing, not a this-turn effect. 442.1.b ('An Empowered Game Object can not be Empowered') is not a problem: Profiteer's own wording disempowers the source first, in the same instruction.",
+      "827.1.c.3 is NOT the citation for any of this and must not be added later: that paragraph is about discounts on an Empower cost, and nothing here pays one. The relay performs 442.1's act directly.",
+      "What the relay COSTS you is the source's own Empowered payoff. The Hextech Disc's is 'Disempower this, E1, exhaust: Play a 3 Might Mech unit token to your base' — a Mech a turn you are giving up. That is the honest price and the entry states it rather than treating the source as free.",
+      "The relay is not restricted to gear: 'empower a legend, unit, or gear' reaches all three, and the three Vendetta legends that key on Empowered (VEN-151 Soul's Reflection, VEN-153 Matriarch of War, VEN-155 Heart of the Tempest) all read 'When you empower something else, empower me' — so a relay fires them as well as the target."
+    ]
+  },
+  "steps": [
+    "Play the Hextech Disc (E4 + 1 Power). It enters exhausted by its own text.",
+    "Next Awaken (315.1.b) readies it. Exhaust it to pay its own [Empower] cost: the Disc is Empowered for nothing but the exhaust.",
+    "Play Dame the Despoiler (E5) and get her onto a battlefield.",
+    "Play Profiteer (E4). His trigger disempowers the Disc and empowers Dame — the state she would have paid E5 + 1 Body Power for.",
+    "Her [Empowered] half is now live: when she attacks or defends, choose a unit here, raise her Might to match it and add 1. 710 evaluates the copy at the target's CURRENT Might.",
+    "Re-Empower the Disc next turn with its own exhaust and repeat with the second and third Profiteer."
+  ],
+  "terminatesIn": "engine only — three relays a game, each worth the difference between the source's Empower cost and the target's (here E5 + 1 Body Power), at the price of the source's own Empowered payoff. Nothing here scores.",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-06, issue #153 — the 55 synergy rules no catalogued entry stands on (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "442.1: 'Empowering is the act of rendering one or more Game Objects Empowered.' 442.1.a: 'Empowered is a binary state.' 442.1.b: 'An Empowered Game Object can not be Empowered.' 442.2: '\"Empowered\" is a state for Game Objects on the board that other game effects and abilities can reference.' 710: 'Units on the board are evaluated according to their current Might.'"
+    },
+    {
+      "title": "Issue #153 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/153",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-orphan-synergy-rules.md §18), issue #153, from the orphan rule profiteer-empower-relay. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 103.3.b, 315.1.b, 442.1, 442.1.a, 442.1.b, 442.2, 710. The uniqueness claim was swept over all 935 BASE codes, per walk document §11a. 827.1.c.3 is deliberately excluded, for the same reason as in hextech-formula-rage-amplifier-free-empower. Trap check: no attack of the entry's own and no Attacker designation claimed; no [Repeat]; no [Temporary]; no token is used as a cost, so 185 never arises; no recall; the gear enters exhausted by its own text, not by the 149.1 default (gear enter play Ready); 167 is not touched."
+}

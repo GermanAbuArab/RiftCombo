@@ -1,0 +1,64 @@
+{
+  "id": "firestorm-walking-roost-deflect-is-a-tax",
+  "name": "A programmatic sweep never consults [Deflect], so the Bird the Roost hands the opponent is free to kill and their Deflect body is not free to touch",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGS-002",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Fury spell, E6 P1. 'Deal 3 to all enemy units at a battlefield.' Programmatic, so 355.10.d keeps it off the [Deflect] tax entirely. In zero entries before this walk."
+    },
+    {
+      "card": "UNL-130",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Chaos unit, E5 M6. '[Deflect] (Opponents must pay :rb_rune_rainbow: to choose me with a spell or ability.) When you play me, choose an opponent. They play a 1 :rb_might: Bird unit token with [Deflect].' In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Chaos + Fury, so five legend names (103.2.b.2): Loose Cannon (OGN-251), Dark Child - Starter (OGS-017), Glorious Executioner (SFD-185), Bloodharbor Ripper (UNL-185), Master of Shadows (VEN-143)."
+    ],
+    "notable": [
+      "[DEFLECT] IS A TAX AND A SWEEP DOES NOT PAY IT. 809.1.c prices Deflect as extra Power 'for each time they choose' the unit, but 355.10.d exempts an object 'programmatically selected based on its characteristics rather than chosen by the spell or ability's controller' — with 'Kill all units at a battlefield' as its own worked example. Firestorm's 'all enemy units at a battlefield' is exactly that shape, so it kills a [Deflect] body without paying a rainbow, and 054.1's absolute 'can't be chosen' clauses never engage either.",
+      "WHICH IS WHY THE ROOST'S DRAWBACK IS CHEAP IN THIS LIST AND EXPENSIVE IN OTHERS. The Bird it hands the opponent is 1 Might with [Deflect] (187.7: 'A 1 [M] Bird token is a domainless unit token with 1 Might, the Bird tag, and the Deflect keyword'). A deck whose removal CHOOSES pays a rainbow to answer it; a deck holding Firestorm deletes it as collateral for nothing. The drawback is not a fixed cost — it is a cost your own removal suite decides.",
+      "AND YOU DO NOT GET TO PLACE IT. 355.2.a: a play goes to 'the controller's Base or a Battlefield the controller controls' — THEIR choice — so the Bird cannot be manufactured onto a battlefield you want it at. Any line that counts on the Bird arriving somewhere specific, to feed an 'enemy units here' count or a Might scaler, is refused by this paragraph.",
+      "THE ROOST'S OWN [DEFLECT] IS THE HALF THAT PAYS. It is a 6-Might body for 5 Energy that taxes every CHOOSING removal spell they hold — and the asymmetry is the point of the pairing: their answer to it costs a Power, your answer to the Bird costs nothing.",
+      "THREE DAMAGE IS THE SIZE, AND IT IS AN HONEST SIZE. 143.2.b kills on marked damage equalling or exceeding Might, so Firestorm clears 1-, 2- and 3-Might bodies and merely marks anything bigger — and 468.1.a.1's combat cleanup ('Insert \"3c. Heal all Units.\"') wipes those marks, so a partial sweep buys nothing across a combat.",
+      "IT IS NOT AN [ACTION] OR A [REACTION]: 155 keeps Firestorm in your own Main Phase in an Open State, which means it cannot be used as a defensive answer to their attack. Six Energy and one Power is also most of a turn — price the board, not the trick."
+    ]
+  },
+  "steps": [
+    "Play Walking Roost (5 Energy). Its ETB makes the opponent play a 1-Might Bird token with [Deflect], to their base or a battlefield they control — their choice (355.2.a).",
+    "The Roost stands as a 6-Might [Deflect] body: every choosing removal spell they aim at it costs them an extra Power (809.1.c).",
+    "When their garrison is worth it, play Firestorm (6 Energy + 1 Fury Power) in your Main Phase: 3 damage to all enemy units at that battlefield.",
+    "355.10.d makes none of them chosen, so no [Deflect] is paid — the Bird and any other Deflect body die for free.",
+    "143.2.b resolves the kills; anything above 3 Might is only marked, and 468.1.a.1 will heal it at the next combat cleanup."
+  ],
+  "terminatesIn": "engine — a 6-Might body that taxes their removal, and a sweep that ignores theirs; three Firestorms a game (103.3.b). Nothing here scores.",
+  "netPerIteration": "every enemy unit of 3 Might or less at one battlefield killed for 6 Energy + 1 Power, with no [Deflect] tax paid",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "355.10.d: 'It is programmatically selected based on its characteristics rather than chosen by the spell or ability's controller. e.g., \"Kill all units at a battlefield\" targets a battlefield, but does not target any units.' 809.1.c: 'It is functionally short for \"Spells and abilities an opponent controls that target [me/this] cost an amount of Power equal to [Deflect Value] more to play as an additional cost for each time they choose [me/this].\"' 809.1.c.1: 'The Power used to pay this cost may always be of any Domain.' 187.7: 'A 1 [M] Bird token is a domainless unit token with 1 Might, the Bird tag, and the Deflect keyword.' 355.2.a: 'By default, Valid locations include the controller's Base or a Battlefield the controller controls.' 143.2.b: a unit is Killed when it has nonzero damage marked on it equalling or exceeding its Might. 468.1.a.1: 'Insert \"3c. Heal all Units.\"' 054.1 (a card that forbids beats a card that permits). 155 (a spell without [Action] or [Reaction] is played during an Open State outside Showdowns on its controller's turn)."
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. OGS-002 Firestorm and UNL-130 Walking Roost were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 054.1, 103.2.b.2, 103.3.b, 143.2.b, 155, 187.7, 355.2.a, 355.10.d, 468.1.a.1, 809.1.c, 809.1.c.1 opened in the Core Rules file. The Roost was REFUSED in §10 of this walk as a way to MANUFACTURE an enemy body at a battlefield of your choosing (355.2.a leaves the placement to them); that refusal stands and is restated in the third notable. What this entry uses is the other half — that a programmatic sweeper makes the Bird's [Deflect], and the Bird itself, cost nothing to answer."
+}

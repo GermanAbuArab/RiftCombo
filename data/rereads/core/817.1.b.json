@@ -1,0 +1,11 @@
+{
+  "why": "Keyword formatting only: \"predict\" becomes \"[Predict]\". The 10-09 Predict paragraphs (437.1, 437.2) say what 436.1 and 436.2 said, word for word, and 817.1.c is the same in both editions `part` rewrites a quote that closes on a straight double quote, which the 07-16 words (closing on a curly one) do not match (#718). Its second `part` rewrites the fragment a synergy rule quotes inside single quotes (karma-channeler-vision-recycle, #847).",
+  "to": "817.1.b",
+  "from": "3888750edf6056f4",
+  "as": "ad213452b9dfda99",
+  "by": "#718",
+  "part": {
+    "It is functionally short for \"When this is played, predict.": "It is functionally short for \"When this is played, [Predict].",
+    "When this is played, predict": "When this is played, [Predict]"
+  }
+}

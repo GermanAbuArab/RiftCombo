@@ -1,0 +1,78 @@
+{
+  "id": "dunebreaker-trinity-force-hold",
+  "name": "Trinity Force on the Dunebreaker — two points and two cards off one Hold",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-027",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E7 P1 M7. 'If you have two or fewer cards in your hand, I enter ready. When I hold, draw 2.' The 7 Might is what keeps the battlefield through the opponent's turn."
+    },
+    {
+      "card": "SFD-115",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Body Equipment, E4 M+2, [Equip] 1 Body. '[Effect] When I hold, score 1 point.' 435.1.c appends that to the Dunebreaker, and 053.1 reads the 'I' as him, so it is HIS hold that pays."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points",
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Fury and Body: SFD-183 Purifier (Lucian), whose 'Your Equipment each give [Assault]' also puts the Dunebreaker at 10 on the attack."
+    ],
+    "notable": [
+      "THE SECOND POINT IS BY ABILITY, NOT BY SCORE, WHICH IS THE ONLY REASON IT STACKS. 471.2 Scores the Hold once and 472 caps Scoring at once per Battlefield per turn; Trinity Force says 'score 1 point', which 194.1.c makes a point gain by ability. Without R2 (= A) this entry is worth one point, not two.",
+      "THE DUNEBREAKER'S TWO CLAUSES FIGHT EACH OTHER, and the entry says so rather than selling both. 'If you have two or fewer cards in your hand, I enter ready' wants an empty hand; 'When I hold, draw 2' fills it. The free ready is a one-off on the turn he lands, and every Hold after that makes it less likely for the next copy.",
+      "The Equipment has to be ON him. 435.1.c appends Effect Text to the Top-Most Card only, so a Trinity Force sitting unattached does nothing, and 323.6 recalls unattached gear off battlefields at every Cleanup.",
+      "At 7 Might, 9 with the Trinity Force's +2, he is the garrison as well as the payoff - which matters because the Hold has to survive the opponent's whole turn."
+    ]
+  },
+  "steps": [
+    "Equip Trinity Force to the Dunebreaker (1 Body Power) and walk him to a battlefield; he enters exhausted (143.4) unless your hand is down to two cards.",
+    "Take the battlefield: Establishing Control is a Conquer (468.5.d) and Scores.",
+    "Survive the opponent's turn.",
+    "Your Beginning Phase: 315.2.b.2 Holds it. The Hold Scores 1 point (471.2, 473.1).",
+    "Both hold effects fire: Trinity Force pays a second point by ability (194.1.c, R2 = A) and the Dunebreaker draws 2.",
+    "Repeat every turn he holds."
+  ],
+  "netPerIteration": "+2 points and +2 cards per turn from one battlefield; 0 Energy and 0 Power spent after setup",
+  "terminatesIn": "engine only - 2 points and 2 cards a turn for as long as he holds",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — GG Haven, \"The Lucian Mistake That's Costing You Games | Lucian Beginners Guide\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=5J7wtHATipM&t=596",
+      "date": "2026-01-30",
+      "quote": "[9:47] one of the best unit equipment I think arguably in this set called Trinity Force. Basically, when you hold, you score one point. So, let me break it down for you. If you take your Dune Breaker and you hold with the Dune Breaker with the Trinity Force, you aren't just getting two points, one for the hold and one for Trinity Force hold, but you're also drawing two cards because of Dune Breaker. So, that's intense value.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md), issue #62 section 2.6. Card text verbatim from data/corpus_flat.txt; every rule opened in the rules file. The source's arithmetic is right and its own breakdown names the two sources of the two points correctly. What the walk adds is the tension between the Dunebreaker's own two clauses, which no source mentions and which decides how the card is actually played. Trap check: no attack designation needed; no [Repeat]; no [Temporary]; no token; no recall; 143.4 delays the first Hold by a turn unless the hand condition is met. Depends on R2 (ruled A)."
+}

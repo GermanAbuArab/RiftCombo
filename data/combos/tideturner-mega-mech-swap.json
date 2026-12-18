@@ -1,0 +1,80 @@
+{
+  "id": "tideturner-mega-mech-swap",
+  "name": "Tideturner flips out of Hidden and swaps places with the Mega-Mech — eight Might at a battlefield with no move",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-199",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Chaos unit, E2 M2, [Hidden]. 'When you play me, you may choose a unit you control at another location. Move me to its location and it to my original location.' The swap is a play effect, so it costs no exhaust from either body."
+    },
+    {
+      "card": "OGN-088",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BASE",
+      "note": "Mind unit, E7 M8, no rules text at all. The pool's plainest big body, and the thing this line teleports."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "conquer-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Mind and Chaos; the source builds it under Teemo, Swift Scout."
+    ],
+    "notable": [
+      "IT MOVES AN EXHAUSTED BODY, WHICH IS THE WHOLE POINT. 143.4 makes the Mega-Mech enter exhausted, and 421.3.a puts the exhaust cost only on the Standard Move - a move by effect has neither restriction, which is the fact the #58 movement lens established. So the 8 Might arrives at a battlefield the turn it would otherwise be a statue in your base.",
+      "811.1.d.3 IS SETTLED BY ITS OWN WORKED EXAMPLE AND 811.1.d.4'S, WHICH NAME THESE CARDS. The clause is \"If a play effect of a hidden permanent chooses any targets, those targets must be chosen from among options at the battlefield it was played to, unless the ability explicitly restricts targeting in a way that makes this impossible\", and 811.1.d.4 adds \"Each target is treated separately and individually when processing this rule.\" The exception is therefore PER TARGET, not per card, and the reglamento works both of these cards by name: Tideturner — \"Because its play effect has a targeting restriction that can never be fulfilled by a unit at its battlefield, its target may be chosen freely from among the available options\"; Smoke and Mirrors — \"the first unit chosen can be chosen at the battlefield Smoke and Mirrors was played from, so it must be. The second unit chosen explicitly restricts targeting in a way that makes this impossible, so it can be chosen from any location.\" For Tideturner that means the swap reaches the base, which is what this entry always claimed — but the evidence is now the rule's own example rather than a reading of the clause. Unified across the catalogue on 2026-09-06 (issue #89): lillia-smoke-mirrors-sprite-relay and hwei-move-draw-ready-runes carried two different readings of the same clause and both have been corrected to this one.",
+      "THE HIDING IS THE COST AND IT TAKES A TURN. 811.1.b: 1 Power to hide facedown at a battlefield you control, and only 'beginning on the next turn' does it gain [Reaction] and become playable for 0 Energy. 811.1.d.1 then forces it to be played to that battlefield, which is where the Mega-Mech ends up.",
+      "323.6.a IS THE RISK: a hidden card at a battlefield you stop controlling is removed and put in its owner's trash at the next Cleanup.",
+      "IT IS A +6 SWING, NOT A +8. You trade a 2 Might body at the battlefield for an 8 Might one, and the Tideturner goes to your base - the figure the source gives.",
+      "The Mega-Mech has no text, so nothing is lost or gained by moving it; what it brings is raw Might and the Mech tag.",
+      "WHAT IT PRODUCES IS A CONQUER, NOT TOKENS (corrected 2026-09-06). Neither OGN-199 nor OGN-088 makes a token — the Mega-Mech is a printed unit card. The 8 Might arriving at a battlefield is what wins the combat there, which 468.5.d makes a Conquer, so the honest feature is conquer-engine, the same one azir-sovereign-token-gather produces off a relocation.",
+      "355.5.b IS WHY THE CHOICE CANNOT BE ANSWERED AT THE MOMENT OF PLAY (upgrade 2026-09-12, #187 batch 7). 355.5.b exempts a permanent`s own Triggered Abilities from the Make Relevant Choices step - *\"The target will be chosen when the ability triggers\"* - so the body is already on the board when its own ETB chooses, and an opponent reacting to the card BEING PLAYED is acting before the choice exists. Their real window is after finalization, when 337.1 has already locked it."
+    ]
+  },
+  "steps": [
+    "Hide Tideturner facedown at a battlefield you control (1 Power). Mega-Mech sits in your base, exhausted.",
+    "From the next turn on, the hidden Tideturner has [Reaction] and can be played for 0 Energy (811.1.b).",
+    "Play it: its play effect chooses the Mega-Mech at your base - another location, which 811.1.d.3's exception permits - and swaps them.",
+    "The Mega-Mech is now at the battlefield, still exhausted, and Tideturner is at your base.",
+    "Net +6 Might at that battlefield, for 1 Power and no exhaust from either unit."
+  ],
+  "netPerIteration": "an 8 Might body relocated to a battlefield for 1 Power, with no Standard Move and no exhaust",
+  "terminatesIn": "one swing per Tideturner; three copies, three swings, no recursion",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Mabi Table Time, \"Riftbound TCG: Teemo, Swift Scout Deck Profile & How To Play (OGN)\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=wNvUg3Jmy6E&t=826",
+      "date": "2025-07-26",
+      "quote": "[13:44] Also, this is one of your really amazing cards to combo with this tide turner, right? So, if this one is just sitting at your base, this one plays from hidden, swap this two with that eight, and then boom, you have a plus six swing on the board, and then your opponent will have to deal with it.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. Both OGN-199 Tideturner and OGN-088 Mega-Mech appeared in NO entry before this. The rules point worth having on record is 811.1.d.3's exception clause: a hidden card's targets are normally confined to the battlefield it was hidden at, and a card that explicitly says 'at ANOTHER location' escapes it by the rule's own wording. That is the second time in this issue that reading a clause to its end changed the answer - the first was 190.6.d's second sentence. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; a swap is a Move by effect and not a Recall, so 458 never applies; 143.4 is the very thing the line works around. Depends on no unruled reading. PRODUCES CORRECTED 2026-09-06 (docs/phase0/walks/2026-09-06-draw-lens-candidates.md, issue #59's extra task; the mislabel was recorded in section V of docs/phase0/walks/2026-09-06-issue63-payoff-lens.md and left for this walk). It carried 'token-body-engine' from an older display name, 'Repeatable ready bodies', and it makes NO token. What it produces is repeatable Conquers: 'conquer-engine' is the feature whose description was deliberately broadened in #64 to 'Conquers taken over and over, each carrying whatever rider the entry names — a draw, a ready, a relocation', and both riders are named there. For Tideturner the rider is the RELOCATION, the same shape as azir-sovereign-token-gather, whose own terminatesIn reads 'it relocates bodies and conquers'. OGN-088 Mega-Mech is a printed unit card, not a token. 811.1.d.3 REVISITED 2026-09-06 (docs/phase0/walks/2026-09-06-issue89-tournament-corpus.md, issue #89's extra task). This entry's reading was RIGHT and is now backed by the reglamento's own worked example, which names Tideturner. What changed is the two other entries that cited the same clause: lillia-smoke-mirrors-sprite-relay rejected the exception for UNL-083 Smoke and Mirrors and hwei-move-draw-ready-runes read it as applying to both of that card's targets; 811.1.d.4 settles it per target, and its example names Smoke and Mirrors too. No class and no quantity changed in any of the three. [2026-12-03, #845: re-cited by hand to the 2026-10-09 rules (docs/phase0/walks/2026-12-03-811-1-d-2-split-recite.md). The earlier edition's one targeting clause for a hidden spell or a hidden permanent's play effect is two clauses now, and 811.1.d.3 holds the play-effect half: its targets are chosen at the battlefield the permanent was played to. That is the half this entry's hidden permanent uses, and 811.1.d.1 makes that battlefield the one it was hidden at, so no step, count or class changed; the quotes now give that half in its 2026-10-09 words.]"
+}

@@ -1,0 +1,7 @@
+{
+  "why": "\"an event where it deals\" became \"an event where the source of the damage deals\": the 07-16 \"it\" could only be the damage's source, the one thing that deals damage. Prevent still replaces the damage event with one that deals that much less, which is what every citer reads (#719).",
+  "to": "438.2",
+  "from": "ab45f3de2ef20141",
+  "as": "57781a03641acf04",
+  "by": "#719"
+}

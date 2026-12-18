@@ -1,0 +1,11 @@
+{
+  "why": "\"from Hidden\" becomes \"from facedown\", twice. 811.1.c.3 is the same in both editions (\"Playing a card from facedown (or \"from Hidden\") does open a chain.\"), so it already made the two names one act. The restriction still points at \"the battlefield where it was hidden\". `part` rewrites a quote of either sentence alone (#718).",
+  "to": "811.1.d",
+  "from": "c815035723fc5024",
+  "as": "07c19828ece0d8b0",
+  "by": "#718",
+  "part": {
+    "Some choices made while playing a card from Hidden are restricted to the battlefield where it was hidden": "Some choices made while playing a card from facedown are restricted to the battlefield where it was hidden",
+    "A card cannot be played from Hidden if it is a spell with no valid targets under these restrictions": "A card cannot be played from facedown if it is a spell with no valid targets under these restrictions"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "why": "\"replaced\" is \"Negated\", which its new second sentence defines as replaced or skipped, or impossible for any reason but being Ignored; the Hidden Blade and Deathgrip examples keep their answers, and the Ride the Wind one is a move, which no citer makes. `was` keeps on 07-16 an entry that prints the 07-16 clause (#717).",
+  "to": "359.3.e.14.b",
+  "from": "3efee9496d53f4c7",
+  "as": "815710fd86b73bff",
+  "by": "#717",
+  "was": "is replaced, this will not affect|replaced by some other event",
+  "part": {
+    "If the Game Action performed in an earlier linked instruction is replaced, this will not affect the later linked instruction, unless the later linked instruction directly references the Game Action being performed": "If the Game Action performed in an earlier linked instruction is Negated, this will not affect the later linked instruction, unless the later linked instruction directly references the Game Action being performed. An instruction is Negated if the event its execution generates is replaced or skipped, or if the game action can’t be performed because of a reason other than it being Ignored",
+    "so it will execute even if the kill action of the earlier linked action is replaced by some other event": "so it will execute even if the kill action of the earlier linked action is negated"
+  }
+}

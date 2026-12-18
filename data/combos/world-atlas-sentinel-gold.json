@@ -1,0 +1,64 @@
+{
+  "id": "world-atlas-sentinel-gold",
+  "name": "World Atlas × Blue Sentinel — Gold engine",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-086",
+      "quantity": 2,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "[Effect] When I hold, play two Gold gear tokens exhausted. One per body."
+    },
+    {
+      "card": "UNL-087",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Your hold effects for holding here trigger an additional time."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains cover Mind (all three cards are Mind)."
+    ],
+    "notable": [
+      "Two units each wearing a World Atlas, Blue Sentinel at the same battlefield, Hold: 2 Atlases × 2 triggers × 2 Gold = 8 Gold per Hold. Three Atlases: 12.",
+      "Gold enters exhausted, so it is next-turn Power. Gold is domainless (187.5).",
+      "The Effect Text reaches the unit natively, no Svellsongur question involved: 136.2.b keeps Effect Text active while attached, 136.2.c and 718.3 append it to the Top-Most Card, and 136.2.d makes \"I\" the unit. Arithmetic as declared: with K=1 Sentinel each hold effect fires 1 + K = 2 times and each firing makes 2 Gold, so 4 Gold per Atlas and 8 across the two. Depends only on R1, ruled A on 2026-09-03.",
+      "TIMING the entry did not state: the Gold arrives exhausted, and a Gold's own ability is \"Kill this, exhaust: Add a rainbow\". An exhausted permanent cannot pay an exhaust cost, so the eight Gold are next turn's Power, not this turn's. Renata Glasc, Industrialist would override this under R25 = A, but she is not in this line.",
+      "Power Nexus (SFD-214) is itself a Hold effect, so the Sentinel multiplies it too: two firings, 8 rainbow, 2 points. Its \"score 1 point\" is an ability Gain under R2 = A, so 472 does not cap it."
+    ]
+  },
+  "steps": [
+    "Equip World Atlas to two units at the battlefield you hold (1 Mind Power each).",
+    "Keep Blue Sentinel there.",
+    "Hold: each Atlas's granted trigger fires twice, making 4 Gold per Atlas."
+  ],
+  "terminatesIn": "engine only — converts through Power Nexus (SFD-214: pay four runes on Hold to score 1) or through any Power sink",
+  "sources": [
+    {
+      "title": "Hunt v2 lens L6, entry C3 (docs/phase0/hunt2/L6-equipment-legends.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "REFUTE pass 2026-09-03 (docs/phase0/hunt2/REFUTE-2026-09-03.md)",
+      "kind": "agent",
+      "date": "2026-09-03"
+    },
+    {
+      "title": "Hand walk, 2026-09-04 — full pass against Core Rules 2026-07-16 (docs/phase0/walks/2026-09-04-four-engines.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-04"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "No Svellsongur involved — World Atlas is Equipment, so its trigger is already the unit's own. Rests only on the Blue Sentinel reading shared with the other Hold lines (473.2.c). REFUTE 2026-09-03: SURVIVES. HAND-WALKED 2026-09-04 (docs/phase0/walks/2026-09-04-four-engines.md), promoted to verified. The Blue Sentinel reading it rested on is R1, ruled A."
+}

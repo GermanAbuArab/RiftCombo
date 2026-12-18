@@ -1,0 +1,77 @@
+{
+  "id": "bellows-breath-imperial-decree-wipe",
+  "name": "Imperial Decree makes any damage lethal, so one Energy of Bellows Breath kills three of anything",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-221",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Order spell, E5 P2, [Action]. 'When any unit takes damage this turn, kill it.' It does not deal damage; it changes what damage means for the rest of the turn."
+    },
+    {
+      "card": "SFD-080",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Mind spell, E1 P1, [Action], [Repeat] 1 Energy + 1 Mind. 'Deal 1 to up to three units at the same location.' One point of damage is all the Decree needs, and the Repeat makes it six units."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Mind and Order; the source builds it under a Viktor legend."
+    ],
+    "notable": [
+      "ONE DAMAGE IS LETHAL DAMAGE FOR THE WHOLE TURN, WHICH IS WHAT MAKES A 1-ENERGY SPELL A WIPE. The Decree's wording is 'ANY unit', so it also kills your own bodies that take damage - including in combat - and that is the real cost of casting it.",
+      "SIX UNITS, NOT THREE, IF YOU PAY THE REPEAT. 820.1.d.1 makes the paid Repeat execute the instruction a second time, and 820.1.c.3 caps it there: 'Each Repeat Cost can be paid only a single time.' Two batches of up to three at the same location.",
+      "'AT THE SAME LOCATION' BINDS EACH BATCH, not both - the second execution chooses its own targets, so two locations can be hit with one card if the Repeat is paid.",
+      "7 Energy and 3 Power for the pair, which is a whole turn. The Decree alone does nothing, and Bellows Breath alone kills 1 Might units.",
+      "ezreal-marai-spire-free-repeat already names Bellows Breath as the one Energy+Power Repeat that Marai Spire discounts - a deck holding that battlefield pays 1 Mind Power for the second batch instead of 1 Energy + 1 Mind."
+    ]
+  },
+  "steps": [
+    "Play Imperial Decree (5 Energy + 2 Power): for the rest of the turn, any unit that takes damage is killed.",
+    "Play Bellows Breath (1 Energy + 1 Mind Power) and pay its [Repeat] (1 Energy + 1 Mind Power).",
+    "First execution: deal 1 to up to three units at one location - all three die.",
+    "Second execution (820.1.d.1): deal 1 to up to three units at a location of your choice - all three die.",
+    "820.1.c.3 stops there; a third batch is not purchasable at any price."
+  ],
+  "netPerIteration": "up to six units killed for 7 Energy and 3 Power, regardless of their Might",
+  "terminatesIn": "one board wipe per pair of cards; the Decree's effect lasts the turn, so any further damage this turn also kills",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Riftbound Insider, \"This Viktor Deck Is INSANE – Riftbound Deck Tech\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=jaFwJrPxSdo&t=195",
+      "date": "2026-03-08",
+      "quote": "[3:15] First up for removal is bellow's breath. Bellow's breath can be really useful to take out small units. It can also be comboed with imperial decree which says when any unit takes damage, [this] turn kill it, to wipe out a board full of really strong units. Overall, this is one of the best combos in this deck.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. OGN-221 Imperial Decree appeared in no entry before this. The walk's additions over the source are the count and the catch: the Repeat makes it six units and not three (820.1.d.1), 820.1.c.3 caps it there so no amount of Energy buys a third batch, and the Decree says 'ANY unit', so it is a symmetric effect that will kill your own bodies in the same turn's combat. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; the [Repeat] is paid once, per 820.1.c.3, and the family it kills is not resurrected here; no [Temporary]; no token; no recall. Depends on no unruled reading."
+}

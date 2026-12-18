@@ -1,0 +1,11 @@
+{
+  "why": "Moved under Base Costs, its number reused for 07-16 204.3.b (same text). A Cost within Instructions first in a triggered ability's effect is still its base cost, paid to finalize it (\"if it is present\" is the 07-16 \"When … appear\"); 740.4.a.2 and 383.3.b.1 say it in both editions word for word, and the example is the same. `was` keeps on 07-16 an entry that prints the 07-16 clause (#714).",
+  "to": "204.1.c",
+  "from": "b8d5e95efcc1c223",
+  "as": "377c275578ec26ee",
+  "by": "#714",
+  "was": "taken to be the base cost|appear as the first part of the effect",
+  "part": {
+    "When Costs within Instructions appear as the first part of the effect in triggered abilities, the cost is taken to be the base cost of the triggered ability": "On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect"
+  }
+}

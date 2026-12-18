@@ -1,0 +1,12 @@
+{
+  "why": "\"ignored otherwise\" is \"negated otherwise\": the part that cannot be followed is Negated (359.3.e.6), and the example still ends \"They'll still draw 2.\" `was` keeps on 07-16 an entry that says the instruction is ignored next to the number (#717).",
+  "to": "359.3.e.11",
+  "from": "4917a080c1882b83",
+  "as": "95544102d75db9e8",
+  "by": "#717",
+  "was": "ignored otherwise|ignores? (?:it|the discard)",
+  "part": {
+    "followed as much as possible and ignored otherwise": "followed as much as possible and negated otherwise",
+    "the instruction to discard 2 will be ignored": "the instruction to discard 2 will be negated"
+  }
+}

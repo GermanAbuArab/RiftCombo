@@ -1,0 +1,80 @@
+{
+  "id": "boneshiver-skyfall-hold-channel",
+  "name": "Skyfall of Areion turns the Boneshiver's conquer into a hold — a rune every scoring event",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-118",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Body Equipment, E3 M+2, [Equip] 1 Energy + 1 Body. '[Effect] When I conquer, channel 1 rune exhausted.' On its own it only pays on the turn you take a battlefield."
+    },
+    {
+      "card": "SFD-030",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Fury Equipment, E3 M+2, [Equip] 1 Energy + 1 Fury. '[Effect] My hold effects are also conquer effects, and vice versa.' Both go on the SAME unit: 435.1.c appends the Effect Text of ALL attached cards to the Top-Most Card."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Fury and Body: SFD-183 Purifier (Lucian). Boneshiver is Body and Skyfall is Fury, so no other pair of domains works."
+    ],
+    "notable": [
+      "IT FIRES ONCE PER SCORING EVENT, NOT TWICE ON A CONQUER. Skyfall makes the unit's conquer effects also hold effects and vice versa, so the Boneshiver's trigger now has both categories - but a Conquer resolves it once and a Hold resolves it once. The doubling shape that DOES exist is Reckoner's Arena over an ability worded 'When I conquer or hold' (823.1.b, 823.1.c.1), and there is no Arena here. What this pair buys is the turns you hold, which the Boneshiver alone throws away.",
+      "BOTH EQUIPMENT ON ONE UNIT, AND 435.1.c IS WHY THAT WORKS. The Top-Most Card gets all the Effect Text of all attached cards, and 053.1 then reads every 'I' and 'My' as that unit. Split them across two units and Skyfall converts nothing.",
+      "The channeled rune enters EXHAUSTED, so it is next turn's Energy, not this turn's - the same shape as a Gold token made on a Hold.",
+      "Bill: 3 + 3 Energy for the two gears plus 2 Energy and two Power for the two [Equip] costs, and the source itself says the Boneshiver 'cost is a little steep, that's why we play it at two'."
+    ]
+  },
+  "steps": [
+    "Equip both Boneshiver and Skyfall of Areion to the same unit (1 Energy + 1 Body, then 1 Energy + 1 Fury).",
+    "Conquer a battlefield: the Boneshiver's conquer effect channels 1 rune exhausted, as it always did.",
+    "Survive the opponent's turn.",
+    "Your Beginning Phase Holds it (315.2.b.2). Skyfall has made the Boneshiver's conquer effect a hold effect too, so it fires again: another rune, exhausted.",
+    "Repeat every turn the unit holds."
+  ],
+  "netPerIteration": "+1 rune channelled exhausted per scoring event instead of per conquer only",
+  "terminatesIn": "engine only - one extra rune a turn while the unit holds; the rune arrives exhausted, so it pays next turn",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Legendori, \"This Lucian Deck BREAKS the Draven Meta — Spiritforged Riftbound Deck Profile\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=Yqd91EfYj_E&t=532",
+      "date": "2026-03-10",
+      "quote": "[8:52] The Bone Shiver cost is a little steep, that's why we play it at two. But, when I conquer channel one rune exhausted and it pairs well with the Skyfall of Aerion. Now, Skyfall of Aerion is not necessary in the deck, but it's super useful and cool because the hold effects are conquer effects and [vice versa]",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md), issue #62 section 2.6. SCOPED DOWN FROM THE OBVIOUS OVERCLAIM: it would be easy to read Skyfall as making the trigger fire twice on a conquer, since the ability is now in both categories. It does not - a Conquer resolves it once. The catalogue already has the shape where a two-category ability IS paid twice, ivern-arena-sentinel-hold under 823.1.b, and it needs Reckoner's Arena to do it. Card text verbatim from data/corpus_flat.txt. Trap check: no [Repeat]; no [Temporary]; no token; no recall; the channelled rune is exhausted, so 167 never comes into it. Depends on no unruled reading.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Equip both Boneshiver and Skyfall of Areion to the same unit (1 Energy + 1 Body, then 1 Energy + 1 Fury)"
+  }
+}

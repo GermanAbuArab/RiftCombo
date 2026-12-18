@@ -1,0 +1,85 @@
+{
+  "id": "steel-paws-svellsongur-might",
+  "name": "Svellsongur doubles an Empowered ability — Steel Paws at 14 Might",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-043",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BOARD",
+      "note": "Calm unit, E1 M0, [Deflect]. '[Empower] 7 Energy' and '[Empowered][>] I have +7 Might.' 828.1.b.1 reads that as 'While I have the Empowered status, this card gains \"I have +7 Might\"'."
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Calm Equipment, E3 P1, [Equip] 1 Energy + 1 Calm Power. Copies the unit's text into its Effect Text, which 435.1.c appends back to the unit: TWO instances of the Empowered ability, so +7 twice."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "combat-might"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Mono-Calm: any Calm legend."
+    ],
+    "notable": [
+      "THE ARITHMETIC, AND THE SOURCE'S NUMBER IS EXACT. Base 0 Might. Empowered (827.2) switches on '[Empowered][>] I have +7 Might' (828.1.b.1). One Svellsongur gives two instances of that text: Steel Paws' own, and Svellsongur's copy of its printed text appended back to its Rules Text (435.1.c). 0 + 7 + 7 = 14 Might. A second Svellsongur adds one instance, not two: v Svellsongur give v + 1 instances (R36 = B, #706), so two give three instances and 21 Might.",
+      "NOTHING HERE COPIES THE MIGHT TRAIT, AND NOTHING NEEDS TO. Svellsongur's sentence is a copy effect of the copy layer (479.1.d) and writes the unit's text into Svellsongur's own Effect Text; the +7 reaches Steel Paws when that Effect Text is appended to its Rules Text in the ability layer (479.3.c, 435.1.c), as rules text and not as a trait. Its printed Might is 0, so the line would not change if a copy did carry the trait.",
+      "PRICE, WITH THE EQUIP COST AND THE POWER COUNTED: 1 (Steel Paws) + 7 (Empower) + 3 (Svellsongur) + 1 (its Equip) = 12 Energy, plus 1 Calm Power to play the Svellsongur and 1 Calm Power for the Equip = 12 Energy + 2 Calm Power.",
+      "THE ENTRY DOES NOT STAND ON THE DEFLECT. Svellsongur copies [Deflect] too, and whether a second, GRANTED Deflect Value sums with the printed one is exactly the question 809.2 leaves open - the one that got UNL-041 Allay cut from tianna-wildclaw-point-lock. It does not matter here: the tax is 1 rainbow under either reading.",
+      "Steel Paws cannot be Empowered twice. Svellsongur also copies '[Empower] 7 Energy', and 827.3 makes multiple Empower instances separate activated abilities - but 827.1.c.1 is 'Use only if not Empowered', so the second one is dead."
+    ]
+  },
+  "steps": [
+    "Play Steel Paws (1 Energy).",
+    "Pay the Empower cost of 7 Energy: it becomes Empowered (827.2) and gains 'I have +7 Might' — 7 Might.",
+    "Play Svellsongur (3 Energy + 1 Calm Power) and attach it (1 Energy + 1 Calm Power). Its Effect Text is now a copy of Steel Paws' text, and 435.1.c appends it back: a second '[Empowered][>] I have +7 Might'.",
+    "14 Might on a [Deflect] body, well past the Mighty line of 5 (709), for 12 Energy + 2 Calm Power."
+  ],
+  "terminatesIn": "engine only — a 14 Might Deflect body; it feeds Mighty payoffs such as Fiora, Worthy, and scores nothing by itself",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "sources": [
+    {
+      "title": "YouTube - Zelonius, \"The MOST BROKEN Card Combos in Riftbound Vendetta!\" - seen at a table, and the figure checks out",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=ftJBJZFevI0&t=491",
+      "date": "2026-08-01",
+      "quote": "[8:11] However, they empowered Steel Paws for [8:14] seven energy. So, Steel Paws went to [8:17] seven might. ... [8:31] Steel Paws went from a one energy zero [8:33] might card to a 14 might card out of [8:37] nowhere.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-09-06, issue #45 (docs/phase0/walks/2026-09-06-issue45-two-boards.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Internet mining lens — issue #46 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/46",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #724 - the R36 re-walk 3/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue46-mining-walk.md), issue #46 section 3. First entry in the catalogue where Svellsongur's composition is applied to an [Empowered] dependent ability rather than to a trigger, and the community's published figure of 14 Might is exactly what two instances of '+7 Might' give. The notable on the Might trait is deliberate: the next reader will reach for a rule about the Might trait and be wrong, because this is rules text that grants Might. The 809.2 Deflect question is named and explicitly not leaned on. Card text verbatim from data/corpus_flat.txt. Depends on no unruled reading. [2026-11-27, #724 (docs/phase0/walks/2026-11-26-r36-rewalk-3.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. One Svellsongur gives two instances as before, so the line's figure is unchanged at 14 Might; notable[0]'s two-Svellsongur figure is re-counted at three instances and 21 Might (it was four and 28). notable[1] no longer leans on R27, a reading of a 2026-07-16 paragraph on the Might trait that the 2026-10-09 rules deleted: the +7 is appended rules text (479.3.c). Moved to the 2026-10-09 rules: every other number it cites kept its words, and the walk re-read each on that text.]"
+}

@@ -1,0 +1,4 @@
+{
+  "by": "#721",
+  "why": "No row for 751.1: 10-09 deleted it, and 10-09 753 now says the opposite, \"a player must choose to remake all choices made for a chain item, even if they choose to make the same choice that was previously made.\" 07-16 required choosing what was not chosen before. Its one citer, mystic-reversal-charm-free-reaim, states the 07-16 rule (\"at least one choice must change\") in steps[3], notable[2] and its notes, so it stays on 07-16 with a finding (#721). #839 re-walked that citer by hand at 10-09 (docs/phase0/walks/2026-12-02-mystic-reversal-10-09.md): the line never needed 751.1, since 10-09 753 lets Charm's target and destination be chosen again, so the entry left the remap and 751.1 has no citer."
+}

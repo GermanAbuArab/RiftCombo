@@ -1,0 +1,10 @@
+{
+  "why": "\"Non-triggered abilities\" became \"Non-triggered abilities and conditional clauses\"; the rest and both examples are word for word. A conditional clause that checks cards played (Crumbling Sands' \"if an opponent has played another spell this turn\", Swain, Visionary's \"if you've played ... this turn\") now reads Finalized cards by the rule's own words; the Vendetta FAQ already read Crumbling Sands under 419.4.b, and no citer's line needs a countered card not to count. `part` rewrites a quote of the first sentence (#719).",
+  "to": "420.4.b",
+  "from": "95ea777f0b9b1b9a",
+  "as": "049f12e1f104ce67",
+  "by": "#719",
+  "part": {
+    "Non-triggered abilities that check cards being played do so by means of referencing whether said cards have been Finalized": "Non-triggered abilities and conditional clauses that check cards being played do so by means of referencing whether said cards have been Finalized"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "poppy-confront-blood-rose",
+  "name": "Confront guarantees Poppy enters ready, and Blood Rose turns her 3 XP straight back into a second ready",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "UNL-116",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Body unit, E5 M5, [Deflect]. 'When you play me, if an opponent's score is within 3 points of the Victory Score, ready me and gain 3 XP.' The XP is the half that matters - the ready is conditional and Confront covers it either way."
+    },
+    {
+      "card": "OGN-129",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "HAND",
+      "note": "Body spell, E2, [Action]. 'Units you play this turn enter ready. Draw 1.' It overrides 143.4 unconditionally, which is what makes Poppy live on a turn her own condition is not met."
+    },
+    {
+      "card": "UNL-109",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BOARD",
+      "note": "Body gear, E1. 'When you play a unit, you may pay 1 Energy to gain 1 XP. Spend 3 XP, exhaust: Ready a unit.' Poppy's 3 XP is exactly one activation, and the gear keeps accruing after that."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains are Body and Order: UNL-203 Keeper of the Hammer (Poppy), whose 'When you hold, gain 1 XP' feeds the same pool Blood Rose spends."
+    ],
+    "notable": [
+      "THE TWO READIES ARE NOT REDUNDANT, THEY COVER DIFFERENT CASES. Poppy's own ready fires only 'if an opponent's score is within 3 points of the Victory Score' - 383.2.a.1 makes that clause part of the Trigger Condition, so when the opponent is behind she enters exhausted and does nothing. Confront's 'units you play this turn enter ready' has no condition. Running both is the difference between a card that works and a card that works when you are losing.",
+      "THE 3 XP IS ONE BLOOD ROSE ACTIVATION TO THE DIGIT: 'Spend 3 XP, exhaust: Ready a unit' against Poppy's 'gain 3 XP'. That is the second ready, and it is what turns one body into two conquers.",
+      "BLOOD ROSE IS ONCE A TURN. Its cost carries an exhaust, so 315.1.b readies it in your next Awaken and no amount of XP buys a second activation in the same turn.",
+      "IT IS TWO POINTS AT MOST. 472 caps Scoring at once per Battlefield per turn and a Duel has two battlefields (487.4). #62's table calls it 'un turno grande, no un motor'; the walk keeps it as an ENGINE because Blood Rose keeps producing an extra ready every turn on XP the legend also feeds, long after Poppy's one-off is spent.",
+      "The XP faucet on Blood Rose - 'When you play a unit, you may pay 1 Energy to gain 1 XP' - is what keeps it live after Poppy: 3 Energy across three unit plays is a ready."
+    ]
+  },
+  "steps": [
+    "Blood Rose on the board from an earlier turn.",
+    "Play Confront (2 Energy): units you play this turn enter ready, and draw 1.",
+    "Play Poppy, Paragon (5 Energy). She enters ready because of Confront, and if the opponent is within 3 points of winning she also readies herself and gains 3 XP.",
+    "Move her in and conquer: Establishing Control is a Conquer (468.5.d) and Scores.",
+    "Activate Blood Rose: spend the 3 XP and exhaust it to ready a unit - Poppy.",
+    "Standard Move her to the second battlefield and conquer that too.",
+    "On later turns, Blood Rose keeps paying: 1 Energy per unit played buys 1 XP, and the legend's 'When you hold, gain 1 XP' adds one more."
+  ],
+  "netPerIteration": "+2 points on the turn Poppy lands; afterwards, one extra ready per turn for 3 XP",
+  "terminatesIn": "engine only - one extra ready a turn once the XP is flowing; two points on the Poppy turn itself",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — GG Haven, \"It's Hammer Time!! | Poppy Beginners Guide | Riftbound Unleashed TCG\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=VF-IyoPiXuo&t=804",
+      "date": "2026-05-08",
+      "quote": "[13:24] Combo two, you're going to need your Poppy Paragon unit, Confront, and Blood Rose. Play Confront to ensure all units enter ready. Drop Poppy Paragon when the opponent is near victory to ready her",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-table-of-fourteen.md), issue #62 section 2.6. UNL-203 Keeper of the Hammer had no entry. The obvious objection to this trio is that Confront and Poppy both ready her, so one is wasted; the walk checked it and they are not redundant - 383.2.a.1 makes Poppy's ready conditional on the opponent being within 3 points of winning, and Confront's is not conditional at all, so the pair covers both board states. That is also why #62's 'un turno grande, no un motor' is only half right: the big turn is real, and Blood Rose keeps producing a ready a turn afterwards on XP the legend feeds. Card text verbatim from data/corpus_flat.txt. Trap check: no attack trigger; no [Repeat]; no [Temporary]; no token; no recall; 143.4 is the very thing Confront is there to override. Depends on no unruled reading."
+}

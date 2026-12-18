@@ -1,0 +1,67 @@
+{
+  "id": "shuriken-flip-akali-deadly-weapon-move-ping",
+  "name": "Shuriken Flip's second clause is Akali's own trigger — an effect move pays no exhaust and needs no [Ganking]",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "VEN-140",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Fury/Calm spell, E1 P1. 'Deal 2 to up to one enemy unit at a battlefield, then move a friendly unit. [Flow] :rb_energy_3::rb_rune_rainbow:'. SIGNATURE, tagged Akali. In zero entries before this walk."
+    },
+    {
+      "card": "VEN-021",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Fury unit, E3 M3. '[Empower] :rb_energy_2::rb_rune_fury:. When I move, you may deal 1 to a unit at a battlefield I moved to or from. If I'm [Empowered], deal 2 instead. [Empowered][>] I have +1 :rb_might:.' In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "ONE LEGEND: Shuriken Flip is a Signature card tagged Akali, and 103.3.d.2 forces the pool's one Akali legend — Rogue Assassin (VEN-139), Fury/Calm, itself one of the three domain pairs printed under a single legend name. Akali, Deadly Weapon is mono-Fury and sits inside that identity by 103.2.b.1.",
+      "103.3.d.1 caps the deck at three Signature cards, and three Shuriken Flips spend all of it.",
+      "Akali already on the board; the Flip is the mover, not the deployer."
+    ],
+    "notable": [
+      "THE SPELL'S SECOND CLAUSE EXISTS TO FIRE THE UNIT'S TRIGGER. 451: 'Spells, Abilities, or other effects may cause a Move to occur', and 421.2.b makes the Standard Move merely one thing that 'may ALSO cause Movement' — so the Flip's 'then move a friendly unit' is a Move for every purpose, including Akali's 'When I move'. One card is therefore 2 damage from the spell plus 1 more from her, or 2 more while she is [Empowered]: FOUR damage for 1 Energy + 1 Power.",
+      "AN EFFECT MOVE COSTS NO EXHAUST AND IGNORES THE STANDARD MOVE'S GEOGRAPHY. 421.3.a puts the exhaust cost on the Standard Move alone (144.2), and 144.4's base-to-battlefield restriction is written for the Standard Move as well — so the Flip moves an already-exhausted Akali, and moves her battlefield to battlefield with no [Ganking]. This is the cheapest instance in the pool of the project's standing 'a move BY EFFECT is a different thing from the Standard Move' fact.",
+      "THE PING READS EITHER END OF THE MOVE. Her clause is 'a unit at a battlefield I moved to or from', so the 2 from the spell and the 1-or-2 from her can land at two DIFFERENT battlefields — this is a split removal spell, not a single 4-point shot, unless you aim both at one body.",
+      "THE EMPOWER IS BOUGHT ONCE AND KEPT. 442.1.b ('An Empowered Game Object can not be Empowered') and 442.2 make Empowered a permanent board state, so E2 + 1 Fury Power doubles her ping for the rest of the game and adds +1 Might on top. It is not a per-use cost.",
+      "[FLOW] IS SIX PLAYS A GAME, NOT AN ENGINE. 829.1.b: 'You may play this from your trash for its flow cost. Then banish it.' Three copies (103.3.b) plus one Flow replay each is six, and 108.6.c means nothing brings a banished copy back. Priced honestly, the Flow replay is 3 Energy + 1 rainbow for the same four damage.",
+      "HER PING SAYS 'A UNIT', NOT 'AN ENEMY UNIT'. It can be pointed at one of your own — which matters only as a warning that it is not automatic, and as the one way to trip a friendly damage-triggered effect on purpose."
+    ]
+  },
+  "steps": [
+    "Play Akali, Deadly Weapon (3 Energy) and walk her to a battlefield.",
+    "On a later turn, pay her [Empower] (2 Energy + 1 Fury Power). 442.2 makes the state permanent, so her ping is 2 from here on and she is Might 4.",
+    "Play Shuriken Flip (1 Energy + 1 Fury or Calm Power): deal 2 to an enemy unit at a battlefield.",
+    "Its second clause moves Akali — 451, no exhaust (421.3.a), any battlefield including one she could not reach with a Standard Move.",
+    "Her trigger fires on that Move: 2 more to a unit at either the battlefield she left or the one she reached.",
+    "Later, replay the Flip from the trash for its [Flow] cost (3 Energy + 1 rainbow); 829.1.b banishes it afterwards."
+  ],
+  "terminatesIn": "engine — 4 damage split across up to two battlefields per Shuriken Flip, six Flips a game (three copies plus one [Flow] replay each), plus free repositioning of an exhausted body every time; nothing here scores",
+  "netPerIteration": "4 damage and one free effect move for 1 Energy + 1 Power, once Akali is Empowered",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Chaos cards and the orphan Signature spells (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "451: 'Spells, Abilities, or other effects may cause a Move to occur.' 451.1: 'The source of the Move will provide details on any restrictions on legality for Destination.' 421.2.b: 'The Standard Move inherent to Units may also cause Movement.' 421.3.a: 'The Cost is Exhausting one or more Units.' 144.2: 'Exhausting the Unit is the Cost for this action.' 144.4: 'The Destinations where Units can Move to with their Standard Move are restricted:' 442.1.b: 'An Empowered Game Object can not be Empowered.' 442.2: '\"Empowered\" is a state for Game Objects on the board that other game effects and abilities can reference.' 829.1.b: 'It is functionally short for \"You may play this from your trash for its flow cost. Then banish it.\"' 108.6.c: 'Represents cards that have been removed from play in a more difficult-to-recover way, or a temporary space to hold cards while effects are being processed.'"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173, session rc-walk-fc. VEN-140 Shuriken Flip and VEN-021 Akali, Deadly Weapon were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 103.2.b.1, 103.3.b, 103.3.d.1, 103.3.d.2, 108.6.c, 144.2, 144.4, 421.2.b, 421.3.a, 442.1.b, 442.2, 451, 451.1, 829.1.b opened in the Core Rules file. The forced legend was computed from cards.json (championTagOf(VEN-140) = Akali; the pool prints exactly one Akali legend, VEN-139 Rogue Assassin), not typed. No unruled reading."
+}

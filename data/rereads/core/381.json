@@ -1,0 +1,11 @@
+{
+  "why": "\"the appropriate Player's Turn\" is defined by the new 381.1: for a controlled source, the controller's Main Phase during an Open State. 07-16 already gave that window: 145.2 and 151.2 (Units, Gear: \"the controlling player's Main Phase during an Open State\"), and 335 gives the Turn Player priority in no other phase; all three word for word in 10-09. 381.2 and 381.3 are the 378.1 / 378.2 cases. `part` rewrites a quote of the clause alone; `was` keeps on 07-16 an entry that paraphrases it (#715).",
+  "to": "381",
+  "from": "ec42594d1d1c6583",
+  "as": "53c7a7120a6d0164",
+  "by": "#715",
+  "was": "Controlling Player[’']s Turn",
+  "part": {
+    "the Controlling Player's Turn and during an Open State": "the appropriate Player's Turn and during an Open State"
+  }
+}

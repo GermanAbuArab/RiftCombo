@@ -1,0 +1,66 @@
+{
+  "id": "akshan-mischievous-hexdrinker-stolen-gear",
+  "name": "Akshan takes their gear and equips yours for free — and 056.2 is why the stolen card still dies to its owner's trash",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-109",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Body unit, E4 M4, [Weaponmaster]. 'You may pay :rb_rune_body::rb_rune_body: as an additional cost to play me. When you play me, if you paid the additional cost, move an enemy gear to your base. You control it until I leave the board. If it's an Equipment, attach it to me.' In zero entries before this walk."
+    },
+    {
+      "card": "SFD-102",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "ATTACHED",
+      "note": "Body gear, E2, Might Bonus +1, [Equip] :rb_rune_body:. '[Effect] [Deflect]'. A one-rune Equip, so [Weaponmaster] discounts it to nothing. In zero entries before this walk."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Any legend with Body among its two domains (103.2.b.3) — 17 names: Relentless Storm (OGN-249), Blind Monk (OGN-257), Bounty Hunter (OGN-267), The Boss (OGN-269), Wuju Bladesman - Starter (OGS-019), Might of Demacia - Starter (OGS-023), Purifier (SFD-183), Grandmaster at Arms (SFD-193), Battle Mistress (SFD-203), Grand Duelist (SFD-205), Pridestalker (UNL-183), Wuju Master (UNL-191), Voidreaver (UNL-201), Keeper of the Hammer (UNL-203), Butcher of the Sands (VEN-141), Defender of Tomorrow (VEN-149), Matriarch of War (VEN-153).",
+      "2 Body Power spare when Akshan is played, for the optional additional cost that carries the steal — the [Weaponmaster] equip is free either way."
+    ],
+    "notable": [
+      "[Weaponmaster] EQUIPS 'TO ME', SO IT ONLY EVER PAYS FOR CARRIER-INDEPENDENT GEAR — AND THE HEXDRINKER IS EXACTLY THAT. The keyword is 'When you play me, you may [Equip] one of your Equipment to me for :rb_rune_rainbow: less, even if it's already attached', and 818.1 makes [Equip] an Activated Ability with a cost. The Hexdrinker's cost is a single Body rune, so the discount takes it to nothing (356.6 floors at zero) and Akshan lands wearing it: +1 Might (435.1.d) and [Deflect] (435.1.c appends the Effect Text). An Equipment whose text depends on its carrier — one that copies the unit, or reads 'my hold effects' — gains nothing from being attached to the Weaponmaster himself.",
+      "THE STEAL IS A CONTROL CHANGE AND IT IS NOT PERMANENT OWNERSHIP. 191.2 establishes a Controller when a player plays, hides or creates an object; here Akshan's trigger grants control by effect, 'until I leave the board' — so removal aimed at Akshan hands the gear straight back. And 056 is the rule that keeps the card theirs whatever happens to it: 'Cards a player owns may never be placed into a non-Board zone belonging to another player', with 056.2 sending it 'to its owner's corresponding zone instead'. Destroy the stolen gear and it goes to THEIR trash, where their own recursion can find it.",
+      "AN EQUIPMENT STOLEN THIS WAY ATTACHES WITHOUT PAYING ITS [Equip] COST. 'If it's an Equipment, attach it to me' is effect text on the trigger, not an activation, so 818.1's cost never comes up — the same distinction that separates `SFD-024 Rell, Magnetic` from a [Weaponmaster] body. Akshan can therefore end the turn wearing both his own Hexdrinker and their best Equipment.",
+      "355.10.d does not apply and 809.1.c might: 'move an enemy gear' is a choice, so a gear with [Deflect] costs an extra Power to take (809.1.c, 809.1.c.1: any domain). That is the one place the steal can be taxed.",
+      "The Hexdrinker's [Deflect] is a TAX and not a shield — 809.1.c charges the opponent one extra Power per choice, and a programmatically selected effect (355.10.d) ignores it entirely. Against `OGN-022 Thermo Beam` ('Kill all gear') both the Hexdrinker and the stolen gear die at once.",
+      "Priced whole: 4 Energy + 2 Body Power for a 5-Might [Deflect] body that also carries away the opponent's best gear. Three copies (103.3.b), and each steal lasts only as long as its Akshan."
+    ]
+  },
+  "steps": [
+    "Play Hexdrinker (2 Energy) and leave it unattached at your base.",
+    "Play Akshan, Mischievous (4 Energy) and pay the optional additional cost of 2 Body Power.",
+    "[Weaponmaster] fires on the play: [Equip] the Hexdrinker to him for one rainbow less — its whole cost — so he is 5 Might with [Deflect] (435.1.c, 435.1.d).",
+    "His paid-cost trigger fires: move an enemy gear to your base. You control it while he lives (191.2).",
+    "If it is an Equipment, it attaches to him with no [Equip] cost paid (818.1 never applies to effect text).",
+    "Remember 056.2: if the stolen card ever leaves the board it goes to its OWNER's zone, not yours."
+  ],
+  "terminatesIn": "engine — a 5-Might [Deflect] body carrying a free Hexdrinker and the opponent's best gear, for 4 Energy and 2 Body Power; the steal ends when Akshan does. Nothing here scores.",
+  "netPerIteration": "-2 cards, -4 Energy -2 Body Power, +1 body at 5 Might with [Deflect], one enemy gear under your control",
+  "sources": [
+    {
+      "title": "Hand walk 2026-09-07, issue #173 — the uncatalogued Fury / Body / Chaos cards (docs/phase0/walks/2026-09-07-uncatalogued-fury-body-chaos.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "818.1: 'Equip is an Activated Ability keyword.' 818.1.c.2: 'Equip is functionally short for \"[Cost]: Attach this gear to a unit you control.\"' 435.1.c: 'The Top-Most card has all Effect Text of all cards Attached to it appended to its Rules Text.' 435.1.d: 'The Top-Most Card has its Might modulated by the Might Bonus of all cards Attached to it.' 356.6: 'Energy and Power costs can't be reduced below 0.' 191.2: 'When a player Plays, Hides, or Creates a Card or other Game Object, they are established as that Game Object's Controller.' 056: 'Cards a player owns may never be placed into a non-Board zone belonging to another player.' 056.2: 'If a card would enter such a zone, it goes to its owner's corresponding zone instead.' 809.1.c / 809.1.c.1 ([Deflect] is a Power tax, payable in any domain). 355.10.d (a programmatically selected set is not a target)."
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "AUTHORED 2026-09-07, issue #173. SFD-109 Akshan, Mischievous and SFD-102 Hexdrinker were both in ZERO entries. Card text verbatim from data/corpus_flat.txt; 056, 056.2, 103.2.b.3, 103.3.b, 191.2, 355.10.d, 356.6, 435.1.c, 435.1.d, 809.1.c, 809.1.c.1, 818.1, 818.1.c.2 opened in the Core Rules file. Both cards legal in both formats; neither is Signature. No unruled reading. CLAUDE.md already records that [Weaponmaster] equips 'to me' and so only pays for carrier-independent Equipment, and names the Hexdrinker as the carrier-independent answer to a single point of failure; this is the entry that uses it."
+}

@@ -1,0 +1,82 @@
+{
+  "id": "ornn-blacksmith-late-may-resolution",
+  "name": "383.3.a.3: a \"you may\" later in a trigger's effect is decided ON RESOLUTION and the ability is always finalized - so Ornn looks at four cards before choosing, and a leading \"you may\" never does",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-058",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Calm unit, E5 P1 M5. 'When you play me or when I hold, look at the top 4 cards of your Main Deck. You may reveal a gear from among them and draw it. Then recycle the rest.' Riot's worked example for 383.3.a.3 is this card, by name - the 'you may' is not the first part of the effect, so it is decided after you have seen the four."
+    },
+    {
+      "card": "SFD-033",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "DECK",
+      "note": "Calm Equipment, E1, Might Bonus +1. '[Equip] :rb_rune_calm: ... [Effect] [Tank] (I must be assigned combat damage first.)' The cheapest gear in Calm, so the dig has something to find at a price the turn can absorb - and it puts [Tank] on Ornn himself, who is the body the Hold depends on."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "card-advantage-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are mono-Calm, so 103.2.b.3 admits them under any legend with Calm among its two domains - measured over data/cards.json those include OGN-255 / OGN-303 Nine-Tailed Fox (calm/mind), OGN-257 / OGN-304 Blind Monk (calm/body), OGN-261 / OGN-306 Radiant Dawn (calm/order), SFD-189 / SFD-244 Fire Below the Mountain (calm/mind), SFD-197 / SFD-247 Emperor of the Sands (calm/order), UNL-189 / UNL-230 Bashful Bloom (calm/mind), UNL-195 / UNL-233 Green Father (calm/order), VEN-139 / VEN-189 Rogue Assassin (calm/fury), VEN-145 / VEN-192 Curator of the Sands (calm/mind) and VEN-147 / VEN-193 Eye of Twilight (calm/order).",
+      "Neither is a Signature card (checked against data/cards.json), so 103.3.d.2 imposes no legend, and neither is banned or restricted in either format.",
+      "The Hold half needs Ornn alive at a battlefield you control at 315.2.b.2, which is why the [Tank] from Doran's Shield is worth more on him than on anything else in the deck."
+    ],
+    "notable": [
+      "THE SPLIT, AND IT IS DECIDED BY WHERE THE WORDS SIT. 383.3.a: 'If a Triggered Ability says \"you may\" or \"they may\" as the first part of its Effect, the controller of its source will choose whether or not to perform the Triggered Ability during finalization', and 383.3.a.2 makes declining severe - 'it is removed from the chain and considered to have not triggered.' Against that, 383.3.a.3: 'If \"you may\" or \"they may\" appears in any later part of the Effect of a triggered ability, it is decided on resolution', with Ornn as the example and the sentence that matters: 'The ability is always finalized to the chain.' 383.3.a, .a.1, .a.2 and .a.3 are cited by no entry and no synergy rule in this project.",
+      "SO A LATE \"YOU MAY\" IS FREE INFORMATION AND A LEADING ONE IS A BLIND COMMITMENT. Ornn looks at four cards and THEN decides whether to reveal a gear and draw it. A card whose 'you may' opens the effect - OGN-199 Tideturner is Riot's example at 383.3.a - has to be committed at finalization, before anyone responds and before anything is seen. When comparing two triggers that read alike, find the 'you may' first.",
+      "AND 383.3.a.2 IS THE HALF WITH TEETH. 'Considered to have not triggered' is stronger than merely leaving the chain: nothing that watches triggers sees it, and a 'once each turn' clause on such an ability is not spent. This is the same window 383.3.b puts a base cost in - a cost written right after a leading 'you may' is paid to finalize - so a leading 'you may' is one decision about both the cost and the effect, taken blind.",
+      "THE ENGINE IS THE HOLD, NOT THE PLAY. 'When you play me or when I hold' - 315.2.b.2 Holds every battlefield you control, and 487.4 puts two on a Duel table, so Ornn digs four cards deep EVERY Beginning Phase he survives at a battlefield you hold, and each dig is a fresh 383.3.a.3 decision. That is what makes a 5-Energy body a card-advantage engine rather than a one-shot.",
+      "AND THE DIG IS FREE OF BURN OUT, WHICH MATTERS IN A THIN DECK. 432.1.c is explicit that looking and revealing never Burn Out, and 432.1.c.1 extends that to the zone change that follows - so 'look at the top 4 ... reveal ... and draw it. Then recycle the rest' is safe with the deck nearly empty, where a plain draw would be 432.1.a and a point for the opponent (194.1.d). The DRAW itself is the one part that is not free, and it is the part 383.3.a.3 lets you decline after looking.",
+      "417.5 IS THE PRICE OF THE RECYCLE. 'If 2 or more cards are Recycled to the Main Deck simultaneously, they are placed on the bottom of that deck in a random order' - so the three or four cards Ornn puts back go to the bottom unordered. The dig never sets up a future draw; it only converts this turn's top four into one card of your choice.",
+      "DORAN'S SHIELD IS IN uses[] FOR TWO REASONS AND BOTH ARE ARITHMETIC. It is the cheapest gear in Calm at 1 Energy, so the reveal has a target the turn can actually cast; and its [Effect] [Tank] on Ornn makes 815.1.c.2 forbid assigning combat damage to any other body of yours until he has lethal, which is what keeps the Hold engine alive to dig again.",
+      "204.1.c IS THE FIRST AND CLEANER SOURCE FOR THIS, AND IT CARRIES THE WORKED EXAMPLE: \"On Triggered Abilities, the Base Cost if it is present is the Costs within Instructions that appears as the first part of the effect. It must be paid to finalize the triggered ability\", with Riot's example being Overzealous Fan - \"When I defend, you may kill me to move an attacking unit to its base\" - and the note that \"in order to finalize the ability to the chain, its controller must kill Overzealous Fan\". 383.3.b says the same thing later in the book. The companion is 204.3.a: a cost appearing in a SPELL, in an ACTIVATED ability, or in a LATER part of a trigger's effect is paid on resolution instead, which is the 205 \"pay X. If you do, Y\" family and the reason the two look alike on the card and behave differently on the chain.",
+      "425.1.a.2 is the MECHANISM under the 432.1.c protection this entry already cites, and the entry carries the consequence without it: \"Cards remain in the zone they are being Revealed from.\" Riot's own example is that a card Revealed from the top of the Main Deck \"is still the top card of that player's Main Deck.\" So revealing can never Burn Out because NOTHING LEAVES THE DECK, which 425.1.a states as the general fact: \"Revealed is a temporary state and is not a zone.\" Same shape this file records for 355.7 against 355.10.d and 811.6 against the tail of 811.1.b."
+    ]
+  },
+  "steps": [
+    "Play SFD-058 Ornn, Blacksmith (5 Energy + 1 Power) to a battlefield you control. His play trigger fires: look at the top 4 cards of your Main Deck.",
+    "383.3.a.3 puts the decision at RESOLUTION, after you have seen all four - reveal a gear from among them and draw it, or decline. The ability was finalized either way.",
+    "Recycle the rest; 417.5 puts them on the bottom in random order, so nothing is set up for later.",
+    "Attach SFD-033 Doran's Shield to Ornn for one Calm rune: +1 Might Bonus (137.3, 479.4.d) and [Tank], so 815.1.c.2 makes every other friendly body an invalid combat-damage assignment until he has lethal.",
+    "At each of your Beginning Phases, 315.2.b.2 Holds every battlefield you control and Ornn's Hold trigger digs four again - a fresh decision each time, and 432.1.c keeps the look and the recycle free of any Burn Out.",
+    "Three copies of each (103.3.b). Compare against any trigger whose 'you may' opens its effect - 383.3.a makes that one a blind commitment at finalization, and 383.3.a.2 treats a decline as never having triggered."
+  ],
+  "netPerIteration": "one card of your choice out of the top four, every Beginning Phase Ornn survives a battlefield you hold, decided after you have looked",
+  "terminatesIn": "engine only - nothing here scores. One dig per Ornn per Hold, three copies (103.3.b), and 417.5 makes the recycle random so it never compounds",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 383.3.a.3",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "If “you may” or “they may” appears in any later part of the Effect of a triggered ability, it is decided on resolution."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 383.3.a.3 worked example",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "Ornn, Blacksmith reads “When you play me or when I hold, look at the top 4 cards of your Main Deck. You may reveal a gear from among them and draw it. Then recycle the rest.” This “you may” does not appear as the first part of its effect, so the choice is made on resolution. The ability is always finalized to the chain."
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt), 383.3.a.2",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "If the controller of the Triggered Ability chooses not to perform that Triggered Ability during finalization, it is removed from the chain and considered to have not triggered."
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-uncited-rules-blocks.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-07 (issue #187, sub-rule lane 100-499). 383.3.a, 383.3.a.1, 383.3.a.2 and 383.3.a.3 are cited by no entry and no synergy rule in this project, and 383.3.a.3's worked example names SFD-058 Ornn, Blacksmith while 383.3.a's names OGN-199 Tideturner. Card text verbatim from data/corpus_flat.txt. Citations opened: 103.2.b.3, 103.3.b, 103.3.d.2, 137.3, 194.1.d, 315.2.b.2, 383.3.a, 383.3.a.2, 383.3.a.3, 383.3.b, 417.5, 432.1.a, 432.1.c, 432.1.c.1, 479.4.d, 487.4, 815.1.c.2. REPORT TO THE MANAGER: this is the DECISION half of a split the project has only carried the COST half of. A LEADING 'you may' is decided at finalization and declining makes the ability 'considered to have not triggered' (383.3.a.2) - the same window 383.3.b pays a base cost in, so it is one blind commitment covering both. A LATER 'you may' is decided on resolution and the ability is ALWAYS finalized (383.3.a.3), so you buy information first. When comparing two triggers that read alike, find the 'you may' first. Distinct from svellsongur-ornn-hold, teemo-strategist-rabadons-deathcrown-bonus-kill and karma-ornn-hold-recycle-buff, none of which cites the 383.3.a family. Trap check: 417.5 makes the recycle random so the dig never compounds; the Hold half needs Ornn alive at a battlefield you control, which is why the [Tank] is in uses[]; no unruled reading."
+}

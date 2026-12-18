@@ -1,0 +1,7 @@
+{
+  "why": "10-09 adds \"or in another player’s base\" to where an unattached non-Unit Gear is recalled from at a cleanup, and its \"See rule\" follows the Recalls heading from 454 to 456 (07-16 454 and 10-09 456 both read \"Recalls\"). The 07-16 case, gear at a Battlefield recalled to its controller's Base, is kept word for word, and it is the case its one citer uses (#721).",
+  "to": "149.3",
+  "from": "5dbb53b586ec6953",
+  "as": "bccb4cc570a049c1",
+  "by": "#721"
+}

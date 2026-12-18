@@ -1,0 +1,78 @@
+{
+  "id": "kaisa-evolutionary-arena-spell",
+  "name": "Every Hold at Reckoner's Arena replays a spell from the trash, and the spell budget is your own score",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-112",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E6 P1 M6, [Ganking]. 'When I conquer, you may play a spell from your trash with Energy cost less than your points without paying its Energy cost. Then recycle it.' The budget grows as you win."
+    },
+    {
+      "card": "OGN-286",
+      "quantity": 1,
+      "role": "battlefield",
+      "zone": "BOARD",
+      "note": "Colorless battlefield. 'When you hold here, activate the conquer effects of units here.'"
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains need Mind; the source builds it under a Kai'Sa legend and the Arena is Colorless."
+    ],
+    "notable": [
+      "THE SPELL BUDGET IS YOUR SCORE, SO THE ENGINE ACCELERATES AS THE GAME GOES. 'Energy cost less than your points' - at 3 points it replays a 2-drop, at 7 it replays almost anything. The Arena's job is to make that happen every turn instead of once.",
+      "THE POWER COST IS NOT WAIVED. The card says 'without paying its Energy cost' and its reminder spells out 'You must still pay its Power cost'. That is the difference between this and a free spell every turn.",
+      "'THEN RECYCLE IT' IS NOT A DRAWBACK, IT IS THE FUEL. 417.1.a puts the spell on the bottom of your Main Deck rather than leaving it in the trash, so the same spell can come back around - and 185 means no token can ever be the card chosen.",
+      "THE BATTLEFIELD IS RANDOM AND CANNOT BE DOUBLED UP: random 1 of 3 in Duel (487.5) and Skirmish (489.5), chosen in Match (488.5); 103.5.c and Tournament Rules 402.1 forbid a second copy by name.",
+      "She enters exhausted (143.4) with no [Accelerate], so the first Conquer is a turn after she lands - the source says outright that this one is 'not to play anything ASAP'."
+    ]
+  },
+  "steps": [
+    "Take Reckoner's Arena with Kai'Sa, Evolutionary; the turn she can act, her Conquer replays a spell from the trash for its Power cost only.",
+    "Survive the opponent's turn.",
+    "Your Beginning Phase Holds the Arena: 1 point.",
+    "The Arena activates the conquer effects of units there - her trigger fires again, replaying another spell whose Energy cost is under your current score.",
+    "The spell is recycled to the bottom of your deck (417.1.a), so it can be drawn and used again.",
+    "Repeat every turn she holds, with a bigger budget each time you score."
+  ],
+  "netPerIteration": "+1 free-Energy spell from the trash and +1 point per turn; you still pay each spell's Power",
+  "terminatesIn": "engine only - one replayed spell a turn, with a budget that grows with your score",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "sources": [
+    {
+      "title": "YouTube — Mabi TCG, \"Riftbound TCG: Kai'Sa Daughter of the Void Deck Profile & How To Play (OGN)\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=qiuK1lC2utk&t=946",
+      "date": "2025-11-06",
+      "quote": "[15:46] [with] points, you can play something five and lower. So, you get to pay the energy cost without paying the energy. So, you don't have to tap anything, but you can recycle it either by using your leader ability, a gear on the field, or just recycling a red or whatever you needed to do it. … [16:09] This is another great leader that works with the Reckoners Arena. Every time you hold, you can activate a conquer ability",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. OGN-112 Kai'Sa, Evolutionary appeared in no entry before this. The pairing is the same bridge as kaisa-survivor-arena-draw and the two are catalogued separately because the payloads are different kinds of resource and the two Kai'Sa are different cards in different domains - the source itself recommends one over the other for tempo reasons and plays them as alternatives. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; no recall; the Power cost is explicitly NOT waived, which is stated. Depends on no unruled reading."
+}

@@ -1,0 +1,8 @@
+{
+  "why": "Deleted. Cleanup step 3a took the Deathknell of a unit with lethal damage before 3b killed it; 383.2.c.3 processes a trigger on leaving the board just before the zone change, Deathknell its first example, and 383.2.c.3.b notes what the trigger needs about its source then. `was` keeps on 07-16 an entry that prints the old step next to the number (#656).",
+  "to": "383.2.c.3",
+  "from": "3fd1ef95af7398b3",
+  "as": "fc4d3b72066b9674",
+  "by": "#656",
+  "was": "making note|that have Deathknell|[Ss]tep 3a\\b"
+}

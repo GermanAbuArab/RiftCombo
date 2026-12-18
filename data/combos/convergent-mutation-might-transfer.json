@@ -1,0 +1,88 @@
+{
+  "id": "convergent-mutation-might-transfer",
+  "name": "Convergent Mutation copies an inflated Might onto a second body, at Reaction speed",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGN-108",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "HAND",
+      "note": "Mind spell, E2 P1, [Reaction]. 'Choose a friendly unit. This turn, increase its Might to the Might of another friendly unit.' It reads current Might (710) as it resolves, so whatever you have inflated by then is what it matches."
+    },
+    {
+      "card": "OGN-109",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Mind unit, E8 P2 M6. 'My Might is increased by the number of cards in your trash. At the start of your Beginning Phase, recycle 3 from your trash.' A self-inflating number that grows all game."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Both cards are Mind, so any legend with Mind works; the source builds it under Teemo, Swift Scout, whose Chaos half also supports the Ember Monk variant below."
+    ],
+    "notable": [
+      "IT IS A REACTION, WHICH IS WHERE THE VALUE IS. 813.1.c.1 lets a [Reaction] card be played 'during Closed States on any player's turn', so the copy happens after blockers, after triggers, inside a showdown - the source's own framing is 'a really good combat trick', not a build-around.",
+      "IT READS CURRENT MIGHT, NOT PRINTED MIGHT. 710: 'Units on the board are evaluated according to their current Might.' So Mundo's trash-driven number, or any buff already applied, is what gets copied. 'Increase its Might to the Might of' is an ARITHMETIC effect on the 2026-10-09 rules, not a set-to (re-walked 2026-11-26, #708). 143.2.a.1's second example: 'A card reads in part “Choose a unit. Increase its Might to 5 this turn.” This applies an effect in the arithmetic layer.' So the target gets an increase of the difference, never a decrease (479.4.c), and since the source is a spell and not a passive ability, the amount is fixed when it is applied (479.4.b, snapshotting): Mundo's later growth that turn does not follow onto the target.",
+      "MUNDO ENDS ONE AHEAD, BECAUSE THE SPELL REACHES THE TRASH ONLY AFTER IT RESOLVES. 351.2: 'Spells create game effects that are executed, then the card is placed in the trash after resolving.' With Mundo at 16 (10 cards in the trash) the target is increased to 16; then Convergent Mutation lands in the trash, Mundo's passive counts 11 and he is 17, and the target stays at 16 for the turn.",
+      "MUNDO SPENDS THE VERY THING THAT MAKES HIM BIG. 'At the start of your Beginning Phase, recycle 3 from your trash' shrinks him by 3 every turn, so the number peaks during a turn and falls back at the start of the next. The Mutation is how you cash it before it drops.",
+      "IT IS 'THIS TURN'. Nothing here is permanent; the copied Might expires at end of turn, so it is removal-through-combat or a save, not a board.",
+      "THE SAME CARD DOES THE SAME JOB OFF A DIFFERENT INFLATION SOURCE, and the source names both in one breath: OGN-167 Ember Monk (Chaos, E4 M4, 'When you play a card from [Hidden], give me +2 Might this turn') in a deck that flips two or three hidden cards is the other half. #62 files those as two entries; they are one mechanism with two fuel tanks, and splitting them would duplicate a rule the way danger-zone-marai-spire would have.",
+      "8 Energy and 2 Power for Mundo makes this a late-game pairing; the Ember Monk version costs 4 and is the aggressive one."
+    ]
+  },
+  "steps": [
+    "Dr. Mundo on a battlefield, with a full trash behind him - his Might is 6 plus the number of cards there.",
+    "Have a second friendly unit wherever the fight is going to be.",
+    "During a showdown or combat, play Convergent Mutation as a [Reaction] (2 Energy + 1 Power): choose the second unit. As the spell resolves it is increased to Mundo's current Might, and that amount is fixed then (143.2.a.1, 479.4.b).",
+    "The second unit keeps that Might for the rest of the turn. Mundo is one larger as soon as the Mutation reaches the trash (351.2), and grows with every card that follows it there. At the start of your next Beginning Phase Mundo recycles 3 and shrinks again.",
+    "Ember Monk variant: replace Mundo with OGN-167 in a Hidden deck - every card flipped from Hidden gives him +2 Might this turn, and the Mutation raises the target to whatever he has reached when it resolves; a card flipped from Hidden after that grows only the Monk."
+  ],
+  "netPerIteration": "a second body at the inflated unit's Might for the turn, for 2 Energy and 1 Power, at Reaction speed",
+  "terminatesIn": "one copy per Convergent Mutation, and it lasts the turn",
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "sources": [
+    {
+      "title": "YouTube — Clovis Cards, \"Teemo Swift Scout DECK TECH | Riftbound's Most Annoying Aggro?!\"",
+      "kind": "video",
+      "url": "https://www.youtube.com/watch?v=mg1bYos02mY&t=120",
+      "date": "2025-11-19",
+      "quote": "[2:00] two copies of Convergent Mutation. This card is super good um on showdowns where you have a Mundo out and you have a Teemo at your battlefield also or you flip over two or three hidden cards with an Ember Monk out and then you have a small unit at the same battlefield. You can make them both gigantic. So that's a really good combat trick.",
+      "accessed": "2026-09-06"
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09"
+    },
+    {
+      "title": "Minería por leyenda — issue #62 (GitHub)",
+      "kind": "agent",
+      "url": "https://github.com/GermanAbuArab/RiftCombo/issues/62",
+      "date": "2026-09-06",
+      "accessed": "2026-09-09"
+    },
+    {
+      "title": "Hand walk 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-26, issue #708 - the copy layer and Might on the 2026-10-09 rules (docs/phase0/walks/2026-11-26-issue708-copy-might-rewalk.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-26"
+    }
+  ],
+  "notes": "HAND-WALKED 2026-09-06 (docs/phase0/walks/2026-09-06-issue62-section3.md), issue #62 section 3. All three cards - OGN-108 Convergent Mutation, OGN-109 Dr. Mundo and OGN-167 Ember Monk - appeared in NO entry before this. #62 files this as two rows, convergent-mutation-mundo and convergent-mutation-ember-monk; the walk merges them, because the mechanism is one card reading current Might (710) and the two partners are interchangeable fuel. Splitting them would have duplicated a rule the way danger-zone-marai-spire would have in section 2.6, and the same test was applied. Card text verbatim from data/corpus_flat.txt. Trap check: no attack designation; no [Repeat]; no [Temporary]; no token; no recall; no copy effect is engaged - 'increase its Might to' is an arithmetic effect (143.2.a.1, 479.4) that snapshots (479.4.b). Depends on no unruled reading. RE-WALKED 2026-11-26 on the 2026-10-09 rules (docs/phase0/walks/2026-11-26-issue708-copy-might-rewalk.md, #708): the effect is an increase in the arithmetic layer, fixed when the spell applies it, and the spell enters the trash after resolving, so with Mundo at 16 the target ends at 16 and Mundo at 17; the class stands.",
+  "anyBodies": {
+    "count": 1,
+    "note": "Have a second friendly unit wherever the fight is going to be"
+  }
+}

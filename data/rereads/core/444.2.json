@@ -1,0 +1,10 @@
+{
+  "why": "\"the instruction is ignored\" became \"negated\", and the Diana, Lunari example is gone. A Pay a player chooses not to make is no illegal target and no unavailable information, so 10-09 359.3.e.6 calls it Negated; the resource stays in the pool either way. The one citer leans on 444.2.c, word for word as 445.2.c bar its \"See rule\" number. `part` rewrites a quote that stops before the example (#719).",
+  "to": "445.2",
+  "from": "1842ec93c88a477d",
+  "as": "0182d349e9bbcfc8",
+  "by": "#719",
+  "part": {
+    "If they choose not to, the instruction is ignored": "If they choose not to, the instruction is negated"
+  }
+}

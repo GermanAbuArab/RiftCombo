@@ -1,0 +1,63 @@
+{
+  "id": "svellsongur-eminent-benefactor-gold",
+  "name": "Eminent Benefactor × three Svellsongur — eight Gold every Hold, at no recurring cost",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "SFD-152",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Order unit, E6 M5. 'When I hold, play two Gold gear tokens exhausted.'"
+    },
+    {
+      "card": "SFD-059",
+      "quantity": 3,
+      "role": "engine",
+      "zone": "BATTLEFIELD",
+      "note": "Calm gear, E3 P1, [Equip] 1 Energy + 1 Calm Power. Three on the Benefactor give 3 + 1 = 4 instances of his line (R36 = B, #706)."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "resource-engine"
+  ],
+  "prerequisites": {
+    "easy": [
+      "Legend domains must cover Calm and Order — OGN-261 Radiant Dawn, SFD-247 Emperor of the Sands, UNL-195 / UNL-233 Green Father, VEN-147 Eye of Twilight."
+    ],
+    "notable": [
+      "Eight Gold per Hold: 4 instances (v + 1 with v = 3, R36 = B: each Svellsongur copies only his printed text in the copy layer, 479.1.d / 479.1.b.1, its append lands in the ability layer, 479.3.c, and 478.2 applies each once) times the two Gold his line makes. And it costs NOTHING per turn — no activation, no Energy, no move. That is the difference from svellsongur-treasure-hunter-gold, which pays 2 Energy a turn for the same eight and in exchange never has to stand on a battlefield.",
+      "Against the catalogued eminent-benefactor-sentinel-gold, which is the same card under the OTHER multiplier: Blue Sentinel is Mind and gives 1 + K executions, so one Sentinel is 4 Gold and the identity is Mind/Order. Svellsongur is Calm and gives v + 1, so three gears are 8 Gold and the identity is Calm/Order. Neither dominates — the Sentinel is a 4-Might body that also defends and adds its own rainbow, the gears add nothing to the board (Svellsongur is M+0, 137.3).",
+      "The Power is next turn's, and this line cannot fix it: the Gold are printed exhausted, 315.1 Awaken precedes 315.2's Beginning Phase, so a Gold made by a Hold enters after the readying and waits for the next Awaken (315.1.b). SFD-171 Renata Glasc, Industrialist is mono-Order and IS legal here (103.2.b.3) — she would make all eight enter ready, at the cost of a fifth card and 4 Energy + 1 Order Power. That is a real upgrade and is deliberately left out of uses, because the entry's claim is the 8, not the timing.",
+      "It banks rather than spikes: 187.5 makes each Gold '[Reaction][>] Kill this, [exhaust]: [Add] [rainbow]', so eight a Hold accumulate turn on turn and are spendable on either player's turn. Against #44's measured free floor of 2 Power a turn, one Hold is four turns of ordinary rune income.",
+      "The Benefactor is a 5-Might body with no [Shield] and no Might Bonus from the gears, so 467.2.c prices him at 5 damage — this engine is far easier to remove than shen-kinkou-svellsongur-hold, which puts the same three gears on a 15-Might defender. Losing him detaches all three Svellsongur (137.3.a) and the instances go with them.",
+      "Cost, counted whole: 6 Energy for the Benefactor, and each Svellsongur is 3 Energy + 1 Calm Power to play PLUS 1 Energy + 1 Calm Power to [Equip]. 18 Energy and 6 Calm Power, once."
+    ]
+  },
+  "steps": [
+    "Play Eminent Benefactor (6 Energy) to a battlefield and establish Control of it.",
+    "Attach Svellsongur A, B and C to him. 136.2.c appends each copied text to his Rules Text and 136.2.d makes the copied 'I' mean him; 435.1.c gives him ALL the Effect Text of ALL three, and each copies only his printed text in the copy layer (479.1.d, 479.1.b.1), never the Effect Text another Svellsongur appended (479.1.c, 479.3.c), and 478.2 applies each copy once, so in any attach order (482.3) 2, then 3, then 4 instances of his hold line (435.1.c; R36 = B; R6 = A as R36 narrows it).",
+    "Survive to your Beginning Phase. Scoring Step (315.2.b.2): you Hold, scoring the ordinary 1 point (473.1, capped by 472).",
+    "His hold effect fires four times: eight Gold gear tokens, exhausted.",
+    "They ready at your NEXT Awaken (315.1.b) and are 8 rainbow Power on demand (187.5). Repeat every Hold."
+  ],
+  "netPerIteration": "+8 Gold gear tokens per Hold, at zero recurring cost",
+  "terminatesIn": "engine — an unbounded Power bank; the ordinary Hold point is the only point it makes",
+  "sources": [
+    {
+      "title": "Walk of the unwalked partners of the 66 proven synergy rules, rule svellsongur-copy (docs/phase0/walks/2026-09-06-proven-rule-instances.md)",
+      "kind": "manual-walk",
+      "date": "2026-09-06"
+    },
+    {
+      "title": "Hand walk 2026-11-27, issue #725 - the R36 re-walk 4/4 of the Svellsongur ENGINE entries at v + 1 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md)",
+      "kind": "manual-walk",
+      "date": "2026-11-27"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-10-09",
+  "notes": "AUTHORED 2026-09-06 from issue #160. SFD-152 is catalogued under blue-sentinel-hold (eminent-benefactor-sentinel-gold) and was an uncatalogued partner of svellsongur-copy. Card text verbatim from data/corpus_flat.txt; 136.2.c, 136.2.d, 435.1.c, 478.2, 479.1.b.1, 479.1.c, 479.1.d, 479.3.c, 481.1, 482.3, 187.5, 315.1, 315.1.b, 315.2.b.2, 137.3, 137.3.a, 467.2.c and 103.2.b.3 opened in the Core Rules file. Stands on R6 = A (ruled 2026-09-04); no new reading. Trap check: a Hold needs no Attacker designation (807.1.d / 383.4.e / 463); no token is recycled (185 / 417.1) and none is asked to reach the trash (186.1); no [Temporary]; no [Repeat]; nothing added in Awaken so 167 does not bite; the [Equip] costs are counted. [2026-11-27, #725 (docs/phase0/walks/2026-11-26-r36-rewalk-4.md): R36 = B (#706, https://github.com/GermanAbuArab/RiftCombo/issues/706#issuecomment-7197461954): v Svellsongur give v + 1 instances, and neither another Equipment's Effect Text nor a granted keyword is copied. Three Svellsongur on the Benefactor give four instances of his hold line, not eight: eight Gold a Hold, not sixteen, still at no recurring cost, so the class stays ENGINE. notable[0] no longer reads the count as the 2026-07-16 Layer-2 composition, and the comparisons with svellsongur-treasure-hunter-gold (now eight a turn) and eminent-benefactor-sentinel-gold are re-counted. Moved to the 2026-10-09 rules: every other number it cites kept its words, and the walk re-read each on that text. R6 = A stands as R36 narrows it.]"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "lillia-accelerated-chem-baroness-gold-power-nexus-renata-turn-four",
+  "name": "Lillia, Fae Fawn paid with [Accelerate] on turn two puts the Hold curve at six on turn four, Chem-Baroness's turn-three Gold fills the Power Nexus's fourth rainbow for the seventh point and Renata Glasc, Mastermind scores the eighth — a turn-four win against the free curve's turn five",
+  "class": "CHAIN",
+  "status": "candidate",
+  "uses": [
+    {
+      "card": "SFD-201",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Mind/Order legend, tag Renata Glasc. 'When you or an ally hold, you may exhaust me to play a Gold gear token exhausted. While your score is within 3 points of the Victory Score, your Gold [Add] an additional :rb_energy_1:.' At the T3 Hold she is exhausted for a Gold, which enters exhausted and is readied by the T4 Awaken (315.1.b). At the T4 Hold the Gold pays one of the Power Nexus's four rainbow (187.5: 'A Gold gear token is a domainless gear token with “[Reaction][>] Kill this, [E]: [Add] [A].”'; 445.2.c). Her tag is what makes Renata Glasc, Mastermind a legal Chosen Champion (103.3.a.2)."
+    },
+    {
+      "card": "UNL-082",
+      "quantity": 1,
+      "role": "enabler",
+      "zone": "BOARD",
+      "note": "Mind unit, E3, M3. '[Accelerate] (You may pay :rb_energy_1::rb_rune_mind: as an additional cost to have me enter ready.) When I move from a location, play a 3 :rb_might: Sprite unit token with [Temporary] there. (Kill it at the start of its controller's Beginning Phase, before scoring.)' Played on T2 with its [Accelerate] (805.1.b): all four runes exhausted for E3 + E1, one of them a Mind rune recycled for the Power (164.2.b, 164.2.b.1; 805.1.b.1 asks a Mind Power), so three stay. It enters ready, walks to empty battlefield A (144.2, 144.4.a) and Conquers it (471.1) the turn it lands, so the Hold curve is 2, 4, 6 after T2, T3 and the T4 Hold. The Sprite it leaves in base dies at the start of the T3 Beginning Phase (816.1.b) and the line never uses it."
+    },
+    {
+      "card": "SFD-088",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "state": "the Chosen Champion, played from the Champion Zone (108.3.d) to a battlefield you control on T3 (355.2.a)",
+      "note": "Mind unit, E5, M4. ':rb_energy_1::rb_rune_mind:: Draw 1. :rb_energy_4::rb_rune_mind::rb_rune_mind::rb_rune_mind::rb_rune_mind:, :rb_exhaust:: Score 1 point. Use my abilities only while I'm at a battlefield.' Played on T3 for all five runes on the board, none recycled, so all five stay. On T4 she is ready (315.1.b) and at a battlefield; the four runes on the board after the Nexus and the Channel Phase are exhausted for E4 and recycled for four Mind Power, and her exhaust is the rest of the cost: the eighth point. It is a 194.1.c gain, not a Score (R2 = A), so 472 does not cap it and 473.1.a.1 lets it be the final point."
+    },
+    {
+      "card": "SFD-214",
+      "quantity": 1,
+      "role": "payoff",
+      "zone": "BATTLEFIELD",
+      "note": "Colourless battlefield. 'When you hold here, you may pay :rb_rune_rainbow::rb_rune_rainbow::rb_rune_rainbow::rb_rune_rainbow: to score 1 point.' Your battlefield A, in play when 487.5 picks it (one game in three). At the T3 Hold the three runes on the board cannot pay it (the Channel Phase comes after, 315.3.b) and the new Gold is exhausted. At the T4 Hold (315.2.b.2) the Gold's rainbow and three of the five runes, recycled, pay its four rainbow (383.3.b, 383.3.b.1, 445.2.c): the seventh point, with two runes left for the Channel Phase to bring to four."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "ability-points"
+  ],
+  "anyBodies": {
+    "count": 1,
+    "note": "One Energy-2 body, played to base on T1. T2: it walks onto empty battlefield B and Conquers (144.4.a, 471.1); it holds B at the T3 and T4 Beginning Phases."
+  },
+  "prerequisites": {
+    "easy": [
+      "SFD-201 Chem-Baroness as the Champion Legend and SFD-088 Renata Glasc, Mastermind as the Chosen Champion (both tag Renata Glasc, 103.3.a.2). Lillia and Renata are mono-Mind and Power Nexus is colourless, so the line is legal only with this legend, which makes it Mind/Order only. Synthesized for Mind/Order (#889), the eleventh legend pair of the identity-first pass.",
+      "SFD-214 Power Nexus as your battlefield A, in play (487.5 picks one of your three at random), and both battlefields yours at the T3 and T4 Beginning Phases: A with Lillia, B with the T1 body.",
+      "A Mind rune on the board to recycle on T2 (the [Accelerate]) and four Mind runes on the board for Renata on T4. A Rune Deck of twelve Mind runes makes both certain (103.4.a.1: 'Cards in the Rune Deck must be of the Domain Identity of your Champion Legend.')."
+    ],
+    "notable": [
+      "THE RUNES, GOING FIRST: 2 on T1 (the body). 4 on T2; Lillia's E3 + E1 exhausts all four and recycles one of them (417.1.b sends it to the Rune Deck), so 3 stay. 5 on T3; Renata's E5 exhausts all five and recycles none, so 5 stay. T4: the Awaken readies them and the Gold (315.1.b), the Hold of A and B makes 6 (315.2.b.2, 471.2), the Nexus is paid with the Gold and three recycled runes (7), two runes stay, and the Channel Phase brings 2. Renata takes those four, exhausted for E4 and recycled for four Mind Power. Nothing is left over and nothing is short.",
+      "THE GOLD IS THE WHOLE DIFFERENCE. Slice 10 (#882) put Renata's accelerated-curve ceiling at 7 on T4 because the Nexus and her point cannot both be paid from the runes alone: five on the board at the T4 Hold, four to the Nexus, one left plus two channelled is three, and she asks four. Chem-Baroness's T3 Hold Gold is the fourth rainbow, banked across a turn (rules-findings, #170 batch 3: the Gold is never mana the turn it is born, R25 = A). Her second sentence also adds :rb_energy_1: when the Gold is used at 6 points; the Nexus asks no Energy, so that Energy is lost when the Rune Pool empties (316.3). Equivalent order: pay the Nexus with four runes and spend the Gold on Renata, which then needs that additional Energy.",
+      "AGAINST THE FREE CURVE: the free Mind/Order curve with one accelerated Lillia, Fae Fawn is 6 after the T4 Hold and wins at the start of T5 (slice 9, #879). This line is 8 inside T4's Main Phase, one turn ahead.",
+      "TURN CLOCK: npm run -s adversarial -- --turns prints 'T 4 vs T6 baseline          CHAIN    mind/order   lillia-accelerated-chem-baroness-gold-power-nexus-renata-turn-four', two turns ahead of the clock's Mind/Order baseline of T6: every card is paid by T3, so the Hold payoff's extra Beginning Phase lands on T4. node scripts/adversarial-check.mjs --price SFD-088:1,UNL-082:1,SFD-214:1,SFD-201:1 --bodies 1 prints 'pays T4'. The clock does not price Renata's activation or the Gold, so its T4 is a lower bound that the hand count matches: T4, against the accelerated free curve's T5 by hand.",
+      "WALKED: against the Calm/Order Radiant Dawn deck and draws of slices 7 to 10, going first, it does not win: their Daring Poro kills the T1 body at B on their T2 and they keep B, so the T3 and T4 Beginnings each hold A only. Hold A, the Nexus and Renata make 6 after T4 (docs/plays/2026-12-10-chem-baroness-banks-a-gold-for-the-fourth-power-nexus-rainbow-so-renata-glasc-scores-the-eighth-point-on-turn-four-and-mind-order-beats-the-free-curve-by-a-turn-unopposed.md).",
+      "BREAKS TO, priced against the target: any unit of theirs that can attack the T1 body at B on their T2, for no card; an attack on Lillia at A on their T2 that trades with her, which costs A, both Holds of it and the Nexus; OGN-213 Hidden Blade (Order, E2 P1, any unit at a battlefield) or OGN-229 Vengeance (Order, E4 P2, any unit) on Renata before her T4 activation, and a trade into A on their T3 that kills her; UNL-159 Soul Harvest (Order, E2 P1, 3 Might or less) or SFD-162 Blood Money (Order, E2, 2 Might or less) on a garrison before the T4 Hold. Neither Renata nor Lillia has [Deflect] (809.1.c), so no surcharge on any of them. The line plays no spell, so OGN-045 Defy and VEN-045 Helm of Suppression do not touch it.",
+      "HOW OFTEN: going first with no mulligan, an Energy-2 body among the first 5 cards and Lillia among the first 6 in 23.56% of 1,000,000 simulated deals (39-card draw pile, 3 Lillia, 6 Energy-2 bodies); Renata comes from the Champion Zone and Chem-Baroness is the legend, so neither is drawn. 7.85% once Power Nexus must also be the battlefield 487.5 picks."
+    ]
+  },
+  "steps": [
+    "T1: an Energy-2 body to base (143.4: it enters exhausted).",
+    "T2: the body walks onto empty battlefield B and Conquers (144.4.a, 471.1). Lillia for E3 + E1 and a recycled Mind rune ([Accelerate], 805.1.b) enters ready, walks to empty A, the Power Nexus, and Conquers it: 2 points, 3 runes on the board.",
+    "T3: Hold A and B (471.2): 4. Chem-Baroness is exhausted for a Gold, which enters exhausted. The Nexus cannot be paid. Channel 2. Renata Glasc, Mastermind (E5) from the Champion Zone to A: 5 runes on the board.",
+    "T4: the Awaken readies the runes, the Gold and Renata. Hold A and B: 6. Power Nexus at A: the Gold's rainbow and three recycled runes, score 1: 7. Channel 2. Renata: E4 and four Mind Power from the four runes, and her exhaust, score 1 (194.1.c): 8, and the cleanup wins the game (194.2)."
+  ],
+  "terminatesIn": "8 points inside T4 unopposed: the Hold of both battlefields on T3 and T4, the Power Nexus point at the T4 Hold, and one Renata point in the T4 Main Phase",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "accessed": "2026-12-10",
+      "quote": "805.1.b: 'Accelerate is functionally short for \"As you play me, you may pay [1][C] as an additional cost. If you do, I enter ready.\"' 164.2.b: '[Reaction][>] Recycle this: Add [C].' 187.5: 'A Gold gear token is a domainless gear token with “[Reaction][>] Kill this, [E]: [Add] [A].”' 315.2.b.2: '1. The Turn Player Holds all Battlefields they Control.' 108.3.d: 'The Chosen Champion can be played from here as normal, following the rules of Playing a Card.' 194.1.c: 'Spells, Triggered Abilities and Activated Abilities that instruct them to gain one or more points.' 473.1.a.1: 'Notably, points Gained from sources that are not Conquer are not beholden to these restrictions.'"
+    },
+    {
+      "title": "Play 2026-12-10 (docs/plays/2026-12-10-chem-baroness-banks-a-gold-for-the-fourth-power-nexus-rainbow-so-renata-glasc-scores-the-eighth-point-on-turn-four-and-mind-order-beats-the-free-curve-by-a-turn-unopposed.md), issue #889",
+      "kind": "manual-walk",
+      "date": "2026-12-10",
+      "quote": ""
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "",
+  "notes": "SYNTHESIZED 2026-12-10 for #889, the eleventh slice of shape 2 (identity-first) of #200: Mind/Order had thirty-two finishers, three of them banned, none of its INFINITEs, BURSTs and CHAINs clocked by T4, and the slice asked for a BURST or CHAIN shape. CANDIDATE, not verified: walked once as a game, going first, against Calm/Order Radiant Dawn, where it does not win (6 after T4). It needs Chem-Baroness as the legend, so it counts in Mind/Order only; unopposed it wins on T4 by hand, a turn before the free curve's T5 by hand (slice 9's play §6)."
+}

@@ -1,0 +1,85 @@
+{
+  "id": "tibbers-annie-fiery-dark-child-sweep",
+  "name": "Tibbers is an ABILITY, so Annie's Bonus Damage lifts the sweep to 4 on every target — and 715.2 pays it per target, individually",
+  "class": "ENGINE",
+  "status": "verified",
+  "uses": [
+    {
+      "card": "OGS-018",
+      "quantity": 3,
+      "role": "payoff",
+      "zone": "HAND",
+      "note": "Fury/Chaos unit, E8 P2 M7, and a SIGNATURE card tagged Annie. 'When you play me, deal 3 to all units at battlefields.' A play TRIGGER, therefore an ability — which is what puts it inside Annie, Fiery's clause and outside Ravenborn Tome's."
+    },
+    {
+      "card": "OGS-001",
+      "quantity": 1,
+      "role": "engine",
+      "zone": "BASE",
+      "note": "Fury unit, E5 P1 M4. 'Your spells and abilities deal 1 Bonus Damage. (Each instance of damage they deal is increased by 1.)' Her static names no location, so she does this from your BASE — which is the whole reason she survives a sweep that would otherwise kill her at Might 4."
+    },
+    {
+      "card": "OGS-017",
+      "quantity": 1,
+      "role": "legend",
+      "zone": "LEGEND",
+      "note": "Fury/Chaos legend. 'At the end of your turn, ready up to 2 runes.' 103.3.d.2 forces it (see below), and it happens to be the right legend anyway: 167 empties the POOL and not the runes, so two runes readied at end of turn are still ready on the opponent's."
+    }
+  ],
+  "needs": [],
+  "produces": [
+    "repeatable-removal"
+  ],
+  "prerequisites": {
+    "easy": [
+      "TIBBERS IS A SIGNATURE CARD tagged Annie, so 103.3.d.2 makes this a ONE-LEGEND line: OGS-017 Dark Child - Starter is the only Annie legend in the pool (Fury/Chaos). Annie, Fiery is mono-Fury, so 103.2.b.3 holds. Three Tibbers also spend the whole Signature budget, since 103.3.d.1 caps a deck at three Signature cards in total."
+    ],
+    "notable": [
+      "THE ARITHMETIC, AND WHY IT IS 4 AND NOT 3. 715.2: 'If the Deal action has multiple targets, the amount of Damage dealt to each target is increased by Bonus Damage individually and separately.' Tibbers deals 3 to all units at battlefields; Annie, Fiery's +1 applies to each of them separately, so it is 4 to every body on every battlefield. 143.2.b then kills everything at Might 4 or less rather than everything at Might 3 or less — which is the difference between clearing a Recruit board and clearing a real garrison.",
+      "AND IT WORKS BECAUSE TIBBERS IS AN ABILITY, NOT A SPELL. Annie's clause reads 'your spells and abilities', and a play trigger is a Triggered Ability (383.1). The contrast is `OGN-032 Ravenborn Tome`, whose grant is written 'The next spell you play this turn' — it adds nothing to Tibbers. Two Bonus Damage cards, one of which reaches this and one of which does not.",
+      "ANNIE STAYS AT THE BASE, AND THAT IS DELIBERATE. Her static carries no location clause, so it applies from anywhere; Tibbers hits 'all units at battlefields', so a Might 4 Annie standing at a battlefield would die to her own upgrade. 355.2.a makes the base a valid play location, so nothing has to be spent to keep her there.",
+      "IT IS SYMMETRICAL AND THAT IS THE REAL COST. 'All units at battlefields' includes yours — Tibbers himself enters at a battlefield you control or your base (355.2.a), and at Might 7 he survives his own 4. Anything of yours below Might 5 does not, which is why this is a control shell and not a token shell.",
+      "THE PRICE IS 8 ENERGY AND 2 POWER, WHICH IS WHY THE LEGEND MATTERS. 164.2.a is '[Reaction][>] [E]: Add [1]' and 167 empties the POOL at the start of your Main Phase and the end of your turn, not the runes — so Dark Child's end-of-turn readying of two runes is two Energy available on the OPPONENT's turn, and a rune readied then is still ready for your own next turn.",
+      "714 CAPS A SECOND BONUS DAMAGE SOURCE AT ADDITIVE: 'all instances are summed and applied once', so `VEN-010 Consuming Curse` or `OGN-296 Void Gate` would make it 5, never x2. And Void Gate is worded for the LOCATION rather than for a player, so it would arm the opponent's removal too.",
+      "IT DOES NOT SCORE. What a board wipe buys is an empty battlefield to walk into, and 323.5 with 348.2.a is what turns that into a Conquer — which belongs to whatever else the deck is doing."
+    ]
+  },
+  "steps": [
+    "Deck-build under OGS-017 Dark Child - Starter; 103.3.d.2 leaves no choice, since Tibbers is Annie's Signature card.",
+    "Play Annie, Fiery (E5 + 1 Fury Power) and leave her at your base. Her static applies from there and she is out of range of what comes next.",
+    "Bank Energy across turns: at the end of each of your turns Dark Child readies up to 2 runes, and 167 empties the Rune Pool but never the runes themselves, so those two are still ready on the opponent's turn and again on yours.",
+    "Play Tibbers (E8 + 2 Power) to your base or a battlefield you control.",
+    "His play trigger deals 3 to all units at battlefields; 715.2 applies Annie's +1 to each target individually, so every one of them takes 4.",
+    "143.2.b kills each body whose Might the 4 equals or exceeds. Tibbers at Might 7 survives; anything of yours below Might 5 does not.",
+    "143.3.b.1 heals the survivors at the end of the turn, so the sweep has to be enough on the turn it is cast."
+  ],
+  "terminatesIn": "engine only — 4 damage to every unit at every battlefield, three times a game (103.3.b), for E8 + 2 Power each; symmetrical, and nothing here scores",
+  "sources": [
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "715.2. \"If the Deal action has multiple targets, the amount of Damage dealt to each target is increased by Bonus Damage individually and separately.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "714. \"If more than one instance of Bonus Damage is applied or granted to a Deal action, all instances are summed and applied once.\""
+    },
+    {
+      "title": "Riftbound Core Rules, Last Updated 2026-10-09 (data/Riftbound-Core-Rules-2026-10-09.txt)",
+      "kind": "riot",
+      "date": "2026-10-09",
+      "quote": "167. \"Every player's Rune Pool empties at the start of each player's Main Phase and the end of each player's turn.\""
+    },
+    {
+      "title": "Hand walk 2026-09-07 (docs/phase0/walks/2026-09-07-rules-second-pass.md), issue #170",
+      "kind": "manual-walk",
+      "date": "2026-09-07"
+    }
+  ],
+  "rulesVersion": "2026-10-09",
+  "walkedVersion": "2026-07-16",
+  "notes": "HAND-WALKED 2026-09-07, issue #170, from the Core-Rules-named sweep; OGS-018 Tibbers was in zero entries and is 103.3.d.3's worked example. Card text verbatim from data/corpus_flat.txt. The content is that Tibbers' sweep is an ABILITY, so of the pool's six Bonus Damage cards the ones worded 'your spells and abilities' reach it and OGN-032 Ravenborn Tome ('the next SPELL you play') does not — and 715.2 pays per target, so +1 is +1 on every body. Trap check: the Signature lock is stated (one legend, and three copies spend the whole 103.3.d.1 budget); Annie is placed at the BASE with the reason (her static has no location clause, and at Might 4 she would die to her own upgrade); the symmetry is named as the real cost; 714 caps a second source; 143.3.b.1 is cited so nothing accumulates across turns."
+}
