@@ -1,6 +1,6 @@
 {
   "id": "karma-forgotten-library-spell-buff",
-  "name": "Forgotten Library recycles for Karma on every big spell, for no card and no deck slot — and 'spent' is what a discount switches off",
+  "name": "Forgotten Library offers Karma a recycle on every big spell while you control it, for no card and no deck slot — and 'spent' is what a discount switches off",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
