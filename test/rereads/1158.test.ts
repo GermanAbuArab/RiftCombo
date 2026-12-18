@@ -77,9 +77,9 @@ describe("Five verified entries pinned to the 07-16 rules: four moved by the rem
       if (!now10.has(was07)) expect(cites(text, was07), was07).toBe(false);
     }
     expect(core(NEW).get("323.8")).toBe(`${core(OLD).get("323.9")!.replace(/\.$/, "")}, and that has no ongoing Combat.`);
-    // The Standard Move limit is 144.1.c, and the false 'ONE card' claim is gone.
+    // The Standard Move limit is 144.1.c, and the false 'ONE card' and stale 'uncited' claims are gone.
     expect([core(NEW).get("144.1.c"), v.prerequisites.notable[4]!.includes("144.1.c forbids the Standard Move during a Showdown or Combat")]).toEqual(["This action cannot be performed during a Showdown or Combat.", true]);
-    expect(text).not.toMatch(/ONE card in the pool|144\.1\.b/);
+    expect(text).not.toMatch(/ONE card in the pool|144\.1\.b|358\.4 is uncited|EVER BEEN CITED HERE/);
     // Every Core Rules source quotes the 10-09 file, and the walk is a source.
     const book = v.sources.filter((s) => s.title.startsWith("Riftbound Core Rules"));
     expect([book.length, book.filter((s) => !s.title.startsWith(`Riftbound Core Rules, Last Updated ${NEW}`))]).toEqual([6, []]);
