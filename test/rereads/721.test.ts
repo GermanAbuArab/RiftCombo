@@ -85,13 +85,12 @@ describe("Twelve reworded or deleted Core paragraphs, 124.2 to 763.1, re-read (#
     expect(text("dragons-rage-discipline-reflexive-double-kill").match(/\b3\d\d-3\d\d\b/g)).toEqual(["387-389", "387-389", "387-389"]);
   });
 
-  it("keeps on 07-16 the citer that other paragraphs still pin, none by the ten (#721; #840 moved 763.1's, #856 Mirror Image's, #839 re-walked 751.1's, #861 158.2's, #1157 rell-magnetic-recurve-bow-per-attack)", () => {
+  it("keeps no citer on 07-16 that other paragraphs still pin (#721; #840 moved 763.1's, #856 Mirror Image's, #839 re-walked 751.1's, #861 158.2's, #1157 and #1160 re-walked the last two by hand)", () => {
     const left = [...new Set([...SAME, ...CHANGED].flatMap((id) => citersOn07(`core ${id}`)))].sort();
-    expect(left).toEqual(["karthus-sacred-shears-blade-draw"]);
-    for (const id of left) {
+    expect(left).toEqual([]);
+    for (const id of ["karthus-sacred-shears-blade-draw", "rell-magnetic-recurve-bow-per-attack"]) {
       const e: Entry = byId(id);
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-      expect(pinsOf(id)!.filter((p) => SAME.some((n) => p === `core ${n} reworded in ${NEW}`)), id).toEqual([]);
+      expect([e.rulesVersion, e.walkedVersion, e.id in ledger.entries, pinsOf(id)], id).toEqual([NEW, NEW, false, undefined]);
     }
     // 751.1's one citer is outside the remap: re-walked on 10-09 by hand (#839), so nothing pins it.
     expect([byId("mystic-reversal-charm-free-reaim").walkedVersion, pinsOf("mystic-reversal-charm-free-reaim")]).toEqual([NEW, undefined]);
