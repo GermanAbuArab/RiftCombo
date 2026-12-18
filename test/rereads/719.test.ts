@@ -74,7 +74,7 @@ describe("Ten reworded Core paragraphs, 411.1 to 444.2, re-read (#719)", () => {
     // minah-ride-the-wind-mutual-discard and undercover-agent-karthus-empty-hand-draw (422.4).
     // #818 re-walked here-to-help-warden-fizzle-still-played by hand at 10-09 under R38 = A (#815).
     const left = [...new Set(Object.keys(TO).flatMap((id) => citersOn07(`core ${id}`)))].sort();
-    expect(left).toEqual(["ava-achiever-temporal-breach-trove-golem", "gemcraft-seer-nocturne-vision-replacement-deploy", "rell-magnetic-recurve-bow-per-attack"]);
+    expect(left).toEqual(["rell-magnetic-recurve-bow-per-attack"]); // #1159 re-walked ava-achiever-temporal-breach-trove-golem and gemcraft-seer-nocturne-vision-replacement-deploy by hand at 10-09.
     for (const id of left) {
       const e: Entry = byId(id);
       expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
