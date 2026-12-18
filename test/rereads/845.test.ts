@@ -47,10 +47,9 @@ describe("811.1.d.2 split re-cited by hand to the 10-09 leg each step uses (#845
     for (const id of [BURN, ...DROPPED]) expect(/811\.1\.d\.\d/.test(text(id)), id).toBe(false);
   });
 
-  it("keeps mystic-vortex on 07-16, held by 811.6's `was`: 10-09 adds 'the turn after it is hidden' to the grant its step paraphrases (#845)", () => {
+  it("kept mystic-vortex on 07-16, held by 811.6's `was`: 10-09 adds 'the turn after it is hidden' to the grant its step paraphrases; #1158 re-walked it on 10-09 (#845)", () => {
     const e = byId(VORTEX);
-    expect([e.rulesVersion, VORTEX in ledger.entries]).toEqual([OLD, false]);
-    expect(pinsOf(VORTEX)).toEqual([".steps[8] prints core 811.6 in its 2026-07-16 form"]);
+    expect([e.rulesVersion, e.walkedVersion, VORTEX in ledger.entries, pinsOf(VORTEX)]).toEqual([NEW, NEW, false, undefined]);
     expect(core(NEW).get("811.6")).toContain("gains Reaction the turn after it is hidden while facedown");
   });
 });

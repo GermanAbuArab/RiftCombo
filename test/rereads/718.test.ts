@@ -86,16 +86,13 @@ describe("811.1.d.2, 811.6, 811.1.d, 817.1.b, 811.1.d.2.a, 805.2.b, 811.2 and 81
     expect([byId("jhin-emperors-divide-hidden").rulesVersion, divide.includes("811.1.d.2")]).toEqual([NEW, true]);
   });
 
-  it("keeps on 07-16 an entry whose own words print 811.6 in its 07-16 form, the rows' `was` (#718; #845 re-cited the three 811.1.d.2 held)", () => {
+  it("held on 07-16 the entry whose own words printed 811.6 in its 07-16 form, the rows' `was`, until #1158 re-walked it on 10-09 (#718; #845 re-cited the three 811.1.d.2 held)", () => {
     const was = (id: string) => new RegExp(row(id).was!);
-    for (const [id, num, path] of [["mystic-vortex-overt-operation-taxes-the-answer", "811.6", ".steps[8]"]] as const) {
-      const e = byId(id);
-      expect([e.rulesVersion, e.id in ledger.entries], id).toEqual([OLD, false]);
-      expect(pinsOf(id), id).toContain(`${path} prints core ${num} in its 2026-07-16 form`);
-    }
+    const vortex = byId("mystic-vortex-overt-operation-taxes-the-answer") as Entry & { steps: string[] };
+    expect([vortex.rulesVersion, vortex.walkedVersion, vortex.id in ledger.entries, pinsOf(vortex.id)]).toEqual([NEW, NEW, false, undefined]);
     for (const id of ["ahri-foxfire-might-threshold", "tideturner-mega-mech-swap", "bandle-tree-blastcone-fae-teemo-double-hidden"]) expect([byId(id).rulesVersion, id in ledger.entries], id).toEqual([NEW, true]);
     expect(was(SPLIT).test(core(OLD).get(SPLIT)!)).toBe(true);
-    expect(was("811.6").test((byId("mystic-vortex-overt-operation-taxes-the-answer") as Entry & { steps: string[] }).steps[8]!)).toBe(true);
+    expect(was("811.6").test(vortex.steps[8]!)).toBe(false);
     // The 10-09 words do not match it.
     for (const n of ["811.1.d.2", "811.1.d.3"]) expect(was(SPLIT).test(core(NEW).get(n)!), n).toBe(false);
     expect(was("811.6").test(core(NEW).get("811.6")!)).toBe(false);

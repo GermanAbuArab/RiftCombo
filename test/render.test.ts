@@ -282,8 +282,8 @@ describe("the rules-version notice (#649)", () => {
 
   it("is not shown on a candidate: it was never verified against any text (#682)", () => {
     expect(rulesNotice({ rulesVersion: "2026-07-16", status: "candidate" })).toBeNull();
-    const ver = combos.find((c) => c.status === "verified" && c.rulesVersion === "2026-07-16")!;
-    expect(ver).toBeDefined();
+    // No verified entry is left on 07-16 since #1158 moved the last five, so the page is built from one set back to it.
+    const ver = { ...combos.find((c) => c.status === "verified")!, rulesVersion: "2026-07-16", walkedVersion: "2026-07-16" };
     expect(comboPage({ ...ver, status: "candidate" }, ctx)).not.toContain("rules-notice");
     expect(comboPage(ver, ctx)).toContain('class="rules-notice"');
   });
