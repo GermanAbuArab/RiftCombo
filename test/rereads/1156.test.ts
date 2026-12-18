@@ -40,6 +40,7 @@ describe("Six verified INFINITEs held on 07-16 by text pins after the 505.2 re-r
 
   it("reads the unlabelled number as Core, which renumbered it with the same text, and says Core next to it", () => {
     for (const [id, [was, now]] of Object.entries(LABELLED)) {
+      expect(core(OLD).get(was), id).toBeTypeOf("string");
       expect(core(NEW).get(now), id).toBe(core(OLD).get(was));
       expect(tr(OLD).has(was), id).toBe(true);
       const row = ledger.entries[id]!;
