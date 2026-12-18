@@ -34,21 +34,20 @@ const MOVED = [
 ];
 // Still held by a pin this issue does not touch, which the walk names.
 const HELD: Record<string, string[]> = {
-  "heimerdinger-ultrasoft-poro-plaza": [`.notes names ${OLD} next to a number that would change`],
-  "power-nexus-atlas-sentinel-gold": [`.prerequisites.notable[3] prints core 429.3.a in its ${OLD} form`],
-  "power-nexus-rune-recycle-any-identity": [`.prerequisites.notable[1] prints core 164.2.a in its ${OLD} form`, `.prerequisites.notable[1] prints core 164.2.b in its ${OLD} form`],
   "spiderling-swarm-grand-plaza": [".sources[2].quote quotes a non-Riot source verbatim and carries a number that would change"],
 };
+// Held by the text pins the walk names until #1158 fixed the text, and then moved by the remap.
+const LATER = ["heimerdinger-ultrasoft-poro-plaza", "power-nexus-atlas-sentinel-gold", "power-nexus-rune-recycle-any-identity"];
 const WALK = "docs/phase0/walks/2026-12-03-both-books-label.md";
 const BOTH = /is in both books, its sentence names neither|names a block in both books/;
 
 describe("Name the book next to a number both 07-16 books print: 28 entries (#858)", () => {
-  it("pins none of the 28 on a number in both books, moves 24, and holds 4 only by the pins the walk names", () => {
+  it("pins none of the 28 on a number in both books, moves 24 and #1158 three more, and holds 1 only by the pin the walk names", () => {
     const pinned = new Map((pinnedEntries() as { id: string; pins: string[] }[]).map((r) => [r.id, r.pins]));
-    const ids = [...MOVED, ...Object.keys(HELD)];
+    const ids = [...MOVED, ...LATER, ...Object.keys(HELD)];
     expect(new Set(ids).size).toBe(28);
     for (const id of ids) expect((pinned.get(id) ?? []).filter((p) => BOTH.test(p)), id).toEqual([]);
-    for (const id of MOVED) expect(pinned.has(id), id).toBe(false);
+    for (const id of [...MOVED, ...LATER]) expect(pinned.has(id), id).toBe(false);
     const walk = read(WALK);
     for (const id of ids) expect(walk, id).toContain(`\`${id}\``);
     for (const [id, pins] of Object.entries(HELD)) {
@@ -57,8 +56,8 @@ describe("Name the book next to a number both 07-16 books print: 28 entries (#85
     }
   }, BUDGET_MS); // pinnedEntries runs the whole remap plan (~2.4 s CPU, #719)
 
-  it("moves 24 to 10-09 by the remap, their walk still 07-16, each with a clean ledger row in its own file", () => {
-    for (const id of MOVED) {
+  it("moves 24 to 10-09 by the remap, and #1158 three more, their walk still 07-16, each with a clean ledger row in its own file", () => {
+    for (const id of [...MOVED, ...LATER]) {
       const e: Entry = byId(id);
       expect([e.rulesVersion, e.walkedVersion], id).toEqual([NEW, OLD]);
       expect(existsSync(new URL(`data/rules-remap-${NEW}/${id}.json`, root)), id).toBe(true);
@@ -71,8 +70,8 @@ describe("Name the book next to a number both 07-16 books print: 28 entries (#85
     const tryn = strings(byId("tryndamere-call-to-glory-trapping-grounds")).join("\n");
     expect(tryn).toContain("rather than the Core 702 usually cited");
     expect(tryn).not.toMatch(/\b702\.x\b/);
-    // The held four keep their labels on 07-16 numbers.
-    expect(strings(byId("power-nexus-atlas-sentinel-gold")).join("\n")).toContain("Core 204.3.a IS THE FIRST AND CLEANER SOURCE");
+    // The labels ride the remap: #714's row takes atlas-sentinel-gold's 07-16 Core 204.3.a to 10-09 Core 204.1.c (#1158), and the held one keeps its 07-16 number.
+    expect(strings(byId("power-nexus-atlas-sentinel-gold")).join("\n")).toContain("Core 204.1.c IS THE FIRST AND CLEANER SOURCE");
     expect(strings(byId("spiderling-swarm-grand-plaza")).join("\n")).toContain("Main Deck of at least 40 cards (Core 103.2)");
   });
 });
