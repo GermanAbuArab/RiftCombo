@@ -10,7 +10,7 @@
       "role": "battlefield",
       "zone": "BATTLEFIELD",
       "state": "conquered",
-      "note": "Colorless battlefield. 'When you conquer here, if you control 4 or fewer runes, you may pay :rb_energy_1: to draw 1.' One of the fourteen 'when you conquer here' battlefields, and the only one whose condition is a rune count."
+      "note": "Colorless battlefield. 'When you conquer here, if you control 4 or fewer runes, you may pay :rb_energy_1: to draw 1.' One of the sixteen 'when you conquer here' battlefields (non-token battlefield base codes whose text has 'when you conquer here', re-counted 2026-12-18 on master 1807f55, #1163: OGN-282 Monastery of Hirana, OGN-287 Sigil of the Storm, OGN-289 Targon's Peak, OGN-291 The Candlelit Sanctum, OGN-298 Zaun Warrens, RAD-162 Firelights' Hideout, RAD-166 Ruined Monastery, SFD-207 Emperor's Dais, SFD-210 Hall of Legends, SFD-212 Minefield, SFD-217 Seat of Power, SFD-218 Sunken Temple, SFD-220 Treasure Hoard, SFD-221 Veiled Temple, UNL-217 Trapping Grounds and VEN-162 Protective Sands), and the only one whose condition is a rune count."
     },
     {
       "card": "VEN-016",

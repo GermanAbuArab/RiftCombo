@@ -1,6 +1,6 @@
 {
   "id": "keepers-verdict-poppy-deck-bounce",
-  "name": "The only card in the pool that puts an ENEMY unit into their own deck - removal with no death, no trash and no trigger",
+  "name": "One of two cards in the pool that put an ENEMY unit into their own deck, and the only one you aim - removal with no death, no trash and no trigger",
   "class": "ENGINE",
   "status": "verified",
   "uses": [

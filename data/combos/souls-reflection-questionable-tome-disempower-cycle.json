@@ -16,7 +16,7 @@
       "quantity": 1,
       "role": "engine",
       "zone": "BOARD",
-      "note": "Mind gear, E3. '[Empower] — [exhaust] (Pay the cost: Empower me. Use only if not Empowered.) Disempower this, [1 Energy], [exhaust]: Draw 1.' The only Mind card whose Empowered state is BOTH self-applied and self-spent, so it is a renewable source of the 'you empower something else' event."
+      "note": "Mind gear, E3. '[Empower] — [exhaust] (Pay the cost: Empower me. Use only if not Empowered.) Disempower this, [1 Energy], [exhaust]: Draw 1.' The only Mind card outside the legend slot whose Empowered state is BOTH self-applied and self-spent - the other Mind card that prints both its own [Empower] cost and a 'Disempower me' cost is RAD-139/RAD-168 Boy Who Shattered Time, a Fury/Mind legend, and this list's legend is Soul's Reflection - so it is a renewable source of the 'you empower something else' event."
     }
   ],
   "needs": [],
