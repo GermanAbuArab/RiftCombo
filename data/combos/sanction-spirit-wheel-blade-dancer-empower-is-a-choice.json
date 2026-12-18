@@ -1,6 +1,6 @@
 {
   "id": "sanction-spirit-wheel-blade-dancer-empower-is-a-choice",
-  "name": "827.1.b.1: a card's OWN [Empower] chooses nothing, so none of the pool's 53 self-empowering base codes ever fires a 'when you choose a friendly unit' payoff - and Sanction is the only card that makes an Empower a choice at Reaction speed",
+  "name": "827.1.b.1: a card's OWN [Empower] chooses nothing, so none of the pool's 47 self-empowering base codes ever fires a 'when you choose a friendly unit' payoff - and Sanction is the only card that makes an Empower a choice at Reaction speed with no setup",
   "class": "ENGINE",
   "status": "verified",
   "uses": [
