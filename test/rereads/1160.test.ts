@@ -80,7 +80,13 @@ describe("Six verified entries re-walked by hand on the 2026-10-09 Core Rules (#
     const cards = (JSON.parse(read("data/cards.json")) as { cards: { code: string; text?: string }[] }).cards;
     const empower = cards.filter((c) => /empower/i.test(c.text ?? ""));
     expect(empower.length).toBe(80);
-    expect(empower.filter((c) => /multiple times|additional time|again|twice|more than once|any number/i.test(c.text!)).map((c) => c.code)).toEqual([]);
+    // A grant reads as a repeat ("multiple times", "again") or, as 827.1.c.5 words it, as ignoring the
+    // "only if not Empowered" restriction. "ignoring its cost" (VEN-104, VEN-114) and "die while Empowered"
+    // (VEN-078, VEN-128) are other rules and must not match.
+    const grant = /multiple times|additional time|again|twice|more than once|any number|stack|even if (it'?s |i'?m |this is |already )?empowered|empowered while empowered|ignor\w*[^.]{0,40}(restriction|only if not empowered)/i;
+    expect(empower.filter((c) => grant.test(c.text!)).map((c) => c.code)).toEqual([]);
+    expect(grant.test("Ignore the “Play only if not Empowered.” restriction on Empower abilities.")).toBe(true);
+    expect(["VEN-078", "VEN-104", "VEN-114", "VEN-128"].filter((code) => grant.test(empower.find((c) => c.code === code)!.text!))).toEqual([]);
     expect(core(NEW).get("442.1.c.1")).toContain("permission to be Empowered multiple times");
     expect(core(NEW).get("442.1.b")).toBe("An Empowered Game Object can not be Empowered.");
   });
